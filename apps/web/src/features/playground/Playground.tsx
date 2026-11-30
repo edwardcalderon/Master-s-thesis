@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import type { Locale } from "@tesis/content";
-import { MODEL_VERSION, SUSTAINED_BAND_TICKS, runFixedSale, runTracking } from "./model";
-import HybridEvidence from "./HybridEvidence";
-import LiveMicroworld from "./LiveMicroworld";
-import RevisionFindings from "./RevisionFindings";
-import SystemOverview from "./SystemOverview";
+import { MODEL_VERSION, runFixedSale, runTracking } from "./model";
+import { createScenarioSnapshot, parseScenarioSnapshot, ScenarioFormatError, type ScenarioImportError } from "./scenario";
+import TickSequence from "./TickSequence";
+
+type ScenarioStatus = "idle" | "copied" | "copyFailed" | "downloaded" | "imported" | "invalidJson" | "unsupportedVersion" | "invalidInputs" | "tooLarge";
 
 type Copy = {
   kicker: string;
@@ -43,6 +43,15 @@ type Copy = {
   copyScenario: string;
   copied: string;
   copyFailed: string;
+  downloadScenario: string;
+  downloaded: string;
+  importScenario: string;
+  imported: string;
+  invalidScenarioJson: string;
+  unsupportedScenario: string;
+  invalidScenarioInputs: string;
+  scenarioTooLarge: string;
+  scenarioInstructions: string;
   disabled: string;
   low: string;
   high: string;
@@ -122,7 +131,8 @@ export default function Playground({ locale, copy }: Props) {
   const [horizon, setHorizon] = useState(20);
   const [sale, setSale] = useState(500);
   const [remaining, setRemaining] = useState(0.45);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [scenarioStatus, setScenarioStatus] = useState<ScenarioStatus>("idle");
+  const scenarioFileRef = useRef<HTMLInputElement>(null);
 
   const trackingParameters = useMemo(() => ({
     shockLogReturn: shock,
@@ -136,29 +146,87 @@ export default function Playground({ locale, copy }: Props) {
   const fullDepth = useMemo(() => runFixedSale(sale, 1), [sale]);
   const reducedDepth = useMemo(() => runFixedSale(sale, remaining), [remaining, sale]);
 
+  const scenarioSnapshot = () => mode === "tracking"
+    ? createScenarioSnapshot(
+      { mode: "tracking", parameters: trackingParameters },
+      { maxAbsoluteLogError: tracking.maxAbsoluteLogError, maxExcessError: tracking.maxExcessError, sustainedReturnTick: tracking.sustainedReturnTick }
+    )
+    : createScenarioSnapshot(
+      { mode: "depth", parameters: { fixedSaleX: sale, remainingReserveFraction: remaining } },
+      { fullDepthImpact: fullDepth.absoluteLogPriceImpact, reducedDepthImpact: reducedDepth.absoluteLogPriceImpact }
+    );
+
   const copyScenario = async () => {
-    const scenario = {
-      modelVersion: MODEL_VERSION,
-      config: "experiments/cex_dex_mvp/config.json",
-      configVersion: MODEL_VERSION,
-      initialReserves: { x: 10_000, y: 10_000 },
-      initialCexPrice: 1,
-      swapFee: 0,
-      experiment: mode === "tracking" ? "E0/E1" : "E2",
-      ...(mode === "tracking"
-        ? { ...trackingParameters, sustainedBandTicks: SUSTAINED_BAND_TICKS, results: { maxAbsoluteLogError: tracking.maxAbsoluteLogError, maxExcessError: tracking.maxExcessError, sustainedReturnTick: tracking.sustainedReturnTick } }
-        : { fixedSaleX: sale, remainingReserveFraction: remaining, results: { fullDepthImpact: fullDepth.absoluteLogPriceImpact, reducedDepthImpact: reducedDepth.absoluteLogPriceImpact } })
-    };
     try {
-      await navigator.clipboard.writeText(JSON.stringify(scenario, null, 2));
-      setCopyState("copied");
+      await navigator.clipboard.writeText(JSON.stringify(scenarioSnapshot(), null, 2));
+      setScenarioStatus("copied");
     } catch {
-      setCopyState("failed");
+      setScenarioStatus("copyFailed");
     }
-    window.setTimeout(() => setCopyState("idle"), 2200);
   };
 
-  return <section id="lab" className="playground-section page-pad">
+  const downloadScenario = () => {
+    const scenario = scenarioSnapshot();
+    const blob = new Blob([JSON.stringify(scenario, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `thesis-playground-${mode}-model-${MODEL_VERSION}.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setScenarioStatus("downloaded");
+  };
+
+  const importScenario = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (!file) return;
+    if (file.size > 32 * 1024) {
+      setScenarioStatus("tooLarge");
+      return;
+    }
+
+    try {
+      const imported = parseScenarioSnapshot(await file.text());
+      if (imported.mode === "tracking") {
+        setMode("tracking");
+        setShock(imported.parameters.shockLogReturn);
+        setCapacity(imported.parameters.capacityFraction);
+        setBand(imported.parameters.noArbitrageBandLog);
+        setDelay(imported.parameters.executionDelayTicks);
+        setHorizon(imported.parameters.horizonTicks);
+      } else {
+        setMode("depth");
+        setSale(imported.parameters.fixedSaleX);
+        setRemaining(imported.parameters.remainingReserveFraction);
+      }
+      setScenarioStatus("imported");
+    } catch (error) {
+      if (error instanceof ScenarioFormatError) {
+        const errorStatus: Record<ScenarioImportError, ScenarioStatus> = {
+          "invalid-json": "invalidJson",
+          "unsupported-version": "unsupportedVersion",
+          "invalid-inputs": "invalidInputs",
+        };
+        setScenarioStatus(errorStatus[error.code]);
+      } else {
+        setScenarioStatus("invalidJson");
+      }
+    }
+  };
+
+  const scenarioMessages: Record<Exclude<ScenarioStatus, "idle">, string> = {
+    copied: copy.copied,
+    copyFailed: copy.copyFailed,
+    downloaded: copy.downloaded,
+    imported: copy.imported,
+    invalidJson: copy.invalidScenarioJson,
+    unsupportedVersion: copy.unsupportedScenario,
+    invalidInputs: copy.invalidScenarioInputs,
+    tooLarge: copy.scenarioTooLarge,
+  };
+
+  return <section id="model" className="playground-section page-pad">
     <div className="section-heading">
       <span className="section-index">02</span>
       <div>
@@ -168,7 +236,7 @@ export default function Playground({ locale, copy }: Props) {
       </div>
     </div>
 
-    <SystemOverview locale={locale} points={tracking.points} horizon={horizon} band={band} capacity={capacity} />
+    <TickSequence locale={locale} />
 
     <div className="playground-shell">
       <div className="playground-topline">
@@ -196,7 +264,14 @@ export default function Playground({ locale, copy }: Props) {
             <label className="range-control"><span>{copy.remaining}<strong>{Math.round(remaining * 100)}%</strong></span><input type="range" min="0.2" max="1" step="0.05" value={remaining} onChange={(event) => setRemaining(Number(event.target.value))} /><small>{copy.remainingHelp}</small></label>
             <div className="playground-invariant"><span className="mono">x · y</span><p>{copy.withdrawalText}</p></div>
           </>}
-          <button className="playground-copy button button-quiet" type="button" onClick={copyScenario}>{copyState === "copied" ? copy.copied : copyState === "failed" ? copy.copyFailed : copy.copyScenario}</button>
+          <div className="playground-scenario-actions">
+            <input ref={scenarioFileRef} type="file" accept="application/json,.json" hidden onChange={importScenario} />
+            <button className="button button-quiet" type="button" onClick={copyScenario}>{scenarioStatus === "copied" ? copy.copied : scenarioStatus === "copyFailed" ? copy.copyFailed : copy.copyScenario}</button>
+            <button className="button button-quiet" type="button" onClick={downloadScenario}>{copy.downloadScenario}</button>
+            <button className="button button-quiet" type="button" onClick={() => scenarioFileRef.current?.click()}>{copy.importScenario}</button>
+          </div>
+          <p className="playground-scenario-help">{copy.scenarioInstructions}</p>
+          <p className="playground-scenario-status" role="status" aria-live="polite" aria-atomic="true">{scenarioStatus === "idle" ? "" : scenarioMessages[scenarioStatus]}</p>
         </aside>
 
         <div className="playground-results" aria-live="polite">
@@ -226,8 +301,5 @@ export default function Playground({ locale, copy }: Props) {
 
       <div className="playground-footnote"><span className="mono">{copy.config} · cex-dex-mvp 0.3.0</span><p>{copy.assumptionsText}</p></div>
     </div>
-    <LiveMicroworld locale={locale} />
-    <RevisionFindings locale={locale} />
-    <HybridEvidence locale={locale} />
   </section>;
 }

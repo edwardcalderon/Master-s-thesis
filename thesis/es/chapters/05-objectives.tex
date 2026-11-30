@@ -10,8 +10,8 @@ Distinguir las consecuencias mecánicas de un AMM de producto constante sin comi
 \begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
   \item Especificar y verificar un simulador discreto de un AMM de producto constante con una referencia CEX exógena, reglas de ruido, tendencia, arbitraje y provisión de liquidez, y registrar sus ejecuciones de forma reproducible.
   \item Derivar la tasa de corrección ideal que implica la capacidad de arbitraje y compararla con trayectorias del simulador de horizonte finito bajo los flujos de órdenes configurados.
-  \item Caracterizar cómo el disparador de retiro único existente cambia el seguimiento simulado con órdenes fijas y proporcionales a las reservas, incluida la ablación del agente de pánico y el acoplamiento con la capacidad ligada a reservas, sin tratar la regla como comportamiento de proveedores estimado empíricamente ni separar causalmente capacidad y profundidad.
-  \item Evaluar la precisión descriptiva de mapas reducidos en trayectorias reservadas del simulador frente a la persistencia y un AR(1) escalar, comparar la reproducción recursiva sensible a la banda con un mapa afín y delimitar las afirmaciones predictivas de la clasificación de regímenes.
+  \item Comparar la regla de retiro único con una piscina estática bajo órdenes de tamaño fijo o ligadas a las reservas, y examinar controles que desactivan la venta de pánico o mantienen la capacidad de arbitraje en su valor inicial. Es una intervención del modelo: el diseño no identifica por separado los efectos de la capacidad y la profundidad.
+  \item Evaluar si los mapas reducidos predicen el error de seguimiento siguiente en corridas del simulador no usadas para el ajuste, comparar un mapa sensible a la banda con uno afín en simulación recursiva y distinguir la predicción de la clasificación de regímenes.
 \end{enumerate}
 
 \section{Correspondencia entre objetivos, afirmaciones y evidencia}
@@ -30,9 +30,9 @@ La tabla~\ref{tab:oe-h} relaciona cada objetivo con su proposición analítica o
 Objetivo & Afirmación & Método & Evidencia \\
 \midrule
 OE1 & Instrumental & Especificación, invariantes y registro de ejecuciones & Nueve verificaciones de invariantes; ID y sumas de verificación (anexo~\ref{cap:anexos}) \\
-OE2 & H1, analítica & Paso de capacidad y ticks ideales hasta la banda en forma cerrada; comparación con la grilla simulada & $2\log(1+c)$ por tick aislado; resúmenes simulados de recuperación (sección~\ref{sec:res-h1}) \\
-OE3 & H2, exploratoria & Sensibilidad pareada de la regla actual según escala de órdenes y acción de pánico & Contrastes por celda y persistencia de la recuperación (secciones~\ref{sec:res-h2} y~\ref{sec:engineering-sensitivity}) \\
-OE4 & H3, comparación de modelos & Descripción predictiva reservada de trayectorias de error frente a referencias simples & Error frente a persistencia y AR(1) escalar; reproducción sensible a la banda (sección~\ref{sec:res-h3}) \\
+OE2 & Proposición 1, analítica & Paso de capacidad y ticks ideales hasta la banda en forma cerrada; comparación con la grilla simulada & $2\log(1+c)$ por tick aislado; resúmenes simulados de recuperación (sección~\ref{sec:res-h1}) \\
+OE3 & Proposición 2; pregunta A, exploratoria & Comparación pareada de la regla de retiro, escala de órdenes y control de pánico & Contrastes por celda y persistencia de la recuperación (secciones~\ref{sec:res-h2} y~\ref{sec:engineering-sensitivity}) \\
+OE4 & Pregunta B, comparación de modelos & Predicción de trayectorias de error en corridas no usadas para el ajuste, frente a referencias simples & Error frente a persistencia y AR(1) escalar; resultado del mapa sensible a la banda en simulación recursiva (sección~\ref{sec:res-h3}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

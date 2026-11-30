@@ -1,0 +1,41 @@
+\chapter{Discusión y conclusiones}
+\label{cap:discusion}
+
+\section{Discusión de los resultados}
+
+\subsection{Capacidad y referente analítico (OE2)}
+
+La Proposición 1 establece la corrección exacta de una piscina aislada con referencia fija y sin órdenes competidoras. En la simulación basada en agentes, la recuperación también depende de la profundidad de reservas, el tamaño de las órdenes, las reglas de agentes y su orden dentro de cada tick. Por tanto, la simulación evalúa las desviaciones en horizonte finito frente al referente; no prueba de forma independiente la dirección incorporada en la regla de arbitraje.
+
+Para el referente aislado sin comisiones y con una misma reserva activa de entrada, la condición de persistencia se interpreta como un requisito de capacidad de entrada por tick: $q^c\ge q_{\mathrm{adv}}$. Esta desigualdad dimensiona la entrada correctiva máxima para el flujo adverso supuesto; no determina el inventario total ni el capital requerido por un arbitrajista, que también dependen de los saldos por activo, las comisiones, el gas y el riesgo de ejecución omitidos por la simulación.
+
+\subsection{Retiro y persistencia posretorno (OE3)}
+
+La pregunta A muestra que un primer retorno sostenido a la banda de tolerancia no garantiza que el seguimiento permanezca dentro de ella con baja profundidad y tamaños absolutos de orden. El contraste de exceso posretorno es sustancialmente menor cuando el límite de arbitraje se fija según las reservas iniciales. Como el retiro modifica tanto la profundidad como el límite ligado a las reservas, este control no separa sus efectos. La Proposición 2 explica el resultado sin pánico y con capacidad fija cuando se cumple su condición de capacidad por tick. La tabla de estado de evidencia identifica qué conclusiones son deterministas, exploratorias o limitadas al simulador sintético.
+
+\subsection{Mapas reducidos y alcance predictivo (OE4)}
+
+Para la pregunta B, el mapa de dos estados mejora frente a la persistencia en algunas condiciones de evaluación, pero no supera al AR(1) escalar. El mapa sensible a la banda logra una pequeña mejora en la simulación recursiva, concentrada en una condición. Como recibe la trayectoria futura realizada del CEX, esa ganancia no demuestra capacidad de pronóstico en tiempo real.
+
+\section{Conclusiones por objetivo}
+
+\begin{description}[leftmargin=4em,labelwidth=3em,labelsep=1em]
+  \item[OE1.] El simulador superó las comprobaciones de implementación registradas y sus resultados archivados se pueden reproducir. Esto respalda la consistencia con las reglas codificadas.
+  \item[OE2.] La Proposición 1 establece el referente de capacidad para una piscina aislada. Los resultados simulados describen cómo el flujo de órdenes y las reglas de agentes ensayadas afectan la recuperación en horizonte finito.
+  \item[OE3.] La pregunta A documenta salidas posteriores al retorno bajo las condiciones ensayadas de retiro y escala de órdenes. La Proposición 2 da una condición suficiente por trayectoria para mantener el seguimiento dentro de banda; la evidencia no establece un umbral de presión universal ni separa capacidad de profundidad.
+  \item[OE4.] El mapa de dos estados no supera al AR(1) escalar. La mejora limitada del mapa sensible a la banda usa la trayectoria futura de referencia y no demuestra valor de pronóstico operativo.
+\end{description}
+
+\section{Conclusión general}
+
+Las tres cláusulas de la pregunta de investigación tienen respuestas distintas:
+
+\begin{enumerate}
+  \item \textbf{Capacidad y retiro.} La capacidad alta produjo recuperación sostenida en todas las celdas de la grilla principal; con poca profundidad, el retiro único y los tamaños fijos de orden se asociaron con un exceso posretorno considerable, mientras que fijar el límite de entrada en su valor basado en reservas iniciales redujo el contraste sin separar capacidad de profundidad.
+  \item \textbf{Persistencia.} Tras un estado dentro de banda, un desplazamiento no arbitral realizado no mayor que la corrección disponible basta para mantener el seguimiento dentro de banda, mientras que un desplazamiento mayor que la corrección más dos veces el semiancho de banda fuerza un estado fuera de banda al cierre de ese tick; la derivación con comisiones es analítica, pero las simulaciones usan comisión cero.
+  \item \textbf{Mapas reducidos.} El mapa de dos estados mejoró frente a la persistencia en algunas condiciones, pero no superó al AR(1) escalar en ninguna condición principal, y la pequeña ganancia del mapa híbrido se concentró en una configuración y usó la trayectoria futura realizada del CEX.
+\end{enumerate}
+
+El aporte es una comparación reproducible y sin comisiones de un AMM de producto constante con arbitraje acotado, una condición por trayectoria para la persistencia y una condición suficiente distinta para la salida forzada, y evaluaciones predictivas internas al simulador. Los resultados no establecen un efecto de mercado real, una regla operativa de monitoreo ni desempeño de clasificación.
+
+El modelo usa una referencia CEX exógena, inventarios amplios, un agente representativo por función y ticks sin duración de reloj calibrada. Omite comisiones en las simulaciones, demoras de ejecución, posiciones de liquidez concentrada, competencia entre buscadores y MEV. Las reglas de retiro y pánico son heurísticas fijas, y las condiciones ensayadas pertenecen a una familia sintética. La comparación del mapa híbrido también usa la trayectoria futura realizada del CEX. El estudio no incluye calibración de mercado, reproducción sincronizada de eventos históricos ni validación externa. Las limitaciones de evidencia y el solapamiento de semillas se resumen en las tablas~\ref{tab:experiment-inventory} y~\ref{tab:evidence-status}.

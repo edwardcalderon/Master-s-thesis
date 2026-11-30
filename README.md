@@ -6,21 +6,22 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. Application-specific gold-prediction code and heavyweight services are intentionally left out until the thesis needs them.
 
-## 📋 Latest Changes (v0.1.10)
+## 📋 Latest Changes (v0.1.12)
 
 ### Added
 
-- Added the reproducible band-aware hybrid-map experiment, frozen selection and held-out protocol, seed-level findings, and checksummed exports for the bilingual manuscript and interactive web evidence view.
-- Added Lean verification and an exact-rational bridge for the CPMM mechanism, with the proof scope and full-simulator stability limitations documented.
+- Added a pinned, source-only reproduction package and archived manuscript PDFs through v0.8.11, with checksums and provenance for the reported synthetic analyses.
+- Added the current manuscript version, bilingual thesis summaries, and links to the repository's principal data and execution manifests to the research site.
 
 ### Changed
 
-- Updated the English and Spanish manuscript to v0.8.0 with the nonlinear/hybrid methodology, condition-specific results, a bounded Lyapunov analysis, and practical implications constrained by the synthetic evidence.
-- Updated simulation and thesis task records to match the current evidence and remaining validation work.
+- Updated the English and Spanish manuscripts to v0.8.11 with the completed, frozen robustness analyses and their evaluation limits; the project release version remains independently tracked as v0.1.12.
+- Refined the responsive research interface, including the stepwise model explanation, interactive example playback, reusable 3D system diagrams, and a more selective data panel.
 
 ### Fixed
 
-- Clarified that the hybrid result is concentrated in the low-capacity, depth-2 regime and does not improve flow-pressure prediction or establish real-market performance.
+- Replaced redundant downloads of intermediate files with direct links to the principal versioned data artifacts and manifests already stored in the repository.
+- Clarified the distinction between reproducible synthetic results and open empirical validation, prediction-target, and model-scope work; SIM-001 and THESIS-006 remain in progress.
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 
@@ -94,7 +95,7 @@ make pdf
 - English (`en`) is the primary language for the project overview, site, and documentation.
 - The web app, documentation, notebooks, changelog, and release ledger have Spanish companions; the app defaults to English and remembers the reader's choice.
 - The thesis is authored in English first and must ship with a Spanish (`es`) translation for every manuscript revision.
-- The English and Spanish PDFs use the same manuscript revision and are built and published together. The site opens English by default and exposes both versions.
+- The English and Spanish PDFs use the same manuscript revision and are built and published together. The site displays that revision and synchronizes it, the approved question, and the abstract from the paired LaTeX sources. The site opens English by default and exposes both versions.
 - Run `pnpm language:check` to check app translation structure, paired documentation/notebooks, release history, and manuscript revision parity. CI runs this check and compiles both PDFs.
 
 See [`docs/language-policy.md`](docs/language-policy.md) for the source and publishing rules.
@@ -104,7 +105,7 @@ See [`docs/language-policy.md`](docs/language-policy.md) for the source and publ
 [`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps and the English changelog. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
 
 <!-- versioning:release:start -->
-**Current release:** [`v0.1.10`](https://github.com/edwardcalderon/Master-s-thesis/releases/tag/v0.1.10)
+**Current release:** [`v0.1.12`](https://github.com/edwardcalderon/Master-s-thesis/releases/tag/v0.1.12)
 **Tracker:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · synchronized with `@edcalderon/versioning`
 <!-- versioning:release:end -->
 

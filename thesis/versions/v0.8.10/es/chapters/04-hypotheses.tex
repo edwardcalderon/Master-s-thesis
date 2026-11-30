@@ -1,0 +1,55 @@
+\chapter{Proposiciones analíticas y preguntas de evaluación}
+\label{cap:hipotesis}
+
+Este capítulo separa dos proposiciones matemáticas de dos preguntas que se responden con el simulador especificado. Una proposición se deduce de la regla de intercambio y sus supuestos; una pregunta de evaluación se responde solo para las configuraciones sintéticas ensayadas. Ninguna es una hipótesis sobre mercados observados.
+
+\section{Proposición 1: corrección ideal con arbitraje acotado}
+
+Sean $e_t=\log(p_t^D/p_t^C)$ y $D_t=(|e_t|-\gamma_f)_+$, donde $f\in[0,1)$ es una comisión proporcional de entrada retenida por la piscina y $\gamma_f=-\log(1-f)$ es el semiancho de la banda de no arbitraje inducida por la comisión. En una piscina aislada, con referencia fija, sin otras órdenes y sin límite vinculante de inventario, una entrada máxima $q=cx_{\mathrm{in}}$ cambia el precio logarítmico en
+\[
+  \delta_{c,f}=\log\!\bigl[(1+c)(1+(1-f)c)\bigr].
+\]
+Cuando el arbitraje se detiene en el borde de esta banda, el error excedente evoluciona según
+\[
+  D_{t+1}=\max(0,D_t-\delta_{c,f}),\qquad
+  N_{\gamma_f}=\left\lceil\frac{D_0}{\delta_{c,f}}\right\rceil \quad(c>0).
+\]
+Si $c=0$, no hay corrección finita. Para $f=0$, se recupera $\delta_c=2\log(1+c)$ y el resultado sin comisión. Las simulaciones ejecutadas usan $f=0$ y un parámetro de tolerancia separado $\gamma=0.003$; la expresión con comisión es una extensión analítica, no un resultado simulado ni validado con datos de mercado. Para la comisión ilustrativa de Uniswap v2, $f=0.003$, se obtiene $\gamma_f\approx0.0030045\,\ln$ y $\delta_{0.03,0.003}\approx0.05903\,\ln/\mathrm{tick}$, según la convención de comisión del documento técnico de v2 \cite{adams2020uniswap}.
+
+\section{Proposición 2: condición suficiente para mantener el seguimiento dentro de banda}
+\label{sec:prop2-persistence}
+
+Sea $e_t$ el error de seguimiento registrado después del arbitraje al final del tick $t$. Sea $f\in[0,1)$ la comisión proporcional de entrada retenida por la piscina, $\gamma_f=-\log(1-f)$ el semiancho de no arbitraje inducido por ella y $\gamma\ge\gamma_f$ la banda en cuyo borde se detiene el arbitraje. Supongamos que, después del tick $t_c$, la referencia CEX permanece fija; que todas las acciones distintas del arbitraje ocurren antes de este; que el arbitraje actúa al final, apunta al borde más cercano de la banda cuando el error está fuera de ella y no tiene demora ni límite vinculante de inventario; y que el modelo registra el estado después de esa acción. Sea $\Delta_t$ el cambio absoluto del error logarítmico causado por el conjunto de acciones no arbitrales en el tick $t$, medido desde el estado posterior al arbitraje del tick previo hasta el estado inmediatamente anterior al arbitraje. Sea $q_t^c$ la entrada correctiva máxima disponible para el arbitrajista y $x_{t,\mathrm{in}}^-$ la reserva activa del activo de entrada inmediatamente antes de la operación correctiva. El movimiento máximo del precio logarítmico con esa entrada es
+\[
+  \delta_{t,f}^c=\log\!\left[\left(1+\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)
+  \left(1+(1-f)\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)\right].
+\]
+Si $|e_{t_c}|\le\gamma$ y $\Delta_t\le\delta_{t,f}^c$ en cada tick posterior, entonces $|e_t|\le\gamma$ en todos los ticks registrados siguientes.
+
+\textit{Demostración.} Supongamos que el error al final del tick $t-1$ está dentro de la banda. Antes del arbitraje del tick $t$, las acciones no arbitrales combinadas pueden cambiar el error como máximo en $\Delta_t$; por tanto, el exceso fuera de banda no supera $\Delta_t$. La operación correctiva limitada por capacidad puede mover el precio logarítmico hacia la referencia hasta en $\delta_{t,f}^c$; bajo la condición indicada, puede eliminar ese exceso. Como el arbitraje actúa al final y se detiene en el borde de la banda, el error registrado al final del tick vuelve a quedar dentro de ella. La inducción demuestra el resultado. Si la desigualdad no se cumple, esta proposición no ofrece garantía; incumplir la condición suficiente no implica por sí solo una salida de banda.
+
+\textit{Corolario de salida forzada.} Si $|e_{t-1}|\le\gamma$ y el desplazamiento no arbitral realizado en el tick $t$ satisface
+\[
+  \Delta_t>\delta_{t,f}^c+2\gamma,
+\]
+entonces el error registrado después del arbitraje queda fuera de la banda, sin importar la ubicación previa dentro de ella ni la dirección del desplazamiento neto.
+
+\textit{Demostración.} Escribamos el error previo al arbitraje como $e_t^-=e_{t-1}+v_t$, donde $|v_t|=\Delta_t$. La desigualdad triangular inversa da $|e_t^-|\ge\Delta_t-|e_{t-1}|\ge\Delta_t-\gamma$. Por tanto, $|e_t^-|-\gamma>\delta_{t,f}^c$. El arbitraje puede reducir la magnitud del error como máximo en $\delta_{t,f}^c$, por lo que queda $|e_t|>\gamma$.
+
+La condición de persistencia es un criterio por trayectoria, no una estimación estocástica. Requiere el desplazamiento neto realizado y las reservas activas de cada tick; una razón calculada con tamaños de orden configurados y reservas nominales es solo un diagnóstico. Definamos $R_{t,f}=\Delta_t/\delta_{t,f}^c$. Entonces, $R_{t,f}\le1$ basta para la persistencia. Una salida forzada requiere la condición más fuerte $R_{t,f}>1+2\gamma/\delta_{t,f}^c$ por trayectoria y que el estado al final del tick anterior estuviera en banda. Por tanto, $R_{t,f}>1$ por sí sola elimina la garantía, pero no obliga a salir.
+
+\section{Pregunta A: retiro, escala de órdenes y persistencia del seguimiento}
+
+Los experimentos responden esta pregunta de evaluación:
+% QUESTION_LOCK:h2:BEGIN
+\emph{Dentro de los niveles de capacidad y profundidad ensayados, ¿cómo afecta al seguimiento posterior al choque la regla especificada de retiro único de liquidez, y cómo varía ese efecto cuando el tamaño de las órdenes escala con las reservas o se desactiva la conducta de pánico?}
+% QUESTION_LOCK:h2:END
+En el escenario con retiro, el proveedor sigue una regla única por umbral, no una política de respuesta estimada: retira el 45\,\% de las reservas cuando $|e_t|>0.02\,\ln$ (cerca de una diferencia de precio del 2\,\%). Todos los choques ensayados superan ese umbral. El resultado de interés distingue el primer retorno sostenido a la banda de permanecer en ella en los ticks siguientes.
+
+\section{Pregunta B: precisión predictiva de los mapas reducidos}
+
+La comparación predice trayectorias continuas del error de seguimiento en simulaciones separadas del ajuste de coeficientes. Las etiquetas de trayectoria en ventanas finitas resumen esos recorridos; no son regímenes observados de forma independiente ni objetivos de una prueba de clasificación. La pregunta B es:
+% QUESTION_LOCK:h3:BEGIN
+\emph{¿Con qué precisión predice el mapa de dos estados las trayectorias reservadas del error de seguimiento frente a la persistencia y un AR(1) escalar, y cómo se desempeña un mapa sensible a la banda frente al mapa afín en la simulación recursiva?}
+% QUESTION_LOCK:h3:END
+Aquí, reservadas significa que las simulaciones no se usaron para ajustar los coeficientes, no que se trate de datos externos de mercado. La simulación recursiva del mapa también recibe la trayectoria futura realizada del CEX, por lo que no es una prueba de pronóstico en tiempo real. No se plantea una hipótesis de clasificación de regímenes ni de estabilidad.

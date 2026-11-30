@@ -1,0 +1,41 @@
+\chapter{Discussion and Conclusions}
+\label{cap:discusion}
+
+\section{Discussion of the results}
+
+\subsection{Capacity and the analytical benchmark (OE2)}
+
+Proposition 1 gives the exact correction available to an isolated pool with a fixed reference and no competing orders. In the agent-based simulation, recovery also depends on reserve depth, order size, agent rules and their order within each tick. The simulation therefore evaluates finite-horizon departures from the benchmark; it does not independently test the direction built into the arbitrage rule.
+
+For the isolated zero-fee benchmark with a common active input reserve, the persistence condition can be read as a per-tick input-capacity requirement: $q^c\ge q_{\mathrm{adv}}$. This sizes the maximum corrective input for the assumed adverse flow; it does not determine an arbitrageur's total inventory or capital requirement, which also depends on asset balances, fees, gas and execution risk omitted from the simulation.
+
+\subsection{Withdrawal and post-return persistence (OE3)}
+
+Question A shows that a sustained first return to the tolerance band does not guarantee continued in-band tracking at shallow depth when absolute order sizes remain fixed. The post-return excess contrast is substantially smaller when the arbitrage cap is held at its initial-reserve amount. Because withdrawal changes both depth and a reserve-linked cap, this control does not isolate their effects. Proposition 2 explains the no-panic fixed-capacity outcome under its tick-wise capacity condition. The evidence-status table records which conclusions are deterministic, exploratory or limited to the synthetic simulator.
+
+\subsection{Reduced maps and predictive scope (OE4)}
+
+For Question B, the two-state map improves on persistence in some evaluation conditions but does not outperform scalar AR(1). The band-aware map yields a small recursive-simulation gain concentrated in one condition. Because it receives the realized future CEX path, that gain is not evidence of a real-time forecast.
+
+\section{Conclusions by objective}
+
+\begin{description}[leftmargin=4em,labelwidth=3em,labelsep=1em]
+  \item[OE1.] The simulator passed the recorded implementation checks, and its archived outputs can be reproduced. This supports consistency with the encoded rules.
+  \item[OE2.] Proposition 1 establishes the isolated-pool capacity benchmark. The simulated results describe how the tested order flow and agent rules affect finite-horizon recovery.
+  \item[OE3.] Question A documents post-return departures under the tested withdrawal and order-scale settings. Proposition 2 gives a sufficient path-wise condition for continued in-band tracking; the evidence does not establish a universal pressure threshold or separate capacity from depth.
+  \item[OE4.] The two-state map does not outperform scalar AR(1). The band-aware map's limited improvement uses the future reference path and does not establish operational forecasting value.
+\end{description}
+
+\section{General conclusion}
+
+The three clauses of the research question have distinct answers:
+
+\begin{enumerate}
+  \item \textbf{Capacity and withdrawal.} High capacity produced sustained recovery in every core-grid cell; at shallow depth, the one-time withdrawal and fixed order sizes were associated with substantial post-return error, while fixing the input cap at its initial-reserve amount reduced the contrast without separating capacity from depth.
+  \item \textbf{Persistence.} After an in-band state, realized non-arbitrage displacement no larger than available correction is sufficient for continued in-band tracking, while displacement greater than correction plus twice the band half-width forces an out-of-band state by the end of that tick; the fee-aware derivation is analytic, whereas the simulations use zero fees.
+  \item \textbf{Reduced maps.} The two-state map improved on persistence in some conditions but did not outperform scalar AR(1) in any principal condition, and the hybrid map's small gain was concentrated in one configuration and used the realized future CEX path.
+\end{enumerate}
+
+The contribution is a reproducible, fee-free comparison of a constant-product AMM with bounded arbitrage, a path-wise persistence condition and a separate sufficient condition for forced exit, and predictive tests internal to the simulator. The results do not establish a real-market effect, operational monitoring rule, or classification performance.
+
+The model uses an exogenous CEX reference, ample agent inventories, one representative agent per role, and ticks without calibrated wall-clock duration. It omits transaction costs in the simulations, execution delay, concentrated-liquidity positions, searcher competition and MEV. The withdrawal and panic rules are fixed heuristics, and the tested settings belong to one synthetic rule family. The hybrid-map comparison also uses the realized future CEX path. The study includes no market calibration, synchronized historical-event reproduction or external validation. Evidence limits and seed overlap are summarized in tables~\ref{tab:experiment-inventory} and~\ref{tab:evidence-status}.

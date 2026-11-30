@@ -18,7 +18,7 @@ The description follows the ODD protocol \cite{grimm2020odd}.
 
 \subsection*{Design concepts}
 
-\textbf{Emergence.} The trajectory of the tracking error results from the interaction between bounded arbitrage and the order flow. \textbf{Rule-based responses.} The provider withdraws liquidity upon an error greater than $0.02$ (once); the panic agent reacts to an AMM return less than or equal to $-1.5\,\%$ (once per run); the trend agent follows returns of magnitude greater than or equal to $0.1\,\%$. \textbf{Objectives.} None of the agents optimizes; the rules are heuristic. \textbf{Sensing.} The agents observe the AMM price and, the arbitrageur, also the reference. \textbf{Stochasticity.} Only the noise flow is random (activity and side); the AMM mechanics and the rules are deterministic. \textbf{Interaction.} Indirect, through the price and the reserves.
+\textbf{Emergence.} The trajectory of the tracking error results from the interaction between bounded arbitrage and the order flow. \textbf{Rule-based responses.} The provider withdraws liquidity once when the error exceeds $0.02\,\ln$; the panic agent reacts once per run when the AMM log return is at most $-0.015\,\ln$ (about $-1.49\,\%$ as a simple return); the trend agent follows log returns with magnitude at least $0.001\,\ln$ (about $0.10\,\%$). \textbf{Objectives.} None of the agents optimizes; the rules are heuristic. \textbf{Sensing.} The agents observe the AMM price and, the arbitrageur, also the reference. \textbf{Stochasticity.} Only the noise flow is random (activity and side); the AMM mechanics and the rules are deterministic. \textbf{Interaction.} Indirect, through the price and the reserves.
 
 \subsection*{Details}
 
@@ -26,30 +26,30 @@ The description follows the ODD protocol \cite{grimm2020odd}.
 
 \begin{table}[htbp]
 \centering
-\caption{Parameters of the executed model (version 0.4.0).}
+\caption{Parameters of the executed model.}
 \label{tab:parametros}
 \small
 \begin{tabular}{@{}lr@{}}
 \toprule
 Parameter & Value \\
 \midrule
-Initial reserves $x_0=y_0$ & 10\,000 \\
-Initial reference price & 1 \\
+Initial reserves $x_0$ (asset $X$), $y_0$ (asset $Y$) & 10\,000 each \\
+Initial reference price & 1 unit $Y/X$ \\
 Horizon & 20 ticks \\
 Shock tick & 1 \\
-Band half-width $\gamma$ & 0.003 \\
+Band half-width $\gamma$ & $0.003\,\ln$ \\
 Ticks inside the band for the sustained return & 2 \\
 Arbitrage capacities $c$ & 0; 0.005; 0.03; 0.10 \\
 Noise and trend inventory (multiple of the reserves) & 2 \\
 Arbitrageur inventory (multiple) & 5 \\
 Noise activity probability & 0.7 \\
 Noise order size (fraction of the initial reserve) & 0.004 \\
-Trend threshold (logarithmic return) & 0.001 \\
-Trend order size & 0.006 \\
-Panic threshold (logarithmic return) & $-0.015$ \\
+Trend threshold (logarithmic return) & $0.001\,\ln$ ($\approx0.10\,\%$ simple return) \\
+Trend order size (fraction of initial input reserve) & 0.006 \\
+Panic threshold (logarithmic return) & $-0.015\,\ln$ \\
 Panic sale size & 0.02 \\
 Maximum panic sales per run & 1 \\
-Threshold-withdrawal trigger (logarithmic error) & 0.02 \\
+Threshold-withdrawal trigger (logarithmic error) & $0.02\,\ln$ \\
 Fraction of reserves kept & 0.55 \\
 \bottomrule
 \end{tabular}
@@ -74,7 +74,7 @@ Commit & Code version and state of the working tree. \\
 Scenario & Condition, capacity and liquidity rule. \\
 Seed & Seed of the noise flow. \\
 Parameters & Complete configuration of the model and of the protocol. \\
-Clock & Tick and recorded event. \\
+Clock & Tick and recorded actions. \\
 Series & Prices, reserves, errors, orders. \\
 Metrics & Those of table~\ref{tab:metricas}. \\
 Checks & Asset conservation, positivity and finiteness. \\
@@ -88,9 +88,9 @@ Checksum & SHA-256 of configurations, code and products. \\
 
 \begin{itemize}
   \raggedright
-  \item Identifier: \code{\RunID}, analysis version 0.5.0, model version 0.4.0, Python 3.12.3.
+  \item Identifier: \code{\RunID}, archived analysis and model configuration.
   \item Code commit: \ifdefined\blindreviewmode\code{[omitted for anonymous review]}\else\code{06778ccfb4db032d8ae143dcd4396d8786ee7814}\fi, with a clean working tree (\code{git\_working\_tree\_dirty} false).
-  \item Run counts: 3000 exploration and 13\,500 held-out simulation runs (historically labeled confirmation).
+  \item Run counts: 3\,000 exploration paths and 13\,500 simulation paths reserved for evaluation.
   \ifdefined\blindreviewmode
   \item Configuration, source, run and product checksums are archived; their values are withheld here because they can identify the public artifacts.
   \else
@@ -100,18 +100,18 @@ Checksum & SHA-256 of configurations, code and products. \\
   \fi
 \end{itemize}
 
-\subsection*{Supplementary engineering sensitivity and full replay}
+\subsection*{Archived output reproducibility and engineering sensitivity}
 
 \ifdefined\blindreviewmode
-The original runner sources and archived run configuration were not changed. Five existing pipelines reproduced their recorded output artifacts byte for byte and passed all nine automated implementation and rule checks. Repository-identifying run IDs are withheld in this copy.
+Archived simulation configurations and path-level records remain unchanged. Later-departure rates use only recovered paths with at least one subsequent tick observed; the summary was calculated by reaggregating saved paths, without rerunning the simulation. The archive records byte-for-byte reproduction of five core pipelines and nine passed implementation and rule checks. Repository-identifying run IDs are withheld in this copy.
 \else
-The original runner sources and archived run configuration were not changed. Five existing pipelines reproduced their recorded output artifacts byte for byte: deterministic mechanism \code{cex-dex-mvp-f183520b90aa}, sweep \code{cex-dex-sweep-5e33d51c51a3}, stochastic selection \code{cex-dex-abm-a99f9be866b2}, held-out map \code{cex-dex-h1c-43e446f04adf}, and the historically named confirmation run \code{cex-dex-confirm-5b06486d695e}. All nine automated implementation and rule checks passed.
+Archived simulation configurations and path-level records remain unchanged. Later-departure rates use only recovered paths with at least one subsequent tick observed; the summary was calculated by reaggregating saved paths, without rerunning the simulation. The archive records byte-for-byte reproduction of five core pipelines: deterministic mechanism \code{cex-dex-mvp-f183520b90aa}, sweep \code{cex-dex-sweep-5e33d51c51a3}, stochastic selection \code{cex-dex-abm-a99f9be866b2}, map-evaluation run \code{cex-dex-h1c-43e446f04adf}, and the main evaluation run \code{cex-dex-confirm-5b06486d695e}. The archived check record reports that all nine automated implementation and rule checks passed.
 \fi
 
 \ifdefined\blindreviewmode
-The supplementary analysis (analysis 0.6.0; model 0.4.0) used 300 fresh seeds (2000--2299) and 40\,500 paths. Its protocol covers three order-flow variants and 15 evaluated cells. Resampling is by seed; cell recovery intervals are Wilson intervals, and paired depth intervals are unadjusted normal approximations. A second run reproduced the numeric CSV and configuration artifacts byte for byte. Repository paths, run identifiers and checksums are withheld in this copy.
+The supplementary analysis used 300 fresh seeds (2000--2299) and 40\,500 paths. Its protocol covers three order-flow variants and 15 evaluated cells. Resampling is by seed; cell recovery intervals are Wilson intervals, and paired depth intervals are unadjusted normal approximations. A second run reproduced the numeric CSV and configuration artifacts byte for byte. Repository paths, run identifiers and checksums are withheld in this copy.
 \else
-The supplementary analysis is \code{cex-dex-engineering-9438e194aa7e} (analysis 0.6.0; model 0.4.0), 300 fresh seeds (2000--2299), 40\,500 paths. Its protocol and configuration are \code{experiments/cex\_dex\_mvp/ENGINEERING\_PROTOCOL.md} and \code{engineering\_config.json}. The independent-unit resampling is by seed; cell recovery intervals are Wilson intervals, and paired depth intervals are unadjusted normal approximations. The run and export checksums are in \code{figures/engineering/manifest.json}. Repeating the analysis in a second output directory reproduced all numeric CSV and config artifacts byte for byte.
+The supplementary analysis is \code{cex-dex-engineering-9438e194aa7e}, 300 fresh seeds (2000--2299), 40\,500 paths. Its protocol and configuration are \code{experiments/cex\_dex\_mvp/ENGINEERING\_PROTOCOL.md} and \code{engineering\_config.json}. The independent-unit resampling is by seed; cell recovery intervals are Wilson intervals, and paired depth intervals are unadjusted normal approximations. The run and export checksums are in \code{figures/engineering/manifest.json}. Repeating the analysis in a second output directory reproduced all numeric CSV and config artifacts byte for byte. A later post-hoc reaggregation corrected the later-departure denominator from the saved path records without rerunning the simulation; corrected counts and hashes are in \code{figures/data/engineering\_recovery\_departure\_diagnostic.csv} and \code{figures/data/revision\_findings\_manifest.json}.
 
 \fi
 \ifdefined\blindreviewmode
@@ -129,9 +129,49 @@ python3 experiments/cex_dex_mvp/check_invariants.py
 
 Repeating the run produced the same identifier and byte-for-byte identical result files, except for the \code{generated\_at\_utc} and \code{git\_working\_tree\_dirty} fields of the summary.
 
-\subsection*{Capacity-ratio diagnostic 0.8.0}
+\subsection*{Supplementary price-displacement diagnostics}
+\label{sec:supplementary-diagnostics}
 
-The targeted follow-up reran 1\,800 shallow E3 paths with the archived seeds 2000--2299: 900 with a fixed initial-reserve arbitrage cap and panic active, and 900 with the same cap and panic disabled. In the active-panic arm, the three shock cells produced 123, 101 and 53 departing paths, each with exactly one episode; all 277 episodes began on the panic tick. The no-panic arm produced zero later departures in all three cells (0/900 per cell), with every path recovering with post-confirmation follow-up. The check is posterior and reuses seeds; it supports the configured $R$ diagnostic as a hypothesis for a preregistered factorial, not as an independent validation or universal threshold.
+Two descriptive quantities are reported here for completeness. The displacement from the pre-shock price $M=\max_{1\le t\le H}|\log(p_t^D/p_0^D)|$ measures the AMM price change from its pre-shock level; it is not post-shock tracking error or directional overshoot. The whole-horizon peak $P=\max_{0\le t\le20}|e_t|$ uses only end-of-tick observations and includes the imposed shock. Neither is used as a primary outcome.
+
+\begin{table}[htbp]
+\centering
+\caption{Supplementary displacement and peak-error summaries by condition.}
+\label{tab:displacement-diagnostics}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & Mean pre-shock displacement $M$ & Mean whole-horizon peak $P$ \\
+\midrule
+E0 & 0.1012 & 0.176 \\
+E1-low & 0.1305 & 0.127 \\
+E1-high & 0.1220 & 0.064 \\
+E3 & 0.1335 & 0.073 \\
+E1-max & 0.1197 & 0.008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering
+\caption{Supplementary paired threshold-withdrawal-minus-static maximum response by depth (300 new seeds). Approximate 95\,\% intervals are unadjusted.}
+\label{tab:engineering-sensitivity}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order-flow variant & Depth 0.5 & Depth 1 & Depth 2 \\
+\midrule
+Fixed absolute orders & 0.03458 [0.03225, 0.03690] & 0.00000 & 0.00000 \\
+Orders proportional to initial reserves & 0.00000 & 0.00000 & 0.00000 \\
+Fixed orders, panic disabled & 0.01471 [0.01364, 0.01577] & 0.00000 & 0.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Re-execution of the capacity-ratio diagnostic}
+
+The exploratory check re-executed 1\,800 shallow E3 paths with seeds 2000--2299: 900 with a fixed initial-reserve arbitrage cap and panic active, and 900 with the same cap and panic disabled. In the active-panic arm, the three shock cells produced 123, 101 and 53 departing paths, each with exactly one episode; all 277 episodes began on the panic tick. The no-panic arm produced zero later departures: 0/300 in each of the three shock cells, or 0/900 pooled across cells. Every path recovered with post-confirmation follow-up. The zero-departure count is a model-rule check under the sufficient condition in \hyperref[sec:prop2-persistence]{Proposition 2}; it is not a confidence-bound result. The experiment inventory records the seed overlap. This single setting does not validate a universal threshold.
 
 \ifdefined\blindreviewmode
 The run identifier, source hashes and output hashes are omitted from this anonymous copy.
@@ -139,16 +179,64 @@ The run identifier, source hashes and output hashes are omitted from this anonym
 The reproducibility pointers are:
 \begin{itemize}
   \item Run: \code{cex-dex-capacity-ratio-e269f980fd26}.
-  \item Protocol: \code{experiments/cex\_dex\_mvp/H2\_CAPACITY\_RATIO\_PROTOCOL\_0.8.0.md}.
+  \item Protocol: archived with the experiment configuration and outputs.
   \item Script: \code{analyze\_capacity\_ratio\_check.py}.
   \item Manifest: \code{figures/data/fixed\_capacity\_ratio\_manifest.json}.
 \end{itemize}
 \fi
 
+\subsection*{Targeted pressure-mechanism follow-up}
+
+The targeted protocol was fixed before these runs. It covers 1,800 paths at depth 0.5 with fixed-size orders and an arbitrage cap based on initial reserves: 300 seeds per shock, with panic active and disabled under matched noise schedules. The experiment inventory records how these IDs overlap with the hybrid-map selection set.
+
+\ifdefined\blindreviewmode
+The replication record contains the run identifier, protocol, configuration, runner, manifest, output paths and checksums. Identifying run details are withheld from this copy.
+\else
+The reproducibility pointers are:
+\begin{itemize}
+  \item Run: \code{cex-dex-h2-pressure-confirmation-8dafbcadfd1e}.
+  \item Protocol: archived with the experiment configuration and outputs.
+  \item Configuration: \code{experiments/cex\_dex\_mvp/capacity\_ratio\_confirmation\_config.json}.
+  \item Script: \code{experiments/cex\_dex\_mvp/analyze\_capacity\_ratio\_confirmation.py}.
+  \item Manifest and outputs: \code{figures/data/capacity\_ratio\_confirmation\_manifest.json}, \code{capacity\_ratio\_confirmation\_paths.csv}, and \code{capacity\_ratio\_confirmation\_summary.csv}.
+\end{itemize}
+The manifest records input and output hashes; the exported path file contains 1,800 rows and the summary contains six arm-by-shock cells.
+\fi
+
+\subsection*{Recovery-state pressure-ratio prediction check}
+
+Protocol 0.8.8-r2 compared a fixed additive logistic model of recovery-state variables with the same model augmented by the prespecified $\log(1+R_{\mathrm{rec}})$ feature. The fit used 42\,500 paths across 425 factorial cells and 100 seeds; confirmation used 45\,300 paths across 151 held-out cells and 300 fresh seeds. The five-tick outcome was eligible for 38\,502 confirmation paths. The pressure-ratio feature did not meet the primary log-loss improvement criterion; the Brier score was worse. The analysis used R 4.3.3, `stats::glm`, and 2\,000 paired seed-cluster bootstrap resamples. All numeric exports matched byte for byte in an independent second output directory.
+
+\ifdefined\blindreviewmode
+The anonymized artifact bundle contains the frozen protocol, configuration, runner, analyzer, complete path-level records, cell- and seed-level summaries, model coefficients, manifests and a two-run reproducibility record. Repository identity and run identifiers are omitted from this copy.
+\else
+Reproducibility artifacts are preserved under \code{figures/data/pressure\_ratio\_prediction/}:
+\begin{itemize}
+  \item Run: \code{cex-dex-pressure-r-prediction-5ea32fe22cc4}.
+  \item Protocol/configuration: \code{PRESSURE\_RATIO\_PREDICTION\_PROTOCOL\_0.8.8-r2.md} and \code{pressure\_ratio\_prediction\_config.json}.
+  \item Runner/analyzer: \code{experiments/cex\_dex\_mvp/run\_pressure\_ratio\_prediction.py} and \code{analyze\_pressure\_ratio\_prediction.R}.
+  \item Path data, predictions, cell summaries, coefficients, hashes and reproduction check: \code{prediction\_cases.csv.gz}, \code{confirmation\_predictions.csv}, \code{prediction\_by\_cell.csv}, \code{model\_coefficients.csv}, \code{run\_manifest.json} and \code{reproducibility\_check.json}.
+\end{itemize}
+\fi
+
+\subsection*{Stochastic-flow and withdrawal-threshold sensitivity}
+
+Protocol 0.8.9-r3 crossed 432 cells: three noise-activity probabilities, four one-time LP policies, three depth scales, two current-reserve arbitrage capacities, three reference shocks and two panic settings. It used 100 development seeds (84000--84099) and 300 confirmation seeds (84100--84399); only the 129\,600 confirmation paths enter confirmation summaries. For matched comparisons, the same seed-specific noise activity and side draws were reused across cells. Each triggered withdrawal removed 45\,\% of active reserves once the absolute log tracking error exceeded its configured threshold. All other transition rules remained unchanged; added pre-arbitrage fields are read-only diagnostics.
+
+The r3 primary and independent confirmation-repeat runs produced byte-identical path, event, cell and paired-contrast exports. Seed-cluster intervals are two-sided 95\,\% Student-$t$ intervals with 299 degrees of freedom and are unadjusted for the full contrast family. The aggregate table in the results chapter reports equal-context means and context ranges, not pooled confidence intervals. Recovery and five-tick follow-up coverage are reported separately; the conditional departure rate is not interpreted without its eligible denominator.
+
+Earlier r1 and r2 runs are excluded. The r1 runner exceeded the sandbox memory limit on seeds 80000--80399. The r2 run completed its paths on seeds 83000--83399 but could not serialize the heterogeneous paired-contrast table; none of its outputs are accepted as results. The corrected r3 writer was frozen with a fresh seed range before execution.
+
+\ifdefined\blindreviewmode
+The artifact bundle contains the frozen protocol and configuration, executable model and runner, complete development and confirmation path summaries, event landmarks, all cell-level results and paired contrasts, primary and repeat manifests, and the bytewise reproducibility record. It also records excluded attempts and states that the outcomes are synthetic and model-conditional.
+\else
+The reproducible package is \code{figures/data/flow\_withdrawal\_sensitivity/}. It includes the protocol, configuration, frozen manifest, runner and model sources, compressed path/event records, 432 cell summaries, 2\,448 paired contrasts, equal-context descriptive summaries, both run manifests, and the bytewise comparison. The package manifest gives SHA-256 hashes and file sizes. The r2 failed-attempt record and frozen r2 sources document the excluded seed ranges.
+\fi
+
 \section{Verification plan}
 \label{sec:verificacion}
 
-Table~\ref{tab:verificacion} lists the nine automatic checks of \code{check\_invariants.py}. All passed in the version used for the archived results. The list includes both mechanical implementation checks and checks that expected behaviors follow from the configured rules; passing them is not independent evidence for the reported market effects.
+Table~\ref{tab:verificacion} lists the nine automatic checks of \code{check\_invariants.py}. All passed for the archived results. The list includes both mechanical implementation checks and checks that expected behaviors follow from the configured rules; passing them is not independent evidence for the reported market effects.
 
 \begin{table}[htbp]
 \centering
@@ -186,15 +274,9 @@ The active BibTeX source contains 87 records. The compiled bibliography in this 
   \item Schär (2021): the pages were inferred from the record and not confirmed on the journal's site. Angeris et al. (2020): volume and issue were not confirmed.
 \end{itemize}
 
-The detailed list, with the evidence per entry, is kept \ifdefined\blindreviewmode in the study materials.\else in the repository (\code{thesis/literature-audit/}).\fi\ No earlier ABM of an AMM with liquidity withdrawal dependent on the tracking error was found; this claim is limited to the databases consulted.
+The detailed list, with the evidence per entry, is kept \ifdefined\blindreviewmode in the study materials.\else in the repository (\code{thesis/literature-audit/}).\fi\ This bibliographic audit verifies cited works and maps adjacent literature; it is not an exhaustive systematic search. No first-of-kind claim is made for tracking-error-dependent liquidity withdrawal.
 
 \section{Sensitivity protocol}
 \label{sec:sensibilidad}
 
-Further sensitivity work should vary the candidate factors in table~\ref{tab:factores}. One-factor-at-a-time changes can screen individual contributions; factorial or screening designs \cite{morris1991factorial,saltelli2010variance} are preferable when interactions among several factors are the target. Before running a new experiment, specify its primary estimand, contrast, seed-level resampling unit, practical precision target and stopping rule, then record the sample-size rationale with the protocol and outputs. The archived \code{figures/data/sample\_size\_guidance.csv} is tied to an earlier design and is not a generic sample-size guide.
-
-\ifdefined\blindreviewmode
-The H2 mechanism analysis in section~\ref{cap:resultados} replays 9,000 paths using existing random seeds. It includes matched panic/no-panic paths and a shallow-depth capacity-reference control; 7,200 reserve-linked-cap paths were checked against archived metrics. The replay is exploratory, does not provide an independent sample or external validation, and does not identify within-tick causality. Repository paths and run identifiers are withheld in this anonymous copy.
-\else
-The H2 mechanism analysis in section~\ref{cap:resultados} can be regenerated with \code{python3} \url{experiments/cex_dex_mvp/analyze_h2_revision.py}. Replay \code{\HtwoReviewRunID} uses 9,000 paths with existing random seeds, including matched panic/no-panic paths and a shallow-depth capacity-reference control. The script writes cell-level CSV files and a manifest with input and output checksums; 7,200 reserve-linked-cap paths are checked against archived metrics. The analysis is exploratory, not an independent sample or external validation, and end-of-tick episodes do not identify within-tick causality.
-\fi
+Further sensitivity work should vary the candidate factors in table~\ref{tab:factores}. One-factor-at-a-time changes can screen individual contributions; factorial or screening designs \cite{morris1991factorial,saltelli2010variance} are preferable when interactions among several factors are the target. Before running a new experiment, specify its primary estimand, contrast, seed-level resampling unit, practical precision target and stopping rule, then record the sample-size rationale with the protocol and outputs. The \code{figures/data/sample\_size\_guidance.csv} is specific to its protocol and is not a generic sample-size guide.

@@ -1,0 +1,11 @@
+\section{Abstract}
+
+Imagine that the external price reference falls while a decentralized trading pool still reflects its earlier price. The centralized exchange (CEX) supplies an external reference; the decentralized exchange (DEX) is represented by a two-asset pool in which an automated market maker (AMM) sets the swap price from its reserves. The log difference between the pool price and the CEX reference is the tracking error. The main evaluation comprises 13\,500 simulated paths of 20 ticks: 300 paired seeds for each combination of five model conditions, three pool depths, and three negative shocks.
+
+For an isolated, fee-free pool, an arbitrage trade capped at a fraction $c$ of the input reserve can correct at most $2\log(1+c)$ of log-price error per tick. Across these scenarios, mean accumulated error beyond the tolerance band is $2.363\,\ln\cdot\mathrm{tick}$ without arbitrage and $0.100\,\ln\cdot\mathrm{tick}$ with high-capacity arbitrage. The simulation describes how the specified order flow and within-tick action order change this mechanical benchmark.
+
+Question A examines a one-time liquidity-withdrawal rule. In the archived-seed shallow-depth comparison, fixing the arbitrage cap at its initial-reserve amount narrows the difference in post-return excess area between withdrawal and static scenarios. Proposition 2 gives a sufficient path-wise condition for persistence. The targeted no-panic check records 0/900 later departures after sustained return; with reserve-linked capacity after withdrawal, most recovered paths depart later even without panic. The zero count checks the specified rules and is not a stochastic confidence bound.
+
+For Question B, the two-state map improves on persistence in some simulator conditions but does not outperform scalar AR(1). The band-aware map's small recursive-simulation gain is concentrated in one condition and depends on the realized future CEX path, so it is not a real-time forecast. The contribution is a bounded synthetic comparison against analytical and predictive benchmarks; the study does not validate real-market behavior or a monitoring rule.
+
+\textbf{Keywords:} automated market maker; arbitrage; price tracking; liquidity withdrawal; agent-based simulation; Monte Carlo

@@ -2,9 +2,9 @@
 
 - **Owner:** `edcalderon`
 - **Status:** IN PROGRESS
-- **Focus:** CURRENT FOCUS for reconciling representative-agent and ODD assumptions
-  with v0.8.0 evidence. Formal CPMM proofs and the first held-out hybrid comparison are
-  complete under THESIS-005; model extensions are tracked under THESIS-006.
+- **Focus:** Secondary advisor-review gate; current robustness and forecastability work
+  is tracked under THESIS-006. Formal CPMM proofs and the first held-out hybrid
+  comparison are complete under THESIS-005.
 - **Started:** 2026-11-12
 
 ## Goal
@@ -114,3 +114,10 @@ THESIS-006 before changing agent rules. Keep fees, calibrated provider rules, pr
 latency, and empirical validation outside the current evidenced claim. Any adopted
 extension must use a new model version, frozen protocol, disjoint evaluation seeds, and
 preserved run IDs/snapshots. Real-pair data and rights remain under DATA-001.
+
+
+## Current status — 2026-11-30
+
+The active work focus has moved to THESIS-006. This task remains open until the advisor
+reviews the representative-role rules and ODD/model contract. No heterogeneous-agent
+extension or claim of population validity has been added.

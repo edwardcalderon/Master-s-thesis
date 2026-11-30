@@ -1,0 +1,551 @@
+\chapter{Results}
+\label{cap:resultados}
+
+\section{Scope of the results}
+
+This chapter reports analytical results, comparisons across 13\,500 simulator runs, an engineering sensitivity analysis over 40\,500 paths (section~\ref{sec:engineering-sensitivity}), a comparison of affine and hybrid maps over 9\,600 held-out paths (section~\ref{sec:hybrid-results}), and a fresh-seed 576-cell factorial with 172\,800 confirmation paths (section~\ref{sec:thesis006-factorial}). All paths come from the specified zero-fee model. Run identifiers and reproduction details are documented in the annex; repository-specific identifiers are withheld in the anonymous copy.
+
+\section{Analytical results: depth and impact}
+\label{sec:res-analitico}
+
+For a fixed sale of $q=500$ units of $X$, the impact $I(q,\kappa x)$ of equation~\eqref{eq:impacto} grows as the reserve is reduced (table~\ref{tab:impacto}). With $x=10\,000$, reducing the reserve to one quarter multiplies the impact by 3.7 and the slippage by 3.5.
+
+\begin{table}[htbp]
+\centering
+\caption{Impact of a sale of $q=500$ units according to the reserve (analytical result).}
+\label{tab:impacto}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Reserve factor & Reserve $x$ & Impact $I$ & Slippage (\%) \\
+\midrule
+1.00 & 10\,000 & 0.09758 & 4.76 \\
+0.75 & 7\,500 & 0.12908 & 6.25 \\
+0.50 & 5\,000 & 0.19062 & 9.09 \\
+0.25 & 2\,500 & 0.36464 & 16.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:impacto} shows the full curve. With $I(q,\kappa x)=2\log(1+q/(\kappa x))$ and $\kappa<1$, $I(q,\kappa x)>I(q,x)$ holds for all $q>0$, and the derivative of equation~\eqref{eq:dI} is negative. This result is an algebraic consequence of the constant-product rule and is also an implementation check (check 8 of the annex).
+
+\subsection{Ideal correction rate under bounded arbitrage}
+
+In the absence of other orders and with a fixed reference, a capacity-limited swap of $q=cx$ changes the log price by $\delta_c=2\log(1+c)$. If the error is outside the band, the remaining excess follows $D_{t+1}=\max(0,D_t-\delta_c)$, and the ideal number of ticks to reach the band is
+\[
+  N_\gamma=\left\lceil\frac{D_0}{2\log(1+c)}\right\rceil,\qquad D_0=(|e_0|-\gamma)_+.
+\]
+For a shock of $-0.20\,\ln$ and $\gamma=0.003\,\ln$, the ideal counts are 20 ticks at $c=0.005$, four at $c=0.03$, and two at $c=0.10$; with $c=0$, correction does not occur. The low-capacity result is therefore largely implied by the rule and the 20-tick horizon. Simulation adds information about how noise, trend, withdrawal and within-tick action order change that benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{Idealized correction under a fixed reference and no other orders.}
+\label{tab:capacity-benchmark}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Capacity $c$ & Log correction per tick $2\log(1+c)$ [$\ln/\mathrm{tick}$] & Ideal ticks to band \\
+\midrule
+0 & 0 & No finite correction \\
+0.005 & 0.00998 & 20 \\
+0.03 & 0.05912 & 4 \\
+0.10 & 0.19062 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=6cm,xlabel={Reserve factor $\kappa$},ylabel={Logarithmic impact $I$},grid=major,xmin=0.1,xmax=1.05]
+\addplot[thick,blue!70!black] table[col sep=comma,x=reserve_factor,y=log_impact] {\datadir/impact_curve.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Logarithmic impact of a sale of $q=500$ units according to the reserve factor.}
+\label{fig:impacto}
+\end{figure}
+
+\section{Overview of the conditions}
+
+Table~\ref{tab:resumen} summarizes the five conditions, with 2\,700 runs each (300 seeds times 9 cells). E1-max is an extrapolation outside the principal capacity levels. The 300 seeds are a computational replication choice, not a market sample size.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the evaluation conditions (2\,700 runs per condition).}
+\label{tab:resumen}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condition & Area $A$ [$\ln\cdot\mathrm{tick}$] & Recov. & Return [$\mathrm{tick}$]\,$^{a}$ & Min. depth $\sqrt{XY}$ [$\sqrt{X\,Y}$] & Withdrawal \\
+\midrule
+E0 & 2.363 & 4.6\,\% & 20.47 & 11\,667 & 0\,\% \\
+E1-low & 1.056 & 56.8\,\% & 14.82 & 11\,667 & 0\,\% \\
+E1-high & 0.100 & 100.0\,\% & 2.54 & 11\,667 & 0\,\% \\
+E3 & 0.180 & 96.6\,\% & 4.27 & 6\,417 & 100\,\% \\
+E1-max & 0.00472 & 100.0\,\% & 1.22 & 11\,667 & 0\,\% \\
+\bottomrule
+\multicolumn{6}{@{}l}{\footnotesize $^{a}$ Restricted mean with censoring at 21 ticks.}
+\end{tabular}
+\end{table}
+
+No order was capital-limited in the 13\,500 runs. The supplementary displacement and peak-error diagnostics are reported in the annex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth,height=6.4cm,xlabel={Tick},ylabel={Mean $|d_t|$},grid=major,legend pos=north east,legend style={font=\scriptsize},xmin=0,xmax=20,ymin=0]
+\addplot[thick,red!70!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{10:10}] {\datadir/trajectories.csv};
+\addplot[thick,orange!85!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{20:20}] {\datadir/trajectories.csv};
+\addplot[thick,blue!70!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{30:30}] {\datadir/trajectories.csv};
+\addplot[thick,dashed,green!50!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{40:40}] {\datadir/trajectories.csv};
+\legend{E0,E1-low,E1-high,E3}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean excess error $|d_t|$ per tick, averaged over all cells and seeds.}
+\label{fig:trayectorias}
+\end{figure}
+
+\section{Proposition 1: simulated correction against the analytical benchmark}
+\label{sec:res-h1}
+
+The ideal calculation predicts 20 ticks to the band at the low capacity $c=0.005$, the full simulation horizon; the high-capacity rule $c=0.03$ needs only four ticks before other agents act. In the evaluation runs, the mean excess area is $2.363$ in E0, $1.056$ in E1-low and $0.100$ in E1-high. The paired E1-high versus E0 difference is $-2.263$ (median $-2.078$; 95\,\% seed-bootstrap interval $[-2.345,-2.182]$), and all 300 paired seed averages are lower with E1-high. The E1-high versus E1-low difference is $-0.956$ (interval $[-1.003,-0.909]$). These values describe how the specified interacting simulator departs from the simple benchmark; the direction of arbitrage correction itself follows from the rule.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired Monte Carlo summaries (300 seeds). Intervals describe seed-level variability under the fixed simulator.}
+\label{tab:inferencia}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrr>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Contrast (units by outcome) & Mean $\Delta$ & Median & 95\,\% interval & Sign share \\
+\midrule
+Proposition 1: E1-high minus E0 area [$\ln\cdot\mathrm{tick}$] & $-2.2629$ & $-2.0784$ & $[-2.3448,-2.1820]$ & 100\,\% lower \\
+Proposition 1: E1-high minus E1-low area [$\ln\cdot\mathrm{tick}$] & $-0.9560$ & $-0.8456$ & $[-1.0034,-0.9091]$ & 100\,\% lower \\
+Question B map minus persistence MAE [$\ln$] & $-0.000808$ & $-0.000960$ & $[-0.000917,-0.000692]$ & 84.67\,\% lower \\
+Question B map minus scalar AR(1) MAE [$\ln$] & $+0.0000822$ & $+0.0000844$ & $[0.0000780,0.0000864]$ & 97.67\,\% higher \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Recovery rate}
+
+Sustained recovery depends on capacity and on the cell (table~\ref{tab:recuperacion}). Without arbitrage it barely occurs. With low capacity it varies between 20 and 100\,\%, and it is lower the larger the shock: a large shock requires more correction ticks, with each tick's maximum trade bounded by $c\,x$. With high and maximum capacity it is total in all cells.
+
+\begin{table}[htbp]
+\centering
+\caption{Sustained recovery rate (\%) by cell and condition.}
+\label{tab:recuperacion}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\kappa$ & Shock $s$ [$\ln$] & E0 & E1-low & E1-high & E3 & E1-max \\
+\midrule
+0.5 & $-0.05$ & 21.7 & 54.7 & 100.0 & 87.0 & 100.0 \\
+0.5 & $-0.10$ & 1.3 & 45.3 & 100.0 & 86.7 & 100.0 \\
+0.5 & $-0.20$ & 5.3 & 29.3 & 100.0 & 95.7 & 100.0 \\
+1 & $-0.05$ & 0.0 & 72.0 & 100.0 & 100.0 & 100.0 \\
+1 & $-0.10$ & 3.7 & 59.3 & 100.0 & 100.0 & 100.0 \\
+1 & $-0.20$ & 0.0 & 20.3 & 100.0 & 100.0 & 100.0 \\
+2 & $-0.05$ & 9.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+2 & $-0.10$ & 0.0 & 99.0 & 100.0 & 100.0 & 100.0 \\
+2 & $-0.20$ & 0.0 & 31.0 & 100.0 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:h1-ideal-times} compares simulation return rates at the deadline predicted by the isolated-pool benchmark with rates by the full 20-tick horizon. The first rate is not the benchmark's first entry into the band: simulation recovery requires two consecutive post-arbitrage observations inside the band and reports the start tick of that pair. The table therefore aligns the deadline while retaining the more demanding sustained-return criterion. Each cell contains 300 seeds; Wilson intervals are included in the reproducible CSV.
+
+\begin{table}[htbp]
+\centering
+\caption{Simulated sustained-return rates by the ideal first-entry deadline and by tick 20. Each entry is percentage by $N_\gamma$ / percentage by tick 20 ($n=300$).}
+\label{tab:h1-ideal-times}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}rrr>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+Depth $\kappa$ & Shock $s$ [$\ln$] & $N_\gamma$ ($c=.005/.03$) & $c=.005$ & $c=.03$ \\
+\midrule
+0.5 & $-0.05$ & 5 / 1 & 17.7 / 54.7 & 49.0 / 100.0 \\
+1.0 & $-0.05$ & 5 / 1 & 21.3 / 72.0 & 57.3 / 100.0 \\
+2.0 & $-0.05$ & 5 / 1 & 43.7 / 100.0 & 100.0 / 100.0 \\
+0.5 & $-0.10$ & 10 / 2 & 28.3 / 45.3 & 59.3 / 100.0 \\
+1.0 & $-0.10$ & 10 / 2 & 28.7 / 59.3 & 83.3 / 100.0 \\
+2.0 & $-0.10$ & 10 / 2 & 44.7 / 99.0 & 100.0 / 100.0 \\
+0.5 & $-0.20$ & 20 / 4 & 29.3 / 29.3 & 84.0 / 100.0 \\
+1.0 & $-0.20$ & 20 / 4 & 20.3 / 20.3 & 79.7 / 100.0 \\
+2.0 & $-0.20$ & 20 / 4 & 31.0 / 31.0 & 98.3 / 100.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table also shows where the isolated benchmark is informative and where interactions matter. At capacity $c=0.03$ and depth factor $\kappa=2$, 100\,\% of paths meet the sustained-return criterion by the ideal deadline for shocks $-0.05$ and $-0.10$, and 98.3\,\% do so for $-0.20$. At $\kappa=0.5$ and $1$, only 49.0--84.0\,\% and 57.3--83.3\,\%, respectively, meet it by that deadline, although every $c=0.03$ path recovers by tick 20. The gap reflects continued orders and their order within each tick under the simulated schedule; it does not contradict the isolated-pool bound, whose assumptions exclude those mechanisms. The result gives the simulation a bounded role: quantifying finite-horizon departures from a mechanical benchmark.
+
+\subsection{Breakdown by cell}
+
+The effect under Proposition 1 is negative in all cells (table~\ref{tab:celdas}); its magnitude grows with the shock, because without arbitrage the excess accumulates over the 20 ticks. The heterogeneity across seeds is large (figure~\ref{fig:cuantiles}): the contrast ranges from $-4.60$ to $-1.38$.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive per-cell differences for the arbitrage contrasts; held-out status is shown for the map comparison.}
+\label{tab:celdas}
+\small
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+$\kappa$ & Shock $s$ [$\ln$] & E1-high vs. E0 [$\ln\cdot\mathrm{tick}$] & E1-high vs. E1-low [$\ln\cdot\mathrm{tick}$] & Held out \\
+\midrule
+0.5 & $-0.05$ & $-1.630$ & $-0.832$ & yes \\
+0.5 & $-0.10$ & $-1.873$ & $-0.941$ & yes \\
+0.5 & $-0.20$ & $-3.128$ & $-1.703$ & yes \\
+1 & $-0.05$ & $-1.222$ & $-0.294$ & yes \\
+1 & $-0.10$ & $-2.023$ & $-0.652$ & no \\
+1 & $-0.20$ & $-3.784$ & $-1.883$ & yes \\
+2 & $-0.05$ & $-1.007$ & $-0.116$ & yes \\
+2 & $-0.10$ & $-1.951$ & $-0.450$ & yes \\
+2 & $-0.20$ & $-3.748$ & $-1.732$ & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6cm,xlabel={Quantile},ylabel={Per-seed contrast},grid=major,legend pos=south east,legend style={font=\scriptsize}]
+\addplot[thick,blue!70!black,mark=*,mark size=1.5pt] table[col sep=comma,x=quantile,y=value,restrict expr to domain={\thisrow{contrast_id}}{1:1}] {\datadir/delta_quantiles.csv};
+\addplot[thick,orange!85!black,mark=square*,mark size=1.5pt] table[col sep=comma,x=quantile,y=value,restrict expr to domain={\thisrow{contrast_id}}{2:2}] {\datadir/delta_quantiles.csv};
+\legend{Proposition 1 primary,Proposition 1 capacity}
+\end{axis}
+\end{tikzpicture}
+\caption{Quantiles of the per-seed contrast under Proposition 1 ($\Delta_1$ and the comparison of capacities).}
+\label{fig:cuantiles}
+\end{figure}
+
+\section{Question A: withdrawal, order scale and tracking persistence}
+\label{sec:res-h2}
+
+Question A uses the archived-seed re-execution and the sensitivity set listed in table~\ref{tab:experiment-inventory}. The primary exploratory outcome is the paired difference in accumulated error outside the tolerance band after sustained return. Let $t_c$ be the second of two consecutive in-band observations; then $A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$. A seed pair is included only if both runs return and each has at least one later tick.
+
+At depth $\kappa=0.5$, the E3-minus-E1-high difference in $A_{\mathrm{post}}$ is 0.1229 (95\,\% seed-bootstrap interval [0.1092, 0.1373], $n=267$), 0.1239 ([0.1134, 0.1348], $n=272$), and 0.1215 ([0.1109, 0.1326], $n=287$) for shocks $-0.05$, $-0.10$, and $-0.20$. At depths 1 and 2, contrasts are zero to numerical precision in all shock cells. These are conditional exploratory results from the specified simulator; table~\ref{tab:evidence-status} summarizes the evidence limits.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,height=6.0cm,
+  xlabel={Depth factor $\kappa$}, ylabel={$\Delta A_{\mathrm{post}}$ (E3 $-$ E1-high) [$\ln\cdot\mathrm{tick}$]},
+  xmin=0.25,xmax=2.25,ymin=-0.01,ymax=0.16,
+  xtick={0.5,1,2}, ymajorgrids=true, grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.98,0.98)},anchor=north east},
+  axis line style={gray!60}, tick label style={font=\scriptsize}
+]
+\addplot+[only marks,mark=*,mark size=2pt,blue!70!black,error bars/.cd,y dir=both,y explicit] coordinates {
+  (0.42,0.12295) +- (0,0.01402) (0.92,0) (1.92,0)
+};
+\addlegendentry{Shock $-0.05$}
+\addplot+[only marks,mark=square*,mark size=2pt,orange!85!black,error bars/.cd,y dir=both,y explicit] coordinates {
+  (0.50,0.12393) +- (0,0.01071) (1.00,0) (2.00,0)
+};
+\addlegendentry{Shock $-0.10$}
+\addplot+[only marks,mark=triangle*,mark size=2.2pt,green!45!black,error bars/.cd,y dir=both,y explicit] coordinates {
+  (0.58,0.12154) +- (0,0.01083) (1.08,0) (2.08,0)
+};
+\addlegendentry{Shock $-0.20$}
+\end{axis}
+\end{tikzpicture}
+\caption{Post-recovery excess-area contrast [$\ln\cdot\mathrm{tick}$] across the tested depths. Error bars symmetrically approximate the 95\,\% paired seed-bootstrap intervals at $\kappa=0.5$; the contrasts at $\kappa=1$ and $2$ are numerically zero. At shallow depth, paired sample sizes are 267, 272 and 287; all three depth levels use 300 archived seeds.}
+\label{fig:h2-post-recovery}
+\end{figure}
+
+All tested shocks exceed the fixed withdrawal trigger, so the simulated provider withdraws in every E3 run; this is a programmed intervention, not evidence about varied provider behavior. The panic threshold is crossed only at depth 0.5. The following subsections report order-scale sensitivity, pressure diagnostics, and the capacity check.
+
+\subsection{Order-scale sensitivity and recovery}
+\label{sec:engineering-sensitivity}
+
+A supplementary analysis (run \code{\EngineeringRunID}) used 300 new seeds (2000--2299), three order-flow variants and the 15 depth/shock/condition cells of the experimental grid: 40\,500 paths, 20 abstract ticks each. It is a descriptive sensitivity analysis within the specified model. Recovery means the first observed pair of consecutive ticks inside the band; a later departure is counted separately. Deadlines are ticks, not elapsed time.
+
+With the fixed absolute order sizes, 2,631 of 2,700 E3 paths (97.4\,\%) returned to the band for two consecutive ticks, yet only 81.9\,\% ended in-band. Of the 2,626 returned paths with at least one later tick observed, 821 (31.3\,\%) later departed. At depth 0.5, 821 of 826 returned paths with follow-up (99.4\,\%) later departed, while only 45.8\,\% ended in-band. At depths 1 and 2, none of the 900 returned paths with follow-up departed. Thus a first sustained return is not equivalent to persistent tracking in this model. These are descriptive summaries of the configured paths, not multiplicity-adjusted population estimates.
+
+Order-scale changes also affect the supplementary maximum-response diagnostic (annex~\ref{sec:supplementary-diagnostics}). The main Question A outcomes are sustained recovery, post-return excess error, and later departures. The comparison shows that depth alone does not determine those outcomes; order size relative to reserves and the reaction rule also matter.
+
+
+
+At depth 0.5 under fixed absolute orders, E3 threshold-withdrawal ended in-band in 45.8\,\% of paths; with proportional orders it ended in-band in 100\,\%. These variants still share the same stylized representative-agent model and are not empirical comparisons. The complete cell summaries, paired contrasts, configuration and hashes are exported under \code{figures/engineering/}.
+
+\subsection{Pressure, capacity control and persistence}
+
+The exploratory re-execution reruns 9\,000 paths using the existing seeds 2000--2299: 5\,400 fixed-order paths over the three depths and shocks, 1\,800 shallow no-panic paths, and 1\,800 shallow paths with the arbitrage input cap fixed to its initial-reserve amount. All 7\,200 paths using the reserve-linked cap reproduce their archived recovery, departure, excess-area, maximum-response and capital-limit metrics exactly. This is a mechanism and reproducibility analysis, not a new Monte Carlo sample; table~\ref{tab:experiment-inventory} records the seed overlap.
+
+For a configured input order $q$ and reserve $x$, define $R(q,x,q^c)=2\log(1+q/x)/[2\log(1+q^c/x)]$, where $q^c$ is the maximum corrective input for the relevant reserve. The conservative one-tick diagnostic is $R_{\mathrm{1tick}}=\max_{q\in\mathcal Q_{\mathrm{adv}}}R(q,x,q^c)$, where $\mathcal Q_{\mathrm{adv}}$ includes the largest adverse configured input, including panic. At depth 0.5 and capacity $c=0.03$, $R_{\mathrm{flow}}$ denotes the configured impact/capacity ratio for $q=100$ (noise plus trend aligned), $R_{\mathrm{panic}}$ the ratio for the one-off panic order $q=200$, and $R_{\mathrm{1tick}}=R_{\max}^{\mathrm{adv}}$ the ratio for $q=240$ (noise plus panic aligned; panic replaces rather than adds to trend). Thus $R_{\mathrm{flow}}$ is not continuous realized flow. The post-withdrawal E3 reserve is approximated as 55\,\% of the starting reserve. These configured ratios use nominal orders and reserves, not realized signed flow. Noise occurs with probability 0.7, order directions can differ, and reserves change within a tick; they do not replace the path-wise ratio $R_{t,f}$ in \hyperref[sec:prop2-persistence]{Proposition 2}.
+
+\begin{table}[htbp]
+\centering
+\caption{Configured order-impact-to-capacity ratios at depth factor 0.5 and $c=0.03$.}
+\label{tab:pressure-ratio}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & $R_{\mathrm{flow}}$ ($q=100$) & $R_{\mathrm{panic}}$ ($q=200$) & $R_{\max}^{\mathrm{adv}}$ ($q=240$) \\
+\midrule
+E1-high, static ($x\approx5\,000$) & 0.670 & 1.327 & 1.586 \\
+E3, after 45\,\% withdrawal ($x\approx2\,750$) & 1.208 & 2.375 & 2.831 \\
+E3, fixed initial-reserve cap ($x\approx2\,750$) & 0.673 & 1.322 & 1.575 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the zero-fee benchmark, let $a=q_{\mathrm{adv}}/x_{\mathrm{in}}$ be the adverse input relative to the active input reserve and $b=q^c/x_{\mathrm{in}}$ the maximum corrective input relative to that same reserve. Their log-price movements are $2\log(1+a)$ and $2\log(1+b)$. Proposition~\hyperref[sec:prop2-persistence]{2} gives the sufficient-persistence region $b\ge a$; the forced-exit corollary gives $b<e^{-\gamma}(1+a)-1$. The space between these boundaries is unresolved by the sufficient conditions.
+
+At the nominal E3 post-withdrawal reserve $x\approx2\,750$, the aligned $q_{\mathrm{adv}}=100$ order gives $\Delta\approx0.0714\,\ln$, while reserve-linked capacity gives $q^c=82.5$ and $\delta^c\approx0.0591\,\ln$. Since $\Delta>\delta^c+2\gamma=0.0651\,\ln$, this configured point lies in the sufficient forced-exit region. It is a maximum aligned-order illustration, not the realized displacement of every tick: the 823/826 later departures in the no-panic, reserve-linked E3 paths are observed path outcomes, and configured $R_{\mathrm{flow}}$ alone does not predict each departure.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=7cm,
+  xlabel={Adverse input ratio $a=q_{\mathrm{adv}}/x_{\mathrm{in}}$},
+  ylabel={Corrective input ratio $b=q^c/x_{\mathrm{in}}$},
+  xmin=0,xmax=0.07,ymin=0,ymax=0.07,
+  xtick={0,0.01,0.02,0.03,0.04,0.05,0.06,0.07},
+  ytick={0,0.01,0.02,0.03,0.04,0.05,0.06,0.07},
+  grid=major,grid style={gray!20},
+  tick label style={font=\scriptsize}
+]
+\addplot[name path=forced,domain=0.00302:0.07,samples=80,draw=none]
+  {exp(-0.003)*(1+x)-1};
+\addplot[name path=zero,domain=0.00302:0.07,draw=none] {0};
+\addplot[red!12] fill between[of=forced and zero];
+\addplot[name path=persist,domain=0:0.07,samples=80,draw=none] {x};
+\addplot[name path=top,domain=0:0.07,draw=none] {0.07};
+\addplot[blue!10] fill between[of=persist and top];
+\addplot[gray!22] fill between[of=forced and persist,soft clip={domain=0.00302:0.07}];
+\addplot[thick,blue!70!black,domain=0:0.07] {x};
+\addplot[thick,dashed,red!75!black,domain=0.00302:0.07] {exp(-0.003)*(1+x)-1};
+\addplot[only marks,mark=*,blue!70!black] coordinates {(0.02,0.03)};
+\addplot[only marks,mark=square*,orange!85!black] coordinates {(0.03636,0.03)};
+\addplot[only marks,mark=triangle*,green!45!black] coordinates {(0.03636,0.05455)};
+\node[font=\tiny,anchor=east,fill=white,fill opacity=0.8,text opacity=1,text=blue!70!black] at (axis cs:0.019,0.029) {E1-high static};
+\node[font=\tiny,anchor=west,fill=white,fill opacity=0.8,text opacity=1,text=orange!85!black] at (axis cs:0.038,0.027) {E3 reserve-linked};
+\node[font=\tiny,anchor=west,fill=white,fill opacity=0.8,text opacity=1,text=green!45!black] at (axis cs:0.038,0.056) {E3 fixed cap};
+\node[font=\scriptsize,text=blue!60!black,align=center] at (axis cs:0.053,0.062) {sufficient\\persistence};
+\node[font=\scriptsize,text=red!75!black,align=center] at (axis cs:0.055,0.008) {sufficient\\forced exit};
+\node[font=\scriptsize,fill=white,fill opacity=0.8,text opacity=1,align=center] at (axis cs:0.052,0.045) {not determined\\by bounds};
+\end{axis}
+\end{tikzpicture}
+\caption{Analytical fee-free capacity diagram for tolerance half-width $\gamma=0.003\,\ln$. The axes show the maximum aligned adverse input and corrective input, each normalized by the active input reserve. The plotted points are nominal configurations at depth $0.5$: E1-high static/no panic has 0/900 later departures; E3 with reserve-linked capacity has 823/826; E3 with a fixed initial-reserve cap has 0/900 in a separate targeted follow-up. Counts use recovered paths with at least one later tick where applicable and come from distinct checks, not a factorial sweep. Shaded regions show sufficient conditions; the gray region is not a simulated probability surface and its frequencies remain to be estimated in future work.}
+\label{fig:capacity-phase}
+\end{figure}
+
+Table~\ref{tab:departure-episodes} separates whether a path departs after recovery from how often it does so. In E1-high static, the 90 departures after shock $-0.05$ and 53 after $-0.10$ are single episodes, each coinciding with the panic-order tick. Without panic, the largest aligned noise-plus-trend order is 100 units: at $x\approx5\,000$ its configured impact is $2\log(1+100/5\,000)\approx0.040$, below the 150-unit corrective cap impact $2\log(1+150/5\,000)\approx0.059$. Under the fixed-reference, zero-fee, last-arbitrage schedule, \hyperref[sec:prop2-persistence]{Proposition 2} therefore predicts no later departures after sustained return; the paths show 0/300 departures per shock (0/900 total). This is a deterministic rule check, not a Wilson interval. With E3 withdrawal and reserve-linked capacity, 99.2--100\,\% of recovered paths later depart even without panic, consistent with $R_{\mathrm{flow}}>1$ removing the guarantee without forcing departure. About 92--95\,\% of returned paths with follow-up have multiple departure episodes. These results distinguish the tested single-panic E1 pattern from recurrent E3 departures; they do not establish universal thresholds.
+
+\begin{table}[htbp]
+\centering
+\caption{Post-recovery departure paths and episode counts at depth factor 0.5. Each entry reports departures / paths that returned and had at least one later tick observed; for example, 266/267 means that 266 of 267 paths departed. The parenthetical value is the mean number of departure episodes per such path.}
+\label{tab:departure-episodes}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l r >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+\toprule
+Condition & Shock $s$ [$\ln$] & Panic on: departed/returned paths with follow-up (episodes/path) & Panic off: departed/returned paths with follow-up (episodes/path) \\
+\midrule
+E1-high static & $-0.05$ & 90/300 (0.30) & 0/300 (0.00) \\
+E1-high static & $-0.10$ & 53/300 (0.18) & 0/300 (0.00) \\
+E1-high static & $-0.20$ & 0/300 (0.00) & 0/300 (0.00) \\
+E3 threshold withdrawal & $-0.05$ & 266/267 (4.09) & 279/280 (4.93) \\
+E3 threshold withdrawal & $-0.10$ & 271/272 (4.41) & 256/258 (4.09) \\
+E3 threshold withdrawal & $-0.20$ & 284/287 (3.65) & 288/288 (3.77) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The initial-reserve capacity control sets the maximum arbitrage input to 3\,\% of the initial input reserve and still caps execution by active reserves. At shallow depth, its configured ratios approach the static E1 values ($R_{\mathrm{flow}}\approx0.67$ and $R_{\mathrm{panic}}\approx1.32$); the post-return excess-area contrast falls from $0.1215$--$0.1239$ to $0.00360$--$0.00967\,\ln\cdot\mathrm{tick}$. Because the control changes capacity relative to active depth together, it does not isolate their contributions. The contrast also conditions on sustained return and a later observed tick, so it does not describe every simulated path.
+
+\begin{table}[htbp]
+\centering
+\caption{Capacity-reference control at depth factor 0.5. Recovery is the percentage of all 300 runs. A departure entry $n/N$ (\%) is the number of paths that left after sustained return divided by the number that returned and had at least one later tick. $\Delta A_{\mathrm{post}}$ is the paired E3-minus-E1-high difference among paths that recovered.}
+\label{tab:capacity-reference}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}r >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+\toprule
+Shock $s$ [$\ln$] & Recovery: linked cap (\%) & Recovery: fixed cap (\%) & Departures: linked cap ($n/N$, \%) & Departures: fixed cap ($n/N$, \%) & $\Delta A_{\mathrm{post}}$ linked [$\ln\cdot\mathrm{tick}$] & $\Delta A_{\mathrm{post}}$ fixed [$\ln\cdot\mathrm{tick}$] \\
+\midrule
+$-0.05$ & 90.3 & 100.0 & 266/267 (99.6) & 123/300 (41.0) & 0.1229 & 0.00967 \\
+$-0.10$ & 91.0 & 100.0 & 271/272 (99.6) & 101/300 (33.7) & 0.1239 & 0.00795 \\
+$-0.20$ & 95.7 & 100.0 & 284/287 (99.0) & 53/300 (17.7) & 0.1215 & 0.00360 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the fixed-capacity, panic-active arm, the 123, 101 and 53 departing paths each contain one episode, and all 277 episodes coincide with the panic tick. In the paired no-panic arm, the maximum aligned adverse order is $q=100$ at a post-withdrawal reserve of about $x=2\,750$, giving configured displacement $2\log(1+100/2\,750)\approx0.071$. The fixed corrective input $q^c=150$ gives $\delta^c=2\log(1+150/2\,750)\approx0.106$, so the adverse-flow ratio is about 0.67. With the reference fixed after the shock and arbitrage acting last, this configuration satisfies \hyperref[sec:prop2-persistence]{Proposition 2}; it predicts no departure after a sustained return. The paths show 0/300 departures per shock (0/900 pooled), and all 900 returned with later ticks observed. These counts check the specified rule and are not a confidence interval or an independent estimate.
+
+The three 0/900 counts above refer to distinct no-panic checks: (1) E1-high static in the Question A re-execution, seeds 2000--2299; (2) E3 with a fixed initial-reserve cap in that same re-execution and seed range; and (3) E3 with the same capacity reference in the targeted follow-up, seeds 3000--3299. Each count pools three shock cells of 300 paths. The first two reuse engineering seeds and are not independent replications; the third uses a new seed range for this targeted check, whose IDs also appear in hybrid-map selection under other settings. These checks are not combined into one sample and the zero counts are not confidence bounds.
+
+\begin{table}[htbp]
+\centering
+\caption{Targeted capacity check at depth factor 0.5. Each arm has 300 paths per shock. The no-panic paths satisfy the deterministic implication of \hyperref[sec:prop2-persistence]{Proposition 2}; counts are reported as an implementation check, without confidence bounds.}
+\label{tab:capacity-ratio-confirmation}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}r r r r@{}}
+\toprule
+Shock $s$ [$\ln$] & Panic active: departures/300 & Panic-aligned episodes & Panic disabled: departures/300 \\
+\midrule
+$-0.05$ & 110 & 110/110 & 0 \\
+$-0.10$ & 88 & 88/88 & 0 \\
+$-0.20$ & 42 & 42/42 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Broad factorial robustness within the simulator}
+\label{sec:thesis006-factorial}
+
+The frozen THESIS-006 design crosses eight factors: depth, capacity fraction, capacity reference, order scaling, panic, liquidity-withdrawal rule, shock size, and tolerance-band width. The 576 cells were evaluated on 300 fresh paired seeds (5100--5399), for 172\,800 confirmation paths. A separate 100-seed development stage (5000--5099) was used only for implementation checks and is excluded. The same noise schedule is paired across cells within each seed. Reported intervals are descriptive 95\,\% paired-seed $t$ intervals; they quantify variation under this fixed simulator and are not market-level uncertainty intervals.
+
+Averaged over the other factor levels, capacity $c=0.03$ rather than $c=0.005$ reduced integrated excess tracking error by $0.450\,\ln\cdot\mathrm{tick}$ and reduced the unconditional later-departure rate by 67.0 percentage points. The adaptive-withdrawal rule, compared with a static pool, increased integrated excess error by $0.123\,\ln\cdot\mathrm{tick}$ on average, while its marginal difference in later departures was small. These are balanced marginal contrasts, not isolated effects that apply at every cell.
+
+The predeclared interactions show why the marginal summaries need qualification. The capacity contrast in later departures was 11.5 percentage points less negative under adaptive withdrawal than under the static rule (difference-in-differences); the depth contrast also varied with order scaling and capacity reference. Table~\ref{tab:thesis006-main-effects} reports selected marginal contrasts; table~\ref{tab:thesis006-interactions} reports the four predeclared interactions for the unconditional later-departure indicator. The interaction intervals are descriptive and are not adjusted for multiple comparisons.
+
+Recovery with follow-up ranged from 25.7\,\% to 100\,\% across cells; 206 of 576 cells had coverage below 95\,\%. Conditional departure rates are therefore shown with their cell-level recovery coverage in the exported summaries and are not interpreted alone. The path-level records, full cell table, paired contrasts, protocol, configuration, and two-run bytewise reproducibility check are preserved under \code{figures/data/thesis006\_factorial/}. The factorial does not test whether the configured pressure ratio predicts held-out outcomes beyond raw capacity, depth, and order variables; that remains open.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected marginal contrasts in the THESIS-006 confirmation stage. Each contrast is averaged over all other balanced factor levels within seed. Departure differences use the indicator over all assigned paths, not only recovered paths.}
+\label{tab:thesis006-main-effects}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Marginal contrast (level $b$ minus $a$) & Integrated excess error $[\ln\cdot\mathrm{tick}]$, mean [95\,\% interval] & Later-departure rate [percentage points], mean [95\,\% interval] \\
+\midrule
+Capacity: $0.03$ vs. $0.005$ & $-0.450$ [$-0.475,-0.424$] & $-67.0$ [$-69.2,-64.8$] \\
+Withdrawal: adaptive vs. static & $+0.123$ [$+0.114,+0.131$] & $+1.1$ [$+0.4,+1.7$] \\
+Depth: $2.0$ vs. $0.5$ & $-0.257$ [$-0.273,-0.241$] & $-2.6$ [$-3.6,-1.5$] \\
+Order scale: reserve-proportional vs. fixed absolute & $-0.094$ [$-0.100,-0.088$] & $-0.9$ [$-1.7,-0.1$] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Predeclared differences-in-differences for the unconditional later-departure indicator. A positive value means the effect of the first factor's second level is more positive (or less negative) at the second level of the other factor.}
+\label{tab:thesis006-interactions}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Interaction contrast & Difference-in-differences [percentage points], mean [95\,\% interval] \\
+\midrule
+Capacity $0.005\to0.03$ by adaptive vs. static withdrawal & $+11.5$ [$+10.3,+12.7$] \\
+Depth $0.5\to2.0$ by reserve-proportional vs. fixed orders & $+5.1$ [$+3.0,+7.2$] \\
+Depth $0.5\to2.0$ by initial-reserve vs. current-reserve capacity & $+6.2$ [$+5.5,+6.9$] \\
+Capacity $0.005\to0.03$ by panic enabled vs. disabled & $+3.6$ [$+2.9,+4.4$] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Question B: predictive comparison against simple baselines}
+\label{sec:res-h3}
+
+The map clause is answered here as a comparison of continuous-error predictive description on simulator paths reserved for evaluation; the finite-horizon labels are descriptive summaries rather than observed class labels. The two-state map is fitted to signed excess error $d_t$, which is zero inside the band and changes slope at its boundary. A single affine relation cannot represent this threshold exactly. On evaluation cells, the map has lower mean absolute error than persistence in most conditions, but does not outperform scalar AR(1) in any principal condition. Its second state therefore adds no demonstrated one-tick predictive value in this design; the map remains a descriptive simulator summary rather than a regime model.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean absolute one-tick error in log-price excess [$\ln$] on simulator evaluation cells.}
+\label{tab:h3}
+\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Condition & Two-state map & Persistence & Scalar AR(1) & Map better than persistence \\
+\midrule
+E0 & 0.01765 & 0.01751 & 0.01757 & no \\
+E1-low & 0.01573 & 0.01615 & 0.01566 & yes \\
+E1-high & 0.00493 & 0.00620 & 0.00486 & yes \\
+E3 & 0.00929 & 0.01096 & 0.00916 & yes \\
+E1-max$^{\ast}$ & 0.00567 & 0.00594 & 0.00578 & yes \\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^{\ast}$ Extrapolation condition outside the principal capacity levels.}
+\end{tabular}
+\end{table}
+
+Averaged over the four principal conditions, the map-minus-persistence difference is $-0.000808$ (95\,\% seed-bootstrap interval $[-0.000917,-0.000692]$); the map-minus-scalar-AR difference is $+0.0000822$ (interval $[0.0000780,0.0000864]$). These intervals describe Monte Carlo variability. The finite-horizon path labels summarize the same simulated runs and are not independently observed regimes.
+
+\section{Held-out comparison of affine and hybrid maps}
+\label{sec:hybrid-results}
+
+The new comparison uses run \code{\HybridRunID}, and signed price error. On 9\,600 evaluation trajectories from 300 new seeds, the hybrid map reduced mean recursive price-error MAE from 0.030807 to 0.030291. The paired mean improvement was 0.000516 (95\,\% seed-bootstrap interval [0.000499, 0.000533]); 99.7\,\% of seed-averaged contrasts favored Hyb. Relative to L0, the average improvement is about 1.7\,\%. This is a small recursive-simulation error gain within the specified simulator; the evaluation receives the realized future CEX path and is not a real-time forecasting test.
+
+Each condition contributed 12\,000 selection transitions. Both sides of the band were represented (table~\ref{tab:hybrid-regimes}), although the low-arbitrage model had fewer in-band observations. The fit remains condition-specific, and this count does not establish that the two-variable state captures all transition-relevant memory.
+
+\begin{table}[htbp]
+\centering
+\caption{Selection transitions on each side of the configured band.}
+\label{tab:hybrid-regimes}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & In band & Outside band & Total \\
+\midrule
+E0 & 681 & 11\,319 & 12\,000 \\
+E1-low & 1\,466 & 10\,534 & 12\,000 \\
+E1-high & 3\,776 & 8\,224 & 12\,000 \\
+E3 & 2\,834 & 9\,166 & 12\,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain is not distributed across operating conditions. It is concentrated in low-capacity arbitrage, especially at depth 2, where the cell-averaged gain across the four evaluation shocks is 0.003943. At depth 0.5 the corresponding gain is 0.000354. The other condition/depth averages are between approximately $-0.000101$ and $-0.000002$, slightly favoring L0. The secondary one-tick MAE for $e$ improves from 0.014882 to 0.014800, while the one-tick and recursive errors for flow pressure $z$ are slightly worse under Hyb. The result therefore supports a limited, condition-dependent advantage for the band terms in predicting price error; it does not show that the hybrid representation is uniformly superior or that the state variables suffice to capture the complete process.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.93\textwidth, height=6.1cm,
+  xmin=-0.0002, xmax=0.0045,
+  xlabel={Mean evaluation rollout MAE gain, L0 minus Hyb},
+  symbolic y coords={C1,C2,C3,C4,C5,C6,C7,C8}, ytick=data,
+  yticklabels={E0, E1-low, E1-high, E3, E0, E1-low, E1-high, E3},
+  yticklabel style={font=\scriptsize},
+  y dir=reverse, xmajorgrids=true, grid style={gray!20},
+  axis x line*=bottom, axis y line*=left,
+  title style={font=\small}, title={Depth 0.5 (top) and depth 2 (bottom); positive favors Hyb}
+]
+\addplot[fill=blue!55!black,draw=blue!55!black] coordinates {
+  (-0.000002,C1) (0.000354,C2) (-0.000014,C3) (-0.000003,C4)
+  (-0.000017,C5) (0.003943,C6) (-0.000033,C7) (-0.000101,C8)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Cell-averaged recursive price-error MAE gain [$\ln$] by operating condition and depth. Each bar averages the four shock sizes in the evaluation set; cell-level contrasts are descriptive and do not have separate confidence intervals. The underlying values are exported in \code{figures/data/hybrid\_depth\_condition.csv}.}
+\label{fig:hybrid-cell-gains}
+\end{figure}
+
+The hybrid map’s mean gain should not be read in isolation: nearly all its gain comes from one low-capacity/depth combination, while flow-pressure prediction does not improve. The next modeling step is to represent capacity-binding and LP-withdrawal transitions explicitly and test them with another frozen protocol, rather than to add more free polynomial terms. The map comparison is a predictive surrogate diagnostic. It does not establish a Lyapunov function, local stability for the piecewise map, or stochastic stability for the complete simulator.
+
+\section{Trajectories by depth}
+
+Figure~\ref{fig:prof} compares E1-high and E3 with $\kappa=0.5$. At the lowest depth, E3 starts from the same initial excess and is corrected more slowly. A compatible explanation is that withdrawal lowers both depth and the arbitrage cap $c\,x$; these mechanisms are coupled in the current design. With $\kappa=1$ and $2$ the two trajectories are almost identical. The sustained return occurs on average at tick $7.8$ for E3 with $\kappa=0.5$ against $2.8$ for E1-high, whereas with $\kappa=1$ and $2$ the differences are $0.1$ ticks or less.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth,height=6.2cm,xlabel={Tick},ylabel={Mean $|d_t|$},grid=major,legend style={font=\scriptsize},xmin=0,xmax=20,ymin=0]
+\addplot[thick,blue!70!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{31:31}] {\datadir/trajectories.csv};
+\addplot[thick,dashed,green!50!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{41:41}] {\datadir/trajectories.csv};
+\legend{E1-high,E3}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean excess error with $\kappa=0.5$: static high arbitrage (E1-high) and with threshold withdrawal (E3).}
+\label{fig:prof}
+\end{figure}
+
+\section{Summary of the results}
+
+\begin{itemize}
+  \item \textbf{Proposition 1:} the isolated-pool correction is $2\log(1+c)$ per tick. In the tested grid, high capacity lowers excess area relative to no arbitrage; the correction direction itself follows from the programmed rule.
+  \item \textbf{Question A:} a sustained first return does not ensure continued in-band tracking at shallow depth with fixed order sizes. The fixed initial-reserve capacity control sharply reduces post-return excess, and the no-panic check agrees with \hyperref[sec:prop2-persistence]{Proposition 2} in its one tested configuration. The fresh-seed factorial finds substantial capacity effects alongside predeclared capacity-by-withdrawal and depth-by-scaling interactions, all conditional on the specified simulator.
+  \item \textbf{Question B:} the two-state map improves on persistence in some conditions but does not outperform scalar AR(1). The hybrid map's small recursive-simulation gain is concentrated in one condition and uses the realized future CEX path.
+\end{itemize}
+
+The evidence types and their limits are consolidated in table~\ref{tab:evidence-status}.

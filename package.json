@@ -1,19 +1,21 @@
 {
   "name": "master-thesis-lab",
-  "version": "0.1.10",
+  "version": "0.1.12",
   "private": true,
   "packageManager": "pnpm@9.15.5",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
+    "dev": "pnpm thesis:ui:sync && turbo dev",
+    "build": "pnpm thesis:ui:sync && turbo build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "docs:build": "node scripts/build-docs.mjs",
-    "language:check": "node scripts/check-language-pair.mjs",
+    "language:check": "node scripts/check-language-pair.mjs && node scripts/sync-manuscript-ui.mjs --check && node scripts/check-thesis-questions.mjs",
+    "thesis:ui:sync": "node scripts/sync-manuscript-ui.mjs",
+    "thesis:ui:check": "node scripts/sync-manuscript-ui.mjs --check",
     "thesis:similarity": "node scripts/check-thesis-similarity.mjs check",
     "thesis:similarity:fetch": "node scripts/check-thesis-similarity.mjs fetch",
     "thesis:similarity:eval": "node scripts/evaluate-refscan-fixture.mjs",

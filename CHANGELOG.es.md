@@ -1,3 +1,39 @@
+## [0.1.12] - 2026-11-30
+
+### Añadido
+
+- Se añadió un paquete de reproducción fijado y ejecutable solo con las fuentes, además de las versiones archivadas del manuscrito hasta v0.8.11, con sumas de verificación y procedencia de los análisis sintéticos publicados.
+- Se incorporaron al sitio la versión vigente del manuscrito, los resúmenes bilingües y enlaces a los datos principales y manifiestos de ejecución del repositorio.
+
+### Cambiado
+
+- Se actualizaron los manuscritos en inglés y español a v0.8.11 con los análisis de robustez completados y congelados, junto con sus límites de evaluación. La versión del proyecto se mantiene separada en v0.1.12.
+- Se mejoró la interfaz adaptable de investigación: explicación paso a paso del modelo, reproducción del ejemplo interactivo, diagramas reutilizables del sistema en 3D y un panel de datos más selectivo.
+
+### Corregido
+
+- Se sustituyeron las descargas redundantes de archivos intermedios por enlaces directos a los principales datos versionados y manifiestos que ya están en el repositorio.
+- Se aclaró la diferencia entre resultados sintéticos reproducibles y el trabajo pendiente sobre validación empírica, objetivo predictivo y alcance del modelo; SIM-001 y THESIS-006 siguen en curso.
+
+## [0.1.11] - 2026-11-29
+
+### Añadido
+
+- Se añadió una descripción bilingüe del estudio y secciones de evidencia sincronizadas con el manuscrito, con navegación académica más clara y vistas interactivas adaptables de la secuencia de seis etapas y del micromundo sintético.
+- Se añadió el seguimiento H2 de la razón de capacidad y el factorial THESIS-006 de 576 celdas con 300 semillas pareadas nuevas (172,800 trayectorias), incluidas exportaciones por trayectoria, celda y contraste, y una comprobación de reproducción byte a byte.
+
+### Cambiado
+
+- Se revisaron secuencialmente los manuscritos en inglés y español a v0.8.7, con resultados factoriales e interacciones en ambos idiomas y sin cambiar la pregunta de investigación aprobada; ambas ediciones y el resumen web quedaron alineados.
+- Se actualizó la página inicial con jerarquía tipográfica académica, una línea continua de progreso por secciones, una interacción de seis etapas sin información duplicada y una vista reutilizable del micromundo 3D.
+
+### Corregido
+
+- Se corrigió el denominador del control de capacidad fija sin pánico: 0/300 en cada celda de choque y 0/900 en conjunto. Las comprobaciones deterministas de reglas ya no presentan límites inferenciales y las métricas exploratorias de desplazamiento quedan en el suplemento.
+- Se mantuvo explícita la diferencia entre evidencia sintética y validación empírica futura; esta versión candidata no afirma desempeño en mercados ni capacidad predictiva general de la razón de presión.
+
+## [Sin publicar]
+
 ## [0.1.10] - 2026-11-26
 
 ### Añadido

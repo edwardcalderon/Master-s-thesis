@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://edwardcalderon.github.io/Master-s-thesis/sitemap.xml

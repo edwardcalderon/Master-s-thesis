@@ -133,6 +133,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf-root", type=Path, default=THESIS,
                         help="Directory containing main.pdf and es/main.pdf")
+    parser.add_argument("--source-root", type=Path, default=THESIS,
+                        help="Thesis source snapshot used to validate the PDFs")
     parser.add_argument("--en-pdf", type=Path,
                         help="Optional English PDF path (overrides --pdf-root)")
     parser.add_argument("--es-pdf", type=Path,
@@ -148,7 +150,7 @@ def main() -> int:
         ("es", Path("es"), "Pregunta de investigación"),
     ]:
         try:
-            page = check(THESIS / folder / CHAPTER, pdfs[locale], heading)
+            page = check(args.source_root / folder / CHAPTER, pdfs[locale], heading)
             print(f"{locale}: complete research question and heading on PDF page {page}")
         except (OSError, ValueError, IndexError, subprocess.CalledProcessError) as error:
             print(f"Layout check failed ({locale}): {error}")
@@ -158,7 +160,7 @@ def main() -> int:
         ("es", Path("es"), "Resumen"),
     ]:
         try:
-            share = check_abstract(THESIS / folder / ABSTRACT, pdfs[locale], heading, locale)
+            share = check_abstract(args.source_root / folder / ABSTRACT, pdfs[locale], heading, locale)
             print(f"{locale}: abstract and keywords occupy {share:.1%} of one page")
         except (OSError, ValueError, IndexError, subprocess.CalledProcessError) as error:
             print(f"Abstract layout check failed ({locale}): {error}")

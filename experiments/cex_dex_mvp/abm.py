@@ -69,6 +69,20 @@ TIME_SERIES_FIELDS = [
     "arbitrage_event",
     "wallet_x_total",
     "wallet_y_total",
+    "noise_wallet_x",
+    "noise_wallet_y",
+    "trend_panic_wallet_x",
+    "trend_panic_wallet_y",
+    "arbitrage_wallet_x",
+    "arbitrage_wallet_y",
+    "arbitrage_candidate_side",
+    "active_reserve_x_before_arbitrage",
+    "active_reserve_y_before_arbitrage",
+    "log_error_before_arbitrage",
+    "arbitrage_effective_capacity_fraction",
+    "arbitrage_available_input_capacity",
+    "arbitrage_order_requested",
+    "arbitrage_order_input_used",
     "system_x_total",
     "system_y_total",
     "system_x_conservation_error",
@@ -316,6 +330,14 @@ def run_condition(
         arbitrage_event: str = "arbitrage-none",
         cex_log_return: float = 0.0,
         normalized_net_buy_pressure: float = 0.0,
+        arbitrage_candidate_side: str | None = None,
+        active_reserve_x_before_arbitrage: float | None = None,
+        active_reserve_y_before_arbitrage: float | None = None,
+        log_error_before_arbitrage: float | None = None,
+        arbitrage_effective_capacity_fraction: float | None = None,
+        arbitrage_available_input_capacity: float | None = None,
+        arbitrage_order_requested: float | None = None,
+        arbitrage_order_input_used: float | None = None,
     ) -> None:
         px = price(reserve_x, reserve_y)
         error = log_error(reserve_x, reserve_y, reference)
@@ -359,8 +381,24 @@ def run_condition(
                 "panic_order_fired": panic_fired,
                 "lp_withdrawal_applied": lp_withdrawn,
                 "arbitrage_event": arbitrage_event,
+                "arbitrage_candidate_side": arbitrage_candidate_side,
+                "active_reserve_x_before_arbitrage": active_reserve_x_before_arbitrage,
+                "active_reserve_y_before_arbitrage": active_reserve_y_before_arbitrage,
+                "log_error_before_arbitrage": log_error_before_arbitrage,
+                "arbitrage_effective_capacity_fraction": arbitrage_effective_capacity_fraction,
+                "arbitrage_available_input_capacity": arbitrage_available_input_capacity,
+                "arbitrage_order_requested": arbitrage_order_requested,
+                "arbitrage_order_input_used": arbitrage_order_input_used,
                 "wallet_x_total": wallet_x,
                 "wallet_y_total": wallet_y,
+                # Read-only inventory snapshots support recovery-landmark
+                # prediction diagnostics; they do not alter agent behavior.
+                "noise_wallet_x": wallets["noise"]["x"],
+                "noise_wallet_y": wallets["noise"]["y"],
+                "trend_panic_wallet_x": wallets["trend_panic"]["x"],
+                "trend_panic_wallet_y": wallets["trend_panic"]["y"],
+                "arbitrage_wallet_x": wallets["arbitrageur"]["x"],
+                "arbitrage_wallet_y": wallets["arbitrageur"]["y"],
                 "system_x_total": total_x,
                 "system_y_total": total_y,
                 "system_x_conservation_error": total_x - initial_system_x,
@@ -458,6 +496,8 @@ def run_condition(
                 lp_withdrawal_tick = tick
                 events.append("adaptive-lp-proportional-withdrawal")
 
+        active_reserve_x_before_arbitrage = reserve_x
+        active_reserve_y_before_arbitrage = reserve_y
         error_before_arbitrage = log_error(reserve_x, reserve_y, reference)
         if error_before_arbitrage > band:
             input_side: str | None = "sell-x"
@@ -468,13 +508,22 @@ def run_condition(
         effective_capacity = capacity_fraction_for_input_limit(
             capacity, capacity_reference, input_side, initial_x, initial_y, reserve_x, reserve_y
         )
+        if input_side == "sell-x":
+            arbitrage_available_input_capacity = effective_capacity * reserve_x
+        elif input_side == "buy-x":
+            arbitrage_available_input_capacity = effective_capacity * reserve_y
+        else:
+            arbitrage_available_input_capacity = 0.0
         order = arbitrage_order(reserve_x, reserve_y, reference, band, effective_capacity)
         arbitrage_event = "arbitrage-none"
+        arbitrage_order_requested = order[1] if order is not None else None
+        arbitrage_order_input_used = 0.0
         if order is not None:
             side, requested, event_name = order
             reserve_x, reserve_y, used, clipped = apply_wallet_order(
                 reserve_x, reserve_y, wallets["arbitrageur"], side, requested
             )
+            arbitrage_order_input_used = used
             if used > 0.0:
                 arbitrage_event = event_name
                 counts["arbitrage"] += 1
@@ -499,6 +548,14 @@ def run_condition(
             arbitrage_event,
             cex_log_return,
             signed_buy_pressure_y / initial_y,
+            input_side,
+            active_reserve_x_before_arbitrage,
+            active_reserve_y_before_arbitrage,
+            error_before_arbitrage,
+            effective_capacity,
+            arbitrage_available_input_capacity,
+            arbitrage_order_requested,
+            arbitrage_order_input_used,
         )
         if abs(float(rows[-1]["log_error"])) <= band + 1e-12:
             in_band_streak += 1

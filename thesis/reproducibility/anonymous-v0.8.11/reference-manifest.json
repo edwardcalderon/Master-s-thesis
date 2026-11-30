@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "manuscript_revision": "v0.8.11",
+  "source_of_truth": "bilingual LaTeX and frozen experiment protocols in this package",
+  "accepted_artifacts": {
+    "confirm": {
+      "config.json": "dcf2ef01fdc7504834362f7cb38b93801b2effa861f6d0e3be8ed74796cef16f",
+      "model_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+      "exploration_fits.csv": "1f5f7ffbe00a86c688e3685a8307beb04b886f73524d8f20fc003428e0ff0b19",
+      "run_metrics.csv": "2a0fbd17bb3e5eb6cbf587eff2f228de8b2f23d5f408bf0c5a0bc1963fb848c6",
+      "inference.csv": "d4828a48cd0f8f2a7bc3211ef74ec1549052cfe6bcef8619ad20ae8763eeafad",
+      "cell_breakdown.csv": "0a87125ca4a09068502c831cb1029bf0af2282819efef8df872769649caefc84",
+      "h3_by_condition.csv": "28d31f52e5c4be41d0ba5edf59d5b0c452f2b167af89de2939b7e2193ade75cf",
+      "condition_summary.csv": "ee6c02c5ac37544bd9d91c89d33789ac2cf253fbecfe21e844637bdb3a9b9afa",
+      "sample_size_guidance.csv": "86d4a3a45fedd0a2f31e0567f95f8c2cc5ebddeffb1b0ea3aac799062bd56994"
+    },
+    "confirm_export": {
+      "cell_breakdown.csv": "0a87125ca4a09068502c831cb1029bf0af2282819efef8df872769649caefc84",
+      "condition_summary.csv": "ee6c02c5ac37544bd9d91c89d33789ac2cf253fbecfe21e844637bdb3a9b9afa",
+      "delta_quantiles.csv": "040099e350b924c5f611f948022860f8c773a1d5ba5c3bb53160277a3d344bf1",
+      "exploration_fits.csv": "1f5f7ffbe00a86c688e3685a8307beb04b886f73524d8f20fc003428e0ff0b19",
+      "h3_by_condition.csv": "28d31f52e5c4be41d0ba5edf59d5b0c452f2b167af89de2939b7e2193ade75cf",
+      "impact_curve.csv": "b797f4236f786069e20021d5be9f197c49e453c2d50459d7113df6f3c401ec47",
+      "inference.csv": "d4828a48cd0f8f2a7bc3211ef74ec1549052cfe6bcef8619ad20ae8763eeafad",
+      "mechanism_by_cell.csv": "a5ffc877889be05d22e58b2cb6db8b0a03d47ef7cebd26bf37f69554f737fb71",
+      "recovery_by_cell.csv": "cd03fbedcc9dbd6d02a8b0d85966480ef63aca3c3b7e08c53258b6a0e766abf7",
+      "sample_size_guidance.csv": "86d4a3a45fedd0a2f31e0567f95f8c2cc5ebddeffb1b0ea3aac799062bd56994",
+      "trajectories.csv": "393bebc4384a5f602a2368b3c396e9ce0e3db5de923e85de3304d7a6b60f50a4"
+    },
+    "engineering": {
+      "run_metrics.csv": "d7cf4fbae64d620bd7b6d94ec189e7f89ac5f91831b41fa4981e63993070ce08"
+    },
+    "revision_findings": {
+      "h1_ideal_vs_simulated.csv": "c1bd6127bfa6b13fdd2a47ed55321e703d45acc25ab798815280f13850b34a23",
+      "h2_peak_tracking_error.csv": "70f6936e44dc5923d000be2aca0e452e388a7e1fbe573de5d4de7ba7562d8a21",
+      "engineering_recovery_departure_diagnostic.csv": "5f1dc9024376ed82e769aa2e4f1390b9007c49c10a8d40ea10cacfbc8011ce16",
+      "pressure_ratio_diagnostic.csv": "111cf1b7a2429a55fb83865e14e7a87e40dde27bebee8511cb333f5cd1ba027d"
+    },
+    "capacity_ratio_confirmation": {
+      "capacity_ratio_confirmation_paths.csv": "acc5e6b2c9f9635470338f0daf0a3f367b252023949db8f5a03d3a3981f04603",
+      "capacity_ratio_confirmation_summary.csv": "09ec148e3d984884f989990894935580ed0ea3987476490ceeab700c94958b1e"
+    },
+    "thesis006_confirmation": {
+      "path_summary.csv.gz": "b36a507b3d2c6c3b8a65440eac34e023d73f60439fb51c9f6691e737a011464a",
+      "cell_summary.csv": "1a6a8dc01454ec4f8b5892ddfc7105cb40089d1860696856e515a3f264924810",
+      "seed_contrasts.csv": "2fa3ee3b6dd5d42dc39368fdcdbbd58ffbff1eb0026929760d00746401028765",
+      "contrast_estimates.csv": "aba206f8ae908768708d5049dd38472e78bb9c290dc508f33d55b15cdd46ba09"
+    },
+    "flow_withdrawal_confirmation": {
+      "confirmation_path_summaries.csv.gz": "5d1b02bb9eaea61f96b6abb35cdca192c47961b6c82aa32e0cfc6258074d0c8b",
+      "confirmation_event_landmarks.csv.gz": "fa1713a5e6d8914ff79854e4f45cc67ed3c01a9d3c2d0a0914795a67cc46c751",
+      "confirmation_cell_summaries.csv": "2259cc0547359acd90bb5bced51165dffd933e8d1dce5e396a496c3c259cd9df",
+      "confirmation_paired_contrasts.csv": "f25f9d393941cf2836938d76d6cb5129502e20b9bb7e1905c133ac4efb829808"
+    },
+    "pressure_ratio_prediction": {
+      "prediction_cases.csv.gz": "e39370b1fd16faceedc79a1c247584658d02e48af4fb06ee0cf37cdddec945a0",
+      "prediction_summary.csv": "61b47351c3a504692a2053c0065da018eda7e1a876e8e413cd7919864bf86cab",
+      "prediction_by_cell.csv": "42a016ad26d3b9fc71cac44d94ccb9234d96a44849bf9c66c8a46c68496a6720",
+      "prediction_by_seed.csv": "f325353d20deb13c9ec28429ba2652b032c14dcc40fd6f4f5221657fb850226b",
+      "confirmation_predictions.csv": "5adf0ce07c28a7b21c18c2cf265b907a0311e5a9598f6bd4ad32e770a3bead22",
+      "model_coefficients.csv": "2c920c418dbdd0284a884b9dd7e572810e6d4a8da37a36270651c0b3d72617ca",
+      "analysis_manifest.txt": "d8870067395d590b49770b92be5b283831a6aaa62c25de376d02019201e057e6"
+    },
+    "realized_flow_pressure": {
+      "prediction_cases.csv.gz": "f368f188ad0b184bd9e4f46d4791f6743bf1caa155c90049d447db740cb9729c",
+      "prediction_summary.csv": "7da3c2caa78e750b65b21ed73efffaf55e119b38a1d6e490a2bdba78418f4dd9",
+      "prediction_by_cell.csv": "2ec5dbfc8fe77154843b911140f74e0993acba2abc82ba5757c52339b51933f5",
+      "prediction_by_seed.csv": "e44995b9d99b876b7868abe9dbea74c9680e15f9730984bb2293103c5079acae",
+      "confirmation_predictions.csv": "cfc43e081f0e33056d6959471197094a29c7f2bada3b4c0870f24318d3e95021",
+      "model_coefficients.csv": "896e878b8beebe2cee93bb8b321958846f8d4ef774acd2412d44141c10df0b1e"
+    },
+    "hybrid_export": {
+      "hybrid_depth_condition.csv": "97f49d569f5ab286ddc4a7b3678c6d8dd87dbca0bb17a864e966f02f69538bf0",
+      "hybrid_shock_depth_condition.csv": "1f91f94fddd864ce05e868244cbc402515e523f733c371658d6f5467e897ceb5"
+    }
+  },
+  "comparison_rule": "byte-for-byte SHA-256 match for every listed deterministic numeric artifact; timestamps and environment metadata are excluded"
+}

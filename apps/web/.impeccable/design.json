@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T18:11:51Z",
+  "title": "Design System: Master Thesis Lab",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "tonalRamp": [
+          "oklch(15% 0.044 153)",
+          "oklch(25% 0.044 153)",
+          "oklch(35% 0.044 153)",
+          "oklch(45% 0.044 153)",
+          "oklch(55% 0.044 153)",
+          "oklch(65% 0.044 153)",
+          "oklch(75% 0.044 153)",
+          "oklch(95% 0.044 153)"
+        ]
+      },
+      "primary-soft": {
+        "role": "neutral",
+        "displayName": "Soft Forest Wash",
+        "tonalRamp": [
+          "oklch(15% 0.012 138)",
+          "oklch(25% 0.012 138)",
+          "oklch(35% 0.012 138)",
+          "oklch(45% 0.012 138)",
+          "oklch(55% 0.012 138)",
+          "oklch(65% 0.012 138)",
+          "oklch(75% 0.012 138)",
+          "oklch(95% 0.012 138)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "oklch(15% 0.008 91)",
+          "oklch(25% 0.008 91)",
+          "oklch(35% 0.008 91)",
+          "oklch(45% 0.008 91)",
+          "oklch(55% 0.008 91)",
+          "oklch(65% 0.008 91)",
+          "oklch(75% 0.008 91)",
+          "oklch(95% 0.008 91)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "oklch(15% 0.007 89)",
+          "oklch(25% 0.007 89)",
+          "oklch(35% 0.007 89)",
+          "oklch(45% 0.007 89)",
+          "oklch(55% 0.007 89)",
+          "oklch(65% 0.007 89)",
+          "oklch(75% 0.007 89)",
+          "oklch(95% 0.007 89)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "oklch(15% 0.009 138)",
+          "oklch(25% 0.009 138)",
+          "oklch(35% 0.009 138)",
+          "oklch(45% 0.009 138)",
+          "oklch(55% 0.009 138)",
+          "oklch(65% 0.009 138)",
+          "oklch(75% 0.009 138)",
+          "oklch(95% 0.009 138)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Green-Gray",
+        "tonalRamp": [
+          "oklch(15% 0.015 142)",
+          "oklch(25% 0.015 142)",
+          "oklch(35% 0.015 142)",
+          "oklch(45% 0.015 142)",
+          "oklch(55% 0.015 142)",
+          "oklch(65% 0.015 142)",
+          "oklch(75% 0.015 142)",
+          "oklch(95% 0.015 142)"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Green-Gray",
+        "tonalRamp": [
+          "oklch(15% 0.016 139)",
+          "oklch(25% 0.016 139)",
+          "oklch(35% 0.016 139)",
+          "oklch(45% 0.016 139)",
+          "oklch(55% 0.016 139)",
+          "oklch(65% 0.016 139)",
+          "oklch(75% 0.016 139)",
+          "oklch(95% 0.016 139)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.012 107)",
+          "oklch(25% 0.012 107)",
+          "oklch(35% 0.012 107)",
+          "oklch(45% 0.012 107)",
+          "oklch(55% 0.012 107)",
+          "oklch(65% 0.012 107)",
+          "oklch(75% 0.012 107)",
+          "oklch(95% 0.012 107)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.016 119)",
+          "oklch(25% 0.016 119)",
+          "oklch(35% 0.016 119)",
+          "oklch(45% 0.016 119)",
+          "oklch(55% 0.016 119)",
+          "oklch(65% 0.016 119)",
+          "oklch(75% 0.016 119)",
+          "oklch(95% 0.016 119)"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Pale Sage",
+        "tonalRamp": [
+          "oklch(15% 0.040 144)",
+          "oklch(25% 0.040 144)",
+          "oklch(35% 0.040 144)",
+          "oklch(45% 0.040 144)",
+          "oklch(55% 0.040 144)",
+          "oklch(65% 0.040 144)",
+          "oklch(75% 0.040 144)",
+          "oklch(95% 0.040 144)"
+        ]
+      },
+      "dark-primary-soft": {
+        "role": "neutral",
+        "displayName": "Deep Sage Surface",
+        "tonalRamp": [
+          "oklch(15% 0.023 153)",
+          "oklch(25% 0.023 153)",
+          "oklch(35% 0.023 153)",
+          "oklch(45% 0.023 153)",
+          "oklch(55% 0.023 153)",
+          "oklch(65% 0.023 153)",
+          "oklch(75% 0.023 153)",
+          "oklch(95% 0.023 153)"
+        ]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Charcoal Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.004 165)",
+          "oklch(25% 0.004 165)",
+          "oklch(35% 0.004 165)",
+          "oklch(45% 0.004 165)",
+          "oklch(55% 0.004 165)",
+          "oklch(65% 0.004 165)",
+          "oklch(75% 0.004 165)",
+          "oklch(95% 0.004 165)"
+        ]
+      },
+      "dark-panel": {
+        "role": "neutral",
+        "displayName": "Charcoal Panel",
+        "tonalRamp": [
+          "oklch(15% 0.007 145)",
+          "oklch(25% 0.007 145)",
+          "oklch(35% 0.007 145)",
+          "oklch(45% 0.007 145)",
+          "oklch(55% 0.007 145)",
+          "oklch(65% 0.007 145)",
+          "oklch(75% 0.007 145)",
+          "oklch(95% 0.007 145)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Warm Light Ink",
+        "tonalRamp": [
+          "oklch(15% 0.011 101)",
+          "oklch(25% 0.011 101)",
+          "oklch(35% 0.011 101)",
+          "oklch(45% 0.011 101)",
+          "oklch(55% 0.011 101)",
+          "oklch(65% 0.011 101)",
+          "oklch(75% 0.011 101)",
+          "oklch(95% 0.011 101)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted Green-Gray",
+        "tonalRamp": [
+          "oklch(15% 0.014 120)",
+          "oklch(25% 0.014 120)",
+          "oklch(35% 0.014 120)",
+          "oklch(45% 0.014 120)",
+          "oklch(55% 0.014 120)",
+          "oklch(65% 0.014 120)",
+          "oklch(75% 0.014 120)",
+          "oklch(95% 0.014 120)"
+        ]
+      },
+      "dark-faint": {
+        "role": "neutral",
+        "displayName": "Dark Faint Green-Gray",
+        "tonalRamp": [
+          "oklch(15% 0.015 139)",
+          "oklch(25% 0.015 139)",
+          "oklch(35% 0.015 139)",
+          "oklch(45% 0.015 139)",
+          "oklch(55% 0.015 139)",
+          "oklch(65% 0.015 139)",
+          "oklch(75% 0.015 139)",
+          "oklch(95% 0.015 139)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.010 139)",
+          "oklch(25% 0.010 139)",
+          "oklch(35% 0.010 139)",
+          "oklch(45% 0.010 139)",
+          "oklch(55% 0.010 139)",
+          "oklch(65% 0.010 139)",
+          "oklch(75% 0.010 139)",
+          "oklch(95% 0.010 139)"
+        ]
+      },
+      "dark-line-strong": {
+        "role": "neutral",
+        "displayName": "Dark Strong Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.013 141)",
+          "oklch(25% 0.013 141)",
+          "oklch(35% 0.013 141)",
+          "oklch(45% 0.013 141)",
+          "oklch(55% 0.013 141)",
+          "oklch(65% 0.013 141)",
+          "oklch(75% 0.013 141)",
+          "oklch(95% 0.013 141)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Large thesis titles and the first reading level."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Research section and document titles."
+      },
+      "title": {
+        "displayName": "Short Title",
+        "purpose": "Compact model, card, and panel titles."
+      },
+      "body": {
+        "displayName": "Reading Text",
+        "purpose": "Ordinary interface prose and body copy."
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Uppercase metadata, navigation, and small labels."
+      },
+      "control": {
+        "displayName": "Mono Control Value",
+        "purpose": "Select options and measured control values."
+      }
+    },
+    "shadows": [
+      {
+        "name": "live-status-pulse",
+        "value": "0 0 0 0 color-mix(in srgb, #58a078 50%, transparent)",
+        "purpose": "Transient animated halo around the live-feed status dot; not a surface elevation shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "0.18s ease",
+        "purpose": "Button color, border, and text changes; reduced-motion mode disables it."
+      },
+      {
+        "name": "theme-transition",
+        "value": "0.2s ease",
+        "purpose": "Canvas and text color changes when theme toggles; reduced-motion mode disables it."
+      },
+      {
+        "name": "live-pulse",
+        "value": "1.8s ease-out infinite",
+        "purpose": "Live status dot animation; reduced-motion mode disables it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "navigation",
+        "value": "1160px"
+      },
+      {
+        "name": "hero-reflow",
+        "value": "1020px"
+      },
+      {
+        "name": "section-reflow",
+        "value": "900px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "760px"
+      },
+      {
+        "name": "live-panel",
+        "value": "720px"
+      },
+      {
+        "name": "findings-panel",
+        "value": "700px"
+      },
+      {
+        "name": "header-actions",
+        "value": "680px"
+      },
+      {
+        "name": "compact",
+        "value": "600px"
+      },
+      {
+        "name": "hero-controls",
+        "value": "520px"
+      },
+      {
+        "name": "short-dialog-viewport",
+        "value": "max-height: 540px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The compact filled action for the main path into the model or manuscript.",
+      "html": "<button class='ds-button-primary'>Explore the model</button>",
+      "css": ".ds-button-primary{align-items:center;background:#20231f;border:1px solid #20231f;color:#f7f5ef;display:inline-flex;font:500 .65rem 'IBM Plex Mono','SFMono-Regular',monospace;gap:.5rem;justify-content:center;letter-spacing:.035em;min-height:40px;padding:.5rem .75rem;text-transform:uppercase;transition:background-color .18s ease,border-color .18s ease,color .18s ease}.ds-button-primary:hover{background:#455f4c;border-color:#455f4c;color:#fffdf8}.ds-button-primary:focus-visible{outline:2px solid #455f4c;outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A secondary manuscript or utility path with quiet paper treatment.",
+      "html": "<button class='ds-button-quiet'>Read the thesis</button>",
+      "css": ".ds-button-quiet{align-items:center;background:transparent;border:1px solid #b9bcb1;color:#20231f;display:inline-flex;font:500 .65rem 'IBM Plex Mono','SFMono-Regular',monospace;gap:.5rem;justify-content:center;letter-spacing:.035em;min-height:40px;padding:.5rem .75rem;text-transform:uppercase;transition:background-color .18s ease,border-color .18s ease,color .18s ease}.ds-button-quiet:hover{background:#e9efe7;border-color:#455f4c}.ds-button-quiet:focus-visible{outline:2px solid #455f4c;outline-offset:3px}"
+    },
+    {
+      "name": "Locale Switch",
+      "kind": "chip",
+      "refersTo": "locale-option-selected",
+      "description": "A compact two-language segmented control with a soft selected state.",
+      "html": "<div class='ds-locale' role='group' aria-label='Language'><button type='button' aria-pressed='true'>English</button><button type='button' aria-pressed='false'>Español</button></div>",
+      "css": ".ds-locale{align-items:center;border:1px solid #d8d8cf;display:inline-flex;gap:.08rem;padding:.12rem}.ds-locale button{background:transparent;border:0;color:#5e655d;cursor:pointer;font:500 .58rem 'IBM Plex Mono','SFMono-Regular',monospace;letter-spacing:.035em;padding:.38rem .42rem}.ds-locale button:hover{color:#20231f}.ds-locale button[aria-pressed='true']{background:#e9efe7;color:#20231f}.ds-locale button:focus-visible{outline:2px solid #455f4c;outline-offset:3px}"
+    },
+    {
+      "name": "Range and Select Fields",
+      "kind": "input",
+      "refersTo": "field-select",
+      "description": "Model parameter controls with rule-separated labels and monospace values.",
+      "html": "<label class='ds-range'><span>Capacity ratio <strong>1.00×</strong></span><input type='range' min='0' max='2' value='1'><select aria-label='Shock size'><option>Small shock</option><option>Large shock</option></select></label>",
+      "css": ".ds-range{border-bottom:1px solid #d8d8cf;display:grid;gap:.45rem;padding:.8rem 0}.ds-range>span{align-items:baseline;color:#5e655d;display:flex;font:400 .7rem 'Manrope','Helvetica Neue',sans-serif;justify-content:space-between;gap:.4rem}.ds-range strong{color:#20231f;font:500 .69rem 'IBM Plex Mono','SFMono-Regular',monospace;white-space:nowrap}.ds-range input[type='range']{accent-color:#455f4c;margin:.2rem 0;width:100%}.ds-range select{background:#fffdf8;border:1px solid #b9bcb1;color:#20231f;font:.69rem 'IBM Plex Mono','SFMono-Regular',monospace;padding:.48rem .55rem;width:100%}.ds-range select:focus-visible{outline:revert}"
+    },
+    {
+      "name": "Research Navigation",
+      "kind": "nav",
+      "description": "Compact uppercase monospace navigation aligned with the sticky paper header.",
+      "html": "<nav class='ds-nav' aria-label='Research sections'><a href='#question'>Research question</a><a href='#model'>Interactive model</a><a href='#evidence'>Evidence</a></nav>",
+      "css": ".ds-nav{align-items:center;border-bottom:1px solid #d8d8cf;display:flex;gap:clamp(.85rem,2.4vw,2.4rem);min-height:48px}.ds-nav a{color:#5e655d;font:400 .64rem 'IBM Plex Mono','SFMono-Regular',monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;text-underline-offset:.2em}.ds-nav a:hover{color:#20231f}.ds-nav a:focus-visible{outline:2px solid #455f4c;outline-offset:3px}"
+    },
+    {
+      "name": "Research Question Panel",
+      "kind": "card",
+      "refersTo": "research-question-panel",
+      "description": "A softly rounded paper panel for the central question and scope note.",
+      "html": "<article class='ds-question-card'><p class='ds-question-label'>Study scope</p><p class='ds-question-copy'>When does capacity-limited arbitrage close the gap between a centralized reference and a decentralized pool?</p><p class='ds-question-note'>Results are bounded to the specified synthetic model.</p></article>",
+      "css": ".ds-question-card{background:#fffdf8;border:1px solid #d8d8cf;border-radius:10px;padding:clamp(1.15rem,3vw,2rem)}.ds-question-label{color:#455f4c;font:500 .58rem/1.4 'IBM Plex Mono','SFMono-Regular',monospace;letter-spacing:.05em;text-transform:uppercase}.ds-question-copy{color:#20231f;font:400 clamp(1.06rem,1.6vw,1.35rem)/1.62 'Source Serif 4',Georgia,serif;margin:0;max-width:72ch}.ds-question-note{color:#5e655d;font:400 .8rem/1.6 'Manrope','Helvetica Neue',sans-serif;margin:1rem 0 0;max-width:70ch}"
+    },
+    {
+      "name": "Interactive 3D Microworld",
+      "kind": "custom",
+      "refersTo": "microworld-widget",
+      "description": "A synthetic browser display with an orbitable canvas scene, reserve/error HUD, Proposition 2 ratio, error trace, scenario controls, and an explicit not-a-thesis-result caveat. State transitions and rendering are separate.",
+      "html": "<section class='microworld-widget'><header>Live micro-world · synthetic <span>tick 698 · provider withdraws 45%</span></header><div class='microworld-viewport'><canvas aria-label='Interactive 3D pool and agent scene'></canvas><aside>CEX · Pool · e (ln) · R = Δ/δ</aside></div><svg class='microworld-history-chart' role='img' aria-label='Log error over the last 96 ticks'></svg><fieldset><legend>Capacity c and depth κ</legend><button aria-pressed='true'>0.03</button><button>0.5</button><button aria-pressed='true'>Withdrawal</button><button>Shock</button><button>Pause</button><button>Reset camera</button></fieldset><p>Browser display only · not a thesis result.</p></section>",
+      "css": ".microworld-widget{background:var(--panel);border:1px solid var(--ink)}.microworld-viewport{position:relative}.microworld-canvas{display:block;width:100%;height:clamp(330px,32vw,440px);touch-action:pan-y}.microworld-topline,.microworld-controls{border-bottom:1px solid var(--line);padding:.6rem .8rem}.microworld-button-group button{min-height:44px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink)}.microworld-button-group button[aria-pressed=true]{background:var(--ink);color:var(--panel)}.microworld-footnote{background:var(--canvas);border-top:1px solid var(--line);color:var(--muted)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Question first. Evidence next.",
+    "overview": "Master Thesis Lab uses a quiet academic surface: warm paper, fine rules, serif display text, restrained sans-serif reading text, and monospace labels for quantities and controls. Forest green marks selected states, links, and model geometry while the paper surfaces remain dominant.\n\nThe hero shares the research overview with a responsive 3D microworld display. Glass reserve tanks, an invariant curve, a CEX reference ring, the pool-price marker, and four agent stations make the synthetic model explorable. The browser display is deterministic and cyclic; repeated shocks and re-deposit are presentation behavior, not thesis results.",
+    "keyCharacteristics": [
+      "Paper-first surfaces divided by thin rules rather than heavy card chrome.",
+      "Serif display, sans-serif reading text, and monospace data labels.",
+      "Forest-green emphasis with a matching light sage accent in dark theme.",
+      "One responsive, orbitable microworld scene with a separate display transition and canvas renderer."
+    ],
+    "rules": [
+      {
+        "name": "The Accent-as-Signal Rule",
+        "body": "Keep forest green assigned to emphasis, selection, links, and model geometry; paper remains the dominant surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three-Voice Rule",
+        "body": "Use serif for the research hierarchy, sans-serif for reading text, and monospace for operational labels and measured values.",
+        "section": "typography"
+      },
+      {
+        "name": "The Line-First Rule",
+        "body": "Use tonal surfaces and hairline borders to group research content; do not rely on shadow to separate sections or cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the paper surfaces, forest-green accent, serif display, sans-serif reading text, and monospace labels in their established roles.",
+      "Do use thin rules and tonal surfaces to organize research material.",
+      "Do retain the microworld text alternative, pointer and keyboard rotation, hover explanations, reduced-motion behavior, and camera reset."
+    ],
+    "donts": [
+      "Don't add a new accent palette or make saturated color the dominant surface treatment.",
+      "Don't round every panel or use shadows as the default way to group content.",
+      "Don't present the cyclic browser demonstration as live market data or a thesis result."
+    ]
+  }
+}

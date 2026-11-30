@@ -7,6 +7,17 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 const controlPath = path.join(repositoryRoot, "thesis/question-control.json");
 const control = JSON.parse(await readFile(controlPath, "utf8"));
 
+function execGit(args, options = {}) {
+  try {
+    return execFileSync("git", args, options);
+  } catch (error) {
+    // Some sandboxed Node runtimes report EPERM after Git exits successfully and
+    // provide the completed command's output. Accept it only with an explicit 0 exit.
+    if (error?.status === 0 && Buffer.isBuffer(error.stdout)) return error.stdout;
+    throw error;
+  }
+}
+
 if (control.schemaVersion !== 1 || !Array.isArray(control.approvals) || control.approvals.length === 0) {
   throw new Error("Question control file must contain schema version 1 and an approval record.");
 }
@@ -56,8 +67,7 @@ let baseRef = baseRefIndex >= 0 ? process.argv[baseRefIndex + 1] : null;
 if (baseRefIndex >= 0 && !baseRef) throw new Error("--base-ref requires a Git ref.");
 if (!baseRef) {
   try {
-    execFileSync(
-      "git",
+    execGit(
       ["cat-file", "-e", "HEAD:thesis/question-control.json"],
       { cwd: repositoryRoot, stdio: "ignore" },
     );
@@ -68,15 +78,13 @@ if (!baseRef) {
 }
 
 if (baseRef) {
-  const baseCommit = execFileSync(
-    "git",
+  const baseCommit = execGit(
     ["rev-parse", "--verify", baseRef],
     { cwd: repositoryRoot },
   ).toString("utf8").trim();
   let baselineExists = true;
   try {
-    execFileSync(
-      "git",
+    execGit(
       ["cat-file", "-e", baseCommit + ":thesis/question-control.json"],
       { cwd: repositoryRoot, stdio: "ignore" },
     );
@@ -86,8 +94,7 @@ if (baseRef) {
   }
 
   if (baselineExists) {
-    const baselineText = execFileSync(
-      "git",
+    const baselineText = execGit(
       ["show", baseCommit + ":thesis/question-control.json"],
       { cwd: repositoryRoot },
     ).toString("utf8");

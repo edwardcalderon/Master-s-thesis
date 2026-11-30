@@ -1,30 +1,13 @@
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeAbstractText } from "./thesis-text-normalization.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const policy = JSON.parse(await readFile(path.join(rootDir, "language-policy.json"), "utf8"));
 
 function requireCondition(condition, message) {
   if (!condition) throw new Error(message);
-}
-
-function normalizeAbstractText(text) {
-  return text
-    .replace(/\\,(?=\d{3}(?:\D|$))/g, ",")
-    .replace(/\\,/g, " ")
-    .replace(/\\%/g, "%")
-    .replace(/\\kappa/g, "κ")
-    .replace(/(\d)\\log/g, "$1 log")
-    .replace(/\\log/g, "log")
-    .replace(/\$([^$]+)\$/g, "$1")
-    .replace(/--/g, "–")
-    .replace(/(^|[^\w])-(?=\d)/g, "$1−")
-    .replace(/(\w)\+(\w)/g, "$1 + $2")
-    .replace(/\s*([=<>])\s*/g, "$1")
-    .replace(/\s+%/g, "%")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 function macroValue(source, macroName, sourcePath) {
@@ -117,6 +100,10 @@ requireCondition(
 requireCondition(
   !/href\s*=\s*"[^"]+\.tex(?:[?#][^"]*)?"/.test(webAppSource),
   "The public web app must not expose direct TeX download links."
+);
+requireCondition(
+  webAppSource.includes("content.thesis.manuscriptRevision"),
+  "The landing page must display the manuscript revision from synchronized thesis content."
 );
 
 let primaryContent;
@@ -227,6 +214,10 @@ for (const locale of locales) {
   const languageCode = macroValue(source, "languageCode", manuscript.source);
   const edition = macroValue(source, "revisionManuscrito", manuscript.source);
   const version = macroValue(source, "versionTesis", manuscript.source);
+  requireCondition(
+    siteThesis.manuscriptRevision === edition,
+    locale + " web manuscript revision must match " + manuscript.source + "."
+  );
 
   requireCondition(
     languageCode === locale,

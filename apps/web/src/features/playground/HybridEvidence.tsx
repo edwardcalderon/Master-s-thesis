@@ -1,13 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@tesis/content";
 import findings from "../../data/hybrid-findings.json";
+import MetricTooltip from "../ui/MetricTooltip";
 
 type Metric = "rollout_e" | "one_e" | "one_z" | "rollout_z";
 
 const messages = {
   en: {
-    kicker: "New held-out analysis · synthetic",
-    title: "Does the band-aware map travel to unseen conditions?",
+    kicker: "Held-out model comparison · synthetic",
+    title: "Predictive performance of the band-aware map on held-out conditions.",
     intro: "An affine map is compared with a hybrid map that changes its correction outside the no-arbitrage band. Both are fitted on one shock/depth grid, then evaluated on new seeds and held-out shock/depth cells.",
     rolloutE: "Rollout · price error",
     oneE: "One-step · price error",
@@ -29,7 +30,7 @@ const messages = {
     baseline: "L0 mean MAE",
     hybrid: "Hyb mean MAE",
     seeds: "of seeds improved",
-    details: "Inspect all 32 held-out cells",
+    details: "Held-out cell results · n = 32",
     shock: "Shock",
     cells: "Cells",
     gain: "L0 − Hyb error",
@@ -39,11 +40,18 @@ const messages = {
     flowLimit: "The z forecast receives no future noise/trend draw; its target includes unobserved stochastic flow.",
     run: "Analysis run",
     positive: "positive values favor Hyb",
-    negative: "negative values favor L0"
+    negative: "negative values favor L0",
+    cycleActive: "Metric cycle active",
+    cyclePaused: "Metric cycle paused",
+    pauseCycle: "Pause metric cycle",
+    resumeCycle: "Continue metric cycle",
+    previousMetric: "Previous metric",
+    nextMetric: "Next metric",
+    speed: "Cycle speed"
   },
   es: {
-    kicker: "Nuevo análisis reservado · sintético",
-    title: "¿El mapa con banda funciona en condiciones no vistas?",
+    kicker: "Comparación de modelos en datos reservados · sintéticos",
+    title: "Desempeño predictivo del mapa con banda en condiciones reservadas.",
     intro: "Se compara un mapa afín con uno híbrido cuya corrección cambia fuera de la banda sin arbitraje. Ambos se ajustan en una cuadrícula de choques y profundidad; después se evalúan con semillas y celdas reservadas.",
     rolloutE: "Recursivo · error de precio",
     oneE: "Un paso · error de precio",
@@ -51,7 +59,7 @@ const messages = {
     rolloutZ: "Recursivo · presión de flujo",
     favorable: "sobre cero: menor error híbrido",
     unfavorable: "bajo cero: menor error afín",
-    depth: "Profundidad del pool",
+    depth: "Profundidad de la piscina",
     condition: "Condición operativa",
     conditionNames: {
       "E0-arb-off-static": "Arbitraje desactivado",
@@ -65,7 +73,7 @@ const messages = {
     baseline: "MAE medio L0",
     hybrid: "MAE medio Hyb",
     seeds: "de semillas mejoraron",
-    details: "Ver las 32 celdas reservadas",
+    details: "Resultados por celda reservada · n = 32",
     shock: "Choque",
     cells: "Celdas",
     gain: "Error L0 − Hyb",
@@ -73,9 +81,16 @@ const messages = {
     procedureText: "Selección: semillas 3000–3299, profundidad 1 y choques ±0,10. Confirmación: semillas 4000–4299, profundidades 0,5 y 2, y choques ±0,05 y ±0,20. Los rollouts reciben la trayectoria futura realizada de choques CEX sintéticos (una entrada oráculo), así que no son pronósticos en tiempo real. Esto evalúa predicción dentro del simulador; no valida mercados ni demuestra estabilidad del sistema híbrido/estocástico completo.",
     model: "Hyb añade el error firmado que excede la banda configurada y una interacción de flujo fuera de banda. La capacidad y la política LP se mantienen fijas dentro de cada condición ajustada.",
     flowLimit: "La predicción de z no recibe el sorteo futuro de ruido o tendencia; su objetivo incluye un flujo estocástico no observado.",
-    run: "Corrida de análisis",
+    run: "Ejecución de análisis",
     positive: "los valores positivos favorecen Hyb",
-    negative: "los valores negativos favorecen L0"
+    negative: "los valores negativos favorecen L0",
+    cycleActive: "Ciclo de métricas activo",
+    cyclePaused: "Ciclo de métricas en pausa",
+    pauseCycle: "Pausar ciclo de métricas",
+    resumeCycle: "Continuar ciclo de métricas",
+    previousMetric: "Métrica anterior",
+    nextMetric: "Métrica siguiente",
+    speed: "Velocidad del ciclo"
   }
 } as const;
 
@@ -83,15 +98,49 @@ const metricLabels: Record<Locale, Record<Metric, string>> = {
   en: { rollout_e: "rollout · price error", one_e: "one-step · price error", one_z: "one-step · flow pressure", rollout_z: "rollout · flow pressure" },
   es: { rollout_e: "recursivo · error de precio", one_e: "un paso · error de precio", one_z: "un paso · presión de flujo", rollout_z: "recursivo · presión de flujo" }
 };
+const metricDescriptions: Record<Locale, Record<Metric, string>> = {
+  en: {
+    rollout_e: "Recursive log-price error on held-out paths. This is the primary comparison; positive values mean lower mean absolute error for the hybrid map.",
+    one_e: "One-step log-price error prediction. It separates local prediction error from error accumulated over a recursive rollout.",
+    one_z: "One-step flow-pressure prediction. The target includes stochastic flow that the map does not observe, so the comparison has a narrower information set.",
+    rollout_z: "Recursive flow-pressure prediction. It shows how errors accumulate across ticks; the rollout uses the realized future CEX path and is not a real-time forecast."
+  },
+  es: {
+    rollout_e: "Error logarítmico de precio en trayectorias reservadas y predicción recursiva. Es la comparación principal; los valores positivos indican menor error absoluto medio del mapa híbrido.",
+    one_e: "Predicción del error logarítmico de precio a un paso. Separa el error local del que se acumula en una predicción recursiva.",
+    one_z: "Predicción de presión de flujo a un paso. El objetivo incluye flujo estocástico que el mapa no observa, por lo que la comparación usa un conjunto de información más limitado.",
+    rollout_z: "Predicción recursiva de presión de flujo. Muestra cómo se acumulan los errores entre ticks; el rollout usa la trayectoria CEX futura realizada y no es un pronóstico en tiempo real."
+  }
+};
+const metricCycle: Metric[] = ["rollout_e", "one_e", "one_z", "rollout_z"];
 
 function format(value: number, locale: Locale, digits = 5) {
   return new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value);
 }
 
-export default function HybridEvidence({ locale }: { locale: Locale }) {
+export default function HybridEvidence({ locale, playbackControls = false }: { locale: Locale; playbackControls?: boolean }) {
   const copy = messages[locale];
   const [metric, setMetric] = useState<Metric>("rollout_e");
   const [expanded, setExpanded] = useState(false);
+  const [cycleSpeed, setCycleSpeed] = useState(1);
+  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [cycling, setCycling] = useState(() => playbackControls && typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  useEffect(() => { if (reducedMotion) setCycling(false); }, [reducedMotion]);
+  useEffect(() => {
+    if (!cycling || reducedMotion) return;
+    const timer = window.setInterval(() => setMetric((current) => metricCycle[(metricCycle.indexOf(current) + 1) % metricCycle.length]), 2800 / cycleSpeed);
+    return () => window.clearInterval(timer);
+  }, [cycleSpeed, cycling, reducedMotion]);
+  const shiftMetric = (direction: -1 | 1) => {
+    setCycling(false);
+    setMetric((current) => metricCycle[(metricCycle.indexOf(current) + direction + metricCycle.length) % metricCycle.length]);
+  };
   const cells = findings.shock_depth_condition_cells;
   const displayRows = useMemo(() => {
     const groups = new Map<string, { depth: number; condition: string; values: number[] }>();
@@ -132,6 +181,16 @@ export default function HybridEvidence({ locale }: { locale: Locale }) {
         </select>
       </label>
     </div>
+    {playbackControls && <div className="hybrid-playback-controls">
+      <span className="mono" aria-live="off">{cycling && !reducedMotion ? copy.cycleActive : copy.cyclePaused}</span>
+      <div>
+        <button type="button" onClick={() => shiftMetric(-1)} aria-label={copy.previousMetric} title={copy.previousMetric}>←</button>
+        <button type="button" className="hybrid-playback-toggle" onClick={() => setCycling((active) => !active)} disabled={reducedMotion} aria-pressed={cycling} aria-label={cycling ? copy.pauseCycle : copy.resumeCycle}>{cycling ? copy.pauseCycle : copy.resumeCycle}</button>
+        <button type="button" onClick={() => shiftMetric(1)} aria-label={copy.nextMetric} title={copy.nextMetric}>→</button>
+        <label><span>{copy.speed}</span><select value={cycleSpeed} onChange={(event) => setCycleSpeed(Number(event.target.value))} aria-label={copy.speed}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select></label>
+      </div>
+    </div>}
+    <div className="hybrid-metric-caption" role="note"><p>{metricDescriptions[locale][metric]}</p><MetricTooltip label={metricLabels[locale][metric]} explanation={metricDescriptions[locale][metric]} buttonLabel={`${locale === "es" ? "Explicar métrica" : "Explain metric"}: ${metricLabels[locale][metric]}`} /></div>
     <div className="hybrid-chart-wrap">
       <svg viewBox={`0 0 ${chart.width} ${displayRows.length * chart.rowHeight + 18}`} role="img" aria-label={`${copy.gain}: ${metricLabels[locale][metric]}`}>
         <line x1={chart.center} x2={chart.center} y1="0" y2={displayRows.length * chart.rowHeight} className="hybrid-zero" />
