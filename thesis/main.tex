@@ -1,6 +1,6 @@
 \documentclass[11pt,letterpaper]{report}
 
-% English edition, synchronised with manuscript revision v0.8.5 (Spanish: es/main.tex).
+% English edition, synchronised with the Spanish source in es/main.tex.
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}% U+2212 minus sign used in the abstracts
@@ -18,6 +18,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
 \pgfplotsset{compat=1.16}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{titlesec}
@@ -27,10 +28,10 @@
 
 \ifdefined\blindreviewmode
   \def\pdfAuthorValue{}
-  \def\pdfSubjectValue{Manuscript for anonymous review, revision v0.8.5}
+  \def\pdfSubjectValue{Manuscript for anonymous review}
 \else
   \def\pdfAuthorValue{Edward Calderón}
-  \def\pdfSubjectValue{Master's thesis: analytical capacity benchmark and synthetic CEX/DEX simulation results, November 27, 2026, manuscript v0.8.5}
+  \def\pdfSubjectValue{Master's thesis: analytical capacity benchmark and synthetic CEX/DEX simulation results, November 29, 2026}
 \fi
 
 \hypersetup{
@@ -45,8 +46,8 @@
 }
 
 \newcommand{\languageCode}{en}
-\newcommand{\versionTesis}{v0.1.10}
-\newcommand{\revisionManuscrito}{v0.8.5}
+\newcommand{\versionTesis}{v0.1.12}
+\newcommand{\revisionManuscrito}{v0.8.12}
 \newcommand{\datadir}{figures/data}
 \ifdefined\blindreviewmode
   \newcommand{\EngineeringRunID}{[omitted for anonymous review]}
@@ -88,13 +89,13 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small CEX/DEX: price tracking and liquidity}
-\fancyhead[R]{\small Manuscript \revisionManuscrito{} · 26 Nov 2026}
+\fancyhead[R]{\small 29 Nov 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
   \fancyhead[L]{\small CEX/DEX: price tracking and liquidity}
-  \fancyhead[R]{\small Manuscript \revisionManuscrito{} · 26 Nov 2026}
+  \fancyhead[R]{\small 29 Nov 2026}
   \fancyfoot[C]{\small\thepage}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -113,7 +114,6 @@
   \vspace{1.2cm}
   {\Large Version for double-blind review\par}
   \vfill
-  {\small Working manuscript --- revision \revisionManuscrito{}\par}
   \else
   {\large\bfseries Universidad Nacional de Colombia\\[2pt]
   Facultad de Minas\\[2pt]
@@ -134,9 +134,8 @@
   {\large Co-director: Prof. John R. Ballesteros Parra\par}
   \vfill
   {\large Medellín, Colombia\\[2pt]
-  November 26, 2026\par}
+  November 29, 2026\par}
   \vspace{0.3cm}
-  {\small Working manuscript for advisor review --- revision \revisionManuscrito{} (edition \versionTesis{})\par}
   \fi
 \end{titlepage}
 

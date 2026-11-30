@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.8.6-r1",
+  "seed_start": 3000,
+  "seed_count": 300,
+  "depth_scale": 0.5,
+  "capacity_fraction": 0.03,
+  "capacity_reference": "initial_reserves",
+  "condition": "E3-adaptive-lp-high-arb",
+  "shock_log_returns": [-0.05, -0.1, -0.2],
+  "order_variant": "fixed_orders",
+  "arms": ["panic_active", "panic_disabled"],
+  "minimum_recovery_coverage": 0.95,
+  "conditional_departure_upper_bound": 0.05,
+  "familywise_confidence": 0.95,
+  "multiplicity": "Bonferroni across the three no-panic shock cells; Wilson intervals"
+}

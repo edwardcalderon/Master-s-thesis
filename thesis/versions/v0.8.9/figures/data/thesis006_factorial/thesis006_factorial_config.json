@@ -1,0 +1,38 @@
+{
+  "protocol_version": "0.8.6-r1",
+  "analysis_version": "1.0.0",
+  "model_version": "0.4.0",
+  "depth_scales": [0.5, 1.0, 2.0],
+  "capacity_fractions": [0.005, 0.03],
+  "capacity_references": ["current_reserves", "initial_reserves"],
+  "order_scaling": ["fixed_absolute", "reserve_proportional"],
+  "panic_enabled": [true, false],
+  "adaptive_lp": [false, true],
+  "shock_log_returns": [-0.015, -0.025, -0.1],
+  "band_tolerances": [0.003, 0.01],
+  "development_seed_start": 5000,
+  "development_seed_count": 100,
+  "confirmation_seed_start": 5100,
+  "confirmation_seed_count": 300,
+  "forbidden_seed_ranges": [
+    [0, 300],
+    [1000, 1300],
+    [2000, 2300],
+    [3000, 3300],
+    [4000, 4300]
+  ],
+  "expected_factorial_cells": 576,
+  "expected_development_paths": 57600,
+  "expected_confirmation_paths": 172800,
+  "confidence_level": 0.95,
+  "paired_seed_unit": true,
+  "noise_schedule_shared_across_cells": true,
+  "inference": "paired-seed marginal contrasts and four predeclared interactions; descriptive 95% t intervals; no significance-only claims",
+  "primary_outcomes": [
+    "integrated_excess_tracking_error",
+    "maximum_absolute_tracking_error",
+    "unconditional_later_departure",
+    "recovery_coverage",
+    "recovered_conditional_later_departure"
+  ]
+}

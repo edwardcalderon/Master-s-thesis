@@ -1,0 +1,26 @@
+contrast_family,contrast,first_level,second_level,outcome,matched_contexts,mean_context_difference,minimum_context_difference,maximum_context_difference,uncertainty_note
+withdrawal_vs_static,withdraw_0.01_minus_static,withdraw_0.01,static,peak_absolute_log_error,108,0.03123743037840653,-1.48318857196017e-16,0.1276178040800179,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.01_minus_static,withdraw_0.01,static,integrated_absolute_excess_error,108,0.26068981889406795,-8.7320631049954865e-16,1.1136647607863694,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.01_minus_static,withdraw_0.01,static,sustained_return_rate,108,-0.1567901234567901,-1.0,0.0,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.01_minus_static,withdraw_0.01,static,five_tick_followup_coverage,108,-0.1633641975308642,-1.0,0.0,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.01_minus_static,withdraw_0.01,static,unconditional_five_tick_departure_rate,108,0.04777777777777777,-0.69,0.92,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.02_minus_static,withdraw_0.02,static,peak_absolute_log_error,108,0.029473198760895162,-1.2836953722228372e-16,0.1276178040800179,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.02_minus_static,withdraw_0.02,static,integrated_absolute_excess_error,108,0.24828451532526746,-4.1105284685298094e-16,1.1136647607863694,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.02_minus_static,withdraw_0.02,static,sustained_return_rate,108,-0.13493827160493826,-1.0,0.0,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.02_minus_static,withdraw_0.02,static,five_tick_followup_coverage,108,-0.13959876543209876,-1.0,0.0,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.02_minus_static,withdraw_0.02,static,unconditional_five_tick_departure_rate,108,0.04688271604938271,-0.4866666666666667,0.9133333333333333,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.04_minus_static,withdraw_0.04,static,peak_absolute_log_error,108,0.025376344602494556,-6.722053469410127e-17,0.1276178040800179,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.04_minus_static,withdraw_0.04,static,integrated_absolute_excess_error,108,0.21291325655520976,-2.474496302307116e-16,1.1136647607863694,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.04_minus_static,withdraw_0.04,static,sustained_return_rate,108,-0.09845679012345679,-1.0,0.0,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.04_minus_static,withdraw_0.04,static,five_tick_followup_coverage,108,-0.10030864197530864,-1.0,0.0,descriptive context range; not a confidence interval
+withdrawal_vs_static,withdraw_0.04_minus_static,withdraw_0.04,static,unconditional_five_tick_departure_rate,108,0.052160493827160495,-0.4866666666666667,0.9133333333333333,descriptive context range; not a confidence interval
+flow_vs_baseline,p0.35_minus_p0.7,p=0.35,p=0.7,peak_absolute_log_error,144,-0.01370305444115037,-0.07748433661565045,0.009290488858852877,descriptive context range; not a confidence interval
+flow_vs_baseline,p0.35_minus_p0.7,p=0.35,p=0.7,integrated_absolute_excess_error,144,-0.1367912221931529,-0.7175193731436602,0.002500248009063094,descriptive context range; not a confidence interval
+flow_vs_baseline,p0.35_minus_p0.7,p=0.35,p=0.7,sustained_return_rate,144,0.13412037037037036,0.0,0.45333333333333337,descriptive context range; not a confidence interval
+flow_vs_baseline,p0.35_minus_p0.7,p=0.35,p=0.7,five_tick_followup_coverage,144,0.14430555555555555,0.0,0.43333333333333335,descriptive context range; not a confidence interval
+flow_vs_baseline,p0.35_minus_p0.7,p=0.35,p=0.7,unconditional_five_tick_departure_rate,144,0.09094907407407407,-0.2733333333333333,0.38,descriptive context range; not a confidence interval
+flow_vs_baseline,p1.0_minus_p0.7,p=1.0,p=0.7,peak_absolute_log_error,144,0.011188991967716751,-0.0026583793921974713,0.049089688745481974,descriptive context range; not a confidence interval
+flow_vs_baseline,p1.0_minus_p0.7,p=1.0,p=0.7,integrated_absolute_excess_error,144,0.09335069917830621,-0.002354183527646842,0.3851483189114442,descriptive context range; not a confidence interval
+flow_vs_baseline,p1.0_minus_p0.7,p=1.0,p=0.7,sustained_return_rate,144,-0.3123611111111111,-0.9333333333333333,0.0,descriptive context range; not a confidence interval
+flow_vs_baseline,p1.0_minus_p0.7,p=1.0,p=0.7,five_tick_followup_coverage,144,-0.26483796296296297,-0.88,0.0,descriptive context range; not a confidence interval
+flow_vs_baseline,p1.0_minus_p0.7,p=1.0,p=0.7,unconditional_five_tick_departure_rate,144,-0.25555555555555554,-0.8766666666666667,0.1499999999999999,descriptive context range; not a confidence interval

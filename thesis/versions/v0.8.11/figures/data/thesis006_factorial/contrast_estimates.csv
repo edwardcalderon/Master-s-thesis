@@ -1,0 +1,121 @@
+contrast_id,contrast_type,factor,level_a,level_b,outcome,paired_seed_count,mean_paired_difference_b_minus_a,ci95_low,ci95_high
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,integrated_excess_tracking_error,300,-0.44959984886396803,-0.4749681248859951,-0.42423157284194096
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,maximum_absolute_tracking_error,300,-0.05989755590492068,-0.0620663094457692,-0.05772880236407216
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,maximum_absolute_price_response,300,-0.03387023947516868,-0.036148060118816376,-0.03159241883152098
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,sustained_return,300,0.20988425925925927,0.19005893654013284,0.2297095819783857
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,recovered_with_followup,300,0.22126157407407407,0.20098550146532365,0.2415376466828245
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,unconditional_later_departure,300,-0.6699537037037037,-0.6919581629270358,-0.6479492444803715
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,lp_withdrawal,300,-0.0017129629629629628,-0.00205365368897452,-0.0013722722369514052
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,panic_orders,300,-0.01287037037037037,-0.01650750160689997,-0.009233239133840773
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,capital_limited_orders,300,0.0,0.0,0.0
+main_capacity_fraction,marginal_main_effect,capacity_fraction,0.005,0.03,mean_abs_normalized_flow_pressure,300,-4.9425792797464005e-05,-6.138267003581614e-05,-3.746891555911187e-05
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,integrated_excess_tracking_error,300,0.12266791115994334,0.11426119811782735,0.13107462420205934
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,maximum_absolute_tracking_error,300,0.014732171093552703,0.013837845451228832,0.01562649673587657
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,maximum_absolute_price_response,300,0.017534990594389337,0.01658227564044043,0.018487705548338243
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,sustained_return,300,-0.04240740740740741,-0.04819128945669525,-0.036623525358119566
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,recovered_with_followup,300,-0.041631944444444444,-0.04756398009090368,-0.03569990879798521
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,unconditional_later_departure,300,0.010532407407407407,0.004396919960807924,0.01666789485400689
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,lp_withdrawal,300,0.9531018518518518,0.948990145418237,0.9572135582854666
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,panic_orders,300,0.01287037037037037,0.009233239133840773,0.01650750160689997
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,capital_limited_orders,300,0.0,0.0,0.0
+main_adaptive_lp,marginal_main_effect,adaptive_lp,False,True,mean_abs_normalized_flow_pressure,300,-8.492182759264676e-06,-1.4637869066655763e-05,-2.3464964518735885e-06
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,integrated_excess_tracking_error,300,-0.09181053444890853,-0.09767198317135513,-0.08594908572646194
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,maximum_absolute_tracking_error,300,-0.011574437348128418,-0.012089736964200464,-0.011059137732056372
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,maximum_absolute_price_response,300,-0.006945329935501528,-0.007448057022550716,-0.00644260284845234
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,sustained_return,300,0.054328703703703705,0.04929177200379094,0.059365635403616474
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,recovered_with_followup,300,0.055150462962962964,0.05021108127180384,0.060089844654122086
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,unconditional_later_departure,300,0.013981481481481482,0.00876807272965974,0.019194890233303223
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,lp_withdrawal,300,-0.0017129629629629628,-0.00205365368897452,-0.0013722722369514052
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,panic_orders,300,-0.009722222222222222,-0.012434044393516235,-0.0070104000509282095
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,capital_limited_orders,300,0.0,0.0,0.0
+main_capacity_reference,marginal_main_effect,capacity_reference,current_reserves,initial_reserves,mean_abs_normalized_flow_pressure,300,-1.3638805894316233e-05,-1.7240733549228637e-05,-1.0036878239403829e-05
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,integrated_excess_tracking_error,300,-0.09431265586112973,-0.10021683873383348,-0.08840847298842598
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,maximum_absolute_tracking_error,300,-0.011871526950755305,-0.012392504374938225,-0.011350549526572384
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,maximum_absolute_price_response,300,-0.01204546074298898,-0.012586911141963553,-0.011504010344014408
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,sustained_return,300,0.02238425925925926,0.017419480828655257,0.027349037689863263
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,recovered_with_followup,300,0.021701388888888888,0.016605295138402712,0.026797482639375064
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,unconditional_later_departure,300,-0.008888888888888889,-0.016764596965761155,-0.001013180812016623
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,lp_withdrawal,300,0.04689814814814815,0.04278644171453329,0.051009854581763006
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,panic_orders,300,-0.16023148148148147,-0.16205004709974627,-0.15841291586321668
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,capital_limited_orders,300,0.0,0.0,0.0
+main_order_scaling,marginal_main_effect,order_scaling,fixed_absolute,reserve_proportional,mean_abs_normalized_flow_pressure,300,-0.0013522368528639274,-0.0013714548884797557,-0.001333018817248099
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,integrated_excess_tracking_error,300,0.0025003147570452963,-0.000971480939518253,0.005972110453608846
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,maximum_absolute_tracking_error,300,0.001661992866647143,0.0014375757303416125,0.0018864100029526737
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,maximum_absolute_price_response,300,0.0028949762475511094,0.002665685386442219,0.00312426710866
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,sustained_return,300,0.001875,-0.0008458784476771319,0.004595878447677132
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,recovered_with_followup,300,0.001886574074074074,-0.0008598120774626719,0.00463296022561082
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,unconditional_later_departure,300,0.022453703703703705,0.018187193193710854,0.026720214213696556
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,lp_withdrawal,300,0.0,0.0,0.0
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,panic_orders,300,0.17953703703703702,0.17589990580050743,0.1831741682735666
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,capital_limited_orders,300,0.0,0.0,0.0
+main_panic_enabled,marginal_main_effect,panic_enabled,False,True,mean_abs_normalized_flow_pressure,300,0.00022616934003400645,0.00022314603197018398,0.00022919264809782893
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,integrated_excess_tracking_error,300,-0.2568873067253412,-0.27281613435754654,-0.24095847909313586
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,maximum_absolute_tracking_error,300,-0.03247820885086891,-0.03401430358133688,-0.030942114120400946
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,maximum_absolute_price_response,300,-0.030913982368767322,-0.03241613209566578,-0.029411832641868862
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,sustained_return,300,0.11684027777777778,0.10900267066294135,0.12467788489261421
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,recovered_with_followup,300,0.11939236111111111,0.11162397954028996,0.12716074268193225
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,unconditional_later_departure,300,-0.025590277777777778,-0.03594188605560173,-0.015238669499953825
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,lp_withdrawal,300,-0.07034722222222223,-0.07651478187264452,-0.06417966257179994
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,panic_orders,300,-0.25,-0.25,-0.25
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,capital_limited_orders,300,0.0,0.0,0.0
+main_depth_scale,marginal_main_effect,depth_scale,0.5,2.0,mean_abs_normalized_flow_pressure,300,-0.005462959109541673,-0.005548989236352337,-0.00537692898273101
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,integrated_excess_tracking_error,300,-0.03832557307191416,-0.03914163922773358,-0.03750950691609473
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,maximum_absolute_tracking_error,300,0.003062253674233327,0.0029616595680614106,0.0031628477804052438
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,maximum_absolute_price_response,300,0.00433336383410548,0.004228125971056892,0.0044386016971540675
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,sustained_return,300,0.07594907407407407,0.0665958843231892,0.08530226382495894
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,recovered_with_followup,300,0.07887731481481482,0.06936323468486835,0.08839139494476128
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,unconditional_later_departure,300,0.06194444444444444,0.05179372617747296,0.07209516271141592
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,lp_withdrawal,300,0.01050925925925926,0.008963924862475351,0.012054593656043168
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,panic_orders,300,0.00018518518518518518,-0.0001556277471049525,0.0005259981174753228
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,capital_limited_orders,300,0.0,0.0,0.0
+main_band_tolerance,marginal_main_effect,band_tolerance,0.003,0.01,mean_abs_normalized_flow_pressure,300,1.5654322484006078e-06,7.807839279728811e-07,2.3500805688283343e-06
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,integrated_excess_tracking_error,300,0.19884398535800385,0.18072811718300352,0.21695985353300418
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,maximum_absolute_tracking_error,300,0.03763866756853467,0.03594183472439987,0.03933550041266947
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,maximum_absolute_price_response,300,0.07445871093115448,0.07364955878627566,0.07526786307603331
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,sustained_return,300,-0.05515625,-0.06790103337693434,-0.04241146662306565
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,recovered_with_followup,300,-0.06451388888888888,-0.07774129091440904,-0.05128648686336874
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,unconditional_later_departure,300,-0.08348958333333334,-0.09887856655197737,-0.06810060011468931
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,lp_withdrawal,300,0.05326388888888889,0.048983939409752666,0.05754383836802511
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,panic_orders,300,-0.0030555555555555553,-0.004306784199425704,-0.0018043269116854064
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,capital_limited_orders,300,0.0,0.0,0.0
+main_shock_log_return,marginal_main_effect,shock_log_return,-0.015,-0.1,mean_abs_normalized_flow_pressure,300,-0.00023831989555462573,-0.00024756873130975905,-0.0002290710597994924
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,integrated_excess_tracking_error,300,-0.2270212470487841,-0.24277096159164538,-0.21127153250592282
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,maximum_absolute_tracking_error,300,-0.03372773161152441,-0.03541520804384884,-0.032040255179199985
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,maximum_absolute_price_response,300,-0.029061715754610924,-0.030816397968831174,-0.027307033540390675
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,sustained_return,300,0.07787037037037037,0.06674671094084826,0.08899402979989247
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,recovered_with_followup,300,0.07530092592592592,0.06387721602421173,0.08672463582764012
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,unconditional_later_departure,300,0.1150925925925926,0.1031523881241111,0.1270327970610741
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,lp_withdrawal,300,-0.0034259259259259256,-0.00410730737794904,-0.0027445444739028105
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,panic_orders,300,-0.02574074074074074,-0.03301500321379994,-0.018466478267681545
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,capital_limited_orders,300,0.0,0.0,0.0
+capacity_x_lp,difference_in_differences,capacity_fraction x adaptive_lp,capacity_fraction=0.005;adaptive_lp=False,capacity_fraction=0.03;adaptive_lp=True,mean_abs_normalized_flow_pressure,300,-2.018574619437953e-05,-3.083512853229426e-05,-9.536363856464801e-06
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,integrated_excess_tracking_error,300,0.5137746134506824,0.4819169581862717,0.5456322687150931
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,maximum_absolute_tracking_error,300,0.06495641770173782,0.06188422824080189,0.06802860716267375
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,maximum_absolute_price_response,300,0.061827964737534644,0.058823665283737725,0.06483226419133156
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,sustained_return,300,-0.23368055555555556,-0.24935576978522841,-0.2180053413258827
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,recovered_with_followup,300,-0.23878472222222222,-0.2543214853638645,-0.22324795908057993
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,unconditional_later_departure,300,0.051180555555555556,0.03047733899990765,0.07188377211120346
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,lp_withdrawal,300,0.14069444444444446,0.12835932514359988,0.15302956374528903
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,panic_orders,300,0.5,0.5,0.5
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,capital_limited_orders,300,0.0,0.0,0.0
+depth_x_order_scaling,difference_in_differences,depth_scale x order_scaling,depth_scale=0.5;order_scaling=fixed_absolute,depth_scale=2.0;order_scaling=reserve_proportional,mean_abs_normalized_flow_pressure,300,0.010925918219083347,0.01075385796546202,0.011097978472704674
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,integrated_excess_tracking_error,300,0.07033523627534648,0.0655053312973366,0.07516514125335635
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,maximum_absolute_tracking_error,300,0.007941826258425981,0.007535954997816627,0.008347697519035335
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,maximum_absolute_price_response,300,0.00811245035640182,0.007665940591440321,0.008558960121363318
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,sustained_return,300,-0.017986111111111112,-0.022282142522877284,-0.01369007969934494
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,recovered_with_followup,300,-0.018229166666666668,-0.022441875415735866,-0.01401645791759747
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,unconditional_later_departure,300,0.06180555555555556,0.05508863372026339,0.06852247739084773
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,lp_withdrawal,300,-0.005138888888888889,-0.006160961066923562,-0.004116816710854216
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,panic_orders,300,0.0,0.0,0.0
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,capital_limited_orders,300,0.0,0.0,0.0
+depth_x_capacity_reference,difference_in_differences,depth_scale x capacity_reference,depth_scale=0.5;capacity_reference=current_reserves,depth_scale=2.0;capacity_reference=initial_reserves,mean_abs_normalized_flow_pressure,300,3.4763874001054407e-06,-9.284708811473306e-09,6.962059509022354e-06
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,integrated_excess_tracking_error,300,0.005032048972647558,-0.0016843878133813656,0.011748485758676482
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,maximum_absolute_tracking_error,300,0.0018450970148554198,0.0014224498741588266,0.002267744155552013
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,maximum_absolute_price_response,300,0.0006350012217930769,0.00019952780518157302,0.0010704746384045808
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,sustained_return,300,-0.004583333333333333,-0.010042051923412669,0.0008753852567460014
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,recovered_with_followup,300,-0.004606481481481481,-0.010071999851815876,0.0008590368888529128
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,unconditional_later_departure,300,0.03643518518518519,0.028787047625013995,0.04408332274535638
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,lp_withdrawal,300,0.0,0.0,0.0
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,panic_orders,300,-0.02574074074074074,-0.03301500321379994,-0.018466478267681545
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,capital_limited_orders,300,0.0,0.0,0.0
+panic_x_capacity,difference_in_differences,capacity_fraction x panic_enabled,capacity_fraction=0.005;panic_enabled=False,capacity_fraction=0.03;panic_enabled=True,mean_abs_normalized_flow_pressure,300,-7.205181905221436e-06,-1.328064762023855e-05,-1.1297161902043222e-06

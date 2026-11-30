@@ -1,0 +1,507 @@
+\chapter{Resultados}
+\label{cap:resultados}
+
+\section{Alcance de los resultados}
+
+Este capítulo informa resultados analíticos, comparaciones sobre 13\,500 ejecuciones del simulador, un análisis de sensibilidad de ingeniería con 40\,500 trayectorias (sección~\ref{sec:engineering-sensitivity}) y una comparación de mapas afines e híbridos con 9\,600 trayectorias que no se usaron para ajustarlos (sección~\ref{sec:hybrid-results}). Todas las trayectorias provienen del modelo especificado sin comisiones. Las corridas y los detalles de reproducción se documentan en el anexo; los identificadores del repositorio se omiten en la copia anónima.
+
+\section{Resultados analíticos: profundidad e impacto}
+\label{sec:res-analitico}
+
+Para una venta fija de $q=500$ unidades de $X$, el impacto $I(q,\kappa x)$ de la ecuación~\eqref{eq:impacto} crece al reducir la reserva (tabla~\ref{tab:impacto}). Con $x=10\,000$, reducir la reserva a la cuarta parte multiplica el impacto por 3.7 y el deslizamiento por 3.5.
+
+\begin{table}[htbp]
+\centering
+\caption{Impacto de una venta de $q=500$ unidades según la reserva (resultado analítico).}
+\label{tab:impacto}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Factor de reserva & Reserva $x$ & Impacto $I$ & Deslizamiento (\%) \\
+\midrule
+1.00 & 10\,000 & 0.09758 & 4.76 \\
+0.75 & 7\,500 & 0.12908 & 6.25 \\
+0.50 & 5\,000 & 0.19062 & 9.09 \\
+0.25 & 2\,500 & 0.36464 & 16.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La figura~\ref{fig:impacto} muestra la curva completa. Con $I(q,\kappa x)=2\log(1+q/(\kappa x))$ y $\kappa<1$ se cumple $I(q,\kappa x)>I(q,x)$ para todo $q>0$, y la derivada de la ecuación~\eqref{eq:dI} es negativa. Este resultado es una consecuencia algebraica de la regla de producto constante y también sirve como control de la implementación (verificación 8 del anexo).
+
+\subsection{Tasa ideal de corrección con arbitraje acotado}
+
+En ausencia de otras órdenes y con referencia fija, un intercambio limitado a $q=cx$ cambia el precio logarítmico en una magnitud $\delta_c=2\log(1+c)$. Si el error está fuera de la banda, el exceso restante sigue $D_{t+1}=\max(0,D_t-\delta_c)$, y el número ideal de ticks hasta la banda es
+\[
+  N_\gamma=\left\lceil\frac{D_0}{2\log(1+c)}\right\rceil,\qquad D_0=(|e_0|-\gamma)_+.
+\]
+Para un choque de $-0.20\,\ln$ y $\gamma=0.003\,\ln$, se requieren idealmente 20 ticks con $c=0.005$, cuatro con $c=0.03$ y dos con $c=0.10$; con $c=0$ no hay corrección. Por tanto, el resultado de capacidad baja queda en gran medida implicado por la regla y el horizonte de 20 ticks. La simulación aporta información sobre cómo el ruido, la tendencia, el retiro y el orden de las acciones dentro del tick alteran ese referente.
+
+\begin{table}[htbp]
+\centering
+\caption{Corrección idealizada con referencia fija y sin otras órdenes.}
+\label{tab:capacity-benchmark}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Capacidad $c$ & Corrección logarítmica por tick $2\log(1+c)$ [$\ln/\mathrm{tick}$] & Ticks ideales hasta la banda \\
+\midrule
+0 & 0 & No hay corrección finita \\
+0.005 & 0.00998 & 20 \\
+0.03 & 0.05912 & 4 \\
+0.10 & 0.19062 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=6cm,xlabel={Factor de reserva $\kappa$},ylabel={Impacto logarítmico $I$},grid=major,xmin=0.1,xmax=1.05]
+\addplot[thick,blue!70!black] table[col sep=comma,x=reserve_factor,y=log_impact] {\datadir/impact_curve.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Impacto logarítmico de una venta de $q=500$ unidades según el factor de reserva.}
+\label{fig:impacto}
+\end{figure}
+
+\section{Panorama de las condiciones}
+
+La tabla~\ref{tab:resumen} resume las cinco condiciones, con 2\,700 ejecuciones cada una (300 semillas por 9 celdas). E1-máx es una extrapolación fuera de los niveles principales de capacidad. Las 300 semillas son una decisión de réplica computacional, no el tamaño de una muestra de mercado.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen de las condiciones reservadas (2\,700 ejecuciones por condición).}
+\label{tab:resumen}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condición & Área $A$ [$\ln\cdot\mathrm{tick}$] & Recup. & Retorno [$\mathrm{tick}$]\,$^{a}$ & Prof. mín. $\sqrt{XY}$ [$\sqrt{X\,Y}$] & Retiro \\
+\midrule
+E0 & 2.363 & 4.6\,\% & 20.47 & 11\,667 & 0\,\% \\
+E1-baja & 1.056 & 56.8\,\% & 14.82 & 11\,667 & 0\,\% \\
+E1-alta & 0.100 & 100.0\,\% & 2.54 & 11\,667 & 0\,\% \\
+E3 & 0.180 & 96.6\,\% & 4.27 & 6\,417 & 100\,\% \\
+E1-máx & 0.00472 & 100.0\,\% & 1.22 & 11\,667 & 0\,\% \\
+\bottomrule
+\multicolumn{6}{@{}l}{\footnotesize $^{a}$ Media restringida con censura en 21 ticks.}
+\end{tabular}
+\end{table}
+
+Ninguna orden estuvo limitada por capital en las 13\,500 ejecuciones. Los diagnósticos de desplazamiento y error pico se trasladan al anexo.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth,height=6.4cm,xlabel={Tick},ylabel={$|d_t|$ medio},grid=major,legend pos=north east,legend style={font=\scriptsize},xmin=0,xmax=20,ymin=0]
+\addplot[thick,red!70!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{10:10}] {\datadir/trajectories.csv};
+\addplot[thick,orange!85!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{20:20}] {\datadir/trajectories.csv};
+\addplot[thick,blue!70!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{30:30}] {\datadir/trajectories.csv};
+\addplot[thick,dashed,green!50!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{40:40}] {\datadir/trajectories.csv};
+\legend{E0,E1-baja,E1-alta,E3}
+\end{axis}
+\end{tikzpicture}
+\caption{Exceso de error medio $|d_t|$ por tick, promediado sobre todas las celdas y semillas.}
+\label{fig:trayectorias}
+\end{figure}
+
+\section{Proposición 1: corrección simulada frente al referente analítico}
+\label{sec:res-h1}
+
+El cálculo ideal predice 20 ticks hasta la banda con capacidad baja $c=0.005$, todo el horizonte de simulación; la regla de capacidad alta $c=0.03$ requiere solo cuatro ticks antes de que actúen los demás agentes. En las corridas reservadas, el área de exceso media es $2.363$ en E0, $1.056$ en E1-baja y $0.100$ en E1-alta. La diferencia pareada E1-alta menos E0 es $-2.263$ (mediana $-2.078$; intervalo bootstrap por semilla del 95\,\% $[-2.345,-2.182]$), y los promedios pareados de las 300 semillas son menores con E1-alta. La diferencia E1-alta menos E1-baja es $-0.956$ (intervalo $[-1.003,-0.909]$). Estos valores describen cómo el simulador especificado se aparta del referente simple; la dirección de la corrección por arbitraje se deriva de la propia regla.
+
+\begin{table}[htbp]
+\centering
+\caption{Resúmenes Monte Carlo pareados (300 semillas). Los intervalos describen variación por semilla bajo el simulador fijo.}
+\label{tab:inferencia}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrr>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Contraste (unidades según resultado) & Media $\Delta$ & Mediana & Intervalo 95\,\% & Signo \\
+\midrule
+Proposición 1: área E1-alta menos E0 [$\ln\cdot\mathrm{tick}$] & $-2.2629$ & $-2.0784$ & $[-2.3448,-2.1820]$ & 100\,\% menor \\
+Proposición 1: área E1-alta menos E1-baja [$\ln\cdot\mathrm{tick}$] & $-0.9560$ & $-0.8456$ & $[-1.0034,-0.9091]$ & 100\,\% menor \\
+Pregunta B: mapa menos persistencia, MAE [$\ln$] & $-0.000808$ & $-0.000960$ & $[-0.000917,-0.000692]$ & 84.67\,\% menor \\
+Pregunta B: mapa menos AR(1) escalar, MAE [$\ln$] & $+0.0000822$ & $+0.0000844$ & $[0.0000780,0.0000864]$ & 97.67\,\% mayor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tasa de recuperación}
+
+La recuperación sostenida depende de la capacidad y de la celda (tabla~\ref{tab:recuperacion}). Sin arbitraje apenas ocurre. Con capacidad baja varía entre 20 y 100\,\%, y es más baja cuanto mayor es el choque: un choque grande exige más ticks de corrección, con una operación máxima por tick acotada por $c\,x$. Con capacidad alta y máxima es total en todas las celdas.
+
+\begin{table}[htbp]
+\centering
+\caption{Tasa de recuperación sostenida (\%) por celda y condición.}
+\label{tab:recuperacion}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\kappa$ & Choque $s$ [$\ln$] & E0 & E1-baja & E1-alta & E3 & E1-máx \\
+\midrule
+0.5 & $-0.05$ & 21.7 & 54.7 & 100.0 & 87.0 & 100.0 \\
+0.5 & $-0.10$ & 1.3 & 45.3 & 100.0 & 86.7 & 100.0 \\
+0.5 & $-0.20$ & 5.3 & 29.3 & 100.0 & 95.7 & 100.0 \\
+1 & $-0.05$ & 0.0 & 72.0 & 100.0 & 100.0 & 100.0 \\
+1 & $-0.10$ & 3.7 & 59.3 & 100.0 & 100.0 & 100.0 \\
+1 & $-0.20$ & 0.0 & 20.3 & 100.0 & 100.0 & 100.0 \\
+2 & $-0.05$ & 9.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+2 & $-0.10$ & 0.0 & 99.0 & 100.0 & 100.0 & 100.0 \\
+2 & $-0.20$ & 0.0 & 31.0 & 100.0 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La tabla~\ref{tab:h1-ideal-times} compara las tasas de retorno simulado al plazo predicho por el referente de piscina aislada con las tasas al horizonte completo de 20 ticks. La primera tasa no representa la primera entrada a la banda del referente: la recuperación simulada exige dos observaciones posarbitraje consecutivas dentro de la banda y registra el tick inicial de ese par. La tabla alinea el plazo y conserva el criterio más exigente de retorno sostenido. Cada celda contiene 300 semillas; el CSV reproducible incluye intervalos de Wilson.
+
+\begin{table}[htbp]
+\centering
+\caption{Tasas de retorno sostenido simulado al plazo ideal de primera entrada y al tick 20. Cada valor indica porcentaje por $N_\gamma$ / porcentaje al tick 20 ($n=300$).}
+\label{tab:h1-ideal-times}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}rrr>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+Profundidad $\kappa$ & Choque $s$ [$\ln$] & $N_\gamma$ ($c=.005/.03$) & $c=.005$ & $c=.03$ \\
+\midrule
+0.5 & $-0.05$ & 5 / 1 & 17.7 / 54.7 & 49.0 / 100.0 \\
+1.0 & $-0.05$ & 5 / 1 & 21.3 / 72.0 & 57.3 / 100.0 \\
+2.0 & $-0.05$ & 5 / 1 & 43.7 / 100.0 & 100.0 / 100.0 \\
+0.5 & $-0.10$ & 10 / 2 & 28.3 / 45.3 & 59.3 / 100.0 \\
+1.0 & $-0.10$ & 10 / 2 & 28.7 / 59.3 & 83.3 / 100.0 \\
+2.0 & $-0.10$ & 10 / 2 & 44.7 / 99.0 & 100.0 / 100.0 \\
+0.5 & $-0.20$ & 20 / 4 & 29.3 / 29.3 & 84.0 / 100.0 \\
+1.0 & $-0.20$ & 20 / 4 & 20.3 / 20.3 & 79.7 / 100.0 \\
+2.0 & $-0.20$ & 20 / 4 & 31.0 / 31.0 & 98.3 / 100.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La tabla también muestra cuándo el referente aislado es informativo y cuándo importan las interacciones. Con capacidad $c=0.03$ y factor de profundidad $\kappa=2$, el 100\,\% de las trayectorias satisface el criterio de retorno sostenido antes del plazo ideal para los choques $-0.05$ y $-0.10$, y el 98.3\,\% lo hace para $-0.20$. Con $\kappa=0.5$ y $1$, solo el 49.0--84.0\,\% y el 57.3--83.3\,\%, respectivamente, lo logra antes de ese plazo, aunque todas las trayectorias con $c=0.03$ se recuperan antes del tick 20. La diferencia refleja las órdenes continuas y su orden dentro de cada tick; no contradice el límite de piscina aislada, cuyos supuestos excluyen esos mecanismos. La simulación cumple así una función acotada: cuantificar las desviaciones en horizonte finito frente a un referente mecánico.
+
+\subsection{Desglose por celda}
+
+El efecto bajo la Proposición 1 es negativo en todas las celdas (tabla~\ref{tab:celdas}); su magnitud crece con el choque, porque sin arbitraje el exceso se acumula durante los 20 ticks. La heterogeneidad entre semillas es grande (figura~\ref{fig:cuantiles}): el contraste va de $-4.60$ a $-1.38$.
+
+\begin{table}[htbp]
+\centering
+\caption{Diferencias descriptivas por celda para los contrastes de arbitraje; la tabla indica qué celdas se reservaron para comparar mapas.}
+\label{tab:celdas}
+\small
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+$\kappa$ & Choque $s$ [$\ln$] & E1-alta vs. E0 [$\ln\cdot\mathrm{tick}$] & E1-alta vs. E1-baja [$\ln\cdot\mathrm{tick}$] & Reservada \\
+\midrule
+0.5 & $-0.05$ & $-1.630$ & $-0.832$ & sí \\
+0.5 & $-0.10$ & $-1.873$ & $-0.941$ & sí \\
+0.5 & $-0.20$ & $-3.128$ & $-1.703$ & sí \\
+1 & $-0.05$ & $-1.222$ & $-0.294$ & sí \\
+1 & $-0.10$ & $-2.023$ & $-0.652$ & no \\
+1 & $-0.20$ & $-3.784$ & $-1.883$ & sí \\
+2 & $-0.05$ & $-1.007$ & $-0.116$ & sí \\
+2 & $-0.10$ & $-1.951$ & $-0.450$ & sí \\
+2 & $-0.20$ & $-3.748$ & $-1.732$ & sí \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6cm,xlabel={Cuantil},ylabel={Contraste por semilla},grid=major,legend pos=south east,legend style={font=\scriptsize}]
+\addplot[thick,blue!70!black,mark=*,mark size=1.5pt] table[col sep=comma,x=quantile,y=value,restrict expr to domain={\thisrow{contrast_id}}{1:1}] {\datadir/delta_quantiles.csv};
+\addplot[thick,orange!85!black,mark=square*,mark size=1.5pt] table[col sep=comma,x=quantile,y=value,restrict expr to domain={\thisrow{contrast_id}}{2:2}] {\datadir/delta_quantiles.csv};
+\legend{Proposición 1, efecto principal; Proposición 1, comparación de capacidad}
+\end{axis}
+\end{tikzpicture}
+\caption{Cuantiles del contraste por semilla bajo la Proposición 1 ($\Delta_1$ y comparación de capacidades).}
+\label{fig:cuantiles}
+\end{figure}
+
+\section{Pregunta A: retiro, escala de órdenes y persistencia del seguimiento}
+\label{sec:res-h2}
+
+La pregunta A se responde con la reejecución de semillas archivadas y el conjunto de sensibilidad de la tabla~\ref{tab:experiment-inventory}. El resultado exploratorio principal es la diferencia pareada en el error acumulado fuera de la banda después del retorno sostenido. Sea $t_c$ el segundo de dos estados consecutivos dentro de la banda; entonces $A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$. Se incluye un par de semillas solo si ambas corridas vuelven a la banda y cada una tiene al menos un tick posterior.
+
+Con profundidad $\kappa=0.5$, la diferencia E3 menos E1-alta en $A_{\mathrm{post}}$ es 0.1229 (intervalo bootstrap por semilla del 95\,\% [0.1092, 0.1373], $n=267$), 0.1239 ([0.1134, 0.1348], $n=272$) y 0.1215 ([0.1109, 0.1326], $n=287$) para choques de $-0.05$, $-0.10$ y $-0.20$. Con profundidades 1 y 2, los contrastes son cero a precisión numérica en todas las celdas. Son resultados exploratorios condicionados a trayectorias del simulador especificado; la tabla~\ref{tab:evidence-status} resume los límites de la evidencia.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,height=6.0cm,
+  xlabel={Factor de profundidad $\kappa$}, ylabel={$\Delta A_{\mathrm{post}}$ (E3 $-$ E1-alta) [$\ln\cdot\mathrm{tick}$]},
+  xmin=0.25,xmax=2.25,ymin=-0.01,ymax=0.16,
+  xtick={0.5,1,2}, ymajorgrids=true, grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.98,0.98)},anchor=north east},
+  axis line style={gray!60}, tick label style={font=\scriptsize}
+]
+\addplot+[only marks,mark=*,mark size=2pt,blue!70!black,error bars/.cd,y dir=both,y explicit] coordinates {
+  (0.42,0.12295) +- (0,0.01402) (0.92,0) (1.92,0)
+};
+\addlegendentry{Choque $-0.05$}
+\addplot+[only marks,mark=square*,mark size=2pt,orange!85!black,error bars/.cd,y dir=both,y explicit] coordinates {
+  (0.50,0.12393) +- (0,0.01071) (1.00,0) (2.00,0)
+};
+\addlegendentry{Choque $-0.10$}
+\addplot+[only marks,mark=triangle*,mark size=2.2pt,green!45!black,error bars/.cd,y dir=both,y explicit] coordinates {
+  (0.58,0.12154) +- (0,0.01083) (1.08,0) (2.08,0)
+};
+\addlegendentry{Choque $-0.20$}
+\end{axis}
+\end{tikzpicture}
+\caption{Contraste del área de exceso posterior a la recuperación [$\ln\cdot\mathrm{tick}$] según la profundidad probada. Las barras aproximan de forma simétrica los intervalos bootstrap pareados del 95\,\% con $\kappa=0.5$; los contrastes con $\kappa=1$ y $2$ son cero a precisión numérica. En baja profundidad, los tamaños pareados son 267, 272 y 287; las tres profundidades usan 300 semillas archivadas.}
+\label{fig:h2-post-recovery}
+\end{figure}
+
+Todos los choques ensayados superan el disparador fijo de retiro, por lo que el proveedor simulado se retira en cada corrida E3; es una intervención programada, no evidencia de respuestas diversas de proveedores. El umbral de pánico solo se supera con profundidad 0.5. Las subsecciones siguientes presentan la sensibilidad a la escala de órdenes, los diagnósticos de presión y el control de capacidad.
+
+\subsection{Sensibilidad a la escala de órdenes y recuperación}
+\label{sec:engineering-sensitivity}
+
+Un análisis suplementario (ejecución \code{\EngineeringRunID}) usó 300 semillas nuevas (2000--2299), tres variantes de flujo de órdenes y las 15 celdas de profundidad/choque/condición de la grilla de diseño reservada: 40\,500 trayectorias de 20 ticks abstractos. Es un análisis descriptivo y exploratorio de sensibilidad, no un contraste inferencial. La recuperación significa el primer par observado de ticks consecutivos dentro de la banda; las salidas posteriores se contabilizan por separado. Los plazos se expresan en ticks, no en tiempo transcurrido.
+
+Con los tamaños absolutos de orden, 2\,631 de 2\,700 trayectorias E3 (97.4\,\%) volvieron a la banda durante dos ticks consecutivos, pero solo el 81.9\,\% terminó dentro de ella. De las 2\,626 trayectorias recuperadas con al menos un tick posterior observado, 821 (31.3\,\%) salieron después. Con profundidad 0.5, salieron después 821 de las 826 trayectorias recuperadas con seguimiento posterior (99.4\,\%), mientras que solo el 45.8\,\% terminó dentro de la banda. Con cada factor de profundidad 1 y 2, ninguna de las 900 trayectorias recuperadas con seguimiento posterior volvió a salir. Por tanto, en este modelo, un primer retorno sostenido no equivale a un seguimiento persistente. Son resúmenes descriptivos de las trayectorias configuradas, no estimaciones poblacionales ajustadas por multiplicidad.
+
+El efecto de la escala de órdenes sobre la respuesta máxima se conserva como diagnóstico suplementario en el anexo~\ref{sec:supplementary-diagnostics}; los resultados principales de esta pregunta son los de recuperación y error posretorno.
+
+
+
+Con profundidad 0.5 y tamaños absolutos fijos, E3 terminó dentro de la banda en el 45.8\,\% de las trayectorias; con órdenes proporcionales a las reservas iniciales, terminó dentro en el 100\,\%. Son resultados del mismo modelo estilizado, no comparaciones empíricas.
+
+\subsection{Presión, control de capacidad y persistencia}
+
+La reejecución exploratoria usa 9\,000 trayectorias con semillas existentes 2000--2299: 5\,400 con órdenes fijas en las tres profundidades y choques, 1\,800 trayectorias poco profundas sin pánico y 1\,800 trayectorias poco profundas con el límite de entrada del arbitraje fijado a su valor basado en reservas iniciales. Las 7\,200 trayectorias con el límite ligado a las reservas iniciales reproducen exactamente las métricas archivadas de recuperación, salidas, área de exceso, respuesta máxima y límites de capital. Es un análisis de reproducibilidad y mecanismos con semillas existentes, no una muestra Monte Carlo independiente.
+
+Para una orden adversa configurada $q$, reserva activa $x$ y entrada correctiva máxima $q^c$, definimos $R(q,x,q^c)=2\log(1+q/x)/[2\log(1+q^c/x)]$. El diagnóstico conservador de un tick es $R_{\mathrm{1tick}}=\max_{q\in\mathcal Q_{\mathrm{adv}}}R(q,x,q^c)$, donde $\mathcal Q_{\mathrm{adv}}$ incluye la mayor entrada adversa configurada, incluido el pánico. Con profundidad 0.5 y capacidad $c=0.03$, $R_{\mathrm{flow}}$ denota la razón configurada de impacto/capacidad para $q=100$ (ruido y tendencia alineados), $R_{\mathrm{panic}}$ la razón de la orden única de pánico $q=200$, y $R_{\mathrm{1tick}}=R_{\max}^{\mathrm{adv}}$ la razón de $q=240$ (ruido y pánico alineados; el pánico sustituye a la tendencia, no se suma a ella). Por tanto, $R_{\mathrm{flow}}$ no representa un flujo continuo realizado. Para E3, la reserva posterior al retiro se aproxima como el 55\,\% de la inicial. Son razones configuradas con reservas nominales, no razones medidas por trayectoria $R_{t,f}$; el ruido ocurre con probabilidad 0.7, las direcciones pueden diferir y las reservas cambian dentro del tick.
+
+\begin{table}[htbp]
+\centering
+\caption{Razones configuradas de impacto de órdenes a capacidad con factor de profundidad 0.5 y $c=0.03$.}
+\label{tab:pressure-ratio}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condición & $R_{\mathrm{flow}}$ ($q=100$) & $R_{\mathrm{panic}}$ ($q=200$) & $R_{\max}^{\mathrm{adv}}$ ($q=240$) \\
+\midrule
+E1-alta, estático ($x\approx5\,000$) & 0.670 & 1.327 & 1.586 \\
+E3, tras retiro del 45\,\% ($x\approx2\,750$) & 1.208 & 2.375 & 2.831 \\
+E3, límite fijo en reservas iniciales ($x\approx2\,750$) & 0.673 & 1.322 & 1.575 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el referente sin comisiones, sean $a=q_{\mathrm{adv}}/x_{\mathrm{in}}$ la entrada adversa respecto de la reserva activa de entrada y $b=q^c/x_{\mathrm{in}}$ la entrada correctiva máxima respecto de esa misma reserva. Sus movimientos de precio logarítmico son $2\log(1+a)$ y $2\log(1+b)$. La Proposición~\hyperref[sec:prop2-persistence]{2} da la región suficiente de persistencia $b\ge a$; el corolario de salida forzada da $b<e^{-\gamma}(1+a)-1$. El espacio entre ambas fronteras no queda resuelto por las condiciones suficientes.
+
+Con la reserva nominal de E3 tras el retiro, $x\approx2\,750$, la orden alineada $q_{\mathrm{adv}}=100$ da $\Delta\approx0.0714\,\ln$, mientras que la capacidad ligada a reservas da $q^c=82.5$ y $\delta^c\approx0.0591\,\ln$. Como $\Delta>\delta^c+2\gamma=0.0651\,\ln$, este punto configurado cae en la región suficiente de salida forzada. Es una ilustración de la orden máxima alineada, no el desplazamiento realizado en cada tick: las 823/826 salidas posteriores en las trayectorias E3 sin pánico y con capacidad ligada son resultados observados, y $R_{\mathrm{flow}}$ configurado no predice por sí solo cada salida.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=7cm,
+  xlabel={Razón de entrada adversa $a=q_{\mathrm{adv}}/x_{\mathrm{in}}$},
+  ylabel={Razón de entrada correctiva $b=q^c/x_{\mathrm{in}}$},
+  xmin=0,xmax=0.07,ymin=0,ymax=0.07,
+  xtick={0,0.01,0.02,0.03,0.04,0.05,0.06,0.07},
+  ytick={0,0.01,0.02,0.03,0.04,0.05,0.06,0.07},
+  grid=major,grid style={gray!20},
+  tick label style={font=\scriptsize}
+]
+\addplot[name path=forced,domain=0.00302:0.07,samples=80,draw=none]
+  {exp(-0.003)*(1+x)-1};
+\addplot[name path=zero,domain=0.00302:0.07,draw=none] {0};
+\addplot[red!12] fill between[of=forced and zero];
+\addplot[name path=persist,domain=0:0.07,samples=80,draw=none] {x};
+\addplot[name path=top,domain=0:0.07,draw=none] {0.07};
+\addplot[blue!10] fill between[of=persist and top];
+\addplot[gray!22] fill between[of=forced and persist,soft clip={domain=0.00302:0.07}];
+\addplot[thick,blue!70!black,domain=0:0.07] {x};
+\addplot[thick,dashed,red!75!black,domain=0.00302:0.07] {exp(-0.003)*(1+x)-1};
+\addplot[only marks,mark=*,blue!70!black] coordinates {(0.02,0.03)};
+\addplot[only marks,mark=square*,orange!85!black] coordinates {(0.03636,0.03)};
+\addplot[only marks,mark=triangle*,green!45!black] coordinates {(0.03636,0.05455)};
+\node[font=\tiny,anchor=east,fill=white,fill opacity=0.8,text opacity=1,text=blue!70!black] at (axis cs:0.019,0.029) {E1-alta estático};
+\node[font=\tiny,anchor=west,fill=white,fill opacity=0.8,text opacity=1,text=orange!85!black] at (axis cs:0.038,0.027) {E3 capacidad ligada};
+\node[font=\tiny,anchor=west,fill=white,fill opacity=0.8,text opacity=1,text=green!45!black] at (axis cs:0.038,0.056) {E3 límite fijo};
+\node[font=\scriptsize,text=blue!60!black,align=center] at (axis cs:0.053,0.062) {persistencia\\suficiente};
+\node[font=\scriptsize,text=red!75!black,align=center] at (axis cs:0.055,0.008) {salida forzada\\suficiente};
+\node[font=\scriptsize,fill=white,fill opacity=0.8,text opacity=1,align=center] at (axis cs:0.052,0.045) {sin determinar\\por las cotas};
+\end{axis}
+\end{tikzpicture}
+\caption{Diagrama analítico de capacidad sin comisiones para un semiancho de tolerancia $\gamma=0.003\,\ln$. Los ejes muestran la entrada adversa máxima alineada y la entrada correctiva, normalizadas por la reserva activa del activo de entrada. Los puntos son configuraciones nominales con profundidad $0.5$: E1-alta estático/sin pánico registra 0/900 salidas posteriores; E3 con capacidad ligada, 823/826; E3 con límite fijo en reservas iniciales, 0/900 en un seguimiento dirigido separado. Los conteos usan trayectorias recuperadas con al menos un tick posterior cuando corresponde y provienen de comprobaciones distintas, no de un barrido factorial. Las zonas sombreadas representan condiciones suficientes; la región gris no es una superficie de probabilidades simuladas y sus frecuencias quedan pendientes para trabajo futuro.}
+\label{fig:capacity-phase}
+\end{figure}
+
+
+La tabla~\ref{tab:departure-episodes} separa si una trayectoria sale después de la recuperación de cuántas veces lo hace. En E1-alta estático, las 90 salidas tras el choque $-0.05$ y las 53 tras $-0.10$ son episodios únicos, cada uno coincidente con el tick de la orden de pánico. Sin pánico, la mayor orden alineada de ruido más tendencia es de 100 unidades: con $x\approx5\,000$, su impacto configurado es $2\log(1+100/5\,000)\approx0.040$, inferior al impacto correctivo del límite de 150 unidades, $2\log(1+150/5\,000)\approx0.059$. Bajo el calendario con referencia fija, sin comisiones y arbitraje al final, la \hyperref[sec:prop2-persistence]{Proposición 2} predice que no habrá salidas posteriores al retorno sostenido; las trayectorias registran 0/300 salidas por choque (0/900 en total). Es una comprobación determinista de la regla, no un intervalo de Wilson. Con retiro E3 y capacidad ligada a las reservas, el 99.2--100\,\% de las trayectorias recuperadas vuelve a salir incluso sin pánico: $R_{\mathrm{flow}}>1$ elimina la garantía, pero no obliga a salir. Cerca del 92--95\,\% de las trayectorias recuperadas con seguimiento posterior presentó episodios múltiples. Estos resultados distinguen el patrón E1 asociado a un único pánico de las salidas recurrentes de E3 en las condiciones ensayadas; no establecen umbrales universales.
+
+\begin{table}[htbp]
+\centering
+\caption{Trayectorias que salen de la banda y episodios tras la recuperación con profundidad 0.5. Cada entrada indica salidas / trayectorias que volvieron a la banda y tuvieron al menos un tick posterior observado; por ejemplo, 266/267 significa que 266 de 267 trayectorias salieron. El valor entre paréntesis es el promedio de episodios de salida por trayectoria de ese grupo.}
+\label{tab:departure-episodes}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l r >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+\toprule
+Condición & Choque $s$ [$\ln$] & Pánico activo: salidas/recuperadas con seguimiento (episodios/trayectoria) & Pánico desactivado: salidas/recuperadas con seguimiento (episodios/trayectoria) \\
+\midrule
+E1-alta estático & $-0.05$ & 90/300 (0.30) & 0/300 (0.00) \\
+E1-alta estático & $-0.10$ & 53/300 (0.18) & 0/300 (0.00) \\
+E1-alta estático & $-0.20$ & 0/300 (0.00) & 0/300 (0.00) \\
+E3 retiro por umbral & $-0.05$ & 266/267 (4.09) & 279/280 (4.93) \\
+E3 retiro por umbral & $-0.10$ & 271/272 (4.41) & 256/258 (4.09) \\
+E3 retiro por umbral & $-0.20$ & 284/287 (3.65) & 288/288 (3.77) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El control de capacidad basada en reservas iniciales fija la entrada máxima del arbitraje en el 3\,\% de la reserva inicial del activo de entrada y conserva el límite de ejecución por reservas activas. Con poca profundidad, sus razones configuradas se acercan a las de E1 estático ($R_{\mathrm{flow}}\approx0.67$ y $R_{\mathrm{panic}}\approx1.32$); el contraste posretorno cae de $0.1215$--$0.1239$ a $0.00360$--$0.00967\,\ln\cdot\mathrm{tick}$. Como el control cambia a la vez la capacidad respecto de la profundidad activa, no separa sus contribuciones. El contraste también condiciona en el retorno sostenido y en que haya un tick posterior observado; no describe todas las trayectorias simuladas.
+
+\begin{table}[htbp]
+\centering
+\caption{Control de referencia de capacidad con factor de profundidad 0.5. La recuperación es el porcentaje de las 300 corridas. La salida se indica como $n/N$ (\%): trayectorias que salieron después del retorno sostenido / trayectorias que se recuperaron y tuvieron al menos un tick posterior. $\Delta A_{\mathrm{post}}$ es la diferencia pareada E3 menos E1-alta entre las trayectorias recuperadas.}
+\label{tab:capacity-reference}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}r >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+\toprule
+Choque $s$ [$\ln$] & Recuperación: límite ligado (\%) & Recuperación: límite fijo (\%) & Salidas: límite ligado ($n/N$, \%) & Salidas: límite fijo ($n/N$, \%) & $\Delta A_{\mathrm{post}}$ ligado [$\ln\cdot\mathrm{tick}$] & $\Delta A_{\mathrm{post}}$ fijo [$\ln\cdot\mathrm{tick}$] \\
+\midrule
+$-0.05$ & 90.3 & 100.0 & 266/267 (99.6) & 123/300 (41.0) & 0.1229 & 0.00967 \\
+$-0.10$ & 91.0 & 100.0 & 271/272 (99.6) & 101/300 (33.7) & 0.1239 & 0.00795 \\
+$-0.20$ & 95.7 & 100.0 & 284/287 (99.0) & 53/300 (17.7) & 0.1215 & 0.00360 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En el brazo de capacidad fija con pánico activo, las 123, 101 y 53 trayectorias que salen contienen un episodio cada una; los 277 episodios coinciden con el tick de pánico. En el brazo pareado sin pánico, la mayor orden adversa alineada es $q=100$ con una reserva posterior al retiro de aproximadamente $x=2\,750$, lo que da un desplazamiento configurado de $2\log(1+100/2\,750)\approx0.071$. La entrada correctiva fija $q^c=150$ da $\delta^c=2\log(1+150/2\,750)\approx0.106$, así que la razón de flujo adverso es aproximadamente 0.67. Con referencia fija tras el choque y arbitraje al final, esta configuración satisface la \hyperref[sec:prop2-persistence]{Proposición 2}: predice que no habrá salidas después del retorno sostenido. Las trayectorias registran 0/300 salidas por choque (0/900 en total), y las 900 volvieron a la banda con ticks posteriores observados. Estos conteos comprueban la regla especificada; no son un intervalo de confianza ni una estimación independiente.
+
+Los tres conteos 0/900 anteriores corresponden a comprobaciones sin pánico distintas: (1) E1-alta estático en la reejecución de la pregunta A, semillas 2000--2299; (2) E3 con límite fijo en las reservas iniciales en esa misma reejecución y rango de semillas; y (3) E3 con la misma referencia de capacidad en el seguimiento dirigido, semillas 3000--3299. Cada conteo agrupa tres celdas de choque con 300 trayectorias. Las dos primeras comprobaciones reutilizan semillas de ingeniería y no son réplicas independientes; la tercera usa un rango nuevo para esta comprobación dirigida, cuyos identificadores también aparecen en la selección del mapa híbrido con otras condiciones. No se combinan como una sola muestra y los conteos de cero no son límites de confianza.
+
+\begin{table}[htbp]
+\centering
+\caption{Comprobación de capacidad dirigida con profundidad 0.5. Cada brazo contiene 300 trayectorias por choque. Las trayectorias sin pánico cumplen la implicación determinista de la \hyperref[sec:prop2-persistence]{Proposición 2}; los conteos se informan como comprobación de implementación, sin límites de confianza.}
+\label{tab:capacity-ratio-confirmation}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}r r r r@{}}
+\toprule
+Choque $s$ [$\ln$] & Pánico activo: salidas/300 & Episodios alineados con pánico & Pánico desactivado: salidas/300 \\
+\midrule
+$-0.05$ & 110 & 110/110 & 0 \\
+$-0.10$ & 88 & 88/88 & 0 \\
+$-0.20$ & 42 & 42/42 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+
+\section{Pregunta B: comparación predictiva con referencias simples}
+\label{sec:res-h3}
+
+La cláusula del mapa se responde aquí comparando la descripción predictiva del error continuo en trayectorias reservadas del simulador; las etiquetas de horizonte finito son resúmenes descriptivos, no clases observadas. El mapa de dos estados se ajusta al exceso de error con signo $d_t$, que vale cero dentro de la banda y cambia de pendiente en su límite. Una sola relación afín no puede representar exactamente este umbral. En celdas reservadas, el mapa tiene menor error absoluto medio que la persistencia en la mayoría de condiciones, pero no supera al AR(1) escalar en ninguna condición principal. Por tanto, su segundo estado no demuestra valor predictivo incremental a un tick en este diseño; el mapa queda como resumen descriptivo del simulador, no como modelo de regímenes.
+
+\begin{table}[htbp]
+\centering
+\caption{Error absoluto medio a un tick del exceso de error de precio [$\ln$] en celdas reservadas del simulador.}
+\label{tab:h3}
+\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Condición & Mapa dos estados & Persistencia & AR(1) escalar & Mapa mejora persistencia \\
+\midrule
+E0 & 0.01765 & 0.01751 & 0.01757 & no \\
+E1-baja & 0.01573 & 0.01615 & 0.01566 & sí \\
+E1-alta & 0.00493 & 0.00620 & 0.00486 & sí \\
+E3 & 0.00929 & 0.01096 & 0.00916 & sí \\
+E1-máx$^{\ast}$ & 0.00567 & 0.00594 & 0.00578 & sí \\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^{\ast}$ Condición de extrapolación fuera de los niveles principales de capacidad.}
+\end{tabular}
+\end{table}
+
+Promediada sobre las cuatro condiciones principales, la diferencia mapa menos persistencia es $-0.000808$ (intervalo bootstrap por semilla del 95\,\% $[-0.000917,-0.000692]$); la diferencia mapa menos AR escalar es $+0.0000822$ (intervalo $[0.0000780,0.0000864]$). Estos intervalos describen variación Monte Carlo. Las etiquetas de trayectorias finitas resumen las mismas corridas y no son regímenes observados de forma independiente.
+
+\section{Comparación reservada de mapas afines e híbridos}
+\label{sec:hybrid-results}
+
+La comparación híbrida usa la ejecución \code{\HybridRunID} y el error de seguimiento con signo. En 9\,600 trayectorias reservadas de 300 semillas nuevas, el mapa híbrido redujo el MAE recursivo medio del error de seguimiento de 0.030807 a 0.030291. La mejora pareada media fue 0.000516 (intervalo bootstrap por semilla del 95\,\% [0.000499, 0.000533]); el 99.7\,\% de los contrastes promediados por semilla favoreció a Hyb. La mejora media frente a L0 es de aproximadamente 1.7\,\%. Es una pequeña mejora de predicción dentro del simulador especificado; la evaluación recibe la trayectoria futura realizada del CEX y no constituye un pronóstico en tiempo real.
+
+Cada condición aportó 12\,000 transiciones de selección. Hubo observaciones a ambos lados de la banda (tabla~\ref{tab:hybrid-regimes}), aunque el modelo de arbitraje bajo tuvo menos observaciones dentro de ella. El ajuste sigue siendo específico para cada condición, y estos conteos no demuestran que las dos variables de estado capturen toda la memoria relevante para la transición.
+
+\begin{table}[htbp]
+\centering
+\caption{Transiciones de selección dentro y fuera de la banda configurada.}
+\label{tab:hybrid-regimes}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condición & En banda & Fuera de banda & Total \\
+\midrule
+E0 & 681 & 11\,319 & 12\,000 \\
+E1-baja & 1\,466 & 10\,534 & 12\,000 \\
+E1-alta & 3\,776 & 8\,224 & 12\,000 \\
+E3 & 2\,834 & 9\,166 & 12\,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La mejora no se distribuye entre las condiciones operativas. Se concentra en el arbitraje de capacidad baja, especialmente con profundidad 2, donde la ganancia promediada entre los cuatro choques reservados es 0.003943. Con profundidad 0.5, la ganancia correspondiente es 0.000354. Los promedios de las demás combinaciones de condición y profundidad se encuentran entre aproximadamente $-0.000101$ y $-0.000002$, lo que favorece levemente a L0. El MAE secundario a un tick para $e$ mejora de 0.014882 a 0.014800, mientras que los errores a un tick y recursivos de la presión de flujo $z$ son ligeramente peores con Hyb. Por tanto, el resultado respalda una ventaja limitada y dependiente de la condición de los términos de banda para predecir el error de precio; no muestra una superioridad uniforme del mapa híbrido ni que las variables de estado representen todo el proceso.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.93\textwidth, height=6.1cm,
+  xmin=-0.0002, xmax=0.0045,
+  xlabel={Ganancia del MAE recursivo reservado, L0 menos Hyb},
+  symbolic y coords={C1,C2,C3,C4,C5,C6,C7,C8}, ytick=data,
+  yticklabels={E0, E1-baja, E1-alta, E3, E0, E1-baja, E1-alta, E3},
+  yticklabel style={font=\scriptsize},
+  y dir=reverse, xmajorgrids=true, grid style={gray!20},
+  axis x line*=bottom, axis y line*=left,
+  title style={font=\small}, title={Profundidad 0.5 (arriba) y profundidad 2 (abajo); valores positivos favorecen Hyb}
+]
+\addplot[fill=blue!55!black,draw=blue!55!black] coordinates {
+  (-0.000002,C1) (0.000354,C2) (-0.000014,C3) (-0.000003,C4)
+  (-0.000017,C5) (0.003943,C6) (-0.000033,C7) (-0.000101,C8)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Ganancia media del MAE recursivo del error de precio [$\ln$] por condición operativa y profundidad. Cada barra promedia cuatro magnitudes de choque reservadas; los contrastes por celda son descriptivos y no tienen intervalos de confianza separados. Los valores se exportan en \code{figures/data/hybrid\_depth\_condition.csv}.}
+\label{fig:hybrid-cell-gains}
+\end{figure}
+
+La ganancia media del mapa híbrido no debe interpretarse aisladamente: casi toda la ganancia proviene de una combinación de baja capacidad y profundidad, mientras que la predicción de la presión de flujo no mejora. El siguiente paso de modelado consiste en representar explícitamente los límites de capacidad y las transiciones de retiro de LP y evaluarlos con otro protocolo congelado, en vez de añadir más términos polinómicos libres. La comparación evalúa los mapas como aproximaciones predictivas dentro del simulador; no demuestra un pronóstico de mercado ni establece estabilidad del sistema completo.
+
+\section{Trayectorias por profundidad}
+
+La figura~\ref{fig:prof} compara E1-alta y E3 con $\kappa=0.5$. Con la menor profundidad, E3 parte del mismo exceso inicial y se corrige más despacio. Una explicación compatible es que el retiro reduce tanto la profundidad como el límite de arbitraje $c\,x$; estos mecanismos están acoplados en el diseño actual. Con $\kappa=1$ y $2$ las dos trayectorias son casi idénticas. El retorno sostenido ocurre en promedio en el tick $7.8$ para E3 con $\kappa=0.5$ frente a $2.8$ para E1-alta, mientras que con $\kappa=1$ y $2$ las diferencias son de $0.1$ ticks o menos.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth,height=6.2cm,xlabel={Tick},ylabel={$|d_t|$ medio},grid=major,legend style={font=\scriptsize},xmin=0,xmax=20,ymin=0]
+\addplot[thick,blue!70!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{31:31}] {\datadir/trajectories.csv};
+\addplot[thick,dashed,green!50!black] table[col sep=comma,x=tick,y=mean_abs_excess,restrict expr to domain={\thisrow{series_id}}{41:41}] {\datadir/trajectories.csv};
+\legend{E1-alta,E3}
+\end{axis}
+\end{tikzpicture}
+\caption{Exceso de error medio con $\kappa=0.5$: arbitraje alto estático (E1-alta) y con retiro por umbral (E3).}
+\label{fig:prof}
+\end{figure}
+
+\section{Resumen de los resultados}
+
+\begin{itemize}
+  \item \textbf{Referente analítico del arbitraje:} una piscina aislada con capacidad $c$ reduce el error logarítmico fuera de la banda hasta en $2\log(1+c)$ por tick. La tabla con plazos equiparados muestra lo poco frecuente que es iniciar un retorno sostenido de dos ticks antes del plazo ideal de primera entrada con capacidad baja; la dirección de la corrección sigue incorporada en la regla.
+  \item \textbf{Sensibilidad al retiro:} el control de capacidad fija aproxima las razones configuradas de E1 estático y reduce el contraste posretorno en la condición de poca profundidad. El diseño no separa capacidad y profundidad.
+  \item \textbf{Persistencia tras el retorno:} en E1-alta estático, las salidas posteriores son episodios únicos coincidentes con el tick de pánico; la Proposición 2 explica por qué desaparecen al desactivar esa orden. Con retiro E3 y capacidad ligada a reservas, las salidas se repiten en la mayoría de trayectorias recuperadas, incluso sin pánico.
+  \item \textbf{Proposición 2 y razones de presión:} en la prueba focalizada con capacidad fija, la condición $R<1$ predice persistencia sin pánico y se observan 0/900 salidas. Con E3 y capacidad ligada a reservas, $R_{\mathrm{flow}}>1$ y cerca del 99\,\% sale incluso sin pánico. Una razón mayor que uno elimina la garantía, pero no predice por sí sola una salida.
+  \item \textbf{Modelos reducidos:} el mapa de dos estados mejora la persistencia en algunas condiciones, pero no supera al AR(1) escalar. La ganancia de cerca de 1.7\,\% del mapa sensible a la banda se concentra en una condición y utiliza la trayectoria futura realizada del CEX.
+\end{itemize}

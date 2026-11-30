@@ -30,15 +30,21 @@ notebooks, task records, configurations, or experiment assets.
 
 ## Updating and publishing
 
-1. Update English UI strings and content, then update the corresponding Spanish UI
-   content in the same change.
-2. Edit the English manuscript and advance its manuscript revision.
-3. Translate the full thesis change into Spanish, preserving equations, tables, figure
-   meaning, citations, results, limitations, and section order. Translate or gloss
+1. Edit the English manuscript and advance `\revisionManuscrito`; translate the same
+   revision into Spanish. The website derives its visible manuscript revision, locked
+   research question, and abstract from these paired TeX sources. Run
+   `pnpm thesis:ui:sync` to refresh the generated content. The development server also
+   watches the relevant TeX files and reloads after synchronization; the dev, build,
+   lint, and typecheck commands synchronize before running. `pnpm language:check`
+   rejects stale content or mismatched English/Spanish revisions and verifies the
+   question approval record.
+2. Preserve the thesis meaning while translating the full change into Spanish:
+   equations, tables, figure meaning, citations, results, limitations, and section order. Translate or gloss
    English labels embedded in figures where needed.
-4. Run `pnpm language:check`, then `make -C thesis pdf`.
-5. Publish both thesis PDFs in the same Pages deployment. CI compiles both entry points
-   and copies the artifacts as `master-thesis.pdf` and `master-thesis.es.pdf`.
+3. Run `pnpm language:check`, then `make -C thesis pdf`.
+4. Publish both thesis PDFs in the same Pages deployment. CI synchronizes the current
+   manuscript content before building the site, compiles both entry points, and copies
+   the artifacts as `master-thesis.pdf` and `master-thesis.es.pdf`.
 
 `language-policy.json` identifies the required app locales and manuscript paths.
 `scripts/check-language-pair.mjs` checks these mandatory surfaces; additional document

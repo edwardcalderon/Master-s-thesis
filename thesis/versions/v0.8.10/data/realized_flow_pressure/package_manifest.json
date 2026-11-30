@@ -1,0 +1,278 @@
+{
+  "protocol": "0.8.10-r2",
+  "file_count": 54,
+  "accepted_confirmation_paths": 45300,
+  "accepted_development_paths": 42500,
+  "files": [
+    {
+      "file": "README.es.md",
+      "bytes": 3059,
+      "sha256": "32fabf3c25e7dc9f4738e0f2aee80e814ab41a3dcd833bfc89c708a1c303c256"
+    },
+    {
+      "file": "README.md",
+      "bytes": 2638,
+      "sha256": "ea7a104b41e02c3a21a6354d3a7c54fda5e411d216b43f6409b32eb2358cbddd"
+    },
+    {
+      "file": "configuration_0.8.10-r2.json",
+      "bytes": 3129,
+      "sha256": "d6ba052b02f02cc5ce0a9dbbcb33fca81e86faf19b1f14504caa1cfc1b91ee75"
+    },
+    {
+      "file": "excluded_r1/EXCLUDED_ATTEMPT.md",
+      "bytes": 751,
+      "sha256": "34e345c60263afb531e369b56e495a6b859e8a8c741a7a1936ccf60f1799ddbb"
+    },
+    {
+      "file": "excluded_r1/REALIZED_FLOW_PRESSURE_PROTOCOL_0.8.10-r1.md",
+      "bytes": 7030,
+      "sha256": "9a89cc228288ac1ea808e5348bde292ff66fe34fcef555df3e14cad508c67f41"
+    },
+    {
+      "file": "excluded_r1/abm_config.json",
+      "bytes": 1107,
+      "sha256": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f"
+    },
+    {
+      "file": "excluded_r1/analyze_realized_flow_pressure_prediction.R",
+      "bytes": 12537,
+      "sha256": "b2d91bfb04589db313d859f4c48c794ac6ee11bf8fa101041ccd0dfd32bf4bfd"
+    },
+    {
+      "file": "excluded_r1/confirmation_predictions.csv",
+      "bytes": 5188881,
+      "sha256": "699c718497069cd01367887062c98f6420b20442b4e53f33e34d3a550270626a"
+    },
+    {
+      "file": "excluded_r1/frozen_protocol_manifest.json",
+      "bytes": 8681,
+      "sha256": "0156188ed6feb87625ebdfa776b96bc6f0d07a7fb42d3b43125174a0defcb4fc"
+    },
+    {
+      "file": "excluded_r1/model_coefficients.csv",
+      "bytes": 3679,
+      "sha256": "698131283382975e2fb52e2ecd08859633a09c24b4398a45d87c5ac0aac10a6c"
+    },
+    {
+      "file": "excluded_r1/prediction_by_cell.csv",
+      "bytes": 36930,
+      "sha256": "6cc8c8b644efee78a3970f46aa6dab4cb2b2857cd52b101c0a8f9eccf8e788c9"
+    },
+    {
+      "file": "excluded_r1/prediction_by_seed.csv",
+      "bytes": 38691,
+      "sha256": "66f51d19b3681bd6c81f9b97e0410a76ddbeb13cf566a92493c95f6ce24198ee"
+    },
+    {
+      "file": "excluded_r1/prediction_cases.csv.gz",
+      "bytes": 6298157,
+      "sha256": "3c704a5a2f971ac0bbb435c5193845268df6d5f606783930b901ed8fdcbba723"
+    },
+    {
+      "file": "excluded_r1/prediction_summary.csv",
+      "bytes": 1257,
+      "sha256": "7d70724e143cfd0508d8a1dc8c86e39f0e0dfdec7190e6dcae37efcb4d2bf001"
+    },
+    {
+      "file": "excluded_r1/pressure_ratio_prediction_spec.R",
+      "bytes": 1302,
+      "sha256": "cd1c362fd465ae736467607693b350d72906b040e9fa3719bf9a713a371139b9"
+    },
+    {
+      "file": "excluded_r1/realized_flow_pressure_config_0.8.10-r1.json",
+      "bytes": 3083,
+      "sha256": "801efb74f49185f43ddaecb359c1762fb93d54c038daaa77dd6ed0d51a2e38a6"
+    },
+    {
+      "file": "excluded_r1/run_manifest.json",
+      "bytes": 10784,
+      "sha256": "43d9db12a9d2e4634112f99f3a2e46a776c6af2a46e735c3f5436957645dda40"
+    },
+    {
+      "file": "excluded_r1/run_realized_flow_pressure_prediction.py",
+      "bytes": 24941,
+      "sha256": "afbc2b1aa44ff137cff6c67ca6171578b22dcf40098e09e56f2b45b3a1d100e9"
+    },
+    {
+      "file": "excluded_r1/thesis006_factorial_config.json",
+      "bytes": 1276,
+      "sha256": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72"
+    },
+    {
+      "file": "excluded_r1_attempt.json",
+      "bytes": 2750,
+      "sha256": "fadc00483fec32ed03fff6dded80a78d4142df520941c2fc9eb1ad02418f6a18"
+    },
+    {
+      "file": "primary/REALIZED_FLOW_PRESSURE_PROTOCOL_0.8.10-r2.md",
+      "bytes": 7631,
+      "sha256": "1e3fcda31fe9e0370ee1053ac585968ff80480d08abd8379700af021743bb80f"
+    },
+    {
+      "file": "primary/abm_config.json",
+      "bytes": 1107,
+      "sha256": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f"
+    },
+    {
+      "file": "primary/analysis_manifest.txt",
+      "bytes": 428,
+      "sha256": "5523f3a77123dc525fb8c3a49c07a4140cdd93426cfb8dd66a19bbc047958b11"
+    },
+    {
+      "file": "primary/analyze_realized_flow_pressure_prediction.R",
+      "bytes": 12545,
+      "sha256": "5bc8a8e0b7e57e017d135f11ab31c588ee5625c1e341ace91826c383d12c5dc6"
+    },
+    {
+      "file": "primary/confirmation_predictions.csv",
+      "bytes": 5187010,
+      "sha256": "cfc43e081f0e33056d6959471197094a29c7f2bada3b4c0870f24318d3e95021"
+    },
+    {
+      "file": "primary/frozen_protocol_manifest.json",
+      "bytes": 8684,
+      "sha256": "e8a0935a096df2bc159c4040e9527c140d192fc8992e350d0a973b7d211aae37"
+    },
+    {
+      "file": "primary/model_coefficients.csv",
+      "bytes": 3679,
+      "sha256": "896e878b8beebe2cee93bb8b321958846f8d4ef774acd2412d44141c10df0b1e"
+    },
+    {
+      "file": "primary/prediction_by_cell.csv",
+      "bytes": 36322,
+      "sha256": "2ec5dbfc8fe77154843b911140f74e0993acba2abc82ba5757c52339b51933f5"
+    },
+    {
+      "file": "primary/prediction_by_seed.csv",
+      "bytes": 38760,
+      "sha256": "e44995b9d99b876b7868abe9dbea74c9680e15f9730984bb2293103c5079acae"
+    },
+    {
+      "file": "primary/prediction_cases.csv.gz",
+      "bytes": 6382889,
+      "sha256": "f368f188ad0b184bd9e4f46d4791f6743bf1caa155c90049d447db740cb9729c"
+    },
+    {
+      "file": "primary/prediction_summary.csv",
+      "bytes": 1254,
+      "sha256": "7da3c2caa78e750b65b21ed73efffaf55e119b38a1d6e490a2bdba78418f4dd9"
+    },
+    {
+      "file": "primary/pressure_ratio_prediction_spec.R",
+      "bytes": 1302,
+      "sha256": "8f8114bb1cd600d7ad4bfecbec1c23e4e1791eb43cb39b579ce31474930b4b53"
+    },
+    {
+      "file": "primary/realized_flow_pressure_config_0.8.10-r2.json",
+      "bytes": 3129,
+      "sha256": "d6ba052b02f02cc5ce0a9dbbcb33fca81e86faf19b1f14504caa1cfc1b91ee75"
+    },
+    {
+      "file": "primary/run_manifest.json",
+      "bytes": 10786,
+      "sha256": "258aeedf44be6e9b4b71a84fb5a5e646c316ecbb42cb91c62f59b9ff90d33d5d"
+    },
+    {
+      "file": "primary/run_realized_flow_pressure_prediction_r2.py",
+      "bytes": 24933,
+      "sha256": "067a79d0a4c6cc2bbc238d73c524fa16dc7f920493a5362296f7b0aa63ebaa87"
+    },
+    {
+      "file": "primary/thesis006_factorial_config.json",
+      "bytes": 1276,
+      "sha256": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72"
+    },
+    {
+      "file": "protocol_0.8.10-r2.md",
+      "bytes": 7631,
+      "sha256": "1e3fcda31fe9e0370ee1053ac585968ff80480d08abd8379700af021743bb80f"
+    },
+    {
+      "file": "repeat/REALIZED_FLOW_PRESSURE_PROTOCOL_0.8.10-r2.md",
+      "bytes": 7631,
+      "sha256": "1e3fcda31fe9e0370ee1053ac585968ff80480d08abd8379700af021743bb80f"
+    },
+    {
+      "file": "repeat/abm_config.json",
+      "bytes": 1107,
+      "sha256": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f"
+    },
+    {
+      "file": "repeat/analysis_manifest.txt",
+      "bytes": 428,
+      "sha256": "5523f3a77123dc525fb8c3a49c07a4140cdd93426cfb8dd66a19bbc047958b11"
+    },
+    {
+      "file": "repeat/analyze_realized_flow_pressure_prediction.R",
+      "bytes": 12545,
+      "sha256": "5bc8a8e0b7e57e017d135f11ab31c588ee5625c1e341ace91826c383d12c5dc6"
+    },
+    {
+      "file": "repeat/confirmation_predictions.csv",
+      "bytes": 5187010,
+      "sha256": "cfc43e081f0e33056d6959471197094a29c7f2bada3b4c0870f24318d3e95021"
+    },
+    {
+      "file": "repeat/frozen_protocol_manifest.json",
+      "bytes": 8684,
+      "sha256": "2046ddb869b2e10fd1cfae262cb24017ff488f06fe403c16c1987bd4ebbeca67"
+    },
+    {
+      "file": "repeat/model_coefficients.csv",
+      "bytes": 3679,
+      "sha256": "896e878b8beebe2cee93bb8b321958846f8d4ef774acd2412d44141c10df0b1e"
+    },
+    {
+      "file": "repeat/prediction_by_cell.csv",
+      "bytes": 36322,
+      "sha256": "2ec5dbfc8fe77154843b911140f74e0993acba2abc82ba5757c52339b51933f5"
+    },
+    {
+      "file": "repeat/prediction_by_seed.csv",
+      "bytes": 38760,
+      "sha256": "e44995b9d99b876b7868abe9dbea74c9680e15f9730984bb2293103c5079acae"
+    },
+    {
+      "file": "repeat/prediction_cases.csv.gz",
+      "bytes": 6382889,
+      "sha256": "f368f188ad0b184bd9e4f46d4791f6743bf1caa155c90049d447db740cb9729c"
+    },
+    {
+      "file": "repeat/prediction_summary.csv",
+      "bytes": 1254,
+      "sha256": "7da3c2caa78e750b65b21ed73efffaf55e119b38a1d6e490a2bdba78418f4dd9"
+    },
+    {
+      "file": "repeat/pressure_ratio_prediction_spec.R",
+      "bytes": 1302,
+      "sha256": "8f8114bb1cd600d7ad4bfecbec1c23e4e1791eb43cb39b579ce31474930b4b53"
+    },
+    {
+      "file": "repeat/realized_flow_pressure_config_0.8.10-r2.json",
+      "bytes": 3129,
+      "sha256": "d6ba052b02f02cc5ce0a9dbbcb33fca81e86faf19b1f14504caa1cfc1b91ee75"
+    },
+    {
+      "file": "repeat/run_manifest.json",
+      "bytes": 10786,
+      "sha256": "9ba0d19c57ed5072206367ecbb1b2b6aeff69874c0d28edffd0415bd9ac91666"
+    },
+    {
+      "file": "repeat/run_realized_flow_pressure_prediction_r2.py",
+      "bytes": 24933,
+      "sha256": "067a79d0a4c6cc2bbc238d73c524fa16dc7f920493a5362296f7b0aa63ebaa87"
+    },
+    {
+      "file": "repeat/thesis006_factorial_config.json",
+      "bytes": 1276,
+      "sha256": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72"
+    },
+    {
+      "file": "reproducibility_0.8.10-r2.json",
+      "bytes": 3017,
+      "sha256": "e74f6a4be8c2656505ff83de89276e1e72a142ed4f878b03ca7bb6e957d5763a"
+    }
+  ]
+}

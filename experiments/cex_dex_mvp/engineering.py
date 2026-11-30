@@ -60,16 +60,22 @@ def variant_config(model, depth, variant):
     return config
 
 
-def summarize(group, deadlines):
+def summarize(group, deadlines, horizon_ticks):
     n = len(group)
     recovered = sum(r['recovered'] for r in group)
     departures = sum(r['later_departure'] for r in group)
+    recovered_with_followup = [
+        r for r in group
+        if r['recovered'] and r['confirmation_tick'] != '' and r['confirmation_tick'] < horizon_ticks
+    ]
     return {
         'runs': n,
+        'sustained_return_runs': recovered,
+        'recovered_with_followup_runs': len(recovered_with_followup),
         **{f'recovery_by_{d}': statistics.mean(r[f'recovered_by_{d}'] for r in group) for d in deadlines},
         'terminal_in_band_rate': statistics.mean(r['terminal_in_band'] for r in group),
         'later_departure_rate': departures/n,
-        'later_departure_given_recovery': departures/recovered if recovered else '',
+        'later_departure_given_recovery_with_followup': departures/len(recovered_with_followup) if recovered_with_followup else '',
         'mean_outside_fraction': statistics.mean(r['outside_fraction'] for r in group),
         'mean_excess_area': statistics.mean(r['excess_area'] for r in group),
         'mean_max_response': statistics.mean(r['max_response'] for r in group),
@@ -123,12 +129,12 @@ def execute(output_root):
     cells = []
     for (variant, condition, depth, shock), group in cell_groups.items():
         row = dict(variant=variant, condition=condition, depth_scale=depth, shock_log_return=shock,
-                   **summarize(group, deadlines))
+                   **summarize(group, deadlines, model['horizon_ticks']))
         for d in deadlines:
             low, high = wilson(sum(r[f'recovered_by_{d}'] for r in group), len(group))
             row[f'recovery_by_{d}_ci95_low'], row[f'recovery_by_{d}_ci95_high'] = low, high
         cells.append(row)
-    conditions = [dict(variant=v, condition=c, **summarize(g, deadlines))
+    conditions = [dict(variant=v, condition=c, **summarize(g, deadlines, model['horizon_ticks']))
                   for (v, c), g in condition_groups.items()]
     effects = []
     for variant in cfg['variants']:

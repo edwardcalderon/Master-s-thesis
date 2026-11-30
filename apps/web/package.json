@@ -1,14 +1,15 @@
 {
   "name": "@tesis/web",
-  "version": "0.1.10",
+  "version": "0.1.12",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "sync:manuscript-copy": "node ../../scripts/sync-manuscript-ui.mjs",
+    "dev": "pnpm run sync:manuscript-copy && vite",
+    "build": "pnpm run sync:manuscript-copy && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit",
-    "typecheck": "tsc --noEmit",
+    "lint": "pnpm run sync:manuscript-copy && tsc --noEmit",
+    "typecheck": "pnpm run sync:manuscript-copy && tsc --noEmit",
     "test": "node -e \"console.log('✓ web smoke check')\""
   },
   "dependencies": {

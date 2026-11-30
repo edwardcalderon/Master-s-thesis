@@ -1,0 +1,82 @@
+{
+  "confirmation_paths": 129600,
+  "development_paths": 43200,
+  "event_landmark_rows": {
+    "confirmation": 342497,
+    "development": 114360
+  },
+  "excluded_diagnostic_seeds": [
+    999999
+  ],
+  "factorial_cells": 432,
+  "finished_at_utc": "2026-11-30T00:01:28.811568+00:00",
+  "git": {
+    "git_head": "025f8eec7a795ef284042c5602e1eec4acb73177",
+    "git_working_tree_dirty": true
+  },
+  "input_sha256": {
+    "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r3.md": "0643d1df97d516a5b8b2cf4fe0395080bf6d45bd13e63b2a0cd909c6eb479227",
+    "abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "flow_withdrawal_sensitivity_config_0.8.9-r3.json": "680bcb214503dedb770866d751229d757357d651f18ff8d910f37077388e3600"
+  },
+  "model_version": "0.4.0",
+  "outputs": {
+    "confirmation_cell_summaries.csv": {
+      "bytes": 86935,
+      "sha256": "2259cc0547359acd90bb5bced51165dffd933e8d1dce5e396a496c3c259cd9df"
+    },
+    "confirmation_event_landmarks.csv.gz": {
+      "bytes": 10998373,
+      "sha256": "fa1713a5e6d8914ff79854e4f45cc67ed3c01a9d3c2d0a0914795a67cc46c751"
+    },
+    "confirmation_paired_contrasts.csv": {
+      "bytes": 420582,
+      "sha256": "f25f9d393941cf2836938d76d6cb5129502e20b9bb7e1905c133ac4efb829808"
+    },
+    "confirmation_path_summaries.csv.gz": {
+      "bytes": 5425626,
+      "sha256": "5d1b02bb9eaea61f96b6abb35cdca192c47961b6c82aa32e0cfc6258074d0c8b"
+    },
+    "development_event_landmarks.csv.gz": {
+      "bytes": 3709266,
+      "sha256": "91d0cbe7bbf840fa635fb237b1566856c4d90d9e37ea184917f8d7d93c3c6d17"
+    },
+    "development_path_summaries.csv.gz": {
+      "bytes": 1807195,
+      "sha256": "0eecfcd175250819401599c4c5dd2e04213128f8b99f937af5151ea9e182f5f6"
+    }
+  },
+  "path_rows_written": {
+    "confirmation": 129600,
+    "development": 43200
+  },
+  "protocol_version": "0.8.9-r3",
+  "run_id": "flow-withdrawal-primary-8bc8aaa44fd6",
+  "run_label": "primary",
+  "runtime": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "seed_ranges": {
+    "confirmation": {
+      "count": 300,
+      "start": 84100
+    },
+    "development": {
+      "count": 100,
+      "start": 84000
+    }
+  },
+  "source_sha256": {
+    "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r3.md": "0643d1df97d516a5b8b2cf4fe0395080bf6d45bd13e63b2a0cd909c6eb479227",
+    "abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2",
+    "run_flow_withdrawal_sensitivity.py": "161b6ab215550f9ac284c6f765f0d2418bc64daa206724e972435b2bb6af711d"
+  },
+  "stages": [
+    "confirmation",
+    "development"
+  ],
+  "started_at_utc": "2026-11-29T23:59:29.847421+00:00"
+}

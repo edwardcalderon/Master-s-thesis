@@ -1,0 +1,66 @@
+{
+  "run_id": "cex-dex-h2-pressure-confirmation-8dafbcadfd1e",
+  "analysis": "h2-pressure-ratio-independent-seed-replication-0.8.6-r1",
+  "protocol_status": "frozen before execution; hypothesis derived post hoc from earlier runs",
+  "created_on": "2026-11-28",
+  "python_version": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "seed_range": [
+    3000,
+    3299
+  ],
+  "seed_count_per_shock": 300,
+  "shocks": [
+    -0.05,
+    -0.1,
+    -0.2
+  ],
+  "depth_scale": 0.5,
+  "capacity_fraction": 0.03,
+  "capacity_reference": "initial_reserves",
+  "order_variant": "fixed_orders",
+  "condition": "E3-adaptive-lp-high-arb",
+  "arms": {
+    "panic_active": 900,
+    "panic_disabled": 900
+  },
+  "run_count": 1800,
+  "independent_seed_streams": true,
+  "shared_noise_schedule_within_seed_across_arms": true,
+  "primary_decision": "narrow prediction supported",
+  "decision_rule": {
+    "minimum_recovery_coverage": 0.95,
+    "maximum_conditional_departure_rate_upper_bound": 0.05,
+    "familywise_confidence": 0.95,
+    "multiplicity": "Bonferroni across the three no-panic shock cells; Wilson intervals"
+  },
+  "inputs": {
+    "experiments/cex_dex_mvp/abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "experiments/cex_dex_mvp/engineering_config.json": "f8b9ae9966bc2f66b4a2d293a3dbb256c0bc5f6f17d6ef37dbaaabbcdff4b8ca",
+    "experiments/cex_dex_mvp/confirm_config.json": "dcf2ef01fdc7504834362f7cb38b93801b2effa861f6d0e3be8ed74796cef16f",
+    "experiments/cex_dex_mvp/capacity_ratio_confirmation_config.json": "56714d7d54441a550aa923ee9e8fe5b3769571d33913e4f0e30f0e2496c51583",
+    "experiments/cex_dex_mvp/H2_CAPACITY_RATIO_CONFIRMATION_PROTOCOL_0.8.6.md": "136f795a65e550e4cac9486095bcac576473da9667131aef60ecd039ba5e5cf9"
+  },
+  "sources": {
+    "experiments/cex_dex_mvp/analyze_capacity_ratio_confirmation.py": "7af01e0e3987ea2a575332a2b6769a8c50fbbe5c6909a3b445dd73eac4660582",
+    "experiments/cex_dex_mvp/abm.py": "3ef15c40763911e92c72afa020f95739c54fca49db8a183e371a94365875531e",
+    "experiments/cex_dex_mvp/engineering.py": "beeb920c35b4f0203ae403874451fe502b342aab615f76fe3985469f895f73fd",
+    "experiments/cex_dex_mvp/confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "experiments/cex_dex_mvp/analyze_capacity_ratio_check.py": "5403209c8002e1240f3c0fd596a515a5badc8720163276dc8e92a6c68afbf9f1"
+  },
+  "outputs": {
+    "capacity_ratio_confirmation_paths.csv": {
+      "rows": 1800,
+      "sha256": "acc5e6b2c9f9635470338f0daf0a3f367b252023949db8f5a03d3a3981f04603"
+    },
+    "capacity_ratio_confirmation_summary.csv": {
+      "rows": 6,
+      "sha256": "09ec148e3d984884f989990894935580ed0ea3987476490ceeab700c94958b1e"
+    }
+  },
+  "limitations": [
+    "Narrow independent-seed replication at one depth, fixed order scale, fixed initial-reserve cap, one withdrawal rule, and three shocks.",
+    "The pressure hypothesis was derived after inspecting earlier data; this protocol prospectively freezes only this new-seed replication.",
+    "Synthetic zero-fee model; not a market-data study, universal threshold validation, or full factorial."
+  ]
+}

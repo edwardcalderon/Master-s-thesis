@@ -221,6 +221,20 @@ This establishes only relative predictive fidelity to the synthetic simulator an
 not establish stability of the complete stochastic system or correspondence with
 market data. The v0.5.0 confirmation and all its outputs remain frozen.
 
+## H2 pressure-ratio independent-seed replication (manuscript v0.8.6)
+
+The targeted replication is defined in H2_CAPACITY_RATIO_CONFIRMATION_PROTOCOL_0.8.6.md and capacity_ratio_confirmation_config.json. Its hypothesis was derived from earlier results; only this independent-seed follow-up was frozen before execution. It uses 300 new seeds per shock, a shallow depth of 0.5, fixed order sizes, a 3% cap tied to initial reserves, and paired panic-active/no-panic arms. The 1,800-path run is cex-dex-h2-pressure-confirmation-8dafbcadfd1e.
+
+The no-panic arm has 0/300 later departures in each shock cell, with 100% recovery/follow-up coverage and simultaneous adjusted Wilson upper bounds of 1.9%. Panic-active departures are single and aligned with the configured panic tick. This supports the narrow prediction at this one condition; it does not validate R as a general threshold, separate capacity from depth, or substitute for the broader factorial.
+
+Reproduce the run with:
+
+```bash
+python3 experiments/cex_dex_mvp/analyze_capacity_ratio_confirmation.py
+```
+
+The script refuses overlapping seed ranges and writes immutable run outputs. The compact paths, cell summary and manifest are preserved under thesis/figures/data/capacity_ratio_confirmation_*. The manifest records protocol, configuration and source hashes; the numerical outputs are deterministic across clean reruns.
+
 ## Engineering sensitivity (manuscript v0.6.0)
 
 The original five experiment pipelines have been rerun; their numeric outputs reproduce
@@ -236,12 +250,14 @@ pnpm experiment:mvp:engineering:export -- --run-dir experiments/cex_dex_mvp/outp
 
 The 40,500 paths comprise three order variants, three depths, three shocks, five frozen
 conditions and 300 seeds. Under fixed absolute orders, 97.4% of adaptive paths return at
-least once, 81.9% finish in-band and 31.2% of recovered paths later leave the band. The
+least once and 81.9% finish in-band. Of 2,626 returned paths with later follow-up, 821 (31.3%) later left the band; at depth 0.5, this was 821 of 826 (99.4%). At depths 1 and 2, none of the 900 eligible returned paths at each depth departed later. The
 shallow-depth adaptive-minus-static peak-response contrast is 0.03458 log units
 [0.03225, 0.03690]; it is effectively zero when order sizes scale with initial reserves
 and falls to 0.01471 [0.01364, 0.01577] when panic is disabled. The intervals are
 unadjusted descriptive sensitivities, not extra confirmatory tests. Outputs and checksums
-are recorded in the run metadata and thesis export manifest. Results remain synthetic.
+are recorded in the run metadata and thesis export manifest. The corrected later-departure
+counts in the thesis export are reaggregated from the archived path rows with a follow-up
+denominator; the original cell summary retains its earlier denominator. Results remain synthetic.
 
 These boundaries make E0/E1/E2/E3 mechanical checks, the stochastic model an exploratory
 selection ABM, and the first H1c run a narrow held-out diagnostic. They do not reproduce

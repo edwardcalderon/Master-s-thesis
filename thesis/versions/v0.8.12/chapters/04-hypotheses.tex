@@ -1,0 +1,55 @@
+\chapter{Analytical proposition and evaluation questions}
+\label{cap:hipotesis}
+
+The chapter separates two mathematical propositions from two questions answered with the specified simulator. A proposition follows from the stated swap rule and assumptions; an evaluation question is answered only for the tested synthetic configurations. Neither is a hypothesis about observed markets.
+
+\section{Proposition 1: ideal correction under bounded arbitrage}
+
+Let $e_t=\log(p_t^D/p_t^C)$ and $D_t=(|e_t|-\gamma_f)_+$, where $f\in[0,1)$ is a proportional input fee retained by the pool and $\gamma_f=-\log(1-f)$ is the fee-induced no-arbitrage half-width. In an isolated pool with a fixed reference, no other orders and no binding inventory limit, a maximum input $q=cx_{\mathrm{in}}$ changes the log price by
+\[
+  \delta_{c,f}=\log\!\bigl[(1+c)(1+(1-f)c)\bigr].
+\]
+When arbitrage stops at the edge of this fee band, the out-of-band error evolves as
+\[
+  D_{t+1}=\max(0,D_t-\delta_{c,f}),\qquad
+  N_{\gamma_f}=\left\lceil\frac{D_0}{\delta_{c,f}}\right\rceil \quad(c>0).
+\]
+For $c=0$, no finite correction occurs. At $f=0$, this reduces to $\delta_c=2\log(1+c)$ and the zero-fee result. The executed simulations use $f=0$ and a separate tolerance parameter $\gamma=0.003$; the fee-aware expression is an analytical extension, not a simulated or market-validated result. For the illustrative Uniswap v2 fee $f=0.003$, $\gamma_f\approx0.0030045\,\ln$ and $\delta_{0.03,0.003}\approx0.05903\,\ln/\mathrm{tick}$, using the pool fee convention documented in the v2 whitepaper \cite{adams2020uniswap}.
+
+\section{Proposition 2: sufficient condition for persistent in-band tracking}
+\label{sec:prop2-persistence}
+
+Let $e_t$ denote the tracking error recorded after arbitrage at the end of tick $t$. Let $f\in[0,1)$ be the proportional input fee retained by the pool, $\gamma_f=-\log(1-f)$ the fee-induced no-arbitrage half-width, and $\gamma\ge\gamma_f$ the band at whose edge arbitrage stops. Suppose that after tick $t_c$ the CEX reference remains fixed; all non-arbitrage actions in each later tick occur before arbitrage; arbitrage acts last, targets the nearest edge of the band when the error is outside it, and has no delay or binding inventory limit; and the model records the state after that action. Let $\Delta_t$ be the absolute change in log tracking error caused by the combined non-arbitrage actions in tick $t$, measured from the previous post-arbitrage state to the state immediately before arbitrage. Let $q_t^c$ be the maximum corrective input actually available to the arbitrageur, and $x_{t,\mathrm{in}}^-$ the active reserve of the input asset immediately before that corrective trade. The maximum log-price movement from that input is
+\[
+  \delta_{t,f}^c=\log\!\left[\left(1+\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)
+  \left(1+(1-f)\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)\right].
+\]
+If $|e_{t_c}|\le\gamma$ and $\Delta_t\le\delta_{t,f}^c$ for every tick $t>t_c$, then $|e_t|\le\gamma$ for every later recorded tick.
+
+\textit{Proof.} Assume the end-of-tick error at $t-1$ is in the band. Before arbitrage in tick $t$, the combined non-arbitrage actions can move the error by at most $\Delta_t$, so the excess outside the band is no larger than $\Delta_t$. The fee-adjusted capacity-limited trade can move the log price toward the reference by at most $\delta_{t,f}^c$; under the stated condition it can therefore remove that excess. Because arbitrage acts last and stops at the band edge, the recorded end-of-tick error is again in the band. Induction proves the claim. If the inequality fails, this proposition gives no guarantee; failure of the sufficient condition alone does not imply a departure.
+
+\textit{Forced-exit corollary.} If $|e_{t-1}|\le\gamma$ and the realized non-arbitrage displacement in tick $t$ satisfies
+\[
+  \Delta_t>\delta_{t,f}^c+2\gamma,
+\]
+then the recorded error after arbitrage is outside the band, regardless of the prior in-band location or the direction of the net displacement.
+
+\textit{Proof.} Write the pre-arbitrage error as $e_t^-=e_{t-1}+v_t$, where $|v_t|=\Delta_t$. The reverse triangle inequality gives $|e_t^-|\ge\Delta_t-|e_{t-1}|\ge\Delta_t-\gamma$. Therefore $|e_t^-|-\gamma>\delta_{t,f}^c$. The arbitrageur can reduce the error magnitude by at most $\delta_{t,f}^c$, leaving $|e_t|>\gamma$.
+
+The persistence condition is a path-wise criterion, not a stochastic estimate. It requires the realized net displacement and active reserves in each tick; a ratio computed from configured order sizes and nominal reserves is only a diagnostic. Define $R_{t,f}=\Delta_t/\delta_{t,f}^c$. Then $R_{t,f}\le1$ is sufficient for persistence. A forced exit requires the stronger path-wise condition $R_{t,f}>1+2\gamma/\delta_{t,f}^c$, together with an in-band state at the end of the preceding tick. Thus $R_{t,f}>1$ alone removes the guarantee but does not force a departure.
+
+\section{Question A: withdrawal, order scale and tracking persistence}
+
+The experiments address this evaluation question:
+% QUESTION_LOCK:h2:BEGIN
+\emph{Within the tested capacity and depth levels, how does the specified one-time liquidity-withdrawal rule affect post-shock tracking, and how does that effect vary when order sizes scale with reserves or panic behavior is disabled?}
+% QUESTION_LOCK:h2:END
+In the withdrawal scenario, the provider follows a one-time threshold rule rather than an estimated response policy: it withdraws 45\,\% of reserves as soon as $|e_t|>0.02$. Every tested shock exceeds this threshold. The outcome of interest distinguishes a sustained first return to the band from remaining there on later ticks.
+
+\section{Question B: predictive accuracy of reduced maps}
+
+The map comparison predicts continuous tracking-error paths on simulator runs kept separate from coefficient fitting. Finite-window trajectory labels summarize those paths; they are not independently observed regimes or targets in a classification test. Question B asks:
+% QUESTION_LOCK:h3:BEGIN
+\emph{How accurately does the two-state map predict held-out tracking-error paths relative to persistence and a scalar AR(1), and how does a band-aware map perform against the affine map in recursive simulation?}
+% QUESTION_LOCK:h3:END
+Here, held-out refers to simulator runs kept separate from coefficient fitting, not external market data. The recursive map simulation also receives the realized future CEX path, so it is not a real-time forecast test. No regime-classification or stability hypothesis is advanced.

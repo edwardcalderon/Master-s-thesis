@@ -38,6 +38,9 @@ jobs:
       - name: Check version ledger
         run: pnpm version:check
 
+      - name: Synchronize site content from the bilingual manuscript
+        run: pnpm thesis:ui:sync
+
       - name: Check English and Spanish project parity
         run: pnpm language:check
 

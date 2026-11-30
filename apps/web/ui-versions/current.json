@@ -1,0 +1,112 @@
+{
+  "current": "v21",
+  "checkpoints": [
+    {
+      "version": "v1",
+      "path": "v1/src",
+      "status": "archived"
+    },
+    {
+      "version": "v2",
+      "path": "v2/src",
+      "status": "archived"
+    },
+    {
+      "version": "v3",
+      "path": "v3/src",
+      "status": "archived"
+    },
+    {
+      "version": "v4",
+      "path": "v4/src",
+      "status": "archived"
+    },
+    {
+      "version": "v5",
+      "path": "v5/src",
+      "status": "archived"
+    },
+    {
+      "version": "v6",
+      "path": "v6/src",
+      "status": "archived"
+    },
+    {
+      "version": "v7",
+      "path": "v7/src",
+      "status": "archived"
+    },
+    {
+      "version": "v8",
+      "path": "v8/src",
+      "status": "archived"
+    },
+    {
+      "version": "v9",
+      "path": "v9/src",
+      "status": "archived"
+    },
+    {
+      "version": "v10",
+      "path": "v10/src",
+      "status": "archived"
+    },
+    {
+      "version": "v11",
+      "path": "v11/src",
+      "status": "archived"
+    },
+    {
+      "version": "v12",
+      "path": "v12/src",
+      "status": "archived"
+    },
+    {
+      "version": "v13",
+      "path": "v13/src",
+      "status": "archived"
+    },
+    {
+      "version": "v14",
+      "path": "v14/src",
+      "status": "archived"
+    },
+    {
+      "version": "v15",
+      "path": "v15/src",
+      "status": "archived"
+    },
+    {
+      "version": "v16",
+      "path": "v16/src",
+      "status": "archived"
+    },
+    {
+      "version": "v17",
+      "path": "v17/src",
+      "status": "archived"
+    },
+    {
+      "version": "v18",
+      "path": "v18/src",
+      "status": "archived"
+    },
+    {
+      "version": "v19",
+      "path": "v19/src",
+      "status": "archived"
+    },
+    {
+      "version": "v20",
+      "path": "v20/src",
+      "status": "archived"
+    },
+    {
+      "version": "v21",
+      "path": "v21/src",
+      "status": "current"
+    }
+  ],
+  "releaseVersion": "0.1.11",
+  "manuscriptRevision": "v0.8.11"
+}

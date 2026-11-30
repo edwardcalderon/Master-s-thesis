@@ -104,3 +104,14 @@ server/database and 3D continuously evolving world remain out of scope here.
   needed for faithful 3D playback. Do not load full trajectory sweeps by default.
 - Add scenario share/export metadata and document exact reproduction steps and run provenance.
 - Review client bundle size and use a Web Worker only if profiling demonstrates a need.
+
+
+## Current interface and provenance status — 2026-11-30
+
+The landing page now distinguishes Project v0.1.11 from Manuscript version v0.8.11.
+The manuscript value is read from the paired LaTeX `\revisionManuscrito` macros and
+checked by `pnpm thesis:ui:sync`; the production web build passes.
+
+The browser accessibility and responsive review is still open. A successful production
+build is not treated as keyboard/focus, reduced-motion, bilingual narrow-layout, or
+manual 3D-overlap QA. Scenario provenance and replay acceptance remain separate gates.

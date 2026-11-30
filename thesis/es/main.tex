@@ -1,6 +1,6 @@
 \documentclass[11pt,letterpaper]{report}
 
-% Edición en español, sincronizada con la revisión de manuscrito v0.8.5 (inglés: ../main.tex).
+% Edición en español, sincronizada con la fuente en inglés (../main.tex).
 \usepackage[utf8]{inputenc}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}% U+2212 minus sign used in the abstracts
 \usepackage[T1]{fontenc}
@@ -18,6 +18,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
 \pgfplotsset{compat=1.16}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{titlesec}
@@ -28,10 +29,10 @@
 % La versión anónima se activa solo en el proceso de compilación dedicado.
 \ifdefined\blindreviewmode
   \def\pdfAuthorValue{}
-  \def\pdfSubjectValue{Manuscrito para evaluación anónima, revisión v0.8.5}
+  \def\pdfSubjectValue{Manuscrito para evaluación anónima}
 \else
   \def\pdfAuthorValue{Edward Calderón}
-  \def\pdfSubjectValue{Tesis de maestría: referente analítico de capacidad y resultados de simulación CEX/DEX, 27 de noviembre de 2026, manuscrito v0.8.5}
+  \def\pdfSubjectValue{Tesis de maestría: referente analítico de capacidad y resultados de simulación CEX/DEX, 29 de noviembre de 2026}
 \fi
 
 \hypersetup{
@@ -46,8 +47,8 @@
 }
 
 \newcommand{\languageCode}{es}
-\newcommand{\versionTesis}{v0.1.10}
-\newcommand{\revisionManuscrito}{v0.8.5}
+\newcommand{\versionTesis}{v0.1.12}
+\newcommand{\revisionManuscrito}{v0.8.12}
 \newcommand{\datadir}{../figures/data}
 \ifdefined\blindreviewmode
   \newcommand{\EngineeringRunID}{[omitido para revisión anónima]}
@@ -101,13 +102,13 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small CEX/DEX: seguimiento de precios y liquidez}
-\fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 26 nov. 2026}
+\fancyhead[R]{\small 29 nov. 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
   \fancyhead[L]{\small CEX/DEX: seguimiento de precios y liquidez}
-  \fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 26 nov. 2026}
+  \fancyhead[R]{\small 29 nov. 2026}
   \fancyfoot[C]{\small\thepage}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -126,7 +127,6 @@
   \vspace{1.2cm}
   {\Large Versión para evaluación doble ciego\par}
   \vfill
-  {\small Manuscrito de trabajo --- revisión \revisionManuscrito{}\par}
   \else
   {\large\bfseries Universidad Nacional de Colombia\\[2pt]
   Facultad de Minas\\[2pt]
@@ -147,9 +147,8 @@
   {\large Codirector: Prof. John R. Ballesteros Parra\par}
   \vfill
   {\large Medellín, Colombia\\[2pt]
-  26 de noviembre de 2026\par}
+  29 de noviembre de 2026\par}
   \vspace{0.3cm}
-  {\small Manuscrito de trabajo para revisión de la dirección --- revisión \revisionManuscrito{} (edición \versionTesis{})\par}
   \fi
 \end{titlepage}
 

@@ -1,3 +1,38 @@
+## [0.1.12] - 2026-11-30
+
+### Added
+
+- Added a pinned, source-only reproduction package and archived manuscript PDFs through v0.8.12, with checksums and provenance for the reported synthetic analyses.
+- Added the current manuscript version, bilingual thesis summaries, and links to the repository's principal data and execution manifests to the research site.
+
+### Changed
+
+- Updated the bilingual manuscript to v0.8.12 with the corrected zero-displacement feature encoding and regenerated realized-flow analysis; the project release version remains independently tracked as v0.1.12.
+- Refined the responsive research interface, including the stepwise model explanation, interactive example playback, reusable 3D system diagrams, and a more selective data panel.
+
+### Fixed
+
+- Replaced redundant downloads of intermediate files with direct links to the principal versioned data artifacts and manifests already stored in the repository.
+- Clarified the distinction between reproducible synthetic results and open empirical validation, prediction-target, and model-scope work; SIM-001 and THESIS-006 remain in progress.
+
+## [0.1.11](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.10...v0.1.11) (2026-11-29)
+
+### Added
+
+- Added a bilingual research overview and evidence sections with manuscript-synchronized copy, clearer academic navigation, and responsive interactive views of the six-step model sequence and synthetic microworld.
+- Added the frozen H2 capacity-ratio follow-up and the THESIS-006 576-cell factorial on 300 fresh paired seeds (172,800 paths), including path/cell/contrast exports and a bytewise replay check.
+
+### Changed
+
+- Revised the English and Spanish manuscript sequentially to v0.8.7, adding bilingual factorial results and interaction estimates while preserving the approved research question; aligned both language editions and the web overview.
+- Updated the landing interface with an academic typographic hierarchy, a continuous section-progress line, a reduced-duplication six-step interaction, and a reusable 3D microworld view.
+
+### Fixed
+
+- Corrected the fixed-capacity no-panic denominator to 0/300 in each shock cell and 0/900 pooled; removed inferential bounds from deterministic rule checks and confined exploratory displacement metrics to the supplement.
+- Preserved the distinction between synthetic evidence and future empirical validation; no market-performance claim or general pressure-ratio prediction claim is introduced by this candidate release.
+
+
 ## [0.1.10](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.9...v0.1.10) (2026-11-26)
 
 ### Added

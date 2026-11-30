@@ -188,6 +188,48 @@ def build_h2(
     return result
 
 
+def build_engineering_departure_summary(
+    engineering_rows: list[dict[str, str]],
+    engineering_config: dict,
+) -> list[dict[str, object]]:
+    horizon = int(engineering_config["horizon_ticks"])
+    groups: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in engineering_rows:
+        if row["variant"] == "fixed_orders" and row["condition"] == "E3-adaptive-lp-high-arb":
+            groups[row["depth_scale"]].append(row)
+
+    scopes = [("all_depths", "", [row for group in groups.values() for row in group])]
+    scopes.extend(("depth", depth, group) for depth, group in sorted(groups.items(), key=lambda item: float(item[0])))
+    result = []
+    for scope, depth_text, group in scopes:
+        recovered = [row for row in group if as_bool(row["recovered"])]
+        eligible = [
+            row
+            for row in recovered
+            if row.get("confirmation_tick", "")
+            and float(row["confirmation_tick"]) < horizon
+        ]
+        departures = [row for row in eligible if as_bool(row["later_departure"])]
+        runs = len(group)
+        result.append(
+            {
+                "scope": scope,
+                "depth_scale": depth_text,
+                "condition": "E3-adaptive-lp-high-arb",
+                "variant": "fixed_orders",
+                "runs": runs,
+                "sustained_return_runs": len(recovered),
+                "return_paths_with_followup_runs": len(eligible),
+                "later_departure_paths": len(departures),
+                "sustained_return_rate": len(recovered) / runs if runs else "",
+                "terminal_in_band_rate": sum(as_bool(row["terminal_in_band"]) for row in group) / runs if runs else "",
+                "later_departure_rate_given_return_with_followup": len(departures) / len(eligible) if eligible else "",
+                "denominator_definition": "recovered paths with confirmation before the final tick, leaving at least one later event step to observe",
+            }
+        )
+    return result
+
+
 def build_pressure(
     engineering_rows: list[dict[str, str]],
     engineering_config: dict,
@@ -199,6 +241,7 @@ def build_pressure(
     continuous_flow = q_noise + q_trend
     maximum_adverse_flow = q_noise + q_panic  # panic replaces trend; noise may align.
     remaining_after_withdrawal = float(engineering_config["liquidity_provider"]["remaining_reserve_fraction"])
+    max_tick = int(engineering_config["horizon_ticks"])
     capacities = {
         "E1-arb-low-static": 0.005,
         "E1-arb-high-static": 0.03,
@@ -210,15 +253,21 @@ def build_pressure(
             grouped[(row["variant"], row["condition"], row["depth_scale"], row["shock_log_return"])].append(row)
 
     def departure_summary(group: list[dict[str, str]]) -> dict[str, object]:
-        recovered = [row for row in group if as_bool(row["recovered"])]
-        departures = sum(as_bool(row["later_departure"]) for row in recovered)
-        low, high = wilson_interval(departures, len(recovered)) if recovered else ("", "")
+        eligible = [
+            row
+            for row in group
+            if as_bool(row["recovered"])
+            and row.get("confirmation_tick", "")
+            and float(row["confirmation_tick"]) < max_tick
+        ]
+        departures = sum(as_bool(row["later_departure"]) for row in eligible)
+        low, high = wilson_interval(departures, len(eligible)) if eligible else ("", "")
         return {
-            "later_departure_given_recovery": departures / len(recovered) if recovered else "",
+            "later_departure_given_recovery_with_followup": departures / len(eligible) if eligible else "",
             "later_departure_wilson95_low": low,
             "later_departure_wilson95_high": high,
-            "recovered_runs": len(recovered),
-            "later_departure_runs": departures,
+            "recovered_with_followup_runs": len(eligible),
+            "later_departure_with_followup_runs": departures,
         }
 
     result = []
@@ -278,6 +327,9 @@ def main() -> None:
     outputs = {
         "h1_ideal_vs_simulated.csv": build_h1(confirm_rows, model),
         "h2_peak_tracking_error.csv": build_h2(confirm_rows, args.bootstrap_resamples, args.bootstrap_seed),
+        "engineering_recovery_departure_diagnostic.csv": build_engineering_departure_summary(
+            engineering_rows, engineering_config
+        ),
         "pressure_ratio_diagnostic.csv": build_pressure(engineering_rows, engineering_config),
     }
     for name, rows in outputs.items():
@@ -286,7 +338,7 @@ def main() -> None:
         print(f"wrote {len(rows)} rows: {destination}")
 
     manifest = {
-        "analysis": "manuscript-v0.8.3-critical-findings-review",
+        "analysis": "manuscript-v0.8.8-critical-findings-denominator-correction",
         "script": portable_path(Path(__file__)),
         "script_sha256": sha256_file(Path(__file__).resolve()),
         "source_runs": {
@@ -305,6 +357,8 @@ def main() -> None:
             "h1_rate_intervals": "95% Wilson intervals for simulated binary return rates",
             "h2_resampling_unit": "paired seed; equally weighted design cells in the aggregate",
             "pressure_ratio_status": "post-hoc nominal diagnostic, not a fitted or validated threshold",
+            "later_departure_denominator": "recovered paths with at least one event step after confirmed return",
+            "engineering_departure_denominator": "recovered paths confirmed before the final horizon tick, leaving at least one later event step to observe",
             "simulation_rerun": False,
         },
         "outputs": {

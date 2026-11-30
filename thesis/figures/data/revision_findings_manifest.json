@@ -1,7 +1,7 @@
 {
-  "analysis": "manuscript-v0.8.3-critical-findings-review",
+  "analysis": "manuscript-v0.8.8-critical-findings-denominator-correction",
   "script": "experiments/cex_dex_mvp/analyze_revision_findings.py",
-  "script_sha256": "af30203e77957e3b82c8df342c36bd6cde3d608b0d0bfd05cd44d648b34b5643",
+  "script_sha256": "88c5357531c4e2dcc45fed6c7a5151e24837be9a4c3b2ee9c85456449fa870e5",
   "source_runs": {
     "held_out_confirmation": "cex-dex-confirm-5b06486d695e",
     "engineering_sensitivity": "cex-dex-engineering-9438e194aa7e"
@@ -30,6 +30,8 @@
     "h1_rate_intervals": "95% Wilson intervals for simulated binary return rates",
     "h2_resampling_unit": "paired seed; equally weighted design cells in the aggregate",
     "pressure_ratio_status": "post-hoc nominal diagnostic, not a fitted or validated threshold",
+    "later_departure_denominator": "recovered paths with at least one event step after confirmed return",
+    "engineering_departure_denominator": "recovered paths confirmed before the final horizon tick, leaving at least one later event step to observe",
     "simulation_rerun": false
   },
   "outputs": {
@@ -41,9 +43,13 @@
       "rows": 10,
       "sha256": "70f6936e44dc5923d000be2aca0e452e388a7e1fbe573de5d4de7ba7562d8a21"
     },
+    "engineering_recovery_departure_diagnostic.csv": {
+      "rows": 4,
+      "sha256": "5f1dc9024376ed82e769aa2e4f1390b9007c49c10a8d40ea10cacfbc8011ce16"
+    },
     "pressure_ratio_diagnostic.csv": {
       "rows": 27,
-      "sha256": "c26e99958110df96c7a50d080873d67e34426301ff03dcf55cff6e846d71ad4e"
+      "sha256": "111cf1b7a2429a55fb83865e14e7a87e40dde27bebee8511cb333f5cd1ba027d"
     }
   },
   "limitations": [
