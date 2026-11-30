@@ -1,12 +1,12 @@
 {
   "protocol": "0.8.10-r2",
-  "frozen_utc": "2026-11-30T00:27:22.233356+00:00",
+  "frozen_utc": "2026-11-30T18:35:59.212368+00:00",
   "sources_sha256": {
-    "experiments/cex_dex_mvp/run_realized_flow_pressure_prediction_r2.py": "067a79d0a4c6cc2bbc238d73c524fa16dc7f920493a5362296f7b0aa63ebaa87",
+    "experiments/cex_dex_mvp/run_realized_flow_pressure_prediction_r2.py": "1c1632cb0544c448d3f2e30f740a448b99eec917fb31c0b100025de338e41df3",
     "experiments/cex_dex_mvp/analyze_realized_flow_pressure_prediction.R": "5bc8a8e0b7e57e017d135f11ab31c588ee5625c1e341ace91826c383d12c5dc6",
     "experiments/cex_dex_mvp/abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
     "experiments/cex_dex_mvp/confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
-    "experiments/cex_dex_mvp/analyze_thesis006_factorial.py": "9a8e8fd71ac10cc47519e9c4c0c4fa5b8219bd7f7fff75529a454ca7f3249287",
+    "experiments/cex_dex_mvp/analyze_thesis006_factorial.py": "cdb0f0ee2a1eae7a63ed442d26e32c88b4a57be33831d33a79329f9c1b99a368",
     "experiments/cex_dex_mvp/run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2"
   },
   "inputs_sha256": {

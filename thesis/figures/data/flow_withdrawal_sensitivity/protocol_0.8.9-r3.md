@@ -17,7 +17,7 @@ The design has 432 unique cells:
 - CEX shock log return: -0.015, -0.025, or -0.10 at tick 1.
 - Panic order: enabled or disabled. Disabled sets the panic order maximum to zero while leaving the trend rule unchanged.
 
-All other mechanics and parameters stay at the frozen `abm_config.json` defaults. The flow schedule is generated once per seed and activity-probability level and reused across every depth, shock, capacity, and LP-policy cell. Seed-specific active and side draws are therefore common across matched cells.
+All other mechanics and parameters stay at the frozen `abm_config.json` defaults. The flow schedule is generated once per seed and activity-probability level and reused across every depth, shock, capacity, and LP-policy cell. Seed-specific active and side draws are therefore common across matched cells. 
 
 ## Seed allocation and execution
 

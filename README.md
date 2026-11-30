@@ -10,12 +10,12 @@ The public experience is inspired by the useful parts of [GeoAuPredict](https://
 
 ### Added
 
-- Added a pinned, source-only reproduction package and archived manuscript PDFs through v0.8.11, with checksums and provenance for the reported synthetic analyses.
+- Added a pinned, source-only reproduction package and archived manuscript PDFs through v0.8.12, with checksums and provenance for the reported synthetic analyses.
 - Added the current manuscript version, bilingual thesis summaries, and links to the repository's principal data and execution manifests to the research site.
 
 ### Changed
 
-- Updated the English and Spanish manuscripts to v0.8.11 with the completed, frozen robustness analyses and their evaluation limits; the project release version remains independently tracked as v0.1.12.
+- Updated the bilingual manuscript to v0.8.12 with the corrected zero-displacement feature encoding and regenerated realized-flow analysis; the project release version remains independently tracked as v0.1.12.
 - Refined the responsive research interface, including the stepwise model explanation, interactive example playback, reusable 3D system diagrams, and a more selective data panel.
 
 ### Fixed

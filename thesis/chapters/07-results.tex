@@ -475,9 +475,9 @@ Brier score (secondary; lower is better) & 0.04318 & 0.04344 & $+0.00026$ [$+0.0
 
 The follow-up protocol 0.8.10-r2 tests a different feature from the configured upper-envelope ratio above. At the second consecutive in-band observation, it measures the realized log change in the DEX pool price from the preceding tick close to the current pre-arbitrage state, then divides its absolute value by the remaining opposite-direction correction available at the recovery landmark. The raw-input model already includes signed net-buy pressure and realized adverse flow at that tick; the augmented model adds only this compact displacement-to-capacity ratio and a zero-capacity indicator. The comparison therefore asks whether the transformation improves the specified additive model, not whether the feature contains information unavailable in its inputs.
 
-The protocol retained the 425-cell fitting / 151-cell confirmation split and used separate seeds 70800--70899 for fitting and 70900--71199 for confirmation. The confirmation assigned 45\,300 paths; 40\,486 attained sustained return and 38\,646 had the five-tick follow-up (85.3\,\% of assigned paths). Among eligible paths, 14\,864 departed during follow-up (38.5\,\%); 17\,568 eligible paths had zero remaining correction capacity. The full assigned-path export, event-level predictors, per-cell coverage, and independent rerun are archived under \code{figures/data/realized\_flow\_pressure/}.
+The protocol retained the 425-cell fitting / 151-cell confirmation split and used separate seeds 70800--70899 for fitting and 70900--71199 for confirmation. The confirmation assigned 45\,300 paths; 40\,486 attained sustained return and 38\,646 had the five-tick follow-up (85.3\,\% of assigned paths). Among eligible paths, 14\,864 departed during follow-up (38.5\,\%). Across fitting and confirmation, 33\,683 of 74\,672 eligible paths had zero realized displacement despite positive correction capacity; these cases receive $R^{\mathrm{realized}}_t=0$. No eligible confirmation path had genuinely zero remaining capacity. The full assigned-path export, event-level predictors, per-cell coverage, and independent rerun are archived under \code{figures/data/realized\_flow\_pressure/}.
 
-Adding $R^{\mathrm{realized}}_t$ did not meet the prespecified log-loss improvement criterion. Its paired difference was positive, and the seed-cluster interval included zero; the secondary Brier difference was also positive on average with an interval spanning zero. The result gives no evidence of incremental utility for this feature within the tested additive model and simulator. It does not establish that the inputs lack predictive information under another model, nor does it validate a market predictor.
+Adding $R^{\mathrm{realized}}_t$ did not meet the prespecified log-loss improvement criterion: the paired difference was $+0.000585$ and its seed-cluster interval included zero. The secondary Brier difference was $+0.000243$ with an interval entirely above zero, favoring the raw-input model. These results provide no evidence of incremental utility for the feature within the tested additive model and simulator. It does not establish that the inputs lack predictive information under another model, nor does it validate a market predictor.
 
 \begin{table}[htbp]
 \centering
@@ -489,8 +489,8 @@ Adding $R^{\mathrm{realized}}_t$ did not meet the prespecified log-loss improvem
 \toprule
 Metric & Raw inputs & Raw + $R^{\mathrm{realized}}_t$ & Difference [95\,\% interval] \\
 \midrule
-Log loss (primary; lower is better) & 0.14940 & 0.14966 & $+0.00026$ [$-0.00032,+0.00083$] \\
-Brier score (secondary; lower is better) & 0.04311 & 0.04329 & $+0.00017$ [$-0.00004,+0.00041$] \\
+Log loss (primary; lower is better) & 0.14940 & 0.14999 & $+0.000585$ [$-0.000241,+0.001347$] \\
+Brier score (secondary; lower is better) & 0.04311 & 0.04336 & $+0.000243$ [$+0.000072,+0.000417$] \\
 \bottomrule
 \end{tabularx}
 \end{table}

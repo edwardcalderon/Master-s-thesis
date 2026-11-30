@@ -60,3 +60,4 @@ Rscript experiments/cex_dex_mvp/analyze_realized_flow_pressure_prediction.R <run
 ```
 
 Repeat both commands into a separate output root. Compare `prediction_cases.csv.gz`, `prediction_summary.csv`, `prediction_by_cell.csv`, `prediction_by_seed.csv`, `confirmation_predictions.csv`, and `model_coefficients.csv` byte-for-byte.
+

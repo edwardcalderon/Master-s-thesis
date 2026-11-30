@@ -1,11 +1,11 @@
 protocol=0.8.10-r2
 R=R version 4.3.3 (2024-02-29)
-cases_sha256=f368f188ad0b184bd9e4f46d4791f6743bf1caa155c90049d447db740cb9729c
+cases_sha256=2cf873e2c226cd3a68596af2926eb0975c6d2267d3c2eb25e1a11017720d39d1
 analyzer_sha256=5bc8a8e0b7e57e017d135f11ab31c588ee5625c1e341ace91826c383d12c5dc6
 eligible_training_paths=36026
 eligible_confirmation_paths=38646
 confirmation_seed_clusters=300
-zero_capacity_realized_confirmation_paths=17568
+zero_capacity_realized_confirmation_paths=0
 primary_decision_met=FALSE
 bootstrap_seed=20611129
 bootstrap_resamples=2000

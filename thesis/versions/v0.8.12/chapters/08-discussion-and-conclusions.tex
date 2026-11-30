@@ -1,0 +1,49 @@
+\chapter{Discussion and Conclusions}
+\label{cap:discusion}
+
+\section{Discussion of the results}
+
+\subsection{Capacity and the analytical benchmark (OE2)}
+
+Proposition 1 gives the exact correction available to an isolated pool with a fixed reference and no competing orders. In the agent-based simulation, recovery also depends on reserve depth, order size, agent rules and their order within each tick. The simulation therefore evaluates finite-horizon departures from the benchmark; it does not independently test the direction built into the arbitrage rule.
+
+For the isolated zero-fee benchmark with a common active input reserve, the persistence condition can be read as a per-tick input-capacity requirement: $q^c\ge q_{\mathrm{adv}}$. This sizes the maximum corrective input for the assumed adverse flow; it does not determine an arbitrageur's total inventory or capital requirement, which also depends on asset balances, fees, gas and execution risk omitted from the simulation.
+
+\subsection{Withdrawal and post-return persistence (OE3)}
+
+Question A shows that a sustained first return to the tolerance band does not guarantee continued in-band tracking at shallow depth when absolute order sizes remain fixed. The post-return excess contrast is substantially smaller when the arbitrage cap is held at its initial-reserve amount. Because withdrawal changes both depth and a reserve-linked cap, this control does not isolate their effects. The fresh-seed factorial adds a broader within-model comparison: capacity has a large marginal association with lower integrated excess and fewer unconditional later departures, while predeclared interactions show that the departure contrast changes with withdrawal, depth, order scaling, capacity reference and panic. These results do not establish a universal threshold, and incomplete recovery coverage in many cells limits conditional comparisons. Proposition 2 explains the no-panic fixed-capacity outcome under its tick-wise capacity condition. The evidence-status table records which conclusions are deterministic, exploratory or limited to the synthetic simulator.
+
+\subsection{Pressure ratio as a recovery-state predictor}
+
+The first separate five-tick prediction check did not show incremental utility for the configured recovery-state ratio relative to the prespecified additive model of raw reserves, capacity, order inputs, observed flow and policy state. A corrected analysis of the second check, using realized within-tick DEX displacement divided by remaining opposing correction, also found no improvement in the additive baseline. The log-loss difference was $+0.000585$ with a 95\,\% seed-cluster interval $[-0.000241,+0.001347]$; the Brier difference was $+0.000243$ $[+0.000072,+0.000417]$. Zero-displacement cases with positive correction capacity are encoded as a zero ratio, as required by the protocol. The second check's five-tick eligibility coverage was 85.3\,\%. These post-hoc comparisons concern two fixed features and one model class; neither establishes that the inputs lack predictive information under other models. The ratios may summarize mechanisms in the tested zero-fee rules, but they are not validated predictors, market thresholds or operational rules.
+
+\subsection{Stochastic flow and withdrawal thresholds}
+
+The fresh-seed 432-cell sweep shows that withdrawal and stochastic-flow effects depend on the surrounding depth, capacity, shock and panic settings. Across equally weighted matched contexts, each tested withdrawal trigger increased both mean peak error and integrated excess error and reduced sustained-return and follow-up coverage relative to the static policy. The event-level records also retain realized signed noise/trend flow and pre-arbitrage reserves and capacity, so interpretation is tied to the flow and resources present at the event rather than only to nominal trigger values. At activity probability 1.00, fewer paths returned and qualified for the five-tick endpoint than at 0.70; its lower assigned-path departure rate therefore cannot stand alone as evidence of safer persistence. These findings describe this fee-free rule grid and do not select an operating threshold.
+
+\subsection{Reduced maps and predictive scope (OE4)}
+
+For Question B, the two-state map improves on persistence in some evaluation conditions but does not outperform scalar AR(1). The band-aware map yields a small recursive-simulation gain concentrated in one condition. Because it receives the realized future CEX path, that gain is not evidence of a real-time forecast.
+
+\section{Conclusions by objective}
+
+\begin{description}[leftmargin=4em,labelwidth=3em,labelsep=1em]
+  \item[OE1.] The simulator passed the recorded implementation checks, and its archived outputs can be reproduced. This supports consistency with the encoded rules.
+  \item[OE2.] Proposition 1 establishes the isolated-pool capacity benchmark. The simulated results describe how the tested order flow and agent rules affect finite-horizon recovery.
+  \item[OE3.] Question A documents post-return departures under the tested withdrawal and order-scale settings. The fresh-seed flow/withdrawal sweep broadens this robustness evidence and shows context-dependent changes in error and recovery coverage. Proposition 2 gives a sufficient path-wise condition for continued in-band tracking; the evidence does not establish a universal pressure threshold or an operating withdrawal rule.
+  \item[OE4.] The two-state map does not outperform scalar AR(1). The band-aware map's limited improvement uses the future reference path and does not establish operational forecasting value.
+\end{description}
+
+\section{General conclusion}
+
+The three clauses of the research question have distinct answers:
+
+\begin{enumerate}
+  \item \textbf{Capacity and withdrawal.} High capacity produced sustained recovery in every core-grid cell; at shallow depth, the one-time withdrawal and fixed order sizes were associated with substantial post-return error, while fixing the input cap at its initial-reserve amount reduced the contrast without separating capacity from depth. The additional fresh-seed sweep finds that the tested withdrawal triggers raise average tracking error and reduce recovery coverage across matched simulator contexts, with substantial cell variation.
+  \item \textbf{Persistence.} After an in-band state, realized non-arbitrage displacement no larger than available correction is sufficient for continued in-band tracking, while displacement greater than correction plus twice the band half-width forces an out-of-band state by the end of that tick; the fee-aware derivation is analytic, whereas the simulations use zero fees.
+  \item \textbf{Reduced maps.} The two-state map improved on persistence in some conditions but did not outperform scalar AR(1) in any principal condition, and the hybrid map's small gain was concentrated in one configuration and used the realized future CEX path.
+\end{enumerate}
+
+The primary contribution is a reproducible, model-conditional assessment of how finite arbitrage capacity and a one-time withdrawal rule jointly affect tracking and post-return persistence in the specified zero-fee simulator. The fresh-seed factorials show that these contrasts depend on depth, order scale and flow context; they do not identify a universally preferable threshold. The analytical propositions delimit the mechanism under stated assumptions. Secondary held-out checks found no incremental improvement from either the configured pressure ratio or the event-level realized-displacement ratio over the specified additive raw-input model. Because both ratios summarize measured model inputs, these are model-class comparisons, not proof that the inputs contain no predictive information. The results do not establish a real-market effect, operational monitoring rule, or classification performance.
+
+The model uses an exogenous CEX reference, ample agent inventories, one representative agent per role, and ticks without calibrated wall-clock duration. It omits transaction costs in the simulations, execution delay, concentrated-liquidity positions, searcher competition and MEV. The withdrawal and panic rules are fixed heuristics, and the tested settings belong to one synthetic rule family. The hybrid-map comparison also uses the realized future CEX path. The study includes no market calibration, synchronized historical-event reproduction or external validation. Evidence limits and seed overlap are summarized in tables~\ref{tab:experiment-inventory} and~\ref{tab:evidence-status}.

@@ -8,12 +8,12 @@ La experiencia pública toma como referencia algunos elementos útiles de [GeoAu
 
 ### Añadido
 
-- Se añadió un paquete de reproducción fijado y ejecutable solo con las fuentes, además de las versiones archivadas del manuscrito hasta v0.8.11, con sumas de verificación y procedencia de los análisis sintéticos publicados.
+- Se añadió un paquete de reproducción fijado y ejecutable solo con las fuentes, además de las versiones archivadas del manuscrito hasta v0.8.12, con sumas de verificación y procedencia de los análisis sintéticos publicados.
 - Se incorporaron al sitio la versión vigente del manuscrito, los resúmenes bilingües y enlaces a los datos principales y manifiestos de ejecución del repositorio.
 
 ### Cambiado
 
-- Se actualizaron los manuscritos en inglés y español a v0.8.11 con los análisis de robustez completados y congelados, junto con sus límites de evaluación. La versión del proyecto se mantiene separada en v0.1.12.
+- Se actualizó el manuscrito bilingüe a v0.8.12 con la codificación corregida del desplazamiento cero y el análisis regenerado del flujo realizado. La versión del proyecto se mantiene separada en v0.1.12.
 - Se mejoró la interfaz adaptable de investigación: explicación paso a paso del modelo, reproducción del ejemplo interactivo, diagramas reutilizables del sistema en 3D y un panel de datos más selectivo.
 
 ### Corregido

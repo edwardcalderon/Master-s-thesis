@@ -478,9 +478,9 @@ Puntuación de Brier (secundaria; menor es mejor) & 0.04318 & 0.04344 & $+0.0002
 
 El protocolo de seguimiento 0.8.10-r2 prueba una característica distinta de la razón configurada de envolvente superior descrita antes. En la segunda observación consecutiva dentro de banda, mide el cambio logarítmico realizado del precio de la piscina DEX entre el cierre del tick anterior y el estado previo al arbitraje del tick actual, y lo divide por la corrección restante disponible en dirección opuesta en el punto de recuperación. El modelo de variables originales ya incluye la presión neta de compra con signo y el flujo adverso realizado en ese tick; el modelo ampliado añade solo esta razón compacta entre desplazamiento y capacidad, junto con un indicador de capacidad cero. Por tanto, la comparación pregunta si esta transformación mejora el modelo aditivo especificado; no pregunta si contiene información ausente de sus entradas.
 
-El protocolo conservó la separación de 425 celdas de ajuste y 151 de confirmación, con semillas distintas: 70800--70899 para el ajuste y 70900--71199 para la confirmación. Se asignaron 45\,300 trayectorias de confirmación; 40\,486 alcanzaron un retorno sostenido y 38\,646 tuvieron el seguimiento completo de cinco ticks (85.3\,\% de las trayectorias asignadas). De las elegibles, 14\,864 salieron de banda durante el seguimiento (38.5\,\%); 17\,568 tenían capacidad correctiva restante igual a cero. El paquete conserva las trayectorias asignadas, los predictores por evento, la cobertura por celda y la repetición independiente en \code{figures/data/realized\_flow\_pressure/}.
+El protocolo conservó la separación de 425 celdas de ajuste y 151 de confirmación, con semillas distintas: 70800--70899 para el ajuste y 70900--71199 para la confirmación. Se asignaron 45\,300 trayectorias de confirmación; 40\,486 alcanzaron un retorno sostenido y 38\,646 tuvieron el seguimiento completo de cinco ticks (85.3\,\% de las trayectorias asignadas). De las elegibles, 14\,864 salieron de banda durante el seguimiento (38.5\,\%). En ajuste y confirmación, 33\,683 de las 74\,672 trayectorias elegibles presentaron desplazamiento realizado igual a cero pese a contar con capacidad correctiva positiva; en estos casos se registra $R^{\mathrm{realized}}_t=0$. Ninguna trayectoria elegible de confirmación carecía realmente de capacidad correctiva. El paquete conserva las trayectorias asignadas, los predictores por evento, la cobertura por celda y la repetición independiente en \code{figures/data/realized\_flow\_pressure/}.
 
-La adición de $R^{\mathrm{realized}}_t$ no cumplió el criterio predefinido de mejora del log loss. La diferencia pareada fue positiva y su intervalo agrupado por semilla incluyó cero; la diferencia secundaria de Brier también fue positiva en promedio y tuvo un intervalo que incluyó cero. El resultado no aporta evidencia de utilidad incremental de esta característica en el modelo aditivo y simulador ensayados. No demuestra que las entradas carezcan de información predictiva bajo otro modelo ni valida un predictor de mercado.
+La adición de $R^{\mathrm{realized}}_t$ no cumplió el criterio predefinido de mejora del log loss: la diferencia pareada fue $+0.000585$ y su intervalo agrupado por semilla incluyó cero. La diferencia secundaria de Brier fue $+0.000243$, con un intervalo enteramente positivo que favorece al modelo de variables originales. Estos resultados no aportan evidencia de utilidad incremental de la característica en el modelo aditivo y simulador ensayados. No demuestra que las entradas carezcan de información predictiva bajo otro modelo ni valida un predictor de mercado.
 
 \begin{table}[htbp]
 \centering
@@ -492,8 +492,8 @@ La adición de $R^{\mathrm{realized}}_t$ no cumplió el criterio predefinido de 
 \toprule
 Métrica & Variables originales & Originales + $R^{\mathrm{realized}}_t$ & Diferencia [intervalo 95\,\%] \\
 \midrule
-Log loss (principal; menor es mejor) & 0.14940 & 0.14966 & $+0.00026$ [$-0.00032,+0.00083$] \\
-Puntuación de Brier (secundaria; menor es mejor) & 0.04311 & 0.04329 & $+0.00017$ [$-0.00004,+0.00041$] \\
+Log loss (principal; menor es mejor) & 0.14940 & 0.14999 & $+0.000585$ [$-0.000241,+0.001347$] \\
+Puntuación de Brier (secundaria; menor es mejor) & 0.04311 & 0.04336 & $+0.000243$ [$+0.000072,+0.000417$] \\
 \bottomrule
 \end{tabularx}
 \end{table}

@@ -1,0 +1,38 @@
+\chapter{Objectives}
+\label{cap:objetivos}
+
+\section{General objective}
+
+To distinguish the mechanical consequences of a zero-fee constant-product AMM from the effects of specified agent rules, and to characterize bounded-arbitrage tracking, liquidity-withdrawal sensitivity and reduced-model performance within a reproducible synthetic CEX/DEX micro-world.
+
+\section{Specific objectives}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
+  \item To specify and verify a discrete simulator of a constant-product AMM with an exogenous CEX reference, noise, trend, arbitrage and liquidity-provision rules, and to record its runs reproducibly.
+  \item To derive the ideal correction rate implied by the arbitrage capacity and compare it with finite-horizon simulator trajectories under the configured order flows.
+  \item To compare the one-time withdrawal rule with a static pool under fixed-size and reserve-linked orders, and examine controls that disable panic selling or hold arbitrage capacity at its initial-reserve value. Treat this as a model intervention: the design cannot identify the separate effects of capacity and depth.
+  \item To assess whether reduced maps predict next-tick tracking error on simulator runs excluded from fitting, compare a band-aware map with an affine map in recursive simulation, and distinguish prediction results from regime classification.
+\end{enumerate}
+
+\section{Correspondence between objectives, claims and evidence}
+
+Table~\ref{tab:oe-h} connects each objective with its analytical proposition or evaluation question. OE1 is instrumental.
+
+\begin{table}[H]
+\centering
+\caption{Correspondence between specific objectives, claims, method and evidence.}
+\label{tab:oe-h}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Objective & Claim & Method & Evidence \\
+\midrule
+OE1 & Instrumental & Specification, invariants and run record & Nine invariant checks; ID and checksums (annex~\ref{cap:anexos}) \\
+OE2 & Proposition 1, analytical & Closed-form capacity step and ideal ticks-to-band; comparison with the simulated grid & $2\log(1+c)$ per isolated tick; simulated recovery summaries (section~\ref{sec:res-h1}) \\
+OE3 & Proposition 2; Question A, exploratory & Paired comparison of the withdrawal rule, order scaling, and panic control & Cell-level contrasts and recovery persistence (sections~\ref{sec:res-h2} and~\ref{sec:engineering-sensitivity}) \\
+OE4 & Question B, model comparison & Prediction of tracking-error paths on runs excluded from fitting, against simple baselines & Error versus persistence and scalar AR(1); band-aware recursive-simulation result (section~\ref{sec:res-h3}) \\
+\bottomrule
+\end{tabularx}
+\end{table}

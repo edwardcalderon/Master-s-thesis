@@ -199,12 +199,20 @@ def ratio_features(rows: list[dict], landmark: dict, config: dict, cell: dict) -
         realized_move = math.log(prearb_pool_price / previous_pool_price)
         end_capacity_x = min(capacity_fraction * capacity_reference_x, x, arb_wallet_x)
         end_capacity_y = min(capacity_fraction * capacity_reference_y, y, arb_wallet_y)
+        sell_x_capacity = 2.0 * math.log1p(end_capacity_x / x)
+        buy_x_capacity = 2.0 * math.log1p(end_capacity_y / y)
         if realized_move > 0.0:
             correction_side = "sell-x"
-            correction_log_capacity = 2.0 * math.log1p(end_capacity_x / x)
+            correction_log_capacity = sell_x_capacity
         elif realized_move < 0.0:
             correction_side = "buy-x"
-            correction_log_capacity = 2.0 * math.log1p(end_capacity_y / y)
+            correction_log_capacity = buy_x_capacity
+        else:
+            # With no realized displacement there is no directional correction.
+            # Use the best available directional capacity to distinguish a true
+            # zero-capacity case from a realized ratio of exactly zero.
+            correction_side = "none"
+            correction_log_capacity = max(sell_x_capacity, buy_x_capacity)
         if correction_log_capacity > 0.0:
             realized_ratio = abs(realized_move) / correction_log_capacity
 
