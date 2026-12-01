@@ -1,7 +1,14 @@
 #!/usr/bin/env sh
+set -eu
 
 # === secrets-check: start ===
 pnpm secrets:check
 # === secrets-check: end ===
 
-pnpm version:check
+pnpm release:preparation:check
+
+# Ordinary commits need the scope guard, not the full release suite. A versioned
+# release commit includes its prepared manifest and runs the complete verification.
+if git diff --cached --name-only --diff-filter=ACMRTD | grep -Fxq "release-state.json"; then
+  pnpm release:verify
+fi

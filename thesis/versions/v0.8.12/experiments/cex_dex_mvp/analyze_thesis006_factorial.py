@@ -462,6 +462,14 @@ def execute(stage: str, output_root: Path) -> Path:
         write_csv(run_dir / "contrast_estimates.csv", contrast_estimates)
 
     outputs = sorted(path for path in run_dir.iterdir() if path.is_file())
+    try:
+        git_result = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False
+        )
+        git_commit = git_result.stdout.strip() if git_result.returncode == 0 else None
+    except OSError:
+        git_commit = None
+
     manifest = {
         "run_id": run_id,
         "stage": stage,
@@ -485,7 +493,7 @@ def execute(stage: str, output_root: Path) -> Path:
         "inputs_sha256": input_hashes,
         "sources_sha256": source_hashes,
         "outputs_sha256": {path.name: sha256_file(path) for path in outputs},
-        "git_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip(),
+        "git_commit": git_commit,
     }
     (run_dir / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return run_dir

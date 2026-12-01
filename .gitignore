@@ -48,6 +48,8 @@ thesis/versions/**/*.log
 thesis/versions/**/*.lot
 thesis/versions/**/*.out
 thesis/versions/**/*.pdf
+!thesis/versions/v*/main.pdf
+!thesis/versions/v*/es/main.pdf
 thesis/versions/**/*.toc
 experiments/cex_dex_mvp/formal/.lake/
 experiments/cex_dex_mvp/output/

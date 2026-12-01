@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+set -eu
+
+release_tags=""
+while IFS=' ' read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_ref" in
+    refs/tags/v*|refs/tags/manuscript-v*)
+      case "$local_sha" in
+        0000000000000000000000000000000000000000) continue ;;
+      esac
+      target_commit=$(git rev-parse "${local_sha}^{commit}")
+      checked_out_commit=$(git rev-parse "HEAD^{commit}")
+      node scripts/check-release-tag.mjs "$local_ref" "$target_commit" "$checked_out_commit"
+      release_tags="yes"
+      ;;
+  esac
+done
+
+if [ "$release_tags" = "yes" ]; then
+  pnpm release:verify
+  pnpm thesis:pdf
+  python3 scripts/check-thesis-layout.py
+fi

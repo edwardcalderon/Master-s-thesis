@@ -15,6 +15,14 @@
 - Replaced redundant downloads of intermediate files with direct links to the principal versioned data artifacts and manifests already stored in the repository.
 - Clarified the distinction between reproducible synthetic results and open empirical validation, prediction-target, and model-scope work; SIM-001 and THESIS-006 remain in progress.
 
+
+## [Unreleased]
+
+### Added
+
+- Added a scoped release patch flow that versions the manuscript and editorial UI independently, archives bilingual manuscript PDFs and UI checkpoints when selected, and verifies archive parity before commits and pull requests.
+- Added verified bilingual PDF archives for manuscript revisions v0.8.8–v0.8.12 and documented the current thesis evidence scope and release state.
+
 ## [0.1.11](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.10...v0.1.11) (2026-11-29)
 
 ### Added
@@ -65,8 +73,6 @@
 
 - Kept the complete research question with its heading, added a rendered layout check, and removed the editorial source-replacement note from both annexes.
 - Distinguished first recovery from terminal tracking and subsequent departures; qualified the shallow-depth effect by order scaling and panic behavior.
-
-## [Unreleased]
 
 ## [0.1.8](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.6...v0.1.8) (2026-11-25)
 
