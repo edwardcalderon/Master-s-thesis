@@ -30,6 +30,15 @@ update `TASK.md`, and then update the overview. A task moves to DONE only when i
 acceptance criteria are met. Add a `tasks/blocked/` folder if a task actually becomes
 blocked; include the blocking dependency in its record.
 
+## Branch and production-worktree behavior
+
+- Treat the current production `main` branch as the default working line for sequential repository tasks.
+- After a PR merges, fetch the latest `origin/main` and continue subsequent work from that production commit. Do not keep adding follow-up work to the merged feature branch.
+- Before editing, inspect the current branch, `HEAD`, and working-tree status. If local changes are present, preserve them before switching; never discard them with `reset`, `clean`, or an unreviewed stash.
+- If an older or dirty checkout prevents a safe transition to current `main`, leave those edits intact and move only the intended, reviewed changes onto `main`. Do not use a feature branch as a workaround for local drift.
+- Use a temporary checkout only for a specific verification that must run against an exact merged commit (for example, release-tag checks). Keep implementation and follow-up edits on `main`.
+- Publish release tags only after the scoped release checks pass, and point them to the exact release commit already merged into current `main`.
+
 ## Working loop
 
 1. Read `TASKS.md`, open the task marked CURRENT FOCUS, and continue that task.
