@@ -1,12 +1,29 @@
-import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import type { Locale } from "@tesis/content";
 import { MODEL_VERSION, runFixedSale, runTracking } from "./model";
-import { createScenarioSnapshot, parseScenarioSnapshot, ScenarioFormatError, type ScenarioImportError } from "./scenario";
+import PriceLineChart from "./PriceLineChart";
+import {
+  createSavedScenarioStore,
+  createScenarioSnapshot,
+  MAX_SAVED_SCENARIOS,
+  MAX_SAVED_SCENARIO_NAME_LENGTH,
+  MAX_SAVED_SCENARIOS_BYTES,
+  parseSavedScenarioStore,
+  parseScenarioSnapshot,
+  SAVED_SCENARIOS_STORAGE_KEY,
+  SavedScenarioStoreError,
+  ScenarioFormatError,
+  type SavedScenario,
+  type ScenarioImportError,
+  type ScenarioInputs,
+  type SavedScenarioStoreErrorCode,
+} from "./scenario";
 import TickSequence from "./TickSequence";
+import StochasticSandbox from "./StochasticSandbox";
 
-type ScenarioStatus = "idle" | "copied" | "copyFailed" | "downloaded" | "imported" | "invalidJson" | "unsupportedVersion" | "invalidInputs" | "tooLarge";
+type ScenarioStatus = "idle" | "copied" | "copyFailed" | "downloaded" | "imported" | "invalidJson" | "unsupportedVersion" | "invalidInputs" | "tooLarge" | "saved" | "appliedSaved" | "deletedSaved" | "nameRequired" | "nameTooLong" | "duplicateName" | "slotLimit" | "selectSaved" | "savedStoreInvalid" | "savedStoreUnsupported" | "storageUnavailable" | "storageFull";
 
-type Copy = {
+export type PlaygroundCopy = {
   kicker: string;
   title: string;
   intro: string;
@@ -52,6 +69,26 @@ type Copy = {
   invalidScenarioInputs: string;
   scenarioTooLarge: string;
   scenarioInstructions: string;
+  savedScenarios: string;
+  scenarioName: string;
+  saveScenario: string;
+  chooseSavedScenario: string;
+  noSavedScenarios: string;
+  applySavedScenario: string;
+  deleteSavedScenario: string;
+  savedScenarioNote: string;
+  saved: string;
+  appliedSaved: string;
+  deletedSaved: string;
+  nameRequired: string;
+  nameTooLong: string;
+  duplicateName: string;
+  slotLimit: string;
+  selectSaved: string;
+  savedStoreInvalid: string;
+  savedStoreUnsupported: string;
+  storageUnavailable: string;
+  storageFull: string;
   disabled: string;
   low: string;
   high: string;
@@ -62,68 +99,60 @@ type Copy = {
   saleHelp: string;
   remainingHelp: string;
   withdrawalText: string;
+  stochasticTab: string;
+  stochasticTitle: string;
+  stochasticIntro: string;
+  stochasticScope: string;
+  stochasticSeed: string;
+  stochasticShock: string;
+  stochasticCapacity: string;
+  stochasticCapacityBasis: string;
+  stochasticCapacityCurrent: string;
+  stochasticCapacityInitial: string;
+  stochasticLiquidityRule: string;
+  stochasticLiquidityStatic: string;
+  stochasticLiquidityAdaptive: string;
+  stochasticSeedHelp: string;
+  stochasticLimits: string;
+  stochasticReplay: string;
+  stochasticPrevious: string;
+  stochasticPlay: string;
+  stochasticPause: string;
+  stochasticNext: string;
+  stochasticRestart: string;
+  stochasticRepeat: string;
+  stochasticSpeed: string;
+  stochasticTick: string;
+  stochasticCaption: string;
+  stochasticInitialCaption: string;
+  stochasticQuietCaption: string;
+  stochasticShockCaption: string;
+  stochasticNoiseCaption: string;
+  stochasticTrendCaption: string;
+  stochasticPanicCaption: string;
+  stochasticWithdrawalCaption: string;
+  stochasticArbitrageCaption: string;
+  stochasticReturnCaption: string;
+  stochasticMeanError: string;
+  stochasticMinimumDepth: string;
+  stochasticOrderCounts: string;
+  stochasticNoiseOrders: string;
+  stochasticTrendOrders: string;
+  stochasticPanicOrders: string;
+  stochasticArbitrageOrders: string;
+  stochasticBoundary: string;
+  stochasticSaveError: string;
+  stochasticReducedMotion: string;
 };
 
-type Props = { locale: Locale; copy: Copy };
+type Props = { locale: Locale; copy: PlaygroundCopy };
 
 function numberLabel(value: number, digits = 3, locale: Locale = "en") {
   return new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-US", { maximumFractionDigits: digits }).format(value);
 }
 
-function LineChart({
-  points,
-  band,
-  locale,
-  labels
-}: {
-  points: ReturnType<typeof runTracking>["points"];
-  band: number;
-  locale: Locale;
-  labels: { cex: string; dex: string; band: string; tick: string };
-}) {
-  const width = 760;
-  const height = 300;
-  const padding = { top: 18, right: 18, bottom: 34, left: 54 };
-  const values = points.flatMap((point) => [point.cexPrice, point.dexPrice, point.cexPrice * Math.exp(band), point.cexPrice * Math.exp(-band)]);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const spread = Math.max(max - min, 0.001);
-  const domainMin = min - spread * 0.12;
-  const domainMax = max + spread * 0.12;
-  const x = (index: number) => padding.left + (index / Math.max(points.length - 1, 1)) * (width - padding.left - padding.right);
-  const y = (value: number) => padding.top + ((domainMax - value) / (domainMax - domainMin)) * (height - padding.top - padding.bottom);
-  const line = (selector: (point: (typeof points)[number]) => number) => points.map((point, index) => `${index === 0 ? "M" : "L"}${x(index).toFixed(2)},${y(selector(point)).toFixed(2)}`).join(" ");
-  const bandPoints = [
-    ...points.map((point, index) => `${x(index).toFixed(2)},${y(point.cexPrice * Math.exp(band)).toFixed(2)}`),
-    ...points.map((point, index) => `${x(points.length - 1 - index).toFixed(2)},${y(points[points.length - 1 - index].cexPrice * Math.exp(-band)).toFixed(2)}`)
-  ].join(" ");
-
-  return <div className="playground-chart-wrap">
-    <div className="playground-chart-legend" aria-hidden="true">
-      <span><i className="chart-key chart-key-cex" />{labels.cex}</span>
-      <span><i className="chart-key chart-key-dex" />{labels.dex}</span>
-      <span><i className="chart-key chart-key-band" />{labels.band}</span>
-    </div>
-    <svg className="playground-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${labels.cex}, ${labels.dex}, ${labels.band}`}>
-      {[0, 0.5, 1].map((fraction) => {
-        const value = domainMax - (domainMax - domainMin) * fraction;
-        const yy = y(value);
-        return <g key={fraction}>
-          <line x1={padding.left} x2={width - padding.right} y1={yy} y2={yy} className="chart-gridline" />
-          <text x={padding.left - 8} y={yy + 4} className="chart-axis-label" textAnchor="end">{numberLabel(value, 3, locale)}</text>
-        </g>;
-      })}
-      <polygon points={bandPoints} className="chart-band" />
-      <path d={line((point) => point.cexPrice)} className="chart-cex-line" />
-      <path d={line((point) => point.dexPrice)} className="chart-dex-line" />
-      <text x={padding.left} y={height - 8} className="chart-axis-label">{labels.tick} 0</text>
-      <text x={width - padding.right} y={height - 8} className="chart-axis-label" textAnchor="end">{labels.tick} {points.length - 1}</text>
-    </svg>
-  </div>;
-}
-
 export default function Playground({ locale, copy }: Props) {
-  const [mode, setMode] = useState<"tracking" | "depth">("tracking");
+  const [mode, setMode] = useState<"tracking" | "depth" | "stochastic">("tracking");
   const [shock, setShock] = useState(0.1);
   const [capacity, setCapacity] = useState<number>(0.03);
   const [band, setBand] = useState(0.003);
@@ -132,7 +161,69 @@ export default function Playground({ locale, copy }: Props) {
   const [sale, setSale] = useState(500);
   const [remaining, setRemaining] = useState(0.45);
   const [scenarioStatus, setScenarioStatus] = useState<ScenarioStatus>("idle");
+  const [scenarioName, setScenarioName] = useState("");
+  const [savedScenarios, setSavedScenarios] = useState<SavedScenario[]>([]);
+  const [selectedSavedId, setSelectedSavedId] = useState("");
+  const [savedStoreLocked, setSavedStoreLocked] = useState(false);
+  const [savedStoreReady, setSavedStoreReady] = useState(false);
   const scenarioFileRef = useRef<HTMLInputElement>(null);
+
+  const applyScenarioInputs = (inputs: ScenarioInputs) => {
+    if (inputs.mode === "tracking") {
+      setMode("tracking");
+      setShock(inputs.parameters.shockLogReturn);
+      setCapacity(inputs.parameters.capacityFraction);
+      setBand(inputs.parameters.noArbitrageBandLog);
+      setDelay(inputs.parameters.executionDelayTicks);
+      setHorizon(inputs.parameters.horizonTicks);
+    } else {
+      setMode("depth");
+      setSale(inputs.parameters.fixedSaleX);
+      setRemaining(inputs.parameters.remainingReserveFraction);
+    }
+  };
+
+  const storeScenarioState = (scenarios: SavedScenario[], success: "saved" | "deletedSaved") => {
+    if (!savedStoreReady || savedStoreLocked) return false;
+    try {
+      const serialized = JSON.stringify(createSavedScenarioStore(scenarios));
+      if (new TextEncoder().encode(serialized).byteLength > MAX_SAVED_SCENARIOS_BYTES) {
+        setScenarioStatus("tooLarge");
+        return false;
+      }
+      window.localStorage.setItem(SAVED_SCENARIOS_STORAGE_KEY, serialized);
+      setSavedScenarios(scenarios);
+      setSelectedSavedId(scenarios[0]?.id ?? "");
+      setScenarioStatus(success);
+      return true;
+    } catch (error) {
+      const name = typeof error === "object" && error !== null && "name" in error ? String(error.name) : "";
+      setScenarioStatus(name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" ? "storageFull" : "storageUnavailable");
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    try {
+      const serialized = window.localStorage.getItem(SAVED_SCENARIOS_STORAGE_KEY);
+      if (serialized) {
+        const scenarios = parseSavedScenarioStore(serialized);
+        setSavedScenarios(scenarios);
+        setSelectedSavedId(scenarios[0]?.id ?? "");
+      }
+    } catch (error) {
+      setSavedStoreLocked(true);
+      const statusByError: Record<SavedScenarioStoreErrorCode, ScenarioStatus> = {
+        "invalid-json": "savedStoreInvalid",
+        "invalid-store": "savedStoreInvalid",
+        "unsupported-version": "savedStoreUnsupported",
+        "too-large": "tooLarge",
+      };
+      setScenarioStatus(error instanceof SavedScenarioStoreError ? statusByError[error.code] : "storageUnavailable");
+    } finally {
+      setSavedStoreReady(true);
+    }
+  }, []);
 
   const trackingParameters = useMemo(() => ({
     shockLogReturn: shock,
@@ -155,6 +246,63 @@ export default function Playground({ locale, copy }: Props) {
       { mode: "depth", parameters: { fixedSaleX: sale, remainingReserveFraction: remaining } },
       { fullDepthImpact: fullDepth.absoluteLogPriceImpact, reducedDepthImpact: reducedDepth.absoluteLogPriceImpact }
     );
+
+  const saveCurrentScenario = () => {
+    if (savedStoreLocked) {
+      setScenarioStatus("savedStoreInvalid");
+      return;
+    }
+    const name = scenarioName.trim();
+    if (!name) {
+      setScenarioStatus("nameRequired");
+      return;
+    }
+    if (name.length > MAX_SAVED_SCENARIO_NAME_LENGTH) {
+      setScenarioStatus("nameTooLong");
+      return;
+    }
+    if (savedScenarios.length >= MAX_SAVED_SCENARIOS) {
+      setScenarioStatus("slotLimit");
+      return;
+    }
+    if (savedScenarios.some((saved) => saved.name.toLocaleLowerCase("en-US") === name.toLocaleLowerCase("en-US"))) {
+      setScenarioStatus("duplicateName");
+      return;
+    }
+
+    const id = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const next = [{ id, name, savedAt: new Date().toISOString(), snapshot: scenarioSnapshot() }, ...savedScenarios];
+    if (storeScenarioState(next, "saved")) setScenarioName("");
+  };
+
+  const applySavedScenario = () => {
+    const saved = savedScenarios.find((item) => item.id === selectedSavedId);
+    if (!saved) {
+      setScenarioStatus("selectSaved");
+      return;
+    }
+    try {
+      applyScenarioInputs(parseScenarioSnapshot(JSON.stringify(saved.snapshot)));
+      setScenarioStatus("appliedSaved");
+    } catch (error) {
+      const errorStatus = error instanceof ScenarioFormatError && error.code === "unsupported-version"
+        ? "savedStoreUnsupported"
+        : "savedStoreInvalid";
+      setScenarioStatus(errorStatus);
+    }
+  };
+
+  const deleteSavedScenario = () => {
+    if (savedStoreLocked) {
+      setScenarioStatus("savedStoreInvalid");
+      return;
+    }
+    if (!savedScenarios.some((item) => item.id === selectedSavedId)) {
+      setScenarioStatus("selectSaved");
+      return;
+    }
+    storeScenarioState(savedScenarios.filter((item) => item.id !== selectedSavedId), "deletedSaved");
+  };
 
   const copyScenario = async () => {
     try {
@@ -188,18 +336,7 @@ export default function Playground({ locale, copy }: Props) {
 
     try {
       const imported = parseScenarioSnapshot(await file.text());
-      if (imported.mode === "tracking") {
-        setMode("tracking");
-        setShock(imported.parameters.shockLogReturn);
-        setCapacity(imported.parameters.capacityFraction);
-        setBand(imported.parameters.noArbitrageBandLog);
-        setDelay(imported.parameters.executionDelayTicks);
-        setHorizon(imported.parameters.horizonTicks);
-      } else {
-        setMode("depth");
-        setSale(imported.parameters.fixedSaleX);
-        setRemaining(imported.parameters.remainingReserveFraction);
-      }
+      applyScenarioInputs(imported);
       setScenarioStatus("imported");
     } catch (error) {
       if (error instanceof ScenarioFormatError) {
@@ -224,6 +361,18 @@ export default function Playground({ locale, copy }: Props) {
     unsupportedVersion: copy.unsupportedScenario,
     invalidInputs: copy.invalidScenarioInputs,
     tooLarge: copy.scenarioTooLarge,
+    saved: copy.saved,
+    appliedSaved: copy.appliedSaved,
+    deletedSaved: copy.deletedSaved,
+    nameRequired: copy.nameRequired,
+    nameTooLong: copy.nameTooLong,
+    duplicateName: copy.duplicateName,
+    slotLimit: copy.slotLimit,
+    selectSaved: copy.selectSaved,
+    savedStoreInvalid: copy.savedStoreInvalid,
+    savedStoreUnsupported: copy.savedStoreUnsupported,
+    storageUnavailable: copy.storageUnavailable,
+    storageFull: copy.storageFull,
   };
 
   return <section id="model" className="playground-section page-pad">
@@ -243,11 +392,12 @@ export default function Playground({ locale, copy }: Props) {
         <div className="playground-tabs" role="group" aria-label={copy.title}>
           <button type="button" aria-pressed={mode === "tracking"} className={mode === "tracking" ? "playground-tab is-selected" : "playground-tab"} onClick={() => setMode("tracking")}>E0 / E1 · {copy.trackingTab}</button>
           <button type="button" aria-pressed={mode === "depth"} className={mode === "depth" ? "playground-tab is-selected" : "playground-tab"} onClick={() => setMode("depth")}>E2 · {copy.depthTab}</button>
+          <button type="button" aria-pressed={mode === "stochastic"} className={mode === "stochastic" ? "playground-tab is-selected" : "playground-tab"} onClick={() => setMode("stochastic")}>ABM · {copy.stochasticTab}</button>
         </div>
-        <span className="playground-version mono">{copy.model} {MODEL_VERSION}</span>
+        <span className="playground-version mono">{copy.model} {mode === "stochastic" ? "0.4.0" : MODEL_VERSION}</span>
       </div>
 
-      <div className="playground-grid" id="playground-panel" aria-label={mode === "tracking" ? copy.trackingTitle : copy.depthTitle}>
+      {mode === "stochastic" ? <StochasticSandbox locale={locale} copy={copy} /> : <div className="playground-grid" id="playground-panel" aria-label={mode === "tracking" ? copy.trackingTitle : copy.depthTitle}>
         <aside className="playground-controls" aria-label={copy.assumptions}>
           {mode === "tracking" ? <>
             <div className="playground-control-heading"><p className="eyebrow">{copy.trackingTab}</p><h3>{copy.trackingTitle}</h3><p>{copy.trackingIntro}</p></div>
@@ -270,6 +420,22 @@ export default function Playground({ locale, copy }: Props) {
             <button className="button button-quiet" type="button" onClick={downloadScenario}>{copy.downloadScenario}</button>
             <button className="button button-quiet" type="button" onClick={() => scenarioFileRef.current?.click()}>{copy.importScenario}</button>
           </div>
+          <details className="playground-saved-scenarios">
+            <summary><span>{copy.savedScenarios}</span><small>{savedScenarios.length} / {MAX_SAVED_SCENARIOS}</small></summary>
+            <div className="playground-saved-scenarios-panel">
+              <label><span>{copy.scenarioName}</span><input value={scenarioName} maxLength={MAX_SAVED_SCENARIO_NAME_LENGTH} onChange={(event) => setScenarioName(event.target.value)} /></label>
+              <button className="button button-quiet" type="button" onClick={saveCurrentScenario} disabled={savedStoreLocked || !savedStoreReady}>{copy.saveScenario}</button>
+              <label><span>{copy.chooseSavedScenario}</span><select value={selectedSavedId} onChange={(event) => setSelectedSavedId(event.target.value)}>
+                <option value="">{savedScenarios.length ? copy.chooseSavedScenario : copy.noSavedScenarios}</option>
+                {savedScenarios.map((saved) => <option key={saved.id} value={saved.id}>{saved.name}</option>)}
+              </select></label>
+              <div className="playground-saved-scenario-actions">
+                <button className="button button-quiet" type="button" onClick={applySavedScenario} disabled={!selectedSavedId}>{copy.applySavedScenario}</button>
+                <button className="button button-quiet" type="button" onClick={deleteSavedScenario} disabled={!selectedSavedId}>{copy.deleteSavedScenario}</button>
+              </div>
+              <p>{copy.savedScenarioNote}</p>
+            </div>
+          </details>
           <p className="playground-scenario-help">{copy.scenarioInstructions}</p>
           <p className="playground-scenario-status" role="status" aria-live="polite" aria-atomic="true">{scenarioStatus === "idle" ? "" : scenarioMessages[scenarioStatus]}</p>
         </aside>
@@ -277,7 +443,7 @@ export default function Playground({ locale, copy }: Props) {
         <div className="playground-results" aria-live="polite">
           {mode === "tracking" ? <>
             <div className="playground-result-heading"><div><p className="eyebrow">E0 / E1</p><h3>{copy.trackingTitle}</h3></div><span className="playground-run-mark"><i className="status-dot" />{copy.scope}</span></div>
-            <LineChart points={tracking.points} band={band} locale={locale} labels={{ cex: copy.cex, dex: copy.dex, band: copy.noArbitrage, tick: copy.tick }} />
+            <PriceLineChart points={tracking.points} band={band} locale={locale} labels={{ cex: copy.cex, dex: copy.dex, band: copy.noArbitrage, tick: copy.tick }} />
             <div className="playground-metrics">
               <div><span>{copy.maxError}</span><strong>{numberLabel(tracking.maxAbsoluteLogError, 4, locale)}</strong></div>
               <div><span>{copy.excessError}</span><strong>{numberLabel(tracking.maxExcessError, 4, locale)}</strong></div>
@@ -297,9 +463,9 @@ export default function Playground({ locale, copy }: Props) {
             <div className="depth-note"><span className="mono">{numberLabel(sale, 0, locale)} x</span><p>{copy.assumptionsText}</p></div>
           </>}
         </div>
-      </div>
+      </div>}
 
-      <div className="playground-footnote"><span className="mono">{copy.config} · cex-dex-mvp 0.3.0</span><p>{copy.assumptionsText}</p></div>
+      <div className="playground-footnote"><span className="mono">{copy.config} · cex-dex-mvp {mode === "stochastic" ? "0.4.0" : MODEL_VERSION}</span><p>{mode === "stochastic" ? copy.stochasticBoundary : copy.assumptionsText}</p></div>
     </div>
   </section>;
 }

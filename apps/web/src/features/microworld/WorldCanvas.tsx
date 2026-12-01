@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Locale } from "@tesis/content";
 import type { MicroworldCopy } from "./copy";
 import { drawMicroWorld, type ScenePalette } from "./scene";
@@ -68,11 +68,34 @@ export default function WorldCanvas({ world, settings, locale, copy, resetKey, r
   const targetsRef = useRef<ReturnType<typeof drawMicroWorld>>([]);
   const propsRef = useRef({ world, settings, reducedMotion });
   const [hover, setHover] = useState<Hover>(null);
+  const [canvasAvailable, setCanvasAvailable] = useState<boolean | null>(null);
+  const canvasAvailabilityRef = useRef<boolean | null>(null);
+  const contextLostRef = useRef(false);
+  const restoreCanvasFocusRef = useRef(false);
+  const returnFocusToCanvasRef = useRef(false);
+  const fallbackRef = useRef<HTMLElement>(null);
+  const fallbackHeadingId = useId();
   propsRef.current = { world, settings, reducedMotion };
+
+  const reportCanvasAvailability = (available: boolean) => {
+    if (canvasAvailabilityRef.current === available) return;
+    if (!available && typeof document !== "undefined" && document.activeElement === canvasRef.current) {
+      restoreCanvasFocusRef.current = true;
+    }
+    if (available && typeof document !== "undefined" && restoreCanvasFocusRef.current && document.activeElement === fallbackRef.current) {
+      returnFocusToCanvasRef.current = true;
+    }
+    canvasAvailabilityRef.current = available;
+    setCanvasAvailable(available);
+  };
 
   const paint = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (contextLostRef.current) {
+      reportCanvasAvailability(false);
+      return;
+    }
     const bounds = canvas.getBoundingClientRect();
     if (bounds.width <= 0 || bounds.height <= 0) return;
     const scale = Math.min(window.devicePixelRatio || 1, 2);
@@ -82,8 +105,18 @@ export default function WorldCanvas({ world, settings, locale, copy, resetKey, r
       canvas.width = pixelWidth;
       canvas.height = pixelHeight;
     }
-    const context = canvas.getContext("2d");
-    if (!context) return;
+    let context: CanvasRenderingContext2D | null;
+    try {
+      context = canvas.getContext("2d");
+    } catch {
+      reportCanvasAvailability(false);
+      return;
+    }
+    if (!context) {
+      reportCanvasAvailability(false);
+      return;
+    }
+    reportCanvasAvailability(true);
     context.setTransform(scale, 0, 0, scale, 0, 0);
     const { world: currentWorld, settings: currentSettings, reducedMotion: motionReduced } = propsRef.current;
     targetsRef.current = drawMicroWorld(
@@ -110,14 +143,40 @@ export default function WorldCanvas({ world, settings, locale, copy, resetKey, r
     const canvas = canvasRef.current;
     if (!canvas) return;
     const observer = new ResizeObserver(paint);
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLostRef.current = true;
+      reportCanvasAvailability(false);
+    };
+    const onContextRestored = () => {
+      contextLostRef.current = false;
+      reportCanvasAvailability(true);
+      paint();
+    };
+    canvas.addEventListener("contextlost", onContextLost);
+    canvas.addEventListener("contextrestored", onContextRestored);
     observer.observe(canvas);
     paint();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      canvas.removeEventListener("contextlost", onContextLost);
+      canvas.removeEventListener("contextrestored", onContextRestored);
+    };
   }, []);
 
   useEffect(() => {
     paint();
   }, [world, settings, reducedMotion]);
+
+  useEffect(() => {
+    if (canvasAvailable === false && restoreCanvasFocusRef.current) {
+      fallbackRef.current?.focus();
+    } else if (canvasAvailable === true && restoreCanvasFocusRef.current) {
+      if (returnFocusToCanvasRef.current) canvasRef.current?.focus();
+      returnFocusToCanvasRef.current = false;
+      restoreCanvasFocusRef.current = false;
+    }
+  }, [canvasAvailable]);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -205,14 +264,19 @@ export default function WorldCanvas({ world, settings, locale, copy, resetKey, r
   const target = hover ? targetCopy(hover.id, copy, world, settings, locale) : null;
   const tooltipX = hover ? clamp(hover.x + 14, 8, Math.max(8, (canvasRef.current?.clientWidth ?? 0) - 248)) : 0;
   const tooltipY = hover ? clamp(hover.y + 14, 8, Math.max(8, (canvasRef.current?.clientHeight ?? 0) - 112)) : 0;
+  const numberLocale = locale === "es" ? "es-ES" : "en-US";
+  const reserveFormat = new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 0 });
+  const priceFormat = new Intl.NumberFormat(numberLocale, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  const errorFormat = new Intl.NumberFormat(numberLocale, { minimumFractionDigits: 4, maximumFractionDigits: 4, signDisplay: "always" });
 
-  return <div className="microworld-stage">
+  return <div className={`microworld-stage${canvasAvailable === false ? " is-fallback" : ""}`}>
     <canvas
       ref={canvasRef}
       className="microworld-canvas"
       role="img"
       aria-label={copy.canvasDescription}
-      tabIndex={0}
+      aria-hidden={canvasAvailable === false}
+      tabIndex={canvasAvailable === false ? -1 : 0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -220,6 +284,19 @@ export default function WorldCanvas({ world, settings, locale, copy, resetKey, r
       onPointerLeave={onPointerLeave}
       onKeyDown={onKeyDown}
     />
+    {canvasAvailable === false && <section ref={fallbackRef} className="microworld-canvas-fallback" role="region" aria-labelledby={fallbackHeadingId} tabIndex={-1}>
+      <h3 id={fallbackHeadingId}>{copy.canvasFallbackTitle}</h3>
+      <p>{copy.canvasFallbackDescription}</p>
+      <dl className="microworld-fallback-state">
+        <div><dt>{copy.canvasFallbackTick}</dt><dd>{reserveFormat.format(world.tick)}</dd></div>
+        <div><dt>{copy.canvasFallbackReference}</dt><dd>{priceFormat.format(world.cexPrice)}</dd></div>
+        <div><dt>{copy.canvasFallbackPool}</dt><dd>{priceFormat.format(world.reserveY / world.reserveX)}</dd></div>
+        <div><dt>{copy.canvasFallbackError}</dt><dd>{errorFormat.format(world.error)}</dd></div>
+        <div><dt>{copy.reserveXTitle}</dt><dd>{reserveFormat.format(world.reserveX)} X</dd></div>
+        <div><dt>{copy.reserveYTitle}</dt><dd>{reserveFormat.format(world.reserveY)} Y</dd></div>
+        <div><dt>{copy.canvasFallbackProduct}</dt><dd>{reserveFormat.format(world.reserveX * world.reserveY)}</dd></div>
+      </dl>
+    </section>}
     {hover && target && <div className="microworld-tooltip" style={{ left: tooltipX, top: tooltipY }} role="status">
       <strong>{target.title}</strong><span>{target.body}</span>
     </div>}

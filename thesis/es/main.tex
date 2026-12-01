@@ -26,13 +26,18 @@
 \usepackage{xurl}
 \usepackage{hyperref}
 
+% Las macros de versión se definen antes de \hypersetup para que el asunto del PDF las imprima.
+\newcommand{\languageCode}{es}
+\newcommand{\versionTesis}{v0.1.13}
+\newcommand{\revisionManuscrito}{v0.8.13}
+
 % La versión anónima se activa solo en el proceso de compilación dedicado.
 \ifdefined\blindreviewmode
   \def\pdfAuthorValue{}
-  \def\pdfSubjectValue{Manuscrito para evaluación anónima}
+  \def\pdfSubjectValue{Manuscrito para evaluación anónima, revisión \revisionManuscrito}
 \else
   \def\pdfAuthorValue{Edward Calderón}
-  \def\pdfSubjectValue{Tesis de maestría: referente analítico de capacidad y resultados de simulación CEX/DEX, 29 de noviembre de 2026}
+  \def\pdfSubjectValue{Tesis de maestría: referente analítico de capacidad y resultados de simulación CEX/DEX, manuscrito \revisionManuscrito, 1 de diciembre de 2026}
 \fi
 
 \hypersetup{
@@ -46,9 +51,6 @@
   pdfsubject={\pdfSubjectValue}
 }
 
-\newcommand{\languageCode}{es}
-\newcommand{\versionTesis}{v0.1.12}
-\newcommand{\revisionManuscrito}{v0.8.12}
 \newcommand{\datadir}{../figures/data}
 \ifdefined\blindreviewmode
   \newcommand{\EngineeringRunID}{[omitido para revisión anónima]}
@@ -102,13 +104,13 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small CEX/DEX: seguimiento de precios y liquidez}
-\fancyhead[R]{\small 29 nov. 2026}
+\fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 1 dic. 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
   \fancyhead[L]{\small CEX/DEX: seguimiento de precios y liquidez}
-  \fancyhead[R]{\small 29 nov. 2026}
+  \fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 1 dic. 2026}
   \fancyfoot[C]{\small\thepage}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -127,6 +129,7 @@
   \vspace{1.2cm}
   {\Large Versión para evaluación doble ciego\par}
   \vfill
+  {\small Manuscrito de trabajo --- revisión \revisionManuscrito{}\par}
   \else
   {\large\bfseries Universidad Nacional de Colombia\\[2pt]
   Facultad de Minas\\[2pt]
@@ -147,8 +150,9 @@
   {\large Codirector: Prof. John R. Ballesteros Parra\par}
   \vfill
   {\large Medellín, Colombia\\[2pt]
-  29 de noviembre de 2026\par}
+  1 de diciembre de 2026\par}
   \vspace{0.3cm}
+  {\small Manuscrito de trabajo --- revisión \revisionManuscrito{} (edición \versionTesis{})\par}
   \fi
 \end{titlepage}
 

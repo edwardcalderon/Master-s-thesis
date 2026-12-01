@@ -1,3 +1,10 @@
+## [0.1.13](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.12...v0.1.13) (2026-12-01)
+
+### Summary
+
+- Clarify the bilingual thesis contribution and evidence limits; align manuscript, research-site summaries, and reproducible browser evidence.
+- Improve responsive research evidence, playback controls, data provenance, and the shared 3D microworld across bilingual sections.
+
 ## [0.1.12] - 2026-11-30
 
 ### Added

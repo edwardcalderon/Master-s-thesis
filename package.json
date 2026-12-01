@@ -1,6 +1,6 @@
 {
   "name": "master-thesis-lab",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "private": true,
   "packageManager": "pnpm@9.15.5",
   "engines": {
@@ -8,14 +8,12 @@
   },
   "scripts": {
     "dev": "pnpm thesis:ui:sync && turbo dev",
-    "app:dev": "pnpm --filter @tesis/app web",
-    "app:build": "pnpm --filter @tesis/app build",
     "build": "pnpm thesis:ui:sync && turbo build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "docs:build": "node scripts/build-docs.mjs",
-    "language:check": "node scripts/check-language-pair.mjs && node scripts/sync-manuscript-ui.mjs --check && node scripts/check-thesis-questions.mjs",
+    "language:check": "node scripts/check-language-pair.mjs && node scripts/check-citation-coherence.mjs && node scripts/sync-manuscript-ui.mjs --check && node scripts/check-thesis-questions.mjs",
     "thesis:ui:sync": "node scripts/sync-manuscript-ui.mjs",
     "thesis:ui:check": "node scripts/sync-manuscript-ui.mjs --check",
     "thesis:similarity": "node scripts/check-thesis-similarity.mjs check",
@@ -23,10 +21,12 @@
     "thesis:similarity:eval": "node scripts/evaluate-refscan-fixture.mjs",
     "thesis:pdf": "make -C thesis pdf",
     "thesis:questions:check": "node scripts/check-thesis-questions.mjs",
+    "thesis:citations:check": "node scripts/check-citation-coherence.mjs",
     "thesis:pdf:blind": "make -C thesis pdf BLIND=1",
     "thesis:pdf:en-blind": "make -C thesis pdf-en-blind",
     "thesis:pdf:es-blind": "make -C thesis pdf-es-blind",
-    "thesis:citations:check": "node scripts/check-thesis-citations.mjs",
+    "playground:parity:check": "sh scripts/check-browser-model-parity.sh",
+    "playground:stochastic:parity:check": "node scripts/check-browser-stochastic-parity.mjs",
     "experiment:mvp:run": "python3 experiments/cex_dex_mvp/run.py",
     "experiment:mvp:check": "python3 experiments/cex_dex_mvp/check_invariants.py",
     "experiment:mvp:sweep": "python3 experiments/cex_dex_mvp/sweep.py",
@@ -47,7 +47,6 @@
     "release:preparation:check": "sh scripts/check-release-preparation.sh",
     "release:state:check": "node scripts/check-release-state.mjs",
     "release:tag:check": "node scripts/check-release-tag.mjs",
-    "release:artifacts:check": "node scripts/check-release-artifacts.mjs",
     "thesis:archive:check": "node scripts/check-manuscript-archive.mjs",
     "thesis:pdf-archive:check": "node scripts/check-pdf-archive.mjs",
     "ui:checkpoint:check": "node scripts/check-ui-checkpoint.mjs",
@@ -57,7 +56,10 @@
     "experiment:mvp:engineering:export": "python3 experiments/cex_dex_mvp/export_engineering_data.py",
     "experiment:empirical:ingest": "python3 experiments/empirical_data/ingest.py",
     "experiment:mvp:formal": "cd experiments/cex_dex_mvp/formal && lake build",
-    "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\""
+    "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\"",
+    "release:artifacts:check": "node scripts/check-release-artifacts.mjs",
+    "app:dev": "pnpm --filter @tesis/app web",
+    "app:build": "pnpm --filter @tesis/app build"
   },
   "devDependencies": {
     "@edcalderon/versioning": "1.5.13",

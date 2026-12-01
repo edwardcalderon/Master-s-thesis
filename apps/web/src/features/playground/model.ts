@@ -17,6 +17,8 @@ export type TrackingPoint = {
   tick: number;
   cexPrice: number;
   dexPrice: number;
+  reserveX: number;
+  reserveY: number;
   logError: number;
   excessError: number;
 };
@@ -89,6 +91,8 @@ export function runTracking(parameters: TrackingParameters): TrackingResult {
       tick,
       cexPrice: reference,
       dexPrice: price(reserveX, reserveY),
+      reserveX,
+      reserveY,
       logError: error,
       excessError: Math.sign(error) * Math.max(Math.abs(error) - parameters.noArbitrageBandLog, 0)
     });

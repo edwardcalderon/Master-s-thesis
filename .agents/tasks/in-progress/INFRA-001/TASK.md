@@ -20,7 +20,7 @@ static playground and this engine stay decoupled — the engine publishes compac
 checksummed snapshots the static site can optionally read, but the static site keeps
 working with zero dependency on this infrastructure being up.
 
-[`SIM-002`](../../../.agents/tasks/todo/SIM-002/TASK.md)'s "Deferred persistent and
+[`SIM-002`](../SIM-002/TASK.md)'s "Deferred persistent and
 evolutionary research extension" section names this exact thing — *"a shared world
 that continues while browsers are closed"* — and requires it to be a **separately
 scoped service** with: an authoritative simulation clock, versioned state and RNG
@@ -104,7 +104,7 @@ must not be shown as thesis findings. Keep Lean verification and routine CI on G
 
 ## Dependencies
 
-- [`SIM-002`](../../../.agents/tasks/todo/SIM-002/TASK.md)'s deferred-extension
+- [`SIM-002`](../SIM-002/TASK.md)'s deferred-extension
   section as the originating scope decision for this task existing at all.
 - THESIS-001's versioned model as the eventual source of real tick semantics —
   `tick.py`'s current rule is an explicitly-labeled placeholder, not a reviewed

@@ -7,6 +7,7 @@ La documentación pública del proyecto está disponible en inglés y español. 
 - [Protocolo de reproducibilidad](reproducibility.md)
 - [Nota de arquitectura](architecture.md)
 - [Política de idiomas](language-policy.md)
+- [Proceso de liberación](release-process.md)
 - [Plan del MVP CEX/DEX](mvp-plan.md)
 - [Referencias](references.md)
 

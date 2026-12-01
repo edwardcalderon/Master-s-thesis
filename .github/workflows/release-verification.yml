@@ -2,13 +2,10 @@ name: Verify thesis and editorial UI releases
 
 on:
   pull_request:
-    branches: [main]
   push:
-    branches: [main]
     tags:
       - "v*"
       - "manuscript-v*"
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,25 +30,8 @@ jobs:
           node-version: 20
           cache: pnpm
 
-      - name: Install thesis PDF tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y \
-            poppler-utils \
-            texlive-bibtex-extra \
-            texlive-fonts-recommended \
-            texlive-lang-spanish \
-            texlive-latex-base \
-            texlive-latex-extra
-
-      - name: Install locked workspace dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Require the scoped release-patch flow for version changes
-        if: github.event_name == 'pull_request'
-        env:
-          RELEASE_BASE_REF: ${{ format('origin/{0}', github.base_ref) }}
-        run: sh scripts/check-release-preparation.sh --base "$RELEASE_BASE_REF"
 
       - name: Validate pushed release tag
         if: startsWith(github.ref, 'refs/tags/')
@@ -62,11 +42,34 @@ jobs:
           git fetch origin "$DEFAULT_BRANCH:refs/remotes/origin/$DEFAULT_BRANCH"
           pnpm release:tag:check -- "$GITHUB_REF" "$GITHUB_SHA" "$GITHUB_SHA" "$RELEASE_MERGED_INTO"
 
-      - name: Run complete release verification
+      - name: Require the scoped release-patch flow for version changes
+        if: github.event_name == 'pull_request'
+        env:
+          RELEASE_BASE_REF: ${{ format('origin/{0}', github.base_ref) }}
+        run: sh scripts/check-release-preparation.sh --base "$RELEASE_BASE_REF"
+
+      - name: Validate any release-patch preparation record
+        run: node scripts/check-release-state.mjs
+
+      - name: Install TeX and PDF tools for release verification
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-bibtex-extra texlive-lang-spanish poppler-utils
+
+      - name: Verify release versions, archive, languages, and workspace
+        env:
+          RELEASE_BASE_REF: ${{ github.event.pull_request.base.ref && format('origin/{0}', github.event.pull_request.base.ref) || 'origin/main' }}
         run: pnpm release:verify
 
-      - name: Compile named English and Spanish manuscripts
-        run: pnpm thesis:pdf
+      - name: Compile English manuscript
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: thesis
+
+      - name: Compile required Spanish manuscript
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: thesis/es
 
       - name: Verify bilingual PDF layout
         run: python3 scripts/check-thesis-layout.py

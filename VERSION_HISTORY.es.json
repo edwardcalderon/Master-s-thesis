@@ -68,13 +68,19 @@
   {
     "version": "0.1.11",
     "date": "2026-11-29",
-    "status": "release",
-    "summary": "Versión v0.1.11 sincronizada con @edcalderon/versioning."
+    "status": "prepared",
+    "summary": "Versión del espacio de trabajo/interfaz editorial v0.1.11 preparada; su etiqueta de GitHub no se había publicado al 2026-11-30."
   },
   {
     "version": "0.1.12",
     "date": "2026-11-30",
-    "status": "release",
-    "summary": "Versión v0.1.12 sincronizada con @edcalderon/versioning."
+    "status": "prepared",
+    "summary": "El PR #19 se integró; v0.1.12 está preparada, pero su etiqueta de GitHub aún no se publica (2026-11-30)."
+  },
+  {
+    "version": "0.1.13",
+    "date": "2026-12-01",
+    "status": "prepared",
+    "summary": "Preparadas la interfaz/espacio de trabajo v0.1.13 y el checkpoint v23, junto con el manuscrito bilingüe v0.8.13. Las 17 comprobaciones de liberación pasaron el 2026-12-01; publicar tras la revisión y fusión del pull request."
   }
 ]

@@ -30,21 +30,28 @@ notebooks, task records, configurations, or experiment assets.
 
 ## Updating and publishing
 
-1. Edit the English manuscript and advance `\revisionManuscrito`; translate the same
-   revision into Spanish. The website derives its visible manuscript revision, locked
-   research question, and abstract from these paired TeX sources. Run
-   `pnpm thesis:ui:sync` to refresh the generated content. The development server also
-   watches the relevant TeX files and reloads after synchronization; the dev, build,
-   lint, and typecheck commands synchronize before running. `pnpm language:check`
-   rejects stale content or mismatched English/Spanish revisions and verifies the
-   question approval record.
+1. Edit the English manuscript and translate the same content into Spanish. Leave both
+   `\revisionManuscrito` macros unchanged while drafting; `pnpm release:patch
+   -- --manuscript --summary "English summary" --summary-es "Resumen"` advances the paired revision when the change is
+   ready. The website derives its visible manuscript revision, locked research question,
+   and abstract from the paired TeX sources. Run `pnpm thesis:ui:sync` for preview; the
+   release command synchronizes this content during preparation. The development server
+   also watches the relevant TeX files, and the dev, build, lint, and typecheck commands
+   synchronize before running. `pnpm language:check` rejects stale content or mismatched
+   English/Spanish revisions and verifies the question approval record.
 2. Preserve the thesis meaning while translating the full change into Spanish:
    equations, tables, figure meaning, citations, results, limitations, and section order. Translate or gloss
    English labels embedded in figures where needed.
-3. Run `pnpm language:check`, then `make -C thesis pdf`.
-4. Publish both thesis PDFs in the same Pages deployment. CI synchronizes the current
-   manuscript content before building the site, compiles both entry points, and copies
-   the artifacts as `master-thesis.pdf` and `master-thesis.es.pdf`.
+3. Review the prepared bilingual sources, PDFs, archive, and `release-state.json`; run
+   `pnpm release:verify`. The UI scope is optional and should be included only when the
+   web interface itself also changed. A UI-only release omits the manuscript scope.
+4. After review and successful CI, publish `manuscript-vA.B.C` for a manuscript
+   revision, `vX.Y.Z` for an editorial UI release, or both when both surfaces changed.
+   CI publishes the English and Spanish PDFs together as `master-thesis.pdf` and
+   `master-thesis.es.pdf`.
+
+See the [release procedure](../README.md#version-tracking) for scope detection,
+verification gates, current enforcement status, and tag names.
 
 `language-policy.json` identifies the required app locales and manuscript paths.
 `scripts/check-language-pair.mjs` checks these mandatory surfaces; additional document

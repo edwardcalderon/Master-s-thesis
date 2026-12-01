@@ -14,42 +14,60 @@ maintained in English.
 | THESIS-003 | edcalderon | — | **DONE** | [`tasks/done/THESIS-003/TASK.md`](tasks/done/THESIS-003/TASK.md) | Reconcile manuscript claims with reproducible outputs and evaluate H1c on held-out configurations. | Active manuscript evidence traces to versioned runs; held-out disagreements and limits are explicit in both editions. | THESIS-001 model contract and the frozen v0.5.0 confirmation artifacts. |
 | DATA-001 | edcalderon | — | **IN PROGRESS** | [`tasks/in-progress/DATA-001/`](tasks/in-progress/DATA-001/TASK.md) | Add a bounded empirical validation path after the synthetic MVP. | Data source, licensing, pair identity, timestamps, ingestion, forecast-time inputs, and external-validity limits are documented and reproducible. | Source rights and a predeclared real pair; coordinate estimand with THESIS-006. |
 | SIM-001 | edcalderon | — | **IN PROGRESS** | [`tasks/in-progress/SIM-001/`](tasks/in-progress/SIM-001/TASK.md) | Build a reproducible browser-side simulation playground for inspecting the thesis mechanisms and hypotheses. | Static-hosted UI reproduces bounded deterministic E0/E1/E2 scenarios and serves checksummed bilingual L0/Hyb and H2 mechanism summaries; synthetic scope, model assumptions, run provenance, and limits remain explicit. | THESIS-001 model contract; deeper E3/3D replay and illustrative traces are handed off to SIM-002. |
-| SIM-002 | edcalderon | — | **TODO** | [`tasks/todo/SIM-002/`](tasks/todo/SIM-002/TASK.md) | Build an animated 3D findings replay and reproducible sandbox with local saved scenarios. | Versioned confirmation bundles and illustrative traces drive synchronized 3D/2D views; H1-H3 limits, bounded exploration, EN/ES accessibility, provenance, and local persistence pass the phased gates. | SIM-001 browser foundation; current v0.8.11 evidence contract. Shared persistent worlds and evolutionary agents require separate research scope. |
+| SIM-002 | edcalderon | — | **IN PROGRESS** | [`tasks/in-progress/SIM-002/`](tasks/in-progress/SIM-002/TASK.md) | Build an animated 3D findings replay and reproducible sandbox with local saved scenarios. | Bilingual aggregate H1-H3 results, representative/paired replays, local scenario persistence, Canvas 2D fallback, seeded browser/Python parity, and a distinct model 0.4 sandbox are implemented; full assistive-technology/deployment review and measured mobile performance remain open. | SIM-001 browser foundation; current v0.8.12 evidence contract. Shared persistent worlds and evolutionary agents require separate research scope. |
 | THESIS-004 | edcalderon | — | **DONE** | [`tasks/done/THESIS-004/TASK.md`](tasks/done/THESIS-004/TASK.md) | Replace generic pending-work language in the final manuscript with precise, findings-led statements. | Audit both language editions; replace vague future-work promises with claims grounded in available findings and specific evidence limits; maintain factual parity. | THESIS-003 evidence reconciliation and the latest versioned experiment outputs. |
 | THESIS-005 | edcalderon | — | **DONE** | [`tasks/done/THESIS-005/`](tasks/done/THESIS-005/TASK.md) | Formalize core CPMM mechanics and test a band-aware reduced-map extension under frozen held-out conditions. | Lean CPMM invariants, rational bridge, bounded reduced-map Lyapunov analysis, and first disjoint-seed hybrid comparison are recorded in v0.8.0 with explicit scope limits. | Follow-up open regimes and robustness under THESIS-006; real-market validation under DATA-001. |
-| THESIS-006 | edcalderon | **CURRENT FOCUS** | **IN PROGRESS** | [`tasks/in-progress/THESIS-006/`](tasks/in-progress/THESIS-006/TASK.md) | Assess robustness and regime-complete analysis of the hybrid map. | Robustness and held-out prediction checks are reported; complete the deployable-input/state-complete forecast and bounded stability assessment before closing. | Tracked in umbrella issue [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) and active continuation [#18](https://github.com/edwardcalderon/Master-s-thesis/issues/18); advisor review through THESIS-001; empirical source rights remain DATA-001. |
+| THESIS-006 | edcalderon | **CURRENT FOCUS** | **IN PROGRESS** | [`tasks/in-progress/THESIS-006/`](tasks/in-progress/THESIS-006/TASK.md) | Assess robustness and regime-complete analysis of the hybrid map. | Robustness and held-out prediction checks are reported; complete the deployable-input/state-complete forecast and bounded stability assessment before closing. | Tracked in the consolidated project follow-up [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23); advisor review through THESIS-001; empirical source rights remain DATA-001. |
 | INFRA-001 | edcalderon | — | **IN PROGRESS** | [`tasks/in-progress/INFRA-001/`](tasks/in-progress/INFRA-001/TASK.md) | Keep a browser-local microworld baseline usable without Azure or external services; expose the GitHub-hosted shared snapshot as best-effort; add an independently switchable, bounded Azure compute tier while student credit is active. | Core runs offline and preserves local scenarios; hosted snapshot reports provenance/freshness and falls back cleanly; optional Azure jobs have isolated run IDs, caps, expiry/budget controls, and cannot mutate core/shared state; legacy F1 IaC is replaced before any provisioning. | SIM-002's deferred persistent/evolutionary extension; THESIS-001's reviewed model as the eventual live tick semantics; verify Azure for Students credit/expiry and quota before choosing deployment parameters. |
 
 
-## Current research status — 2026-11-30
+## Current project status — checked 2026-12-01
 
-The workspace project version is v0.1.12. The bilingual LaTeX source macros and
-synchronized website identify the manuscript as v0.8.11. These are separate version
-sequences: the project patch does not create a new manuscript revision.
+### Default-branch baseline
 
-REPRO-001 is DONE. The standalone package at
-`thesis/reproducibility/anonymous-v0.8.11/` ran from a fresh source-only copy with no
-Git history or network access (Python 3.12.3, R 4.3.3). All 50 deterministic numeric
-artifacts matched the accepted SHA-256 references across the core confirmation,
-exports, engineering analysis, capacity-ratio check, THESIS-006 factorial,
-flow/withdrawal sweep, both R prediction analyses, and hybrid exports. This rerun
-reproduces the specified synthetic evidence only; it does not add market validation.
+GitHub main is at 3c75a8d and includes PR #20 (App MVP) and the earlier PR #21
+(scoped manuscript/UI release flow), merged at a725dc4. Its carried identifiers are workspace/editorial UI
+v0.1.12, manuscript v0.8.12, and UI checkpoint v22. These identify the baseline; they
+do not certify a new release. The App code and Azure deployment workflow are in main,
+but Azure has not been provisioned and no live deployment has been verified.
 
-THESIS-006 is the single CURRENT FOCUS. Frozen fresh-seed robustness and both
-pressure-ratio comparisons are complete for their stated protocols. Neither ratio
-improved the additive baseline on held-out synthetic data. Remaining work is to close
-the deployable-input/state-complete forecast question, delimit mode-specific stability
-claims, and obtain the advisor's review of representative-agent assumptions. THESIS-001
-remains IN PROGRESS as an advisor-review gate, not the active implementation focus.
+The thesis evidence remains synthetic. The clean reproduction package matches all 50
+pinned deterministic artifacts. No synchronized CEX/DEX market evaluation has been
+performed. The research site contains bilingual aggregate H1-H3 findings and selected
+3D/2D teaching replays; those replays are illustrative, not independent estimates.
+The full deployed accessibility review and measured mobile performance remain open.
 
-DATA-001 remains IN PROGRESS because redistribution rights and a sufficiently long,
-predeclared synchronized CEX/DEX holdout are not resolved. SIM-001 remains IN PROGRESS
-for keyboard/focus, reduced-motion, bilingual, narrow-layout, and provenance review;
-SIM-002 remains TODO for the faithful versioned 3D/2D evidence replay. INFRA-001 remains
-IN PROGRESS for optional-feed freshness/recovery and deployed responsive checks. Issue
-#15's contribution and reproducibility criteria are complete; issue #14 remains open
-for empirical, browser, infrastructure, and broader research gates. Issue #18 tracks
-the remaining THESIS-006 forecast-time and stability work.
+### Author checkout and release readiness
+
+The prepared candidate branch is `release/v0.1.13`, based on GitHub main at `3c75a8d`.
+It advances manuscript v0.8.12 to v0.8.13, workspace/editorial UI v0.1.12 to v0.1.13,
+and UI checkpoint v22 to v23. All 17 release-verification gates pass. The release date
+belongs in snapshot/changelog metadata, not in version strings or PDF filenames. The
+candidate remains unpublished until its pull request is reviewed and merged.
+
+Every manuscript/UI release must use pnpm release:patch. Manuscript and UI scopes are
+independent; select each changed surface and omit the other only when it is unchanged.
+The merged PR #21 supplies the local and CI checks. A repository administrator still
+needs to confirm branch protection and require the release-verification status check;
+the connected account cannot inspect or change that setting.
+
+### Evidence and active work
+
+REPRO-001 is DONE. THESIS-006 remains the single CURRENT FOCUS: select and freeze a
+forecast target/information set or document why one is not defensible, define complete
+state and event order, bound stability claims by mode, and obtain advisor review.
+DATA-001 remains IN PROGRESS because CEX data rights and a predeclared synchronized
+market window/estimand are unresolved. SIM-001 and SIM-002 remain IN PROGRESS for
+deployed accessibility, evidence provenance, and measured mobile performance. INFRA-001
+and the App deployment/product work remain IN PROGRESS; App issue #22's runtime tasks
+have moved to the same master tracker.
+
+The combined execution checklist is [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+Issue #23 is the sole open checklist for work consolidated from #14, #16, #18, and #22;
+those four source issues are closed as duplicate trackers. Issue #15's v0.8.13 candidate
+audit passed and is closed. Issue #17's App MVP implementation is complete. No real-market
+performance, deployable forecast, operational threshold, or persistent/evolutionary-agent
+result is claimed.
 
 ## Historical research status — 2026-11-26 (superseded by the current status below)
 

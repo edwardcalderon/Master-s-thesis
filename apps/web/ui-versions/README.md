@@ -24,6 +24,7 @@ These folders preserve source checkpoints for the web interface. They do not rep
 - `v20/` stacks the simulation controls above results at mid-widths, then progressively reduces controls from three columns to two to one and turns mobile result metrics into readable rows.
 - `v21/` centralizes repository data links, retaining five primary result files, the main run manifest, and one complete data archive link while removing repeated and intermediate-file downloads from the data section and evidence ledger.
 - `v22/` records the current site source with the repository data panel and manuscript v0.8.12.
-- `current.json` identifies the active UI checkpoint and its synchronized project/manuscript versions.
+- `v23/` records Improve responsive research evidence, playback controls, data provenance, and the shared 3D microworld across bilingual sections. (workspace/editorial UI 0.1.13; manuscript v0.8.13).
+- `current.json` identifies the active UI checkpoint. It also records synchronized project/manuscript versions.
 
 Keep released checkpoint folders unchanged. Use `pnpm release:patch -- --ui --ui-summary "..."` to capture the live `src/` tree in the next checkpoint. Manuscript-only patches leave the UI checkpoint unchanged.

@@ -88,7 +88,7 @@ lightweight, versioned summaries before they are loaded.
   mechanism as threshold withdrawal; the older whole-horizon peak label now states that
   it includes the imposed shock.
 
-## Current state — workspace v0.1.10 / manuscript v0.8.4
+## Historical state — workspace v0.1.10 / manuscript v0.8.4
 
 The deterministic E0/E1/E2 playground and bilingual L0/Hyb and H2 evidence panels are
 present in the static web app. The H2 panel summarizes a post-hoc replay of existing
@@ -97,9 +97,10 @@ server/database and 3D continuously evolving world remain out of scope here.
 
 ## Remaining work
 
-- Complete keyboard/focus and narrow-layout review; record the result.
+- Complete a full keyboard/focus audit; targeted keyboard, reduced-motion, bilingual,
+  and narrow-layout checks are recorded below but do not satisfy the full audit.
 - Hand off E3/current confirmation views and their compact artifact schema to
-  [SIM-002](../../todo/SIM-002/TASK.md). Use v0.6.0 data and visualise first recovery versus terminal tracking and later departures; keep the
+  [SIM-002](../SIM-002/TASK.md). Use v0.6.0 data and visualise first recovery versus terminal tracking and later departures; keep the
   older H1c holdout labeled historical. SIM-002 also owns the illustrative event traces
   needed for faithful 3D playback. Do not load full trajectory sweeps by default.
 - Add scenario share/export metadata and document exact reproduction steps and run provenance.
@@ -108,10 +109,28 @@ server/database and 3D continuously evolving world remain out of scope here.
 
 ## Current interface and provenance status — 2026-11-30
 
-The landing page now distinguishes Project v0.1.11 from Manuscript version v0.8.11.
+The landing page distinguishes Project v0.1.12 from Manuscript version v0.8.12.
 The manuscript value is read from the paired LaTeX `\revisionManuscrito` macros and
 checked by `pnpm thesis:ui:sync`; the production web build passes.
 
-The browser accessibility and responsive review is still open. A successful production
-build is not treated as keyboard/focus, reduced-motion, bilingual narrow-layout, or
-manual 3D-overlap QA. Scenario provenance and replay acceptance remain separate gates.
+The bilingual evidence section now has an aggregate replay and a separate, deterministic
+21-state confirmation-path replay. The latter regenerates one selected case from the
+frozen protocol/source/seed and checks its event landmarks and complete path summary
+against the accepted primary and repeat exports. Its 3D scene uses the shared
+`WorldCanvas`; the fixture, source hashes, and limitations are exposed in the interface.
+It is a selected illustrative case, not a representative estimate or an inferential
+sample, and it does not complete SIM-002's wider evidence requirements.
+
+Targeted production-preview browser review at 1366×900, 768×1024, and 390×844 found no
+document-level horizontal overflow. Review covered both locales, with the phone-width
+check repeated in English and Spanish. At 390×844 with `prefers-reduced-motion: reduce`,
+timed playback is disabled, explanatory notes are visible in both languages, and manual
+tick stepping works. The mobile navigation opens with Enter, closes with Escape, and
+returns focus to its trigger. Evidence playback stops at tick 20 when repeat is off and
+wraps when repeat is on; switching to a background tab pauses it at the current tick.
+These are targeted checks, not a full playground keyboard/focus audit. Deployed checks,
+scenario share/export reproduction documentation, and full keyboard review remain open.
+`pnpm --filter @tesis/web lint`,
+`pnpm --filter @tesis/web build`, the deterministic replay `--check`, and
+`git diff --check` pass. The build reports the existing JavaScript chunk warning above
+500 kB, which remains a bundle-size review item.

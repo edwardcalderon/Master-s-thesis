@@ -3,7 +3,7 @@
 
 \section{Alcance de los resultados}
 
-Este capítulo informa resultados analíticos, comparaciones sobre 13\,500 ejecuciones del simulador, un análisis de sensibilidad de ingeniería con 40\,500 trayectorias (sección~\ref{sec:engineering-sensitivity}), una comparación de mapas afines e híbridos con 9\,600 trayectorias reservadas (sección~\ref{sec:hybrid-results}) y un factorial con semillas nuevas, 576 celdas y 172\,800 trayectorias de confirmación (sección~\ref{sec:thesis006-factorial}). Todas las trayectorias provienen del modelo especificado sin comisiones. Las corridas y los detalles de reproducción se documentan en el anexo; los identificadores del repositorio se omiten en la copia anónima.
+Este capítulo informa resultados analíticos, comparaciones sobre 13\,500 ejecuciones del simulador, un análisis de sensibilidad de ingeniería con 40\,500 trayectorias (sección~\ref{sec:engineering-sensitivity}), una comparación de mapas afines e híbridos con 9\,600 trayectorias reservadas (sección~\ref{sec:hybrid-results}) y un factorial con semillas nuevas, 576 celdas y 172\,800 trayectorias de confirmación (sección~\ref{sec:thesis006-factorial}). Todas las trayectorias provienen del modelo especificado sin comisiones. Las corridas y los detalles de reproducción se documentan en el anexo.\ifdefined\blindreviewmode\ Los identificadores del repositorio se omiten en la copia anónima.\fi
 
 \section{Resultados analíticos: profundidad e impacto}
 \label{sec:res-analitico}
@@ -604,7 +604,7 @@ La mejora no se distribuye entre las condiciones operativas. Se concentra en el 
 \label{fig:hybrid-cell-gains}
 \end{figure}
 
-La ganancia media del mapa híbrido no debe interpretarse aisladamente: casi toda la ganancia proviene de una combinación de baja capacidad y profundidad, mientras que la predicción de la presión de flujo no mejora. El siguiente paso de modelado consiste en representar explícitamente los límites de capacidad y las transiciones de retiro de LP y evaluarlos con otro protocolo congelado, en vez de añadir más términos polinómicos libres. La comparación evalúa los mapas como aproximaciones predictivas dentro del simulador; no demuestra un pronóstico de mercado ni establece estabilidad del sistema completo.
+La ganancia media del mapa híbrido no debe interpretarse aisladamente: casi toda la ganancia proviene de una combinación de baja capacidad y profundidad, mientras que la predicción de la presión de flujo no mejora. El siguiente paso de modelado consiste en representar explícitamente los límites de capacidad y las transiciones de retiro de LP y evaluarlos con otro protocolo congelado, en vez de añadir más términos polinómicos libres. La comparación de mapas es un diagnóstico de aproximaciones predictivas dentro del simulador. No demuestra un pronóstico de mercado ni establece una función de Lyapunov, estabilidad local del mapa por tramos o estabilidad estocástica del simulador completo.
 
 \section{Trayectorias por profundidad}
 

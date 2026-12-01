@@ -56,6 +56,7 @@ const copy = {
 
 export default function QuestionExampleModal({ locale, example, onClose }: { locale: Locale; example: Example; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [playbackSettings, setPlaybackSettings] = useState<WorldSettings>(() => ({ ...DEFAULT_WORLD_SETTINGS, depth: 0.5, panic: false }));
   const t = copy[locale];
   const close = () => {
@@ -65,7 +66,10 @@ export default function QuestionExampleModal({ locale, example, onClose }: { loc
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      closeButtonRef.current?.focus();
+    }
     return () => { if (dialog?.open) dialog.close(); };
   }, []);
 
@@ -87,7 +91,7 @@ export default function QuestionExampleModal({ locale, example, onClose }: { loc
     <div className="question-example-dialog-shell">
       <header className="question-example-dialog-header">
         <div><span className="mono">{t.kicker} · {isA ? "A" : "B"}</span><h2 id="question-example-dialog-title">{title}</h2></div>
-        <button type="button" className="question-example-dialog-close" onClick={close} aria-label={t.close} autoFocus>
+        <button ref={closeButtonRef} type="button" className="question-example-dialog-close" onClick={close} aria-label={t.close}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </header>

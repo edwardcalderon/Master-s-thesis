@@ -15,6 +15,8 @@ const checks = [
   ["Secret and credential scan", "secrets:check"],
   ["Simulator invariants", "experiment:mvp:check"],
   ["Simulator unit tests", "experiment:mvp:test"],
+  ["Browser and simulator model parity", "playground:parity:check"],
+  ["Stochastic browser and simulator parity", "playground:stochastic:parity:check"],
   ["Workspace lint", "lint"],
   ["Workspace type checks", "typecheck"],
   ["Workspace tests", "test"],

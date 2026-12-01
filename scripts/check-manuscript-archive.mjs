@@ -63,7 +63,11 @@ async function collectResearchSourceFiles(basePath) {
 
 async function manuscriptSourceFiles(baseDir) {
   const rootFiles = ["main.tex", "es/main.tex", "references.bib", "question-control.json", "Makefile"];
-  const sourceDirs = ["chapters", "es/chapters", "figures", "data", "experiments", "engineering", "literature-audit", "reproducibility"];
+  // The executable experiment bundle is archived from the repository-level
+  // experiments/cex_dex_mvp directory and compared separately below. Including
+  // archiveDir/experiments here would incorrectly compare it to the usually
+  // absent thesis/experiments directory.
+  const sourceDirs = ["chapters", "es/chapters", "figures", "data", "engineering", "literature-audit", "reproducibility"];
   const files = [...rootFiles.map((file) => path.posix.join(baseDir, file))];
   for (const directory of sourceDirs) {
     const relativePath = path.posix.join(baseDir, directory);
@@ -161,10 +165,13 @@ function checkSnapshotImmutability(activeRevision) {
   });
   const baseRef = process.env.RELEASE_BASE_REF ?? "origin/main";
   execFileSync("git", ["rev-parse", "--verify", `${baseRef}^{commit}`], { cwd: root, stdio: "ignore" });
-  const baseDiff = execFileSync("git", ["diff", "--name-status", "--no-renames", `${baseRef}...HEAD`, "--", "thesis/versions"], {
-    cwd: root,
-    encoding: "utf8",
-  });
+  // Compare endpoint trees, not the merge base. The checked-out source tree can
+  // equal the base tree even when a historical branch was rebuilt independently.
+  const baseDiff = execFileSync(
+    "git",
+    ["diff", "--name-status", "--no-renames", baseRef, "HEAD", "--", "thesis/versions"],
+    { cwd: root, encoding: "utf8" },
+  );
   const allowedMetadata = new Set([
     "thesis/versions/PDF_ARCHIVE.md",
     "thesis/versions/README.md",

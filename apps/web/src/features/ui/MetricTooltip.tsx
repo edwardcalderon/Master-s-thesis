@@ -15,11 +15,12 @@ export default function MetricTooltip({ label, explanation, buttonLabel }: Metri
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const focusedRef = useRef(false);
+  const hoveredRef = useRef(false);
+  const pinnedRef = useRef(false);
+  const dismissedRef = useRef(false);
   const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [pinned, setPinned] = useState(false);
   const [position, setPosition] = useState<TooltipPosition>({ left: -10000, top: -10000, placement: "below" });
 
   useEffect(() => {
@@ -73,16 +74,22 @@ export default function MetricTooltip({ label, explanation, buttonLabel }: Metri
     const closeOnOutsideClick = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && !rootRef.current?.contains(target) && !popoverRef.current?.contains(target)) {
+        cancelClose();
+        focusedRef.current = false;
+        hoveredRef.current = false;
+        pinnedRef.current = false;
+        dismissedRef.current = true;
         setOpen(false);
-        setPinned(false);
-        setDismissed(true);
       }
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        cancelClose();
+        focusedRef.current = false;
+        hoveredRef.current = false;
+        pinnedRef.current = false;
+        dismissedRef.current = true;
         setOpen(false);
-        setPinned(false);
-        setDismissed(true);
       }
     };
     document.addEventListener("pointerdown", closeOnOutsideClick);
@@ -100,21 +107,24 @@ export default function MetricTooltip({ label, explanation, buttonLabel }: Metri
   const scheduleClose = () => {
     cancelClose();
     closeTimerRef.current = setTimeout(() => {
-      if (!focused && !pinned) setOpen(false);
-      setDismissed(false);
+      if (!focusedRef.current && !hoveredRef.current && !pinnedRef.current) {
+        setOpen(false);
+        dismissedRef.current = false;
+      }
+      closeTimerRef.current = null;
     }, 140);
   };
   const show = () => {
     cancelClose();
-    if (!dismissed) setOpen(true);
+    if (!dismissedRef.current) setOpen(true);
   };
 
   return <>
     <span
       className="metric-tooltip"
       ref={rootRef}
-      onPointerEnter={show}
-      onPointerLeave={scheduleClose}
+      onPointerEnter={() => { hoveredRef.current = true; show(); }}
+      onPointerLeave={() => { hoveredRef.current = false; scheduleClose(); }}
     >
       <button
         className="metric-tooltip-trigger"
@@ -124,14 +134,18 @@ export default function MetricTooltip({ label, explanation, buttonLabel }: Metri
         aria-controls={id}
         aria-describedby={id}
         ref={triggerRef}
-        onFocus={() => { setFocused(true); setDismissed(false); setOpen(true); }}
-        onBlur={() => { setFocused(false); scheduleClose(); }}
+        onFocus={() => {
+          focusedRef.current = true;
+          dismissedRef.current = false;
+          setOpen(true);
+        }}
+        onBlur={() => { focusedRef.current = false; scheduleClose(); }}
         onClick={() => {
           cancelClose();
-          const next = !open;
-          setPinned(next);
-          setDismissed(!next);
-          setOpen(next);
+          const next = !pinnedRef.current;
+          pinnedRef.current = next;
+          dismissedRef.current = !next;
+          setOpen(next || focusedRef.current || hoveredRef.current);
         }}
       >
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.4" /><path d="M10 9v4M10 6.5h.01" /></svg>
@@ -147,8 +161,8 @@ export default function MetricTooltip({ label, explanation, buttonLabel }: Metri
         data-placement={position.placement}
         ref={popoverRef}
         style={{ left: position.left, top: position.top }}
-        onPointerEnter={() => { cancelClose(); if (!dismissed) setOpen(true); }}
-        onPointerLeave={scheduleClose}
+        onPointerEnter={() => { hoveredRef.current = true; cancelClose(); if (!dismissedRef.current) setOpen(true); }}
+        onPointerLeave={() => { hoveredRef.current = false; scheduleClose(); }}
       >
         <strong>{label}</strong>
         <span>{explanation}</span>

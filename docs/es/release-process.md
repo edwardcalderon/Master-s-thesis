@@ -19,8 +19,8 @@ independientes, así que una liberación puede incrementar uno o ambos:
 
 | Cambio que se libera | Orden |
 | --- | --- |
-| Solo el manuscrito bilingüe | `pnpm release:patch -- --manuscript --summary "Resumen del manuscrito"` |
-| Solo la interfaz editorial | `pnpm release:patch -- --ui --ui-summary "Resumen de interfaz"` |
+| Solo el manuscrito bilingüe | `pnpm release:patch -- --manuscript --summary "English summary" --summary-es "Resumen del manuscrito"` |
+| Solo la interfaz editorial | `pnpm release:patch -- --ui --ui-summary "English UI summary" --ui-summary-es "Resumen de interfaz"` |
 | Ambas superficies | Añade los dos indicadores y sus resúmenes en una sola orden |
 
 El alcance `--ui` es opcional si solo cambia el manuscrito; a la inversa,
@@ -39,9 +39,11 @@ revisión del manuscrito.
 
 ## Preparar, revisar y publicar
 
-1. Termina el cambio del manuscrito en inglés y su traducción al español, cuando
-   corresponda. Mantén intactas las macros de versión durante la redacción. Completa las
-   entradas de changelog en inglés y español antes de aumentar la versión de interfaz.
+1. Termina el cambio del manuscrito en inglés y su traducción obligatoria al español.
+   Mantén intactas las macros de versión durante la redacción. Pasa resúmenes concisos
+   en inglés y español para cada alcance seleccionado. La interfaz genera las dos entradas
+   del changelog; una liberación solo del manuscrito registra los dos resúmenes en la
+   instantánea y conserva SemVer del espacio de trabajo.
 2. Ejecuta `pnpm release:patch` con el alcance o los alcances exactos. El alcance de
    manuscrito sincroniza el texto del sitio, incrementa la revisión en ambas ediciones,
    compila los dos PDF, archiva las fuentes de la tesis y el árbol fuente canónico de
@@ -81,82 +83,36 @@ redacción aprobada de las preguntas de investigación. Estas comprobaciones est
 no determinan si una fuente respalda la oración que la cita; eso requiere revisión
 académica.
 
-## Estado de la aplicación de reglas
+## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-01
 
-El espacio de trabajo actual contiene tres puntos de control:
+El PR #21 se fusionó en `a725dc4` e instaló las comprobaciones de alcance para
+precommit, CI y etiquetas; main de GitHub está ahora en `3c75a8d` e incluye esa fusión. La rama principal conserva en
+release-patch-state.json la línea base de interfaz/espacio de trabajo v0.1.12, manuscrito
+v0.8.12 y checkpoint de interfaz v22. Este registro único conserva identificadores
+existentes; no representa una liberación preparada.
 
-- El hook precommit de Husky comprueba los cambios preparados en superficies versionadas
-  en cada commit y ejecuta la verificación completa cuando se prepara
-  `release-state.json`. Los cambios de fuentes del manuscrito exigen la
-  revisión bilingüe y un archivo inmutable de fuentes/PDF; las modificaciones en cualquier
-  instantánea versionada, incluidos los PDF archivados, se clasifican como cambios del
-  manuscrito. Los cambios del paquete fuente CEX/DEX canónico forman parte de ese alcance.
-  Los cambios de interfaz exigen la versión del espacio de trabajo y un checkpoint nuevo.
-  Cada superficie se puede liberar por separado.
-- En los pull requests, el flujo `Verify thesis and editorial UI releases` comprueba la
-  diferencia neta entre los árboles base y final y valida `release-state.json`. Cuando se publica una etiqueta,
-  verifica que coincida con el alcance y la versión preparados y rechaza commits que aún
-  no sean alcanzables desde la rama predeterminada.
-- El hook prepush ejecuta la verificación de liberación y las comprobaciones de PDF y
-  maquetación bilingües al enviar una etiqueta de liberación.
+Una persona administradora aún debe confirmar la protección de rama y exigir
+“Verify thesis and editorial UI releases / release-verification”. La cuenta conectada de
+GitHub no pudo consultar ni cambiar la regla (la API respondió 403); por tanto, que el
+flujo esté en main no demuestra que GitHub bloquee todos los PR de liberación que lo
+omitan.
 
-Los hooks locales se pueden omitir. El control de alcances, los alcances de liberación
-independientes y la comprobación de que la etiqueta apunte a un commit ya integrado en la
-rama predeterminada se proponen en el PR #21, que sigue abierto. `main` no tendrá estos
-cambios hasta que se fusione el PR; su nuevo flujo debe pasar antes de la fusión. El comando
-usa `--summary` con `--manuscript` y solo incrementa la versión del espacio de
-trabajo/interfaz editorial cuando se selecciona `--ui`.
+La candidata preparada está en la rama `release/v0.1.13`, basada en main de GitHub
+`3c75a8d`, que incluye el flujo de liberación integrado en el PR #21. Avanza la
+interfaz editorial/espacio de trabajo de v0.1.12 a v0.1.13, el manuscrito de v0.8.12 a
+v0.8.13 y el checkpoint de v22 a v23. Las 17 comprobaciones de liberación pasaron el
+2026-12-01. La candidata espera revisión y fusión del pull request; aún no está publicada.
+La fecha va en los metadatos de la instantánea y el changelog, no en el número de versión
+ni en los PDF.
 
-El PR #21 conserva una línea base existente (`0.1.12`, manuscrito `v0.8.12`, checkpoint de
-interfaz `v22`) en `release-patch-state.json`. El control solo acepta esta inicialización
-una vez y si la línea base coincide con las versiones de ambas ediciones del manuscrito y
-con el índice de interfaz; no crea una liberación ni una etiqueta. Una vez que la línea
-base llegue a `main`, todo cambio en los identificadores de versión del manuscrito o de la
-interfaz exigirá el manifiesto y el archivo correspondiente preparados con
-`pnpm release:patch`. La copia de trabajo del autor que se describe a continuación es
-distinta de la rama del PR. En esta última existe el índice y el snapshot v22, pero
-`apps/web/src/App.tsx` todavía conserva la marca interna `v21`; `pnpm ui:checkpoint:check`
-detecta esta discrepancia. Además, las fuentes activas del manuscrito no coinciden con el
-archivo inmutable v0.8.12, por lo que falla `pnpm thesis:archive:check`. La inicialización
-de línea base registra las versiones existentes, pero no certifica que esos artefactos
-estén listos para una nueva liberación. La copia de trabajo del autor descrita más abajo
-tiene un estado separado: indica el checkpoint `v21` y tampoco está lista para liberarse.
-
-La integración conectada de GitHub tiene permiso de escritura, pero no de administración.
-Al intentar leer la protección de la rama `main`, la API respondió 403; por ello, no se
-pudieron confirmar ni cambiar los controles de estado obligatorios. Los hooks locales y
-el flujo de pull request pueden detectar una liberación que omita este proceso, pero no
-se ha confirmado que una regla bloquee la fusión. Después de fusionar el flujo con control
-de alcances, una persona administradora del repositorio debe verificar la protección de
-`main` y exigir `Verify thesis and editorial UI releases / release-verification` antes de
-fusionar. Hasta entonces, la aplicación de reglas a nivel del repositorio sigue incompleta.
-
-## Estado de la tesis y la liberación en la copia de trabajo — verificado el 2026-12-01
-
-La pregunta, la evidencia, el aporte, las limitaciones y el trabajo académico pendiente
-se registran en el [estado de la tesis](../../thesis/README.es.md). Al 2026-12-01, la
-copia de trabajo identifica el espacio de trabajo/interfaz editorial como `v0.1.12`, el
-manuscrito como `v0.8.12` y el checkpoint de historial de diseño como `v21`. Son etiquetas
-de las fuentes, no prueba de publicación: la etiqueta local `v0.1.12` apunta a un commit
-anterior y GitHub no tiene etiquetas de versión `v0.1.12` ni `manuscript-v0.8.12`. El
-árbol de trabajo tiene cambios sin preparar en ambas superficies y no está listo para
-liberarse. Las fuentes activas del manuscrito no coinciden con el archivo histórico
-v0.8.12; la interfaz activa no coincide con el checkpoint v21; también hay que sincronizar
-los resúmenes de versión. Los próximos valores del [estado de la tesis](../../thesis/README.es.md)
-son proyecciones; solo serán versiones de liberación después de preparar los artefactos
-con el flujo por alcance y aprobar CI.
-
-`pnpm --filter @tesis/web typecheck` ya pasa tras añadir las etiquetas estocásticas en
-ambos idiomas y declarar el texto del control de repetición. Esto solo confirma los tipos;
-la nueva reproducción aún requiere revisión en navegador antes de liberarla.
-
-`pnpm language:check` sí pasa en esta copia: se verifican la política bilingüe, las 55
-claves de cita compartidas, la sincronización del manuscrito con el sitio y las preguntas
-de investigación aprobadas. La comprobación de citas valida la presencia de claves y su
-paridad entre idiomas; no determina si cada fuente respalda sustantivamente la afirmación
-que la cita. El árbol confirmado de la rama coincide actualmente con `origin/main`, así
-que la comparación base no encuentra archivos; el hook precommit revisa los cambios
-locales cuando se preparan para el commit.
+El seguimiento está reunido en el único issue abierto
+[maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Los issues
+#14, #16, #18 y #22 se cerraron como trackers duplicados; su trabajo pendiente sigue en
+el #23. La auditoría de la candidata v0.8.13 en el #15 pasó y está cerrada. El #17 y los
+PR #20 y #21 están completos. El #23 reúne la validación de
+investigación, el alcance de pronóstico/estabilidad, el despliegue y las pruebas de App,
+la accesibilidad/rendimiento del sitio, las actualizaciones del manuscrito y la gobernanza
+pendiente de versiones.
 
 ---
 
