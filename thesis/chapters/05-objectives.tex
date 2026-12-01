@@ -12,7 +12,6 @@ To distinguish the mechanical consequences of a zero-fee constant-product AMM fr
   \item To derive the ideal correction rate implied by the arbitrage capacity and compare it with finite-horizon simulator trajectories under the configured order flows.
   \item To compare the one-time withdrawal rule with a static pool under fixed-size and reserve-linked orders, and examine controls that disable panic selling or hold arbitrage capacity at its initial-reserve value. Treat this as a model intervention: the design cannot identify the separate effects of capacity and depth.
   \item To assess whether reduced maps predict next-tick tracking error on simulator runs excluded from fitting, compare a band-aware map with an affine map in recursive simulation, and distinguish prediction results from regime classification.
-  \item To implement and document an independent Expo application that demonstrates the thesis analysis through public CEX/DEX telemetry and bounded synthetic scenarios, with email OTP access and a shared PocketBase data explorer.
 \end{enumerate}
 
 \section{Correspondence between objectives, claims and evidence}
@@ -34,7 +33,6 @@ OE1 & Instrumental & Specification, invariants and run record & Nine invariant c
 OE2 & Proposition 1, analytical & Closed-form capacity step and ideal ticks-to-band; comparison with the simulated grid & $2\log(1+c)$ per isolated tick; simulated recovery summaries (section~\ref{sec:res-h1}) \\
 OE3 & Proposition 2; Question A, exploratory & Paired comparison of the withdrawal rule, order scaling, and panic control & Cell-level contrasts and recovery persistence (sections~\ref{sec:res-h2} and~\ref{sec:engineering-sensitivity}) \\
 OE4 & Question B, model comparison & Prediction of tracking-error paths on runs excluded from fitting, against simple baselines & Error versus persistence and scalar AR(1); band-aware recursive-simulation result (section~\ref{sec:res-h3}) \\
-OE5 & Engineering artifact & Implementation and integration of the independent Expo app, OTP and shared PocketBase schema & Source, live-feed dashboard, verified-email flow, bounded scenario, and deployment/CI artifacts \\
 \bottomrule
 \end{tabularx}
 \end{table}
