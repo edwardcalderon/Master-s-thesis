@@ -48,7 +48,8 @@
     "experiment:mvp:engineering:export": "python3 experiments/cex_dex_mvp/export_engineering_data.py",
     "experiment:empirical:ingest": "python3 experiments/empirical_data/ingest.py",
     "experiment:mvp:formal": "cd experiments/cex_dex_mvp/formal && lake build",
-    "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\""
+    "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\"",
+    "release:scope:check": "node scripts/check-release-state.mjs"
   },
   "devDependencies": {
     "@edcalderon/versioning": "1.5.13",

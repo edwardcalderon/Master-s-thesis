@@ -69,7 +69,7 @@ cd thesis
 make pdf
 ```
 
-`make pdf` genera ambos archivos: `thesis/main.pdf` (inglés) y `thesis/es/main.pdf` (español). El flujo de Pages publica los dos junto con sus fuentes; una compilación que solo genere inglés está incompleta. Los PDF binarios se excluyen de Git de forma predeterminada para mantener canónicas las fuentes de ambos idiomas.
+`make pdf` genera ambos archivos: `thesis/main.pdf` (inglés) y `thesis/es/main.pdf` (español). El flujo de Pages publica los dos junto con sus fuentes; una compilación que solo genere inglés está incompleta. Los resultados de compilación se excluyen de Git; en cambio, se conservan intencionalmente las parejas PDF de las cinco instantáneas más recientes, con número de páginas y suma SHA-256, en `thesis/versions/`.
 
 ## Política de idiomas
 
@@ -83,25 +83,32 @@ Consulta la [política de idiomas](docs/es/language-policy.md) para conocer las 
 
 ## Seguimiento de versiones
 
-[`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) gestiona los incrementos SemVer del espacio de trabajo y el changelog en inglés. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
+El repositorio mantiene separados tres identificadores: la versión SemVer del espacio de trabajo/proyecto en `VERSION`, la revisión bilingüe en `\revisionManuscrito` y la instantánea de código de la interfaz editorial (`v1`, `v2`, …) en `apps/web/ui-versions/`. La instantánea de interfaz es un registro de diseño; no es una etiqueta de publicación ni una versión semántica. El sitio obtiene las versiones del proyecto y del manuscrito de sus fuentes sincronizadas.
 
 <!-- versioning:release:start -->
-**Versión actual:** [`v0.1.12`](https://github.com/edwardcalderon/Master-s-thesis/releases/tag/v0.1.12)
-**Registro:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · sincronizado con `@edcalderon/versioning`
+**Versión del proyecto:** `v0.1.12` · registrada en `VERSION`
+**Historial:** [Changelog del proyecto](CHANGELOG.es.md) · las etiquetas se publican después de revisar y fusionar el parche
 <!-- versioning:release:end -->
 
-El pie de página del sitio muestra la misma versión y enlaza directamente con su etiqueta de GitHub. La configuración está en [`versioning.config.json`](versioning.config.json).
+Cada parche debe seleccionar al menos un alcance. La versión del proyecto avanza en todo parche del repositorio; la revisión del manuscrito y la instantánea de interfaz editorial avanzan solo cuando se eligen sus alcances. Completa las entradas bilingües del changelog para la siguiente versión antes de ejecutar el comando.
 
 ```bash
-pnpm version:validate  # valida @edcalderon/versioning y los artefactos de la tesis
-pnpm readme:update     # sincroniza los resúmenes de ambos README con sus changelogs
-pnpm secrets:check     # analiza los cambios preparados con la extensión de secretos
-pnpm release:patch     # prepara la siguiente versión patch, sincroniza y valida
+pnpm version:validate
+pnpm release:patch -- --manuscript --manuscript-summary "Resumen breve de la revisión bilingüe"
+pnpm release:patch -- --ui --ui-summary "Resumen breve de la interfaz"
+pnpm release:patch -- --manuscript --ui --manuscript-summary "..." --ui-summary "..."
+pnpm release:patch -- --dry-run --manuscript --manuscript-summary "..."
 ```
 
-`pnpm release:patch` no crea un commit ni una etiqueta. Actualiza la versión, sincroniza los metadatos del paquete y la tesis, refresca los resúmenes de ambos README y ejecuta `release:verify`. Antes de usarlo, completa las entradas en inglés y español del changelog para la nueva versión. Revisa los cambios y luego crea el commit y la etiqueta `vX.Y.Z`. Husky revisa los archivos preparados en busca de secretos y valida la integridad de las versiones antes de cada commit.
+`--manuscript` incrementa la revisión compartida de inglés y español, sincroniza la pregunta y el resumen del sitio, conserva el código del simulador y las entradas de evidencia activas, crea una instantánea versionada de las fuentes, compila los dos PDF y actualiza su índice. `--ui` conserva `apps/web/src` en la siguiente instantánea numerada. Se puede elegir cualquiera de los alcances por separado. La verificación pre-commit y de pull request comprueba las citas y la paridad bibliográfica, sincroniza las fuentes activas con las revisiones archivadas del manuscrito y de la interfaz, valida hashes/número de páginas de los PDF y los paquetes de evidencia, y exige un manifiesto `release-patch-state.json` vigente. Este control hace fallar las subidas manuales de versión que no sigan el comando de parche.
+
+El estado actual de la investigación y los límites de la evidencia se resumen en [`thesis/README.es.md`](thesis/README.es.md). Las comprobaciones de citas validan la coherencia estructural de las fuentes; no juzgan si una obra citada sustenta sustantivamente una afirmación.
+
+El comando no crea el commit ni publica la etiqueta. Revisa los changelogs, la instantánea creada, la copia de interfaz (si se eligió) y las verificaciones; crea el commit y la etiqueta de la versión del proyecto después de revisar y fusionar.
 
 ## GitHub Pages
+
+
 
 Los cambios enviados a `main` ejecutan [`.github/workflows/pages.yml`](.github/workflows/pages.yml). El flujo compila la aplicación web, copia la documentación pública y los cuadernos al artefacto estático y publica el resultado en GitHub Pages.
 

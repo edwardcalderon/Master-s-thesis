@@ -35,9 +35,9 @@ function assertVersion(version, source) {
 function releaseBlock(version, locale = "en") {
   const tag = `v${version}`;
   if (locale === "es") {
-    return `<!-- versioning:release:start -->\n**Versión actual:** [\`${tag}\`](https://github.com/edwardcalderon/Master-s-thesis/releases/tag/${tag})\n**Registro:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · sincronizado con \`@edcalderon/versioning\`\n<!-- versioning:release:end -->`;
+    return `<!-- versioning:release:start -->\n**Versión del proyecto:** \`${tag}\` · registrada en \`VERSION\`\n**Historial:** [Changelog del proyecto](CHANGELOG.es.md) · las etiquetas se publican después de revisar y fusionar el parche\n<!-- versioning:release:end -->`;
   }
-  return `<!-- versioning:release:start -->\n**Current release:** [\`${tag}\`](https://github.com/edwardcalderon/Master-s-thesis/releases/tag/${tag})\n**Tracker:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · synchronized with \`@edcalderon/versioning\`\n<!-- versioning:release:end -->`;
+  return `<!-- versioning:release:start -->\n**Project version:** \`${tag}\` · tracked in \`VERSION\`\n**History:** [Project changelog](CHANGELOG.md) · tags are published after the patch is reviewed and merged\n<!-- versioning:release:end -->`;
 }
 
 function changelogSummary(changelog, version, relativePath) {

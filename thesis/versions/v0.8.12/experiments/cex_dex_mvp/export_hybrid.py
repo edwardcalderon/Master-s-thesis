@@ -111,11 +111,12 @@ def export(run_dir: Path, web_path: Path, thesis_dir: Path) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=latest_run_dir())
+    parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--web-output", type=Path, default=WEB_DATA)
     parser.add_argument("--thesis-output", type=Path, default=THESIS_DATA)
     args = parser.parse_args()
-    payload = export(args.run_dir.resolve(), args.web_output.resolve(), args.thesis_output.resolve())
+    run_dir = args.run_dir or latest_run_dir()
+    payload = export(run_dir.resolve(), args.web_output.resolve(), args.thesis_output.resolve())
     print(f"Exported {payload['run_id']} to {args.web_output} and {args.thesis_output}")
     return 0
 

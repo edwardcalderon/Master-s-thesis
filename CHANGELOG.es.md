@@ -15,6 +15,14 @@
 - Se sustituyeron las descargas redundantes de archivos intermedios por enlaces directos a los principales datos versionados y manifiestos que ya están en el repositorio.
 - Se aclaró la diferencia entre resultados sintéticos reproducibles y el trabajo pendiente sobre validación empírica, objetivo predictivo y alcance del modelo; SIM-001 y THESIS-006 siguen en curso.
 
+
+## [Sin publicar]
+
+### Añadido
+
+- Se añadió un flujo de parche con alcances para versionar por separado el manuscrito y la interfaz editorial, archivar los PDF bilingües y las instantáneas de interfaz cuando se elijan, y verificar la paridad del archivo antes de commits y pull requests.
+- Se incorporaron los archivos PDF bilingües verificados de v0.8.8–v0.8.12 y se documentaron el alcance de evidencia y el estado actual de la tesis.
+
 ## [0.1.11] - 2026-11-29
 
 ### Añadido
@@ -31,8 +39,6 @@
 
 - Se corrigió el denominador del control de capacidad fija sin pánico: 0/300 en cada celda de choque y 0/900 en conjunto. Las comprobaciones deterministas de reglas ya no presentan límites inferenciales y las métricas exploratorias de desplazamiento quedan en el suplemento.
 - Se mantuvo explícita la diferencia entre evidencia sintética y validación empírica futura; esta versión candidata no afirma desempeño en mercados ni capacidad predictiva general de la razón de presión.
-
-## [Sin publicar]
 
 ## [0.1.10] - 2026-11-26
 
@@ -66,8 +72,6 @@
 
 - Se mantuvo completa la pregunta de investigación junto a su título, se añadió una comprobación de maquetación renderizada y se eliminó de ambos anexos la nota editorial sobre sustitución de una fuente.
 - Se distinguió el primer retorno del seguimiento terminal y de las salidas posteriores; se condicionó el efecto de poca profundidad a la escala de órdenes y la conducta de pánico.
-
-## [Sin publicar]
 
 ## [0.1.8] - 2026-11-25
 
