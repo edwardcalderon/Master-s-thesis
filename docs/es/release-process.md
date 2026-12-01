@@ -85,34 +85,34 @@ académica.
 
 ## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-01
 
-El PR #21 se fusionó en `a725dc4` e instaló las comprobaciones de alcance para
-precommit, CI y etiquetas; main de GitHub está ahora en `3c75a8d` e incluye esa fusión. La rama principal conserva en
-release-patch-state.json la línea base de interfaz/espacio de trabajo v0.1.12, manuscrito
-v0.8.12 y checkpoint de interfaz v22. Este registro único conserva identificadores
-existentes; no representa una liberación preparada.
+El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. GitHub
+`main` apunta ahora a `a14fede732bf242c8abf87ab1e8096a3e7e01a85`, que integra el PR #24
+y conserva el trabajo previo de la App y del flujo de liberación. Main lleva la interfaz
+editorial/espacio de trabajo v0.1.13, el manuscrito v0.8.13 y el checkpoint de interfaz v23.
 
-Una persona administradora aún debe confirmar la protección de rama y exigir
-“Verify thesis and editorial UI releases / release-verification”. La cuenta conectada de
-GitHub no pudo consultar ni cambiar la regla (la API respondió 403); por tanto, que el
-flujo esté en main no demuestra que GitHub bloquee todos los PR de liberación que lo
-omitan.
+La API de GitHub informa que `main` no está protegida. Una persona administradora debe
+activar la protección de rama o un conjunto de reglas y exigir
+“Verify thesis and editorial UI releases / release-verification” antes de depender del
+flujo como condición de fusión.
 
-La candidata preparada está en la rama `release/v0.1.13`, basada en main de GitHub
-`3c75a8d`, que incluye el flujo de liberación integrado en el PR #21. Avanza la
-interfaz editorial/espacio de trabajo de v0.1.12 a v0.1.13, el manuscrito de v0.8.12 a
-v0.8.13 y el checkpoint de v22 a v23. Las 17 comprobaciones de liberación pasaron el
-2026-12-01. La candidata espera revisión y fusión del pull request; aún no está publicada.
-La fecha va en los metadatos de la instantánea y el changelog, no en el número de versión
-ni en los PDF.
+El PR #24 se fusionó después de pasar las 17 comprobaciones de liberación. GitHub Actions
+reconstruyó los manuscritos en inglés y español, aprobó la comprobación de diseño bilingüe
+y pasó las comprobaciones de compilación y despliegue de main. Ambos PDF archivados en
+`thesis/versions/v0.8.13/main.pdf` y `thesis/versions/v0.8.13/es/main.pdf` identifican
+la revisión v0.8.13 en sus metadatos y portadas.
+
+Las etiquetas preparadas `v0.1.13` y `manuscript-v0.8.13` aún no se han publicado.
+Deben publicarse sobre el commit fusionado de la liberación, después de actualizar la rama
+principal y validar cada etiqueta contra el estado de liberación preparado.
 
 El seguimiento está reunido en el único issue abierto
-[maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Los issues
-#14, #16, #18 y #22 se cerraron como trackers duplicados; su trabajo pendiente sigue en
-el #23. La auditoría de la candidata v0.8.13 en el #15 pasó y está cerrada. El #17 y los
-PR #20 y #21 están completos. El #23 reúne la validación de
-investigación, el alcance de pronóstico/estabilidad, el despliegue y las pruebas de App,
-la accesibilidad/rendimiento del sitio, las actualizaciones del manuscrito y la gobernanza
-pendiente de versiones.
+[maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). El issue #14
+sigue abierto porque aún faltan los derechos y la validación con datos de mercado, el
+alcance de pronóstico/estabilidad y la revisión del asesor, además de la comprobación
+completa de accesibilidad/rendimiento desplegados y de infraestructura. El issue #15 se
+cerró después de aprobar su auditoría de aceptación del manuscrito v0.8.13 y su
+reproducibilidad. Los issues #16, #18 y #22 se cerraron como trackers duplicados; su
+trabajo pendiente continúa en el #23. Los PR #20, #21 y #24 están fusionados.
 
 ---
 
