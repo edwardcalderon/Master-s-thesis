@@ -137,10 +137,12 @@ async function check() {
   }
 
   const workspaceVersion = (await read("VERSION")).trim();
-  const [english, spanish, appSource] = await Promise.all([
+  const [english, spanish, appSource, dashboardSource, evidenceSource] = await Promise.all([
     read("thesis/main.tex"),
     read("thesis/es/main.tex"),
     read("apps/web/src/App.tsx"),
+    read("apps/web/src/features/playground/SimulatorDashboard.tsx"),
+    read("apps/web/src/features/research/EvidenceReplay.tsx"),
   ]);
   const enRevision = english.match(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/)?.[1];
   const esRevision = spanish.match(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/)?.[1];
@@ -152,6 +154,12 @@ async function check() {
   }
   if (!appSource.includes(`data-ui-version="${history.current}"`)) {
     throw new Error(`The live UI's data-ui-version marker must match ${history.current}.`);
+  }
+  if (!dashboardSource.includes(`data-ui-version="${history.current}"`)) {
+    throw new Error(`The simulator dashboard's data-ui-version marker must match ${history.current}.`);
+  }
+  if (!evidenceSource.includes('href="#simulator"') || /dashboardUrl\s*=/.test(evidenceSource)) {
+    throw new Error("The simulator dashboard action must use the local #simulator route instead of a hard-coded production URL.");
   }
 
   for (const relativePath of [

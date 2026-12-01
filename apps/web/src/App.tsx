@@ -3,6 +3,7 @@ import { contentByLocale, release, type Locale } from "@tesis/content";
 import englishMessages from "./locales/en.json";
 import spanishMessages from "./locales/es.json";
 import Playground from "./features/playground/Playground";
+import SimulatorDashboard from "./features/playground/SimulatorDashboard";
 import MicroworldDisplay from "./features/microworld/MicroworldDisplay";
 import PrimaryFindings from "./features/findings/PrimaryFindings";
 import QuestionEvidence from "./features/findings/QuestionEvidence";
@@ -18,6 +19,7 @@ import MetricTooltip from "./features/ui/MetricTooltip";
 
 type IconName = "arrow" | "book" | "check" | "code" | "download" | "external" | "file" | "github" | "menu" | "close" | "moon" | "play" | "sun";
 type Theme = "light" | "dark";
+type AppView = "research" | "simulator";
 
 const messages = { en: englishMessages, es: spanishMessages } satisfies Record<Locale, typeof englishMessages>;
 const NAVIGATION_SECTION_IDS = ["question", "model", "findings", "evidence", "document", "reproduce", "cite"] as const;
@@ -71,8 +73,13 @@ function initialTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function initialAppView(): AppView {
+  return typeof window !== "undefined" && window.location.hash === "#simulator" ? "simulator" : "research";
+}
+
 function App() {
   const [locale, setLocale] = useState<Locale>(initialLocale);
+  const [view, setView] = useState<AppView>(initialAppView);
   const copy = messages[locale];
   const content = contentByLocale[locale];
   const [pdfAvailable, setPdfAvailable] = useState(false);
@@ -98,9 +105,28 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem("thesis-language", locale);
     document.documentElement.lang = locale;
-    document.title = copy.seo.title;
+    document.title = view === "simulator" ? `${copy.dashboard.title} · ${copy.seo.title}` : copy.seo.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", copy.seo.description);
-  }, [copy.seo.description, copy.seo.title, locale]);
+  }, [copy.dashboard.title, copy.seo.description, copy.seo.title, locale, view]);
+
+  useEffect(() => {
+    const syncView = () => setView(window.location.hash === "#simulator" ? "simulator" : "research");
+    window.addEventListener("hashchange", syncView);
+    return () => window.removeEventListener("hashchange", syncView);
+  }, []);
+
+  useEffect(() => {
+    if (view !== "research") return;
+    const frame = window.requestAnimationFrame(() => {
+      const targetId = window.location.hash.slice(1);
+      if (!targetId || targetId === "top") {
+        window.scrollTo(0, 0);
+        return;
+      }
+      document.getElementById(targetId)?.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [view]);
 
   useEffect(() => {
     window.localStorage.setItem("thesis-theme", theme);
@@ -154,7 +180,7 @@ function App() {
       window.removeEventListener("hashchange", scheduleUpdate);
       if (frame !== 0) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [view]);
 
   useEffect(() => {
     const dialog = mobileMenuRef.current;
@@ -212,7 +238,22 @@ function App() {
 
   const pathCount = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-US").format(13_500);
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v23" data-current-section={currentSection}>
+  if (view === "simulator") return <SimulatorDashboard
+    locale={locale}
+    copy={copy.dashboard}
+    playgroundCopy={copy.playground}
+    projectName={content.thesis.shortTitle}
+    projectVersion={release.tag}
+    manuscriptRevision={content.thesis.manuscriptRevision}
+    versionLabels={{ project: copy.header.projectVersion, manuscript: copy.header.manuscriptRevision }}
+    theme={theme}
+    language={copy.language}
+    themeAction={theme === "light" ? copy.header.useDark : copy.header.useLight}
+    onLocaleChange={setLocale}
+    onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
+  />;
+
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v24" data-current-section={currentSection}>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>
         <span className="brand-mark" aria-hidden="true">
@@ -350,7 +391,7 @@ function App() {
       <section id="evidence" className="evidence-section page-pad">
         <SectionHeading index="04" title={copy.evidence.title}>{copy.evidence.intro}</SectionHeading>
         <EvidenceLedger locale={locale} />
-        <EvidenceReplay locale={locale} />
+        <EvidenceReplay locale={locale} dashboardCopy={copy.dashboard} />
       </section>
 
       <section id="document" className="thesis-section page-pad">

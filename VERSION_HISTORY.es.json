@@ -80,7 +80,13 @@
   {
     "version": "0.1.13",
     "date": "2026-12-01",
+    "status": "released",
+    "summary": "Publicadas la interfaz/espacio de trabajo v0.1.13 y el checkpoint v23 con el manuscrito v0.8.13. Las etiquetas v0.1.13 y manuscript-v0.8.13 superaron sus flujos de liberación."
+  },
+  {
+    "version": "0.1.14",
+    "date": "2026-12-01",
     "status": "prepared",
-    "summary": "Preparadas la interfaz/espacio de trabajo v0.1.13 y el checkpoint v23, junto con el manuscrito bilingüe v0.8.13. Las 17 comprobaciones de liberación pasaron el 2026-12-01; publicar tras la revisión y fusión del pull request."
+    "summary": "Preparadas la interfaz/espacio de trabajo v0.1.14 y el checkpoint v24 con el panel bilingüe del simulador. El manuscrito permanece en v0.8.13."
   }
 ]

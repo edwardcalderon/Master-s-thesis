@@ -145,13 +145,13 @@ export type PlaygroundCopy = {
   stochasticReducedMotion: string;
 };
 
-type Props = { locale: Locale; copy: PlaygroundCopy };
+type Props = { locale: Locale; copy: PlaygroundCopy; presentation?: "section" | "dashboard" };
 
 function numberLabel(value: number, digits = 3, locale: Locale = "en") {
   return new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-US", { maximumFractionDigits: digits }).format(value);
 }
 
-export default function Playground({ locale, copy }: Props) {
+export default function Playground({ locale, copy, presentation = "section" }: Props) {
   const [mode, setMode] = useState<"tracking" | "depth" | "stochastic">("tracking");
   const [shock, setShock] = useState(0.1);
   const [capacity, setCapacity] = useState<number>(0.03);
@@ -375,15 +375,15 @@ export default function Playground({ locale, copy }: Props) {
     storageFull: copy.storageFull,
   };
 
-  return <section id="model" className="playground-section page-pad">
-    <div className="section-heading">
+  return <section id="model" className={`playground-section page-pad${presentation === "dashboard" ? " playground-section-dashboard" : ""}`}>
+    {presentation === "section" && <div className="section-heading">
       <span className="section-index">02</span>
       <div>
         <p className="eyebrow">{copy.kicker}</p>
         <h2>{copy.title}</h2>
         <p className="section-intro">{copy.intro}</p>
       </div>
-    </div>
+    </div>}
 
     <TickSequence locale={locale} />
 

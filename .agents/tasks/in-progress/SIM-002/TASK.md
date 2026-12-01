@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-01; current workspace v0.1.12 / manuscript v0.8.12.
+- **Updated:** 2026-12-01; production `main` baseline v0.1.13 / manuscript v0.8.13.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -20,7 +20,7 @@ The interface is an explanatory and teaching artifact; improved comprehension is
 hypothesis for a later pedagogical evaluation. Visual realism must not imply market
 calibration, external validity, heterogeneous populations, or learning agents.
 
-Implementation is in progress under the v0.8.12 evidence contract. The current replay
+Implementation is in progress under the v0.8.13 evidence contract. The current replay
 is explanatory and synthetic. It contains a representative confirmation path and three
 fixed-rule matched pairs (one H1 pair and two H2 depth pairs); those examples do not complete SIM-002 or substitute for the
 broader stochastic evidence.
@@ -476,6 +476,41 @@ Include supplementary run cex-dex-engineering-9438e194aa7e, with three order-siz
   browser-use with an isolated headless Chromium because PinchTab could not connect to
   its local daemon. Local production-preview checks do not satisfy the deployed or full
   assistive-technology gates.
+
+## Dashboard integration UI slice — 2026-12-01
+
+- Added a dedicated `#simulator` route with a bilingual dashboard shell, project and
+  manuscript versions, locale/theme controls, model-scope facts, and a return path to
+  the research evidence section. Hash navigation resolves after the destination view
+  renders, including browser back/forward navigation.
+- The dashboard reuses the existing bounded E0/E1 and E2 browser models and distinct
+  seeded ABM 0.4.0 playground. It does not duplicate simulation logic or present the
+  user-controlled scenarios as confirmation evidence. The evidence section links to
+  this route; the archived single-path replay and aggregate replay now remain available
+  as explicit disclosures.
+- The shell has responsive mid-screen and phone layouts and shares the existing theme,
+  locale dictionaries, and visual tokens. This release candidate is based on production
+  `main` at Project v0.1.13 / Manuscript v0.8.13. The optional UI release flow prepared
+  Project v0.1.14, Manuscript v0.8.13, and UI checkpoint v24; it does not alter the
+  manuscript revision.
+- This is a UI integration slice, not completion of SIM-002: guided H1/H2/H3 3D stories,
+  event-driven synchronization, deployment review, full accessibility review, and
+  measured mobile performance remain gated. `tsc --noEmit -p apps/web/tsconfig.json`,
+  the production Vite build, language-pair check, manuscript/UI sync check, and question
+  wording check pass. Isolated Chromium at 390, 768, and 1280 CSS-pixel widths confirmed
+  `scrollWidth === clientWidth` at every viewport. Interaction checks confirmed stage 2
+  changes the caption, E0/E1 and E2 inputs recalculate their displayed metrics, the E2
+  and seeded ABM 0.4.0 views activate, the ABM next-tick control advances the event
+  caption, and Spanish/theme controls update the rendered state. These local checks do
+  not cover deployed behavior, a full accessibility review, screen-reader use,
+  reduced-motion behavior, or measured mobile performance.
+- Investigated the reported local-to-production redirect. The IDE's existing Vite
+  server on port 5173 serves the dirty `release/v0.1.12` checkout, whose
+  `EvidenceReplay.tsx` hard-codes the GitHub Pages dashboard URL and opens it in a new
+  tab. That checkout remains untouched. The current `main` candidate links to the
+  same-origin `#simulator` route; its loopback production preview on port 4175 serves
+  the new bundle, which contains the local route and no hard-coded production dashboard
+  URL. A release guard now checks this behavior. All 17 release-verification gates pass.
 
 ## Stochastic model parity — 2026-12-01
 

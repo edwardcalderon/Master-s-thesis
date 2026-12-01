@@ -1,3 +1,9 @@
+## [0.1.14] - 2026-12-01
+
+### Resumen
+
+- Añade un panel interactivo y bilingüe para el simulador.
+
 ## [0.1.13] - 2026-12-01
 
 ### Resumen

@@ -8,6 +8,27 @@
     "english": "English",
     "spanish": "Español"
   },
+  "dashboard": {
+    "entryKicker": "SIMULADOR INTERACTIVO · PANEL DEL NAVEGADOR",
+    "entryTitle": "Micromundo de mecanismos CEX/DEX.",
+    "entryDescription": "Compare escenarios acotados de seguimiento, profundidad de la piscina y agentes con semilla en el navegador. Son ilustraciones sintéticas, independientes de la evidencia confirmatoria de la tesis.",
+    "entryAction": "Abrir el panel de simulación",
+    "localBadge": "Se ejecuta en este navegador",
+    "syntheticBadge": "Modelo sintético",
+    "caseDisclosure": "Inspeccionar una trayectoria confirmatoria archivada",
+    "caseNote": "Es una trayectoria registrada y seleccionada para explicar el proceso. No es un promedio, una estimación independiente ni una observación de mercado.",
+    "kicker": "SIMULADOR INTERACTIVO · ESPACIO LOCAL",
+    "title": "Panel de simulación CEX/DEX",
+    "description": "Inspeccione escenarios acotados de seguimiento del precio, profundidad de la piscina y agentes con semilla. Cada vista usa su propia versión del modelo y se ejecuta en este navegador; ninguna consulta un mercado activo ni modifica la evidencia de la tesis.",
+    "viewsLabel": "VISTAS DEL MODELO",
+    "viewsValue": "Seguimiento · profundidad · agentes",
+    "executionLabel": "EJECUCIÓN",
+    "executionValue": "Local en el navegador · acotada",
+    "scopeLabel": "ALCANCE DE LOS DATOS",
+    "scopeValue": "Sintéticos · sin flujo en vivo",
+    "returnToResearch": "Volver al resumen de investigación",
+    "returnToEvidence": "Consultar la evidencia y sus límites"
+  },
   "header": {
     "home": "Inicio de Master Thesis Lab",
     "subtitle": "estudio de investigación",

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { access, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { VersionManager } from "@edcalderon/versioning";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -263,10 +264,11 @@ async function writeBilingualChangelog(previousVersion) {
   const english = await read(englishPath);
   const versionHeading = new RegExp(`^##\\s+\\[?v?${version.replaceAll(".", "\\.")}\\]?(?:\\(|\\s|$)`, "m");
   const heading = versionHeading.exec(english);
-  if (!heading) throw new Error(`${englishPath} has no generated entry for v${version} to replace.`);
-  const remaining = english.slice(heading.index).split(/\r?\n/);
+  const remaining = heading ? english.slice(heading.index).split(/\r?\n/) : [];
   const nextHeading = remaining.findIndex((line, index) => index > 0 && /^##\s/.test(line));
-  const tail = nextHeading < 0 ? "" : remaining.slice(nextHeading).join("\n");
+  const tail = heading
+    ? (nextHeading < 0 ? "" : remaining.slice(nextHeading).join("\n"))
+    : english;
   await writeFile(path.join(root, englishPath), `${englishEntry}${tail}`);
 
   const spanishPath = "CHANGELOG.es.md";
@@ -433,7 +435,11 @@ if (includeManuscript && !includeUi) runPnpm(["thesis:ui:sync"]);
 await preflightScopes();
 
 if (includeUi) {
-  runPnpm(["exec", "versioning", "patch", "--config", "versioning.config.json", "--no-commit", "--no-tag"]);
+  const versionConfig = JSON.parse(await read("versioning.config.json"));
+  const versionManager = new VersionManager(versionConfig);
+  const previousVersion = await versionManager.getCurrentVersion();
+  const nextVersion = await versionManager.bumpVersion("patch");
+  console.log(`✓ workspace/editorial UI version bumped from ${previousVersion} to ${nextVersion}`);
   await writeBilingualChangelog((await read("VERSION")).trim());
 }
 

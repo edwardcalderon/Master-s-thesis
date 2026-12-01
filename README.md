@@ -6,16 +6,15 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
 
-The prepared candidate is workspace/editorial UI v0.1.13, manuscript v0.8.13, and UI checkpoint v23. All release-verification gates pass; the candidate is not yet merged or published. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
+The prepared candidate is workspace/editorial UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. All release-verification gates pass; the candidate is not yet merged or published. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-## 📋 Latest Changes (v0.1.13)
+## 📋 Latest Changes (v0.1.14)
 
 ### Summary
 
-- Clarify the bilingual thesis contribution and evidence limits; align manuscript, research-site summaries, and reproducible browser evidence.
-- Improve responsive research evidence, playback controls, data provenance, and the shared 3D microworld across bilingual sections.
+- Add a bilingual interactive simulator dashboard.
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 
@@ -100,7 +99,7 @@ See [`docs/language-policy.md`](docs/language-policy.md) for the source and publ
 [`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps. The scoped release command writes matched English and Spanish changelog summaries when the UI scope is selected. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.13`
+**Workspace/editorial UI version:** `v0.1.14`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 
