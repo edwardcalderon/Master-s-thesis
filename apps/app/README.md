@@ -10,7 +10,7 @@ From the repository root:
 
 ```bash
 cp apps/app/.env.example apps/app/.env
-./infra/dev-up.sh
+sh infra/dev-up.sh
 pnpm app:dev
 ```
 
@@ -18,7 +18,7 @@ Open the Expo URL for the dashboard and `http://localhost:8025` for the Mailpit 
 
 The backend collections are initialized by checked-in PocketBase migrations. The `users` auth collection stores only email and PocketBase auth fields. Email OTP is eight digits and expires after five minutes. The shared `app_records` collection is ready for user-owned records from future thesis apps; it starts empty. Superusers can browse collections and records in PocketBase's built-in dashboard.
 
-`./infra/dev-up.sh` starts a local PocketBase container and a Mailpit development inbox. To reset that local database and stop the inbox, run `docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile maildev down -v`. This deletes local development data.
+`sh infra/dev-up.sh` starts a local PocketBase container and a Mailpit development inbox. To reset that local database and stop the inbox, run `docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile maildev down -v`. This deletes local development data.
 
 ## Shared data service
 
