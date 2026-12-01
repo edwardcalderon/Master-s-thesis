@@ -6,6 +6,11 @@ dist-docs/
 .vite/
 *.tsbuildinfo
 .DS_Store
+.env
+.env.*
+!.env.example
+infra/.secrets/
+infra/pocketbase/pb_data/
 __pycache__/
 *.py[cod]
 .lake/

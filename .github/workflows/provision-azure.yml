@@ -1,0 +1,62 @@
+name: Provision thesis app VM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  provision:
+    if: ${{ github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Sign in to Azure with GitHub OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy subscription-scoped Bicep
+        uses: azure/cli@v2
+        env:
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_VM_NAME: ${{ vars.AZURE_VM_NAME }}
+          AZURE_VM_SIZE: ${{ vars.AZURE_VM_SIZE }}
+          AZURE_SSH_PUBLIC_KEY: ${{ vars.AZURE_SSH_PUBLIC_KEY }}
+          AZURE_ADMIN_SOURCE_CIDR: ${{ vars.AZURE_ADMIN_SOURCE_CIDR }}
+          APP_DOMAIN: ${{ vars.APP_DOMAIN }}
+          APP_ACME_EMAIL: ${{ vars.APP_ACME_EMAIL }}
+        with:
+          azcliversion: latest
+          inlineScript: |
+            set -euo pipefail
+            : "${AZURE_LOCATION:?Set AZURE_LOCATION in repository variables}"
+            : "${AZURE_RESOURCE_GROUP:?Set AZURE_RESOURCE_GROUP in repository variables}"
+            : "${AZURE_VM_NAME:?Set AZURE_VM_NAME in repository variables}"
+            : "${AZURE_SSH_PUBLIC_KEY:?Set AZURE_SSH_PUBLIC_KEY in repository variables}"
+            : "${AZURE_ADMIN_SOURCE_CIDR:?Set AZURE_ADMIN_SOURCE_CIDR in repository variables}"
+            : "${APP_DOMAIN:?Set APP_DOMAIN in repository variables}"
+            : "${APP_ACME_EMAIL:?Set APP_ACME_EMAIL in repository variables}"
+
+            az deployment sub create \
+              --name "thesis-app-$(date -u +%Y%m%d%H%M%S)" \
+              --location "$AZURE_LOCATION" \
+              --template-file infra/azure/main.bicep \
+              --parameters \
+                resourceGroupName="$AZURE_RESOURCE_GROUP" \
+                location="$AZURE_LOCATION" \
+                vmName="$AZURE_VM_NAME" \
+                vmSize="${AZURE_VM_SIZE:-Standard_B2s}" \
+                sshPublicKey="$AZURE_SSH_PUBLIC_KEY" \
+                adminSourceCidr="$AZURE_ADMIN_SOURCE_CIDR" \
+                appDomain="$APP_DOMAIN" \
+                acmeEmail="$APP_ACME_EMAIL" \
+              --query '{resourceGroup:properties.outputs.resourceGroupName.value,vm:properties.outputs.vmName.value,publicIp:properties.outputs.publicIp.value,keyVaultName:properties.outputs.keyVaultName.value}' \
+              --output json

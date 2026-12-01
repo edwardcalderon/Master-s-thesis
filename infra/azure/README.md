@@ -1,5 +1,7 @@
 # Live microworld service tiers
 
+This guide describes the existing optional F1 experiment API. For the separate Expo App and PocketBase single-VM deployment, see the [App VM guide](app-vm.md).
+
 Status checked 2026-11-26. Work is tracked in
 [`INFRA-001`](../../.agents/tasks/in-progress/INFRA-001/TASK.md). The UI and simulation
 are split into a durable browser core, a periodic shared snapshot, and an optional

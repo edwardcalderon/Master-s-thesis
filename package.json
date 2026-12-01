@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "pnpm thesis:ui:sync && turbo dev",
+    "app:dev": "pnpm --filter @tesis/app web",
+    "app:build": "pnpm --filter @tesis/app build",
     "build": "pnpm thesis:ui:sync && turbo build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",

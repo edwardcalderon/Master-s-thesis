@@ -12,6 +12,7 @@ Distinguir las consecuencias mecánicas de un AMM de producto constante sin comi
   \item Derivar la tasa de corrección ideal que implica la capacidad de arbitraje y compararla con trayectorias del simulador de horizonte finito bajo los flujos de órdenes configurados.
   \item Comparar la regla de retiro único con una piscina estática bajo órdenes de tamaño fijo o ligadas a las reservas, y examinar controles que desactivan la venta de pánico o mantienen la capacidad de arbitraje en su valor inicial. Es una intervención del modelo: el diseño no identifica por separado los efectos de la capacidad y la profundidad.
   \item Evaluar si los mapas reducidos predicen el error de seguimiento siguiente en corridas del simulador no usadas para el ajuste, comparar un mapa sensible a la banda con uno afín en simulación recursiva y distinguir la predicción de la clasificación de regímenes.
+  \item Implementar y documentar una aplicación Expo independiente que demuestre los análisis de la tesis mediante telemetría CEX/DEX pública y escenarios sintéticos acotados, con acceso por OTP de correo y un explorador de datos compartido en PocketBase.
 \end{enumerate}
 
 \section{Correspondencia entre objetivos, afirmaciones y evidencia}
@@ -33,6 +34,7 @@ OE1 & Instrumental & Especificación, invariantes y registro de ejecuciones & Nu
 OE2 & Proposición 1, analítica & Paso de capacidad y ticks ideales hasta la banda en forma cerrada; comparación con la grilla simulada & $2\log(1+c)$ por tick aislado; resúmenes simulados de recuperación (sección~\ref{sec:res-h1}) \\
 OE3 & Proposición 2; pregunta A, exploratoria & Comparación pareada de la regla de retiro, escala de órdenes y control de pánico & Contrastes por celda y persistencia de la recuperación (secciones~\ref{sec:res-h2} y~\ref{sec:engineering-sensitivity}) \\
 OE4 & Pregunta B, comparación de modelos & Predicción de trayectorias de error en corridas no usadas para el ajuste, frente a referencias simples & Error frente a persistencia y AR(1) escalar; resultado del mapa sensible a la banda en simulación recursiva (sección~\ref{sec:res-h3}) \\
+OE5 & Artefacto de ingeniería & Implementación e integración de la aplicación Expo independiente, OTP y esquema PocketBase compartido & Código, tablero de fuentes en vivo, acceso verificado por correo, escenario acotado y artefactos de despliegue/CI \\
 \bottomrule
 \end{tabularx}
 \end{table}

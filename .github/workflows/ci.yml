@@ -1,0 +1,57 @@
+name: Thesis app CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check English and Spanish project parity
+        run: pnpm language:check
+
+      - name: Type-check Expo app
+        run: pnpm --filter @tesis/app lint
+
+      - name: Export web app
+        run: pnpm --filter @tesis/app build
+
+      - name: Build PocketBase application image
+        run: docker build --file infra/Dockerfile --tag thesis-app:ci .
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate Azure Bicep
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: az bicep build --file infra/azure/main.bicep --outfile /tmp/thesis-platform.json

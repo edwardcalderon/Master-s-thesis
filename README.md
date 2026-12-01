@@ -4,7 +4,7 @@ An open, reproducible research workspace for a master thesis. English is the pri
 
 The public web app, project documentation, notebooks, changelog, and release history have English and Spanish editions. The app opens in English and lets readers switch languages at any time. [Read this project overview in Spanish](README.es.md).
 
-The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. Application-specific gold-prediction code and heavyweight services are intentionally left out until the thesis needs them.
+The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The repository also includes **App**, an independent Expo dashboard for CEX/DEX market telemetry and thesis stress scenarios. Application-specific gold-prediction code remains out of scope.
 
 ## 📋 Latest Changes (v0.1.12)
 
@@ -49,6 +49,7 @@ The E0-E3 outputs are synthetic mechanism checks, not empirical market validatio
 ```text
 .
 ├── apps/web/             # Vite + React public landing page and artifact viewer
+├── apps/app/             # Expo app and independent web export for AMM telemetry
 ├── packages/content/     # Typed thesis, notebook, and documentation metadata
 ├── packages/ui/          # Shared visual tokens for future apps
 ├── docs/                 # Public research notes and Spanish companions in docs/es/
@@ -78,6 +79,10 @@ pnpm typecheck
 pnpm build
 pnpm docs:build
 ```
+
+## App MVP
+
+App is a separate Expo project with a responsive web dashboard and native iOS/Android targets. PocketBase serves the web export, stores email OTP accounts, and provides the shared admin data explorer for thesis apps. Run `./infra/dev-up.sh` and `pnpm app:dev` for local development. Deployment, SMTP, market sources, and metric limits are documented in [apps/app/README.md](apps/app/README.md).
 
 ## Thesis PDF
 

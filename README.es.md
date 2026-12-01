@@ -2,7 +2,7 @@
 
 Un espacio de investigación abierto y reproducible para una tesis de maestría. El inglés es el idioma principal del proyecto, el sitio y la documentación. La aplicación web, la documentación, los cuadernos, el changelog y el historial de versiones tienen ediciones en inglés y español. Cada versión de la tesis debe incluir una traducción obligatoria al español del manuscrito en PDF.
 
-La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. El código específico para predicción de oro y los servicios pesados se dejan fuera hasta que la tesis los necesite.
+La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. El repositorio también incluye **App**, un tablero Expo independiente de telemetría CEX/DEX y escenarios de estrés de la tesis. El código específico para predicción de oro sigue fuera del alcance.
 
 ## 📋 Últimos cambios (v0.1.12)
 
@@ -28,6 +28,7 @@ Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](
 ```text
 .
 ├── apps/web/             # Página pública en Vite + React y visor de artefactos
+├── apps/app/             # Aplicación Expo y exportación web independiente de telemetría AMM
 ├── packages/content/     # Metadatos tipados de tesis, cuadernos y documentación
 ├── packages/ui/          # Tokens visuales compartidos para futuras aplicaciones
 ├── docs/                 # Notas públicas de investigación y reproducibilidad
@@ -59,6 +60,10 @@ pnpm typecheck
 pnpm build
 pnpm docs:build
 ```
+
+## MVP de App
+
+App es un proyecto Expo independiente con un tablero web adaptable y destinos nativos para iOS/Android. PocketBase sirve la exportación web, guarda las cuentas con OTP por correo y ofrece un explorador administrativo compartido para las aplicaciones de tesis. Ejecuta `./infra/dev-up.sh` y `pnpm app:dev` para el desarrollo local. La [guía de App](apps/app/README.es.md) documenta el despliegue, SMTP, fuentes de mercado y límites de las métricas.
 
 ## PDF de la tesis
 
