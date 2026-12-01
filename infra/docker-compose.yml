@@ -1,0 +1,86 @@
+name: thesis-platform
+
+services:
+  pocketbase:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    restart: unless-stopped
+    command: ["--encryptionEnv", "PB_ENCRYPTION_KEY"]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+      APP_URL: ${APP_URL:-http://localhost:8090}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_TLS: ${SMTP_TLS:-false}
+      SMTP_AUTH_METHOD: ${SMTP_AUTH_METHOD:-PLAIN}
+    expose:
+      - "8090"
+    volumes:
+      - pocketbase_data:/pb_data
+    secrets:
+      - source: pb_admin_email
+        target: pb_admin_email
+      - source: pb_admin_password
+        target: pb_admin_password
+      - source: pb_encryption_key
+        target: pb_encryption_key
+      - source: smtp_host
+        target: smtp_host
+      - source: smtp_port
+        target: smtp_port
+      - source: smtp_username
+        target: smtp_username
+      - source: smtp_password
+        target: smtp_password
+      - source: smtp_from
+        target: smtp_from
+      - source: smtp_auth_method
+        target: smtp_auth_method
+      - source: smtp_tls
+        target: smtp_tls
+
+  caddy:
+    image: caddy:2.10-alpine
+    profiles: ["public"]
+    restart: unless-stopped
+    depends_on:
+      - pocketbase
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@example.invalid}
+      ADMIN_CIDR: ${ADMIN_CIDR:-127.0.0.1/32}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./pocketbase/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+secrets:
+  pb_admin_email:
+    file: ./.secrets/pb-admin-email
+  pb_admin_password:
+    file: ./.secrets/pb-admin-password
+  pb_encryption_key:
+    file: ./.secrets/pb-encryption-key
+  smtp_host:
+    file: ./.secrets/smtp-host
+  smtp_port:
+    file: ./.secrets/smtp-port
+  smtp_username:
+    file: ./.secrets/smtp-username
+  smtp_password:
+    file: ./.secrets/smtp-password
+  smtp_from:
+    file: ./.secrets/smtp-from
+  smtp_auth_method:
+    file: ./.secrets/smtp-auth-method
+  smtp_tls:
+    file: ./.secrets/smtp-tls
+
+volumes:
+  pocketbase_data:
+  caddy_data:
+  caddy_config:

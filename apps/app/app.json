@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "App",
+    "slug": "thesis-amm-telemetry",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.masterthesis.ammtelemetry"
+    },
+    "android": {
+      "package": "org.masterthesis.ammtelemetry"
+    },
+    "web": {
+      "name": "App · AMM telemetry",
+      "shortName": "App",
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	@admin path /_/ /_/* /api/collections/_superusers/* /api/settings /api/settings/*
+	@admin_ip remote_ip {$ADMIN_CIDR}
+	handle @admin {
+		handle @admin_ip {
+			reverse_proxy pocketbase:8090
+		}
+		respond 403
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	reverse_proxy pocketbase:8090
+}
