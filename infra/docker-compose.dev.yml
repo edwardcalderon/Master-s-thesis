@@ -2,7 +2,7 @@ services:
   pocketbase:
     image: ghcr.io/muchobien/pocketbase:0.42.3
     build: !reset null
-    entrypoint: ["/usr/local/bin/platform-entrypoint.sh"]
+    entrypoint: ["/bin/sh", "/usr/local/bin/platform-entrypoint.sh"]
     environment:
       APP_DOMAIN: localhost
       APP_URL: http://localhost:8090
