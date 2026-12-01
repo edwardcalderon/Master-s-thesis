@@ -82,7 +82,7 @@ pnpm docs:build
 
 ## App MVP
 
-App is a separate Expo project with a responsive web dashboard and native iOS/Android targets. PocketBase serves the web export, stores email OTP accounts, and provides the shared admin data explorer for thesis apps. Run `./infra/dev-up.sh` and `pnpm app:dev` for local development. Deployment, SMTP, market sources, and metric limits are documented in [apps/app/README.md](apps/app/README.md).
+App is a separate Expo project with a responsive web dashboard and native iOS/Android targets. PocketBase serves the web export, stores email OTP accounts, and provides the shared admin data explorer for thesis apps. Run `sh infra/dev-up.sh` and `pnpm app:dev` for local development. Deployment, SMTP, market sources, and metric limits are documented in [apps/app/README.md](apps/app/README.md).
 
 ## Thesis PDF
 
