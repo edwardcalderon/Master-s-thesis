@@ -83,32 +83,33 @@ that still requires academic review.
 
 ## Enforcement status and current project state — checked 2026-12-01
 
-PR #21 merged at `a725dc4` and installed the scope-aware pre-commit/CI/tag checks;
-current GitHub main is `3c75a8d` and includes that merge. The main branch carries the baseline workspace/editorial UI v0.1.12,
-manuscript v0.8.12, and UI checkpoint v22 in release-patch-state.json. The baseline is a
-one-time record of existing identifiers, not a prepared release.
+PR #21 installed the scope-aware pre-commit, CI, and tag checks. GitHub `main` now
+points to `a14fede732bf242c8abf87ab1e8096a3e7e01a85`, which merges PR #24 and includes
+the earlier App and release-flow work. Main carries workspace/editorial UI v0.1.13,
+manuscript v0.8.13, and UI checkpoint v23.
 
-A repository administrator still needs to confirm branch protection and require
-“Verify thesis and editorial UI releases / release-verification”. The connected GitHub
-account could not inspect or change the branch rule (the API returned 403), so the
-workflow's presence on main does not prove that GitHub blocks every release PR that skips
-it.
+The GitHub branch API reports `main` as unprotected. A repository administrator must
+enable branch protection or a ruleset and require
+“Verify thesis and editorial UI releases / release-verification” before relying on
+the workflow as a merge gate.
 
-The prepared candidate branch is `release/v0.1.13`, based on GitHub main `3c75a8d`, which
-includes the merged PR #21 release flow. It advances workspace/editorial UI v0.1.12 to
-v0.1.13, manuscript v0.8.12 to v0.8.13, and checkpoint v22 to v23. All 17 release
-verification gates passed on 2026-12-01. The candidate is awaiting pull-request review and
-merge; it is not published. Record the date in snapshot/changelog metadata, not version
-strings or PDF filenames.
+PR #24 merged after all 17 release gates passed. GitHub Actions rebuilt the English and
+Spanish manuscripts, passed the bilingual layout check, and passed the main build and
+deployment checks. Both archived PDFs at `thesis/versions/v0.8.13/main.pdf` and
+`thesis/versions/v0.8.13/es/main.pdf` identify revision v0.8.13 in their metadata and
+cover pages.
+
+The prepared tags `v0.1.13` and `manuscript-v0.8.13` have not yet been published.
+Publish them on the merged release commit only after fetching the current default branch
+and validating each against the prepared release state.
 
 Current tracking is consolidated in the sole open
 [master follow-up issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-Issues #14, #16, #18, and #22 are closed as duplicate trackers; their underlying work
-remains in #23. The v0.8.13 audit in #15 passed and is closed. Issue #17 and PRs #20 and
-#21 are complete. Issue #23
-tracks research validation, forecast/stability scope, App deployment and product checks,
-research-site accessibility/performance, bilingual manuscript updates, and remaining
-release governance.
+Issue #14 remains open because empirical-data rights and validation, forecast/stability
+scope and advisor review, and full deployed accessibility/performance and infrastructure
+criteria remain incomplete. Issue #15 is closed after its v0.8.13 manuscript and
+reproducibility acceptance audit passed. Issues #16, #18, and #22 are closed as duplicate
+trackers; their remaining work is carried in #23. PRs #20, #21, and #24 are merged.
 
 ---
 
