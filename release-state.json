@@ -2,18 +2,15 @@
   "schemaVersion": 1,
   "preparedBy": "pnpm release:patch",
   "scopes": [
-    "manuscript",
     "ui"
   ],
-  "workspaceVersion": "0.1.13",
+  "workspaceVersion": "0.1.14",
   "manuscriptRevision": "v0.8.13",
-  "uiCheckpoint": "v23",
+  "uiCheckpoint": "v24",
   "tags": [
-    "v0.1.13",
-    "manuscript-v0.8.13"
+    "v0.1.14"
   ],
   "summaries": {
-    "manuscript": "Clarify the bilingual thesis contribution and evidence limits; align manuscript, research-site summaries, and reproducible browser evidence.",
-    "ui": "Improve responsive research evidence, playback controls, data provenance, and the shared 3D microworld across bilingual sections."
+    "ui": "Add a bilingual interactive simulator dashboard."
   }
 }

@@ -6,6 +6,17 @@ import ConfirmationPathReplay from "./ConfirmationPathReplay";
 import { researchDataFiles } from "./researchDataFiles";
 import { useReducedMotion } from "./useReducedMotion";
 
+type DashboardEntryCopy = {
+  entryKicker: string;
+  entryTitle: string;
+  entryDescription: string;
+  entryAction: string;
+  localBadge: string;
+  syntheticBadge: string;
+  caseDisclosure: string;
+  caseNote: string;
+};
+
 type TrajectoryPoint = {
   condition: string;
   depth_scale: string;
@@ -264,8 +275,9 @@ function LineEvidenceChart({ points, tick, locale, labels }: { points: ChartPoin
   </figure>;
 }
 
-export default function EvidenceReplay({ locale }: { locale: Locale }) {
+export default function EvidenceReplay({ locale, dashboardCopy }: { locale: Locale; dashboardCopy: DashboardEntryCopy }) {
   const t = copy[locale];
+  const [caseReplayOpen, setCaseReplayOpen] = useState(false);
   const [condition, setCondition] = useState<(typeof conditions)[number]>("E3-adaptive-lp-high-arb");
   const [depth, setDepth] = useState("0.5");
   const [tick, setTick] = useState(1);
@@ -336,7 +348,20 @@ export default function EvidenceReplay({ locale }: { locale: Locale }) {
       <span className="evidence-replay-version">{runManifest.source_run_id}</span>
     </header>
 
-    <ConfirmationPathReplay locale={locale} />
+    <article className="evidence-dashboard-card" aria-labelledby="evidence-dashboard-title">
+      <div className="evidence-dashboard-copy">
+        <p className="eyebrow">{dashboardCopy.entryKicker}</p>
+        <h4 id="evidence-dashboard-title">{dashboardCopy.entryTitle}</h4>
+        <p>{dashboardCopy.entryDescription}</p>
+        <div className="evidence-dashboard-badges"><span>{dashboardCopy.localBadge}</span><span>{dashboardCopy.syntheticBadge}</span></div>
+      </div>
+      <a className="evidence-dashboard-link" href="#simulator"><span>{dashboardCopy.entryAction}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" /></svg></a>
+    </article>
+
+    <details className="evidence-replay-case" onToggle={(event) => setCaseReplayOpen(event.currentTarget.open)}>
+      <summary>{dashboardCopy.caseDisclosure}</summary>
+      {caseReplayOpen && <div className="evidence-replay-case-content"><p>{dashboardCopy.caseNote}</p><ConfirmationPathReplay locale={locale} /></div>}
+    </details>
 
     <details className="evidence-replay-aggregate">
       <summary>{t.aggregateView}</summary>

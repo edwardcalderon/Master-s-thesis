@@ -8,6 +8,27 @@
     "english": "English",
     "spanish": "Español"
   },
+  "dashboard": {
+    "entryKicker": "INTERACTIVE SIMULATOR · BROWSER DASHBOARD",
+    "entryTitle": "CEX/DEX mechanism playground.",
+    "entryDescription": "Compare bounded tracking, pool-depth and seeded agent scenarios in the browser. These outputs are synthetic illustrations, separate from the thesis confirmation evidence.",
+    "entryAction": "Open simulator dashboard",
+    "localBadge": "Runs in this browser",
+    "syntheticBadge": "Synthetic model",
+    "caseDisclosure": "Inspect an archived confirmation path",
+    "caseNote": "This is one recorded path selected for explanation. It is not an average, an independent estimate, or a market observation.",
+    "kicker": "INTERACTIVE SIMULATOR · LOCAL WORKSPACE",
+    "title": "CEX/DEX simulation dashboard",
+    "description": "Inspect bounded price-tracking, pool-depth and seeded agent-based scenarios. Each view uses its own model version and runs in this browser; none queries a live market or changes the thesis evidence.",
+    "viewsLabel": "MODEL VIEWS",
+    "viewsValue": "Tracking · depth · agents",
+    "executionLabel": "EXECUTION",
+    "executionValue": "Browser-local · bounded",
+    "scopeLabel": "DATA SCOPE",
+    "scopeValue": "Synthetic · no live feed",
+    "returnToResearch": "Return to research overview",
+    "returnToEvidence": "Review the linked evidence and limitations"
+  },
   "header": {
     "home": "Master Thesis Lab home",
     "subtitle": "research study",

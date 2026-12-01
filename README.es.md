@@ -4,14 +4,13 @@ Un espacio de investigación abierto y reproducible para una tesis de maestría.
 
 La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. La rama principal también incluye App, un tablero Expo independiente para telemetría CEX/DEX y escenarios acotados de la tesis. Su código está integrado; el despliegue en Azure y las comprobaciones operativas en vivo siguen pendientes en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-La candidata preparada es la interfaz/espacio de trabajo v0.1.13, el manuscrito v0.8.13 y el checkpoint de interfaz v23. Todas las comprobaciones de liberación pasan; aún no se ha fusionado ni publicado. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
+La candidata preparada es la interfaz/espacio de trabajo v0.1.14, el manuscrito v0.8.13 y el checkpoint de interfaz v24. Todas las comprobaciones de liberación pasan; aún no se ha fusionado ni publicado. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.13)
+## 📋 Últimos cambios (v0.1.14)
 
 ### Resumen
 
-- Delimitar el aporte y los límites de evidencia en la tesis bilingüe; sincronizar manuscrito, resúmenes del sitio y reproducciones de evidencia.
-- Mejorar la evidencia adaptable, los controles de reproducción, la procedencia de datos y el micromundo 3D compartido en ambas lenguas.
+- Añade un panel interactivo y bilingüe para el simulador.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -81,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.13`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.14`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 

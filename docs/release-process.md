@@ -99,9 +99,9 @@ deployment checks. Both archived PDFs at `thesis/versions/v0.8.13/main.pdf` and
 `thesis/versions/v0.8.13/es/main.pdf` identify revision v0.8.13 in their metadata and
 cover pages.
 
-The prepared tags `v0.1.13` and `manuscript-v0.8.13` have not yet been published.
-Publish them on the merged release commit only after fetching the current default branch
-and validating each against the prepared release state.
+Tags `v0.1.13` and `manuscript-v0.8.13` were published on merge commit
+`a14fede732bf242c8abf87ab1e8096a3e7e01a85`. Both tag-triggered release-verification
+workflows completed successfully (runs `46753295179` and `46753295741`).
 
 Current tracking is consolidated in the sole open
 [master follow-up issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).

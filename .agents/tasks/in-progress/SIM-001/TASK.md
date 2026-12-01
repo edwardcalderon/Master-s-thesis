@@ -107,9 +107,11 @@ server/database and 3D continuously evolving world remain out of scope here.
 - Review client bundle size and use a Web Worker only if profiling demonstrates a need.
 
 
-## Current interface and provenance status — 2026-11-30
+## Current interface and provenance status — 2026-12-01
 
-The landing page distinguishes Project v0.1.12 from Manuscript version v0.8.12.
+The landing page distinguishes Project v0.1.14 from Manuscript version v0.8.13. The
+release checkpoint gate verifies that the research view and standalone simulator
+dashboard both report the current UI checkpoint from `apps/web/ui-versions/current.json`.
 The manuscript value is read from the paired LaTeX `\revisionManuscrito` macros and
 checked by `pnpm thesis:ui:sync`; the production web build passes.
 

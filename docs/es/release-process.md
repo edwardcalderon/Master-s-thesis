@@ -101,9 +101,9 @@ y pasó las comprobaciones de compilación y despliegue de main. Ambos PDF archi
 `thesis/versions/v0.8.13/main.pdf` y `thesis/versions/v0.8.13/es/main.pdf` identifican
 la revisión v0.8.13 en sus metadatos y portadas.
 
-Las etiquetas preparadas `v0.1.13` y `manuscript-v0.8.13` aún no se han publicado.
-Deben publicarse sobre el commit fusionado de la liberación, después de actualizar la rama
-principal y validar cada etiqueta contra el estado de liberación preparado.
+Las etiquetas `v0.1.13` y `manuscript-v0.8.13` se publicaron en el commit de integración
+`a14fede732bf242c8abf87ab1e8096a3e7e01a85`. Ambos flujos de verificación activados por
+las etiquetas finalizaron correctamente (ejecuciones `46753295179` y `46753295741`).
 
 El seguimiento está reunido en el único issue abierto
 [maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). El issue #14

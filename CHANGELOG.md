@@ -1,3 +1,9 @@
+## [0.1.14](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.13...v0.1.14) (2026-12-01)
+
+### Summary
+
+- Add a bilingual interactive simulator dashboard.
+
 ## [0.1.13](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.12...v0.1.13) (2026-12-01)
 
 ### Summary
