@@ -42,14 +42,20 @@
     "readme:update": "node scripts/version.mjs readme",
     "secrets:check": "pnpm exec versioning check-secrets",
     "release:patch": "node scripts/release-patch.mjs",
+    "release:preparation:check": "sh scripts/check-release-preparation.sh",
+    "release:state:check": "node scripts/check-release-state.mjs",
+    "release:tag:check": "node scripts/check-release-tag.mjs",
+    "release:artifacts:check": "node scripts/check-release-artifacts.mjs",
+    "thesis:archive:check": "node scripts/check-manuscript-archive.mjs",
+    "thesis:pdf-archive:check": "node scripts/check-pdf-archive.mjs",
+    "ui:checkpoint:check": "node scripts/check-ui-checkpoint.mjs",
     "release:verify": "node scripts/release-verify.mjs",
     "release": "pnpm release:verify",
     "experiment:mvp:engineering": "python3 experiments/cex_dex_mvp/engineering.py",
     "experiment:mvp:engineering:export": "python3 experiments/cex_dex_mvp/export_engineering_data.py",
     "experiment:empirical:ingest": "python3 experiments/empirical_data/ingest.py",
     "experiment:mvp:formal": "cd experiments/cex_dex_mvp/formal && lake build",
-    "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\"",
-    "release:scope:check": "node scripts/check-release-state.mjs"
+    "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\""
   },
   "devDependencies": {
     "@edcalderon/versioning": "1.5.13",

@@ -88,7 +88,7 @@ cd thesis
 make pdf
 ```
 
-`make pdf` builds both `thesis/main.pdf` (English) and `thesis/es/main.pdf` (Spanish). The Pages workflow publishes both beside the source; an English-only build is incomplete. Build outputs are ignored, while paired PDFs for the latest five manuscript snapshots are intentionally archived in `thesis/versions/` with page counts and SHA-256 checksums.
+`make pdf` builds both `thesis/main.pdf` (English) and `thesis/es/main.pdf` (Spanish). The Pages workflow publishes both beside the source; an English-only build is incomplete. PDF binaries are ignored by default so the two language sources remain canonical.
 
 ## Language policy
 
@@ -102,31 +102,24 @@ See [`docs/language-policy.md`](docs/language-policy.md) for the source and publ
 
 ## Version tracking
 
-The repository keeps three identifiers separate: the workspace/project release version in `VERSION`, the bilingual manuscript revision in `\revisionManuscrito`, and the editorial UI source checkpoint (`v1`, `v2`, …) in `apps/web/ui-versions/`. The UI checkpoint is design history; it is not a release tag or a semantic version. The site reads the project and manuscript versions from their synchronized sources.
+[`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps and the English changelog. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
 
 <!-- versioning:release:start -->
-**Project version:** `v0.1.12` · tracked in `VERSION`
-**History:** [Project changelog](CHANGELOG.md) · tags are published after the patch is reviewed and merged
+**Workspace/editorial UI version:** `v0.1.12`
+**Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 
-A release patch must select at least one scope. The project version advances for every repository patch; the manuscript revision and editorial UI checkpoint advance only when their scopes are selected. Prepare the bilingual changelog entry for the next project patch before running the command.
+The site footer reads the same tracked version and links directly to its GitHub release tag. Configuration lives in [`versioning.config.json`](versioning.config.json).
 
 ```bash
-pnpm version:validate
-pnpm release:patch -- --manuscript --manuscript-summary "Short bilingual revision summary"
-pnpm release:patch -- --ui --ui-summary "Short UI checkpoint summary"
-pnpm release:patch -- --manuscript --ui --manuscript-summary "..." --ui-summary "..."
-pnpm release:patch -- --dry-run --manuscript --manuscript-summary "..."
+pnpm version:validate  # validates @edcalderon/versioning plus thesis artifacts
+pnpm readme:update     # syncs both README summaries from their changelogs
+pnpm secrets:check     # scans staged changes through the versioning secrets extension
+pnpm release:patch     # prepares the next patch, synchronizes, and verifies it
 ```
 
-`--manuscript` increments the shared English/Spanish revision, synchronizes the website question and abstract, captures the simulator source and active evidence inputs, creates a versioned source snapshot, rebuilds its paired PDFs, and updates the PDF archive index. `--ui` captures `apps/web/src` in the next numbered checkpoint. Either scope may be used alone. The pre-commit and pull-request release gate checks citation keys and bibliography parity, synchronizes active sources with their archived manuscript and UI revisions, verifies evidence-package and PDF hashes/page counts, and requires a current `release-patch-state.json` manifest. This guard makes manual version bumps fail verification when they do not follow the release command.
-
-The current research state and evidence limits are summarized in [`thesis/README.md`](thesis/README.md). Citation checks validate source consistency and structure; they do not judge whether a cited work substantively supports a claim.
-
-The command does not commit or publish. Review the changelogs, generated snapshot, checkpoint (if selected), and verification output; then commit and tag the project version after review and merge.
+`pnpm release:patch` deliberately does not commit or tag. It bumps the workspace version, synchronizes package and thesis metadata, refreshes both README summaries, and runs `release:verify`. Keep the English and Spanish changelog entries for the new version populated before running it. Review the changes, then create the release commit and `vX.Y.Z` tag. Husky checks staged files for secrets and validates version integrity before each commit.
 
 ## GitHub Pages
-
-
 
 Pushes to `main` run [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow builds the web app, copies the public docs and notebooks into the static artifact, and publishes the result with GitHub Pages.

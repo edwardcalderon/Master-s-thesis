@@ -33,11 +33,10 @@ function assertVersion(version, source) {
 }
 
 function releaseBlock(version, locale = "en") {
-  const tag = `v${version}`;
   if (locale === "es") {
-    return `<!-- versioning:release:start -->\n**Versión del proyecto:** \`${tag}\` · registrada en \`VERSION\`\n**Historial:** [Changelog del proyecto](CHANGELOG.es.md) · las etiquetas se publican después de revisar y fusionar el parche\n<!-- versioning:release:end -->`;
+    return `<!-- versioning:release:start -->\n**Versión del espacio de trabajo e interfaz editorial:** \`v${version}\`\n**Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación\n<!-- versioning:release:end -->`;
   }
-  return `<!-- versioning:release:start -->\n**Project version:** \`${tag}\` · tracked in \`VERSION\`\n**History:** [Project changelog](CHANGELOG.md) · tags are published after the patch is reviewed and merged\n<!-- versioning:release:end -->`;
+  return `<!-- versioning:release:start -->\n**Workspace/editorial UI version:** \`v${version}\`\n**Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes\n<!-- versioning:release:end -->`;
 }
 
 function changelogSummary(changelog, version, relativePath) {
@@ -166,8 +165,8 @@ async function sync(version) {
     releaseRecord = {
       version,
       date: new Date().toISOString().slice(0, 10),
-      status: "release",
-      summary: `Synchronized release v${version} with @edcalderon/versioning.`
+      status: "prepared",
+      summary: `Prepared workspace/editorial UI version v${version}; publish after release verification.`
     };
     history.push(releaseRecord);
     await write("VERSION_HISTORY.json", `${JSON.stringify(history, null, 2)}\n`);
@@ -181,7 +180,7 @@ async function sync(version) {
         version,
         date: releaseRecord.date,
         status: releaseRecord.status,
-        summary: `Versión v${version} sincronizada con @edcalderon/versioning.`
+        summary: `Versión del espacio de trabajo/interfaz editorial v${version} preparada; publicar tras la verificación de liberación.`
       });
       await write("VERSION_HISTORY.es.json", `${JSON.stringify(spanishHistory, null, 2)}\n`);
     }
