@@ -10,7 +10,7 @@ Desde la raíz del repositorio:
 
 ```bash
 cp apps/app/.env.example apps/app/.env
-./infra/dev-up.sh
+sh infra/dev-up.sh
 pnpm app:dev
 ```
 
@@ -18,7 +18,7 @@ Abre la URL de Expo para ver el tablero y `http://localhost:8025` para la bandej
 
 Las colecciones se inicializan mediante migraciones versionadas. La colección de autenticación `users` guarda el correo y los campos propios de PocketBase. El OTP tiene ocho dígitos y vence a los cinco minutos. La colección compartida `app_records` queda disponible para registros propiedad de usuarios de futuras aplicaciones; empieza vacía. Los superusuarios pueden explorar colecciones y registros desde el panel integrado de PocketBase.
 
-`./infra/dev-up.sh` inicia PocketBase y la bandeja de desarrollo Mailpit. Para restablecer esa base local, ejecuta `docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile maildev down -v`. Esto elimina los datos locales de desarrollo.
+`sh infra/dev-up.sh` inicia PocketBase y la bandeja de desarrollo Mailpit. Para restablecer esa base local, ejecuta `docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile maildev down -v`. Esto elimina los datos locales de desarrollo.
 
 ## Servicio de datos compartido
 
