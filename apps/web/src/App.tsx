@@ -5,9 +5,11 @@ import spanishMessages from "./locales/es.json";
 import Playground from "./features/playground/Playground";
 import MicroworldDisplay from "./features/microworld/MicroworldDisplay";
 import PrimaryFindings from "./features/findings/PrimaryFindings";
+import QuestionEvidence from "./features/findings/QuestionEvidence";
 import FlowWithdrawalSensitivity from "./features/findings/FlowWithdrawalSensitivity";
 import EvidenceLedger from "./features/findings/EvidenceLedger";
 import RevisionFindings from "./features/playground/RevisionFindings";
+import EvidenceReplay from "./features/research/EvidenceReplay";
 import HybridEvidence from "./features/playground/HybridEvidence";
 import CitationAndResources from "./features/research/CitationAndResources";
 import ReproducibilityData from "./features/research/ReproducibilityData";
@@ -210,7 +212,7 @@ function App() {
 
   const pathCount = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-US").format(13_500);
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v21" data-current-section={currentSection}>
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v23" data-current-section={currentSection}>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>
         <span className="brand-mark" aria-hidden="true">
@@ -248,7 +250,7 @@ function App() {
           <Icon name={mobileMenuOpen ? "close" : "menu"} size={19} />
         </button>
       </div>
-      <dialog ref={mobileMenuRef} className="mobile-menu" id="mobile-navigation" aria-label={copy.header.navigation} onClose={() => setMobileMenuOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setMobileMenuOpen(false); }}>
+      <dialog ref={mobileMenuRef} className="mobile-menu" id="mobile-navigation" aria-label={copy.header.navigation} onCancel={() => setMobileMenuOpen(false)} onClose={() => setMobileMenuOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setMobileMenuOpen(false); }}>
         <div className="mobile-menu-inner">
           <div className="mobile-menu-bar">
             <span className="mono">{copy.header.navigation}</span>
@@ -339,6 +341,7 @@ function App() {
       <section id="findings" className="findings-section page-pad">
         <SectionHeading index="03" title={copy.findings.title}>{copy.findings.intro}</SectionHeading>
         <PrimaryFindings locale={locale} />
+        <QuestionEvidence locale={locale} />
         <FlowWithdrawalSensitivity locale={locale} />
         <RevisionFindings locale={locale} />
         <HybridEvidence locale={locale} />
@@ -347,6 +350,7 @@ function App() {
       <section id="evidence" className="evidence-section page-pad">
         <SectionHeading index="04" title={copy.evidence.title}>{copy.evidence.intro}</SectionHeading>
         <EvidenceLedger locale={locale} />
+        <EvidenceReplay locale={locale} />
       </section>
 
       <section id="document" className="thesis-section page-pad">

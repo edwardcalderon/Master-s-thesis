@@ -14,15 +14,23 @@ remain uncalibrated.
 
 - **CEX:** Kraken Spot `ETH/USDT`, using the public Post-Trade endpoint. It supplies
   trade time, publication time, execution price, quantity, side, and trade ID. The
-  endpoint is public, but no open redistribution license for its data was identified.
-  Kraken terms govern its use. CEX rows and CEX-derived values are written only to
-  Git-ignored local storage and, when enabled, a private Azure container. Do not commit
-  or publicly publish them without written permission or a reviewed rights basis.
+  [API guide](https://docs-legacy.kraken.com/api/docs/guides/global-intro/) makes API
+  use subject to Kraken terms and states that prior permission is required for certain
+  uses; no public redistribution license for the captured data or written permission
+  for this project has been identified. As a conservative project boundary, CEX rows,
+  aligned CEX/DEX data, and CEX-derived values remain in Git-ignored local storage and,
+  when enabled, private Azure storage. Do not commit or publish them until rights for
+  the intended use and distribution have been reviewed and documented.
 - **DEX:** Ethereum mainnet Uniswap V2 WETH/USDT pool
   `0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852`. Open Price / FairOnChain (DeepMining
   Lab) publishes swaps, block ordering, reserves, pool fee tier, effective trade price,
-  volume, and trade-size-specific slippage measures. The dataset is licensed CC BY 4.0.
-  Attribute DeepMining Lab and link to the dataset page and repository when reusing it.
+  volume, and trade-size-specific slippage measures. The current Open Price repository
+  distinguishes CC BY 4.0 data/documentation from MIT extraction code. Attribute
+  DeepMining Lab, link to the dataset and license, and record source version, retrieval
+  time, hash, and modifications when reusing it.
+
+See the dated [source rights review](RIGHTS_REVIEW_2026-11-30.md) for the official
+terms checked, the private-data boundary, and the unresolved permission gate.
 
 At capture time (2026-11-26), the upstream DEX CSV was **9,067,109,904 bytes**. The
 ingestor seeks by timestamp with HTTP byte ranges and retrieves only the requested
@@ -117,6 +125,7 @@ Keep real-market observations separate from the existing synthetic evidence.
 ## Primary references
 
 - [Kraken Post-Trade API](https://docs.kraken.com/api/docs/rest-api/get-post-trade)
+- [Kraken API terms and permission notice](https://docs-legacy.kraken.com/api/docs/guides/global-intro/)
 - [Kraken public market-data endpoint guidance](https://support.kraken.com/in/articles/360000919986-public-endpoint-examples-you-can-try-them-directly-in-a-web-browser-)
 - [Open Price ETH dataset and schema](https://github.com/DeepMining-Lab/Open_Price_Infra/blob/main/eth/README.md)
 - [Open Price Ethereum data page](https://fair.deepmining.ch/ethereum)

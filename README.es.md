@@ -2,24 +2,16 @@
 
 Un espacio de investigación abierto y reproducible para una tesis de maestría. El inglés es el idioma principal del proyecto, el sitio y la documentación. La aplicación web, la documentación, los cuadernos, el changelog y el historial de versiones tienen ediciones en inglés y español. Cada versión de la tesis debe incluir una traducción obligatoria al español del manuscrito en PDF.
 
-La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. El repositorio también incluye **App**, un tablero Expo independiente de telemetría CEX/DEX y escenarios de estrés de la tesis. El código específico para predicción de oro sigue fuera del alcance.
+La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. La rama principal también incluye App, un tablero Expo independiente para telemetría CEX/DEX y escenarios acotados de la tesis. Su código está integrado; el despliegue en Azure y las comprobaciones operativas en vivo siguen pendientes en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-## 📋 Últimos cambios (v0.1.12)
+La candidata preparada es la interfaz/espacio de trabajo v0.1.13, el manuscrito v0.8.13 y el checkpoint de interfaz v23. Todas las comprobaciones de liberación pasan; aún no se ha fusionado ni publicado. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-### Añadido
+## 📋 Últimos cambios (v0.1.13)
 
-- Se añadió un paquete de reproducción fijado y ejecutable solo con las fuentes, además de las versiones archivadas del manuscrito hasta v0.8.12, con sumas de verificación y procedencia de los análisis sintéticos publicados.
-- Se incorporaron al sitio la versión vigente del manuscrito, los resúmenes bilingües y enlaces a los datos principales y manifiestos de ejecución del repositorio.
+### Resumen
 
-### Cambiado
-
-- Se actualizó el manuscrito bilingüe a v0.8.12 con la codificación corregida del desplazamiento cero y el análisis regenerado del flujo realizado. La versión del proyecto se mantiene separada en v0.1.12.
-- Se mejoró la interfaz adaptable de investigación: explicación paso a paso del modelo, reproducción del ejemplo interactivo, diagramas reutilizables del sistema en 3D y un panel de datos más selectivo.
-
-### Corregido
-
-- Se sustituyeron las descargas redundantes de archivos intermedios por enlaces directos a los principales datos versionados y manifiestos que ya están en el repositorio.
-- Se aclaró la diferencia entre resultados sintéticos reproducibles y el trabajo pendiente sobre validación empírica, objetivo predictivo y alcance del modelo; SIM-001 y THESIS-006 siguen en curso.
+- Delimitar el aporte y los límites de evidencia en la tesis bilingüe; sincronizar manuscrito, resúmenes del sitio y reproducciones de evidencia.
+- Mejorar la evidencia adaptable, los controles de reproducción, la procedencia de datos y el micromundo 3D compartido en ambas lenguas.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -28,7 +20,7 @@ Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](
 ```text
 .
 ├── apps/web/             # Página pública en Vite + React y visor de artefactos
-├── apps/app/             # Aplicación Expo y exportación web independiente de telemetría AMM
+├── apps/app/             # Tablero CEX/DEX independiente en Expo (integrado en main)
 ├── packages/content/     # Metadatos tipados de tesis, cuadernos y documentación
 ├── packages/ui/          # Tokens visuales compartidos para futuras aplicaciones
 ├── docs/                 # Notas públicas de investigación y reproducibilidad
@@ -38,7 +30,7 @@ Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](
 │   └── es/                # Edición obligatoria en español
 ├── data/                 # Límites entre datos brutos y procesados; los datos grandes no van en Git
 ├── .github/workflows/    # Compilación y publicación en GitHub Pages
-├── VERSION               # Versión pública única
+├── VERSION               # SemVer del espacio de trabajo/interfaz; revisión del manuscrito aparte
 ├── VERSION_HISTORY.json  # Registro de versiones en inglés
 └── VERSION_HISTORY.es.json # Registro de versiones en español
 ```
@@ -50,7 +42,7 @@ pnpm install
 pnpm dev
 ```
 
-La aplicación web se ejecuta en `http://localhost:5173`. Las comprobaciones de producción son:
+La aplicación web se ejecuta en `http://localhost:5173`. App tiene una guía independiente de desarrollo y despliegue en [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); su despliegue en Azure aún no se ha realizado. Las comprobaciones de producción son:
 
 ```bash
 pnpm version:check
@@ -60,10 +52,6 @@ pnpm typecheck
 pnpm build
 pnpm docs:build
 ```
-
-## MVP de App
-
-App es un proyecto Expo independiente con un tablero web adaptable y destinos nativos para iOS/Android. PocketBase sirve la exportación web, guarda las cuentas con OTP por correo y ofrece un explorador administrativo compartido para las aplicaciones de tesis. Ejecuta `sh infra/dev-up.sh` y `pnpm app:dev` para el desarrollo local. La [guía de App](apps/app/README.es.md) documenta el despliegue, SMTP, fuentes de mercado y límites de las métricas.
 
 ## PDF de la tesis
 
@@ -82,29 +70,57 @@ make pdf
 - La aplicación web, la documentación, los cuadernos, el changelog y el historial de versiones cuentan con ediciones en español; la aplicación inicia en inglés y recuerda el idioma elegido.
 - La tesis se redacta primero en inglés y cada revisión debe incluir una traducción al español (`es`).
 - Los PDF en inglés y español comparten la misma revisión del manuscrito y se compilan y publican juntos. El sitio permite elegir inglés o español.
-- Ejecuta `pnpm language:check` para comprobar la estructura de las traducciones de la aplicación, los pares de documentos y cuadernos, el historial de versiones y la paridad de las revisiones del manuscrito. CI ejecuta esta comprobación y compila ambos PDF.
+- Ejecuta `pnpm language:check` para comprobar la estructura de las traducciones de la aplicación, los pares de documentos y cuadernos, el historial de versiones, la paridad de las revisiones del manuscrito y la validez y paridad de las claves de cita entre ambas ediciones. CI ejecuta esta comprobación y compila ambos PDF.
 
 Consulta la [política de idiomas](docs/es/language-policy.md) para conocer las reglas de fuentes y publicación.
 
 ## Seguimiento de versiones
 
-[`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) gestiona los incrementos SemVer del espacio de trabajo y el changelog en inglés. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
+[`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) gestiona los incrementos SemVer del espacio de trabajo. El comando de liberación por
+alcances escribe entradas de changelog paralelas en inglés y español al seleccionar la
+interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.12`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.13`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 
-El pie de página del sitio muestra la misma versión y enlaza directamente con su etiqueta de GitHub. La configuración está en [`versioning.config.json`](versioning.config.json).
+El encabezado y el pie de página del sitio muestran la versión del espacio de trabajo y de la interfaz editorial. El pie enlaza con la lista de versiones para no presentar una versión de trabajo sin publicar como una etiqueta existente de GitHub. La configuración está en [`versioning.config.json`](versioning.config.json).
 
 ```bash
 pnpm version:validate  # valida @edcalderon/versioning y los artefactos de la tesis
+pnpm thesis:citations:check  # valida claves bibliográficas y paridad bilingüe
 pnpm readme:update     # sincroniza los resúmenes de ambos README con sus changelogs
 pnpm secrets:check     # analiza los cambios preparados con la extensión de secretos
-pnpm release:patch     # prepara la siguiente versión patch, sincroniza y valida
+pnpm release:preparation:check # valida el alcance de los cambios preparados de versión
+pnpm release:state:check # valida el manifiesto requerido para cambios de versión
+pnpm release:patch -- --manuscript --summary "English manuscript summary" --summary-es "Resume esta revisión bilingüe del manuscrito"
+pnpm release:patch -- --ui --ui-summary "English UI summary" --ui-summary-es "Resume esta revisión de la interfaz editorial"   # opcional
+pnpm release:patch -- --manuscript --summary "English manuscript summary" --summary-es "Resumen del manuscrito" --ui --ui-summary "English UI summary" --ui-summary-es "Resumen de interfaz"
+pnpm release:verify
 ```
 
-`pnpm release:patch` no crea un commit ni una etiqueta. Actualiza la versión, sincroniza los metadatos del paquete y la tesis, refresca los resúmenes de ambos README y ejecuta `release:verify`. Antes de usarlo, completa las entradas en inglés y español del changelog para la nueva versión. Revisa los cambios y luego crea el commit y la etiqueta `vX.Y.Z`. Husky revisa los archivos preparados en busca de secretos y valida la integridad de las versiones antes de cada commit.
+Usa `pnpm release:patch` para preparar cada versión del manuscrito o de la interfaz editorial; no incrementes versiones ni crees etiquetas manualmente. Esta regla aplica a las liberaciones de versiones, no a los commits ordinarios que no liberan una superficie versionada. Selecciona el alcance según los archivos que se van a liberar:
+
+| Superficie modificada | Orden requerida | Versión que incrementa |
+| --- | --- | --- |
+| Solo el manuscrito bilingüe | `pnpm release:patch -- --manuscript --summary "..." --summary-es "..."` | Solo la revisión del manuscrito |
+| Solo la interfaz editorial | `pnpm release:patch -- --ui --ui-summary "..." --ui-summary-es "..."` | Solo la versión del espacio de trabajo/interfaz y su checkpoint |
+| Manuscrito e interfaz editorial | Incluye ambos pares de resúmenes localizados con sus alcances | Ambas secuencias |
+
+Para cada liberación, selecciona exactamente el alcance o los alcances modificados: el
+parche de interfaz es opcional solo si no se libera la interfaz, y el parche del
+manuscrito es opcional solo si no se libera el manuscrito. Si cambian ambas superficies,
+prepara los dos alcances en una sola orden. Toda superficie modificada que se vaya a
+liberar debe incluirse. No edites manualmente las macros de versión, las versiones de
+paquetes, los checkpoints ni las etiquetas.
+
+La guarda de liberación por alcances se integró en `main` mediante el PR #21. Una persona administradora aún debe verificar la protección de rama y exigir su comprobación; la cuenta conectada de GitHub no pudo consultar esa configuración. El trabajo pendiente del proyecto está reunido en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+
+Consulta el [proceso de liberación](docs/es/release-process.md) para ver la detección de
+alcances, los archivos bilingües requeridos, la aplicación de reglas local y en CI, las
+etiquetas y el estado actual de preparación. El [estado de la tesis](thesis/README.es.md)
+registra la evidencia de investigación, sus límites y el trabajo pendiente.
 
 ## GitHub Pages
 

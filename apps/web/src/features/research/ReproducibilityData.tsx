@@ -15,6 +15,7 @@ const content = {
           { key: "recoveryGrid", title: "Main recovery grid", detail: "Cell summaries · 13,500 paths" },
           { key: "idealBenchmark", title: "Ideal correction benchmark", detail: "Proposition 1 · bound and simulation" },
           { key: "pressureDiagnostics", title: "Persistence diagnostics", detail: "Proposition 2 · event-level inputs" },
+          { key: "trajectorySummaries", title: "Aggregate trajectory series", detail: "Ticks 0–20 · five policies · 900 paths per depth" },
         ],
       },
       {
@@ -44,6 +45,7 @@ const content = {
           { key: "recoveryGrid", title: "Grilla principal de recuperación", detail: "Resúmenes por celda · 13 500 trayectorias" },
           { key: "idealBenchmark", title: "Referente de corrección ideal", detail: "Proposición 1 · cota y simulación" },
           { key: "pressureDiagnostics", title: "Diagnósticos de persistencia", detail: "Proposición 2 · entradas por evento" },
+          { key: "trajectorySummaries", title: "Series agregadas por tick", detail: "Ticks 0–20 · cinco políticas · 900 trayectorias por profundidad" },
         ],
       },
       {

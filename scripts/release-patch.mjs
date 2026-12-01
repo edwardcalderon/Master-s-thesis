@@ -9,9 +9,9 @@ const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 const generatedSourceDirectories = new Set(["__pycache__", ".lake"]);
 const args = process.argv.slice(2).filter((argument) => argument !== "--");
 const usage = `Usage:
-  pnpm release:patch -- --manuscript --summary "Short description of the manuscript revision"
-  pnpm release:patch -- --ui --ui-summary "Short description of the UI checkpoint"
-  pnpm release:patch -- --manuscript --summary "Manuscript summary" --ui --ui-summary "UI summary"
+  pnpm release:patch -- --manuscript --summary "English summary" --summary-es "Resumen en español"
+  pnpm release:patch -- --ui --ui-summary "English UI summary" --ui-summary-es "Resumen de interfaz en español"
+  pnpm release:patch -- --manuscript --summary "English manuscript summary" --summary-es "Resumen del manuscrito" --ui --ui-summary "English UI summary" --ui-summary-es "Resumen de interfaz"
 
 Use this command for every manuscript or editorial UI version release. Select every
 changed surface: --ui is optional for a manuscript-only release, and --manuscript is
@@ -28,7 +28,9 @@ function fail(message) {
 let includeUi = false;
 let includeManuscript = false;
 let summary = "";
+let summaryEs = "";
 let uiSummary = "";
+let uiSummaryEs = "";
 for (let index = 0; index < args.length; index += 1) {
   const argument = args[index];
   if (argument === "--help" || argument === "-h") {
@@ -42,13 +44,23 @@ for (let index = 0; index < args.length; index += 1) {
   } else if (argument === "--summary") {
     summary = args[index + 1] ?? "";
     index += 1;
+  } else if (argument === "--summary-es") {
+    summaryEs = args[index + 1] ?? "";
+    index += 1;
   } else if (argument === "--ui-summary") {
     uiSummary = args[index + 1] ?? "";
     index += 1;
+  } else if (argument === "--ui-summary-es") {
+    uiSummaryEs = args[index + 1] ?? "";
+    index += 1;
   } else if (argument.startsWith("--summary=")) {
     summary = argument.slice("--summary=".length);
+  } else if (argument.startsWith("--summary-es=")) {
+    summaryEs = argument.slice("--summary-es=".length);
   } else if (argument.startsWith("--ui-summary=")) {
     uiSummary = argument.slice("--ui-summary=".length);
+  } else if (argument.startsWith("--ui-summary-es=")) {
+    uiSummaryEs = argument.slice("--ui-summary-es=".length);
   } else {
     fail(`Unknown release option: ${argument}`);
   }
@@ -56,9 +68,13 @@ for (let index = 0; index < args.length; index += 1) {
 
 if (!includeUi && !includeManuscript) fail("Choose --manuscript, --ui, or both.");
 if (includeManuscript && !summary.trim()) fail("A non-empty --summary is required for a manuscript revision.");
+if (includeManuscript && !summaryEs.trim()) fail("A non-empty --summary-es is required for a manuscript revision.");
 if (!includeManuscript && summary) fail("--summary is only valid with --manuscript.");
+if (!includeManuscript && summaryEs) fail("--summary-es is only valid with --manuscript.");
 if (includeUi && !uiSummary.trim()) fail("A non-empty --ui-summary is required for a UI checkpoint.");
+if (includeUi && !uiSummaryEs.trim()) fail("A non-empty --ui-summary-es is required for a UI checkpoint.");
 if (!includeUi && uiSummary) fail("--ui-summary is only valid with --ui.");
+if (!includeUi && uiSummaryEs) fail("--ui-summary-es is only valid with --ui.");
 if (summary.startsWith("--") || uiSummary.startsWith("--")) fail("A summary value is missing after its option.");
 
 function run(command, commandArgs) {
@@ -205,6 +221,64 @@ async function updatePdfArchive(revision, archiveDir) {
     .map(([, entry]) => entry);
   lines.splice(header + 2, end - (header + 2), ...latestRows);
   await writeFile(path.join(root, archivePath), `${lines.join("\n").replace(/\n*$/, "\n")}`);
+}
+
+function releaseNoteLines(entries) {
+  return entries.map((entry) => `- ${entry}`).join("\n");
+}
+
+async function writeBilingualChangelog(previousVersion) {
+  if (!includeUi) return;
+
+  const version = JSON.parse(await read("package.json")).version;
+  const date = new Date().toISOString().slice(0, 10);
+  const englishSummaries = [
+    ...(includeManuscript ? [summary.trim().replace(/\s+/g, " ")] : []),
+    uiSummary.trim().replace(/\s+/g, " "),
+  ];
+  const spanishSummaries = [
+    ...(includeManuscript ? [summaryEs.trim().replace(/\s+/g, " ")] : []),
+    uiSummaryEs.trim().replace(/\s+/g, " "),
+  ];
+  const englishEntry = [
+    `## [${version}](https://github.com/edwardcalderon/Master-s-thesis/compare/v${previousVersion}...v${version}) (${date})`,
+    "",
+    "### Summary",
+    "",
+    releaseNoteLines(englishSummaries),
+    "",
+    "",
+  ].join("\n");
+  const spanishEntry = [
+    `## [${version}] - ${date}`,
+    "",
+    "### Resumen",
+    "",
+    releaseNoteLines(spanishSummaries),
+    "",
+    "",
+  ].join("\n");
+
+  const englishPath = "CHANGELOG.md";
+  const english = await read(englishPath);
+  const versionHeading = new RegExp(`^##\\s+\\[?v?${version.replaceAll(".", "\\.")}\\]?(?:\\(|\\s|$)`, "m");
+  const heading = versionHeading.exec(english);
+  if (!heading) throw new Error(`${englishPath} has no generated entry for v${version} to replace.`);
+  const remaining = english.slice(heading.index).split(/\r?\n/);
+  const nextHeading = remaining.findIndex((line, index) => index > 0 && /^##\s/.test(line));
+  const tail = nextHeading < 0 ? "" : remaining.slice(nextHeading).join("\n");
+  await writeFile(path.join(root, englishPath), `${englishEntry}${tail}`);
+
+  const spanishPath = "CHANGELOG.es.md";
+  let spanish = await read(spanishPath);
+  const existingHeading = versionHeading.exec(spanish);
+  if (existingHeading) {
+    const lines = spanish.slice(existingHeading.index).split(/\r?\n/);
+    const next = lines.findIndex((line, index) => index > 0 && /^##\s/.test(line));
+    spanish = next < 0 ? "" : lines.slice(next).join("\n");
+  }
+  await writeFile(path.join(root, spanishPath), `${spanishEntry}${spanish}`);
+  console.log(`✓ wrote bilingual changelog entries for v${version}`);
 }
 
 async function archiveManuscript(revision, releaseSummary) {
@@ -360,6 +434,7 @@ await preflightScopes();
 
 if (includeUi) {
   runPnpm(["exec", "versioning", "patch", "--config", "versioning.config.json", "--no-commit", "--no-tag"]);
+  await writeBilingualChangelog((await read("VERSION")).trim());
 }
 
 let manuscriptRevision = null;

@@ -3,7 +3,8 @@
 - **Owner:** `edcalderon`
 - **Status:** DONE
 - **Completed:** 2026-11-30
-- **Package:** `thesis/reproducibility/anonymous-v0.8.11/`
+- **Current package:** `thesis/reproducibility/anonymous-v0.8.12/`
+- **Initial completion package:** `thesis/reproducibility/anonymous-v0.8.11/` (superseded after PR #19 review)
 
 ## Goal
 
@@ -31,6 +32,11 @@ evaluation, usable without the original Git history or network access.
   R analyses, and hybrid exports.
 - The observed configured-ratio and realized-flow comparisons remained non-improving in
   held-out log loss, consistent with the bilingual v0.8.11 manuscript.
+- After PR #19 review corrected the zero-displacement feature and restored the frozen
+  protocol bytes, the v0.8.12 package was run twice from clean source archives with
+  separate output roots. Both runs passed source-integrity checks and matched all 50
+  accepted artifact hashes; the two runs also matched one another. The package verifier
+  passes from a fresh `git archive` of the current commit.
 
 ## Limits
 

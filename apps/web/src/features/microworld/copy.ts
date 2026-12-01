@@ -63,7 +63,7 @@ const english = {
   pause: "Pause",
   play: "Play",
   resetView: "Reset camera",
-  orbit: "Pointer drag or arrow keys rotate the view · hover displays annotations",
+  orbit: "When available, pointer drag or arrow keys rotate the 3D view · hover displays annotations",
   chartLabel: "Error e (ln) · last 96 ticks · band ±0.003",
   chartShortLabel: "e (ln) · last 96 ticks",
   chartScale: "range",
@@ -101,6 +101,13 @@ const english = {
   eventRedeposit: "provider re-deposits",
   eventArbitrage: "bounded arbitrage executes",
   eventReturn: "sustained return",
+  canvasFallbackTitle: "3D scene unavailable",
+  canvasFallbackDescription: "This browser could not provide a 2D canvas for the scene. The current state is listed here; the timeline, chart, captions, and playback controls remain available.",
+  canvasFallbackTick: "Current tick",
+  canvasFallbackReference: "CEX reference price",
+  canvasFallbackPool: "DEX pool price",
+  canvasFallbackError: "Tracking error e (ln)",
+  canvasFallbackProduct: "Reserve product k = x·y",
   canvasDescription: "Three-dimensional view of a synthetic constant-product pool. Two glass tanks represent X and Y reserves; a floor curve represents x times y equals k; a ring marks the CEX reference and band; an orb marks the pool price; four agents submit orders. The view can be rotated by pointer drag or arrow keys."
 };
 
@@ -169,7 +176,7 @@ const spanish: Copy = {
   pause: "Pausar",
   play: "Continuar",
   resetView: "Restablecer cámara",
-  orbit: "El arrastre del puntero y las flechas rotan la vista · el cursor muestra anotaciones",
+  orbit: "Si está disponible, el arrastre del puntero o las flechas rotan la vista 3D · el cursor muestra anotaciones",
   chartLabel: "Error e (ln) · últimos 96 ticks · banda ±0,003",
   chartShortLabel: "e (ln) · últimos 96 ticks",
   chartScale: "rango",
@@ -207,6 +214,13 @@ const spanish: Copy = {
   eventRedeposit: "el proveedor vuelve a depositar",
   eventArbitrage: "se ejecuta arbitraje acotado",
   eventReturn: "retorno sostenido",
+  canvasFallbackTitle: "Escena 3D no disponible",
+  canvasFallbackDescription: "Este navegador no pudo proporcionar un lienzo 2D para la escena. Aquí se muestra el estado actual; la línea de tiempo, el gráfico, los pies y los controles de reproducción siguen disponibles.",
+  canvasFallbackTick: "Tick actual",
+  canvasFallbackReference: "Precio de referencia CEX",
+  canvasFallbackPool: "Precio de la piscina DEX",
+  canvasFallbackError: "Error de seguimiento e (ln)",
+  canvasFallbackProduct: "Producto de reservas k = x·y",
   canvasDescription: "Vista tridimensional de una piscina sintética de producto constante. Dos tanques de vidrio representan las reservas X e Y; una curva en el suelo representa x por y igual a k; un anillo marca la referencia CEX y su banda; una esfera indica el precio de la piscina; cuatro agentes envían órdenes. La vista se puede rotar arrastrando el puntero o usando las flechas del teclado."
 };
 

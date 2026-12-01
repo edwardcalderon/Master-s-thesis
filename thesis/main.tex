@@ -26,12 +26,17 @@
 \usepackage{xurl}
 \usepackage{hyperref}
 
+% Version macros are defined before \hypersetup so the PDF subject can print them.
+\newcommand{\languageCode}{en}
+\newcommand{\versionTesis}{v0.1.13}
+\newcommand{\revisionManuscrito}{v0.8.13}
+
 \ifdefined\blindreviewmode
   \def\pdfAuthorValue{}
-  \def\pdfSubjectValue{Manuscript for anonymous review}
+  \def\pdfSubjectValue{Manuscript for anonymous review, revision \revisionManuscrito}
 \else
   \def\pdfAuthorValue{Edward Calderón}
-  \def\pdfSubjectValue{Master's thesis: analytical capacity benchmark and synthetic CEX/DEX simulation results, November 29, 2026}
+  \def\pdfSubjectValue{Master's thesis: analytical capacity benchmark and synthetic CEX/DEX simulation results, manuscript \revisionManuscrito, December 1, 2026}
 \fi
 
 \hypersetup{
@@ -45,9 +50,6 @@
   pdfsubject={\pdfSubjectValue}
 }
 
-\newcommand{\languageCode}{en}
-\newcommand{\versionTesis}{v0.1.12}
-\newcommand{\revisionManuscrito}{v0.8.12}
 \newcommand{\datadir}{figures/data}
 \ifdefined\blindreviewmode
   \newcommand{\EngineeringRunID}{[omitted for anonymous review]}
@@ -89,13 +91,13 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small CEX/DEX: price tracking and liquidity}
-\fancyhead[R]{\small 29 Nov 2026}
+\fancyhead[R]{\small Manuscript \revisionManuscrito{} · 1 Dec 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
   \fancyhead[L]{\small CEX/DEX: price tracking and liquidity}
-  \fancyhead[R]{\small 29 Nov 2026}
+  \fancyhead[R]{\small Manuscript \revisionManuscrito{} · 1 Dec 2026}
   \fancyfoot[C]{\small\thepage}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -114,6 +116,7 @@
   \vspace{1.2cm}
   {\Large Version for double-blind review\par}
   \vfill
+  {\small Working manuscript --- revision \revisionManuscrito{}\par}
   \else
   {\large\bfseries Universidad Nacional de Colombia\\[2pt]
   Facultad de Minas\\[2pt]
@@ -134,8 +137,9 @@
   {\large Co-director: Prof. John R. Ballesteros Parra\par}
   \vfill
   {\large Medellín, Colombia\\[2pt]
-  November 29, 2026\par}
+  December 1, 2026\par}
   \vspace{0.3cm}
+  {\small Working manuscript --- revision \revisionManuscrito{} (edition \versionTesis{})\par}
   \fi
 \end{titlepage}
 

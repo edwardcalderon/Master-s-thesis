@@ -1,4 +1,4 @@
-export type Capacity = 0.005 | 0.03 | 0.1;
+export type Capacity = 0 | 0.005 | 0.03 | 0.1;
 export type DepthFactor = 0.5 | 1 | 2;
 export type WorldEvent = "waiting" | "shock" | "noise" | "trend" | "panic" | "withdrawal" | "redeposit" | "arbitrage" | "return";
 export type PropositionState = "idle" | "shock" | "guaranteed" | "no-guarantee" | "forced-exit";

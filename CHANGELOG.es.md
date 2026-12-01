@@ -1,3 +1,10 @@
+## [0.1.13] - 2026-12-01
+
+### Resumen
+
+- Delimitar el aporte y los límites de evidencia en la tesis bilingüe; sincronizar manuscrito, resúmenes del sitio y reproducciones de evidencia.
+- Mejorar la evidencia adaptable, los controles de reproducción, la procedencia de datos y el micromundo 3D compartido en ambas lenguas.
+
 ## [0.1.12] - 2026-11-30
 
 ### Añadido

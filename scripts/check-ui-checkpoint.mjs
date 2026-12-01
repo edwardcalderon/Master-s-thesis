@@ -89,10 +89,13 @@ function checkCheckpointImmutability(current) {
     cwd: root,
     encoding: "utf8",
   });
-  const baseDiff = execFileSync("git", ["diff", "--name-status", "--no-renames", `${baseRef}...HEAD`, "--", "apps/web/ui-versions"], {
-    cwd: root,
-    encoding: "utf8",
-  });
+  // Compare endpoint trees, not the merge base. This matches the release scope
+  // guard and avoids treating an equivalent rebuilt history as checkpoint edits.
+  const baseDiff = execFileSync(
+    "git",
+    ["diff", "--name-status", "--no-renames", baseRef, "HEAD", "--", "apps/web/ui-versions"],
+    { cwd: root, encoding: "utf8" },
+  );
   const allowed = new Set(["apps/web/ui-versions/current.json", "apps/web/ui-versions/README.md"]);
   const violations = [];
   const isNewCheckpoint = (filePath, state, base) => {

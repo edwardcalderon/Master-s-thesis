@@ -1,20 +1,26 @@
 # Research brief
 
-This is the public entry point for the master thesis. The project is intentionally organized as a research workspace rather than a software product: the question comes first, the evidence stays inspectable, and the published artifacts are the final paired PDFs.
+This repository documents a bounded CEX/DEX study in a synthetic, zero-fee model. The
+CEX is an exogenous reference price; the DEX is a two-asset constant-product pool. The
+analysis compares finite per-tick arbitrage capacity and a prescribed liquidity withdrawal
+for their effects on tracking error and persistence after return to a tolerance band.
+It does not estimate behavior in active markets, model a CEX order book, or estimate a
+provider's withdrawal decision.
 
-## What is here?
+The current manuscript status records 13,500 paired main paths and 172,800 fresh-seed
+confirmation paths across 576 cells. These are simulation paths, not independent market
+observations. A held-out prediction comparison does not meet its prespecified log-loss
+improvement criterion. External-market evaluation, CEX data rights, complete H3 replay,
+and several accessibility and deployment checks remain open.
 
-- `apps/web/` is the public landing page and artifact viewer.
-- `notebooks/` contains small, linkable Jupyter notebooks.
-- The public site offers the final English thesis PDF and required Spanish translation; it does not publish TeX files.
-- `data/` marks where raw and processed datasets belong without committing private or heavyweight files.
+See the [current thesis status](../thesis/README.md) for the complete evidence, scope,
+limitations, and working release state. See the [release procedure](release-process.md)
+for separate manuscript and editorial UI versions and their required checks.
 
-The research question, population, variables, and final contribution should be added here as the thesis stabilizes. Until then, the scaffold keeps the public architecture honest without inventing findings.
-
-English is the primary project language. The public app supports English and Spanish,
-and every final thesis PDF release includes a complete Spanish translation. Internal
-documentation and notebooks may remain English-only; see the [language policy](language-policy.md),
-[paired PDF build instructions](reproducibility.md), and the [deterministic CEX/DEX MVP](../experiments/cex_dex_mvp/README.md).
+The public application supports English and Spanish, and each final manuscript release
+includes both language editions. See the [language policy](language-policy.md),
+[paired PDF build instructions](reproducibility.md), and the
+[deterministic CEX/DEX MVP](../experiments/cex_dex_mvp/README.md).
 
 ---
 

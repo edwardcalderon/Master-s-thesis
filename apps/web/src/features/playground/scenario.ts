@@ -9,6 +9,12 @@ import {
 
 export const SCENARIO_SCHEMA = "master-s-thesis/playground-scenario";
 export const SCENARIO_SCHEMA_VERSION = 1;
+export const SAVED_SCENARIOS_SCHEMA = "master-s-thesis/playground-saved-scenarios";
+export const SAVED_SCENARIOS_SCHEMA_VERSION = 1;
+export const SAVED_SCENARIOS_STORAGE_KEY = "master-thesis-lab:playground-saved-scenarios:v1";
+export const MAX_SAVED_SCENARIOS = 8;
+export const MAX_SAVED_SCENARIO_NAME_LENGTH = 48;
+export const MAX_SAVED_SCENARIOS_BYTES = 64 * 1024;
 export const MODEL_CONFIG_PATH = "experiments/cex_dex_mvp/config.json";
 export const MODEL_CONFIG_SHA256 = "395f68690c6b8ef704cb357dad40cf3b41fb582c4b6fa880c235bf4fd1da9680";
 export const MODEL_SOURCE_PATH = "apps/web/src/features/playground/model.ts";
@@ -37,12 +43,34 @@ export type ScenarioSnapshot = {
   reportedResults: ScenarioResults;
 };
 
+export type SavedScenario = {
+  id: string;
+  name: string;
+  savedAt: string;
+  snapshot: ScenarioSnapshot;
+};
+
+export type SavedScenarioStore = {
+  schema: typeof SAVED_SCENARIOS_SCHEMA;
+  schemaVersion: typeof SAVED_SCENARIOS_SCHEMA_VERSION;
+  scenarios: SavedScenario[];
+};
+
+export type SavedScenarioStoreErrorCode = "invalid-json" | "unsupported-version" | "invalid-store" | "too-large";
+
 export type ScenarioImportError = "invalid-json" | "unsupported-version" | "invalid-inputs";
 
 export class ScenarioFormatError extends Error {
   constructor(readonly code: ScenarioImportError) {
     super(code);
     this.name = "ScenarioFormatError";
+  }
+}
+
+export class SavedScenarioStoreError extends Error {
+  constructor(readonly code: SavedScenarioStoreErrorCode) {
+    super(code);
+    this.name = "SavedScenarioStoreError";
   }
 }
 
@@ -75,6 +103,72 @@ export function createScenarioSnapshot(inputs: ScenarioInputs, reportedResults: 
     inputs,
     reportedResults,
   };
+}
+
+export function createSavedScenarioStore(scenarios: SavedScenario[]): SavedScenarioStore {
+  return {
+    schema: SAVED_SCENARIOS_SCHEMA,
+    schemaVersion: SAVED_SCENARIOS_SCHEMA_VERSION,
+    scenarios,
+  };
+}
+
+export function parseSavedScenarioStore(text: string): SavedScenario[] {
+  if (new TextEncoder().encode(text).byteLength > MAX_SAVED_SCENARIOS_BYTES) {
+    throw new SavedScenarioStoreError("too-large");
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new SavedScenarioStoreError("invalid-json");
+  }
+
+  const store = record(parsed);
+  if (!store) throw new SavedScenarioStoreError("invalid-json");
+  if (store.schema !== SAVED_SCENARIOS_SCHEMA || store.schemaVersion !== SAVED_SCENARIOS_SCHEMA_VERSION) {
+    throw new SavedScenarioStoreError("unsupported-version");
+  }
+  if (!Array.isArray(store.scenarios) || store.scenarios.length > MAX_SAVED_SCENARIOS) {
+    throw new SavedScenarioStoreError("invalid-store");
+  }
+
+  const ids = new Set<string>();
+  const names = new Set<string>();
+  return store.scenarios.map((value) => {
+    const item = record(value);
+    if (!item || typeof item.id !== "string" || !/^[\w-]{1,64}$/.test(item.id)
+      || typeof item.name !== "string" || item.name.trim() !== item.name
+      || item.name.length < 1 || item.name.length > MAX_SAVED_SCENARIO_NAME_LENGTH
+      || typeof item.savedAt !== "string" || !Number.isFinite(Date.parse(item.savedAt))
+      || !record(item.snapshot)) {
+      throw new SavedScenarioStoreError("invalid-store");
+    }
+
+    const normalizedName = item.name.toLocaleLowerCase("en-US");
+    if (ids.has(item.id) || names.has(normalizedName)) throw new SavedScenarioStoreError("invalid-store");
+    ids.add(item.id);
+    names.add(normalizedName);
+
+    try {
+      // Validate model/config/input provenance; reported results are retained as metadata
+      // only and are recalculated before the saved scenario is displayed.
+      parseScenarioSnapshot(JSON.stringify(item.snapshot));
+    } catch (error) {
+      if (error instanceof ScenarioFormatError && error.code === "unsupported-version") {
+        throw new SavedScenarioStoreError("unsupported-version");
+      }
+      throw new SavedScenarioStoreError("invalid-store");
+    }
+
+    return {
+      id: item.id,
+      name: item.name,
+      savedAt: item.savedAt,
+      snapshot: item.snapshot as unknown as ScenarioSnapshot,
+    };
+  });
 }
 
 export function parseScenarioSnapshot(text: string): ScenarioInputs {

@@ -9,6 +9,12 @@
 3. To restore the settings, select **Import JSON** and choose the saved file. The page validates the schema, model version, model-source hash, configuration hash, and supported input ranges.
 4. The page applies only the validated inputs and recomputes the outputs. `reportedResults` in the file is a reference snapshot; imported output values are never trusted as computed results.
 
+### Named saves in this browser
+
+- The **Saved in this browser** panel stores up to eight named scenarios in browser `localStorage`. Each entry records the v1 storage schema, model/configuration hashes, model version, validated inputs, and save time.
+- Restoring a slot revalidates its schema and hashes and recalculates the displayed results. Stored `reportedResults` are not used as computed output. A mismatched or malformed store is left untouched and locked against writes; use a compatible project version or the portable JSON controls to recover a scenario.
+- Individual slots can be deleted. Browser storage can be cleared by the user or the browser, so download JSON when a scenario must be kept or moved to another device. Private browsing or storage quotas can prevent local saves.
+
 ### Reproduce from a source checkout
 
 ```sh
@@ -34,6 +40,12 @@ Open the local site, go to **Model of simulation**, then import the scenario JSO
 2. Configure los controles. Use **Copiar JSON del escenario** para copiar el escenario o **Descargar JSON** para guardar un archivo.
 3. Para restaurar la configuración, seleccione **Importar JSON** y elija el archivo guardado. La página valida el esquema, la versión del modelo, el hash del código del modelo, el hash de configuración y los rangos de entrada admitidos.
 4. La página aplica únicamente las entradas validadas y recalcula los resultados. `reportedResults` es una referencia guardada; la importación nunca confía en esos valores como resultados calculados.
+
+### Guardados con nombre en este navegador
+
+- El panel **Guardados en este navegador** almacena hasta ocho escenarios con nombre en `localStorage`. Cada entrada registra el esquema de almacenamiento v1, los hashes del modelo y la configuración, la versión del modelo, las entradas validadas y la fecha de guardado.
+- Al restaurar una entrada se validan el esquema y los hashes y se recalculan los resultados mostrados. `reportedResults` no se usa como salida calculada. Si el almacén no coincide o está dañado, se conserva sin cambios y se bloquean las escrituras; use una versión compatible del proyecto o los controles JSON portátiles para recuperar un escenario.
+- Es posible eliminar entradas individuales. El usuario o el navegador pueden borrar el almacenamiento; descargue el JSON para conservar un escenario o trasladarlo a otro dispositivo. La navegación privada o la cuota disponible pueden impedir el guardado local.
 
 ### Reproducir desde una copia del código fuente
 

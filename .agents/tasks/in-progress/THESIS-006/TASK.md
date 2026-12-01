@@ -5,8 +5,7 @@
 - **Created:** 2026-11-26
 - **Focus:** CURRENT FOCUS
 - **Scope:** Follow up the completed first hybrid comparison in THESIS-005 and the exploratory H2 mechanism pilot reported in manuscript v0.8.4 and the subsequent v0.8.11 source audit.
-- **GitHub issue:** [#12 — hybrid validation, simulation infrastructure, and microworld roadmap](https://github.com/edwardcalderon/Master-s-thesis/issues/12) (follow-up to closed #8; the acceptance criteria remain TODO)
-- **Current continuation:** [#18 — forecast-time state and bounded stability analysis](https://github.com/edwardcalderon/Master-s-thesis/issues/18); umbrella tracking remains in [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14).
+- **GitHub tracking:** sole open consolidated tracker [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issues #14 and #18 are closed as duplicate trackers, with remaining work retained in #23. Issue #12 is historical tracking.
 
 ## Goal
 
@@ -88,7 +87,7 @@ v0.8.4 pilot is complete; next, freeze a factorial or model-extension protocol b
 implementing the broader robustness study.
 
 
-## Current status — 2026-11-30
+## Current status — 2026-12-01
 
 Completed for the frozen synthetic scope:
 
@@ -100,12 +99,37 @@ Completed for the frozen synthetic scope:
 - Configured pressure-ratio and realized-flow pressure-ratio checks use held-out cells
   and fresh seeds. Neither feature improves the additive raw-input baseline in
   log-loss. They remain synthetic, post-hoc diagnostics, not deployable forecasts.
-- `thesis/reproducibility/anonymous-v0.8.11/` is a pinned one-command reproduction
-  package. A clean source-only run without Git metadata matched all 50 accepted
-  deterministic artifact hashes.
+- `thesis/reproducibility/anonymous-v0.8.12/` is the current pinned one-command
+  reproduction package. After the PR #19 corrections, two documented clean source-only
+  archive runs matched all 50 accepted deterministic artifact hashes and each other. A
+  third independent audit from a fresh `git archive` on 2026-12-01 also matched all 50
+  hashes. The package's source-integrity verifier passes from the clean archive.
+- The active English and Spanish results now apply the same stability boundary to H3:
+  the reduced-map comparison is a predictive-surrogate diagnostic, not a Lyapunov
+  certificate, a local-stability result for the piecewise map, or a stochastic-stability
+  result for the full simulator. Both editions separately state that recursive evaluation
+  receives the realized future CEX path and is not a real-time forecast test. The current
+  English and Spanish PDFs compiled on 2026-12-01; bilingual question/abstract layout
+  checks passed.
 
 Still open: define a state-complete forecast target using only information available
 when a forecast is made; bound stability statements to explicitly defined operating
 regimes; review the representative-role/ODD contract with the advisor; and keep any
-rights-cleared market validation under DATA-001. No new model or manuscript version is
-justified until a new protocol is frozen and these gaps are addressed.
+rights-cleared market validation under DATA-001. These gaps do not justify a new model
+extension or predictive/stability claim until a protocol is frozen and evaluated.
+
+## Forecast target decision memo — 2026-12-01
+
+Added [`FORECAST_DECISION_MEMO.md`](FORECAST_DECISION_MEMO.md), an internal pre-run
+discussion draft derived from the current ABM transition code and the pinned r2
+pressure protocol. It records the event order and state required by the implemented
+rules, explains why replay seeds/future noise cannot be predictors, and sets out two
+distinct target choices: five-tick departure after sustained return, or a one-step
+tracking-error predictive distribution. Neither is selected or frozen. The memo keeps
+the current H3 claim bounded as conditional tracking with a realized future CEX path and
+does not add a stability claim.
+
+No run, fit, seed selection, or manuscript change was made. Advisor review is still
+required to select/reject the target and review the ODD assumptions before the protocol
+and seed split can be frozen. The external data-rights gate remains separate under
+DATA-001. A status note was added to [issue #18](https://github.com/edwardcalderon/Master-s-thesis/issues/18#issuecomment-7316928383) before it was consolidated. Issue #18 is now closed as a tracker; its unresolved target-selection, state-completeness, stability, and advisor-review work remains open under [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).

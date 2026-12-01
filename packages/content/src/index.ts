@@ -11,5 +11,5 @@ export const contentByLocale = {
 export const release = {
   version: english.thesis.version,
   tag: `v${english.thesis.version}`,
-  trackerUrl: `https://github.com/edwardcalderon/Master-s-thesis/releases/tag/v${english.thesis.version}`
+  trackerUrl: "https://github.com/edwardcalderon/Master-s-thesis/releases"
 } as const;
