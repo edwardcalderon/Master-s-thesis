@@ -26,6 +26,11 @@ export type BaselineComparison = {
 const PATHS = 5_000;
 const TICKS = 80;
 const BAND = 0.003;
+const BAND_NUMERIC_TOLERANCE = 1e-12;
+
+function isInsideBand(error: number): boolean {
+  return Math.abs(error) <= BAND + BAND_NUMERIC_TOLERANCE;
+}
 const CAPACITY_FRACTION = 0.03;
 
 function mulberry32(seed: number): () => number {
@@ -77,8 +82,8 @@ export function runScenario(
       const correction = Math.min(excess, maxArbCorrection);
       error -= Math.sign(error) * correction;
 
-      if (recoveryTick >= 0 && Math.abs(error) > BAND) reexited = true;
-      if (Math.abs(error) <= BAND) {
+      if (recoveryTick >= 0 && !isInsideBand(error)) reexited = true;
+      if (isInsideBand(error)) {
         consecutiveInBand += 1;
         if (consecutiveInBand === 2 && recoveryTick < 0) recoveryTick = tick;
       } else {
