@@ -63,7 +63,7 @@ pnpm docs:build
 
 ## MVP de App
 
-App es un proyecto Expo independiente con un tablero web adaptable y destinos nativos para iOS/Android. PocketBase sirve la exportación web, guarda las cuentas con OTP por correo y ofrece un explorador administrativo compartido para las aplicaciones de tesis. Ejecuta `./infra/dev-up.sh` y `pnpm app:dev` para el desarrollo local. La [guía de App](apps/app/README.es.md) documenta el despliegue, SMTP, fuentes de mercado y límites de las métricas.
+App es un proyecto Expo independiente con un tablero web adaptable y destinos nativos para iOS/Android. PocketBase sirve la exportación web, guarda las cuentas con OTP por correo y ofrece un explorador administrativo compartido para las aplicaciones de tesis. Ejecuta `sh infra/dev-up.sh` y `pnpm app:dev` para el desarrollo local. La [guía de App](apps/app/README.es.md) documenta el despliegue, SMTP, fuentes de mercado y límites de las métricas.
 
 ## PDF de la tesis
 
