@@ -136,3 +136,15 @@ scenario share/export reproduction documentation, and full keyboard review remai
 `pnpm --filter @tesis/web build`, the deterministic replay `--check`, and
 `git diff --check` pass. The build reports the existing JavaScript chunk warning above
 500 kB, which remains a bundle-size review item.
+
+## Current-main bilingual release verification — 2026-12-02
+
+On commit `f8d2f7a9b95b42fda1d63a0967bb1e9ca033fb7b`, `pnpm release:verify` passed all
+17 gates. The active metadata agrees on project/UI v0.1.14, checkpoint v24, and
+manuscript v0.8.13. The verifier confirmed bilingual website/manuscript synchronization,
+55 shared citation keys, five archived bilingual PDF pairs, blind-review metadata,
+and layout checks; the named and double-blind English/Spanish PDFs rebuilt successfully.
+The full run required process permission because one gate performs a read-only Git status
+subprocess that the default sandbox blocked. No checked-in manuscript/UI sources,
+version metadata, tags, or archived PDFs changed; generated PDFs are local build outputs.
+The existing browser and deployment acceptance gaps above remain open.
