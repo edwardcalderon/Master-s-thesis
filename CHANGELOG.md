@@ -1,3 +1,13 @@
+## [0.1.15](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.14...v0.1.15) (2026-12-02)
+
+### Summary
+
+- Improve local dashboard navigation and defer interactive and below-fold views to reduce initial payload; retain the bilingual research and evidence paths.
+
+### Security
+
+- Require an explicit written-permission assertion at both the Kraken CLI and direct fetch boundary before collection; no CEX data were collected.
+
 ## [0.1.14](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.13...v0.1.14) (2026-12-01)
 
 ### Summary

@@ -25,11 +25,13 @@ maintained in English.
 
 ### Default-branch baseline
 
-GitHub main is at 3c75a8d and includes PR #20 (App MVP) and the earlier PR #21
-(scoped manuscript/UI release flow), merged at a725dc4. Its carried identifiers are workspace/editorial UI
-v0.1.12, manuscript v0.8.12, and UI checkpoint v22. These identify the baseline; they
-do not certify a new release. The App code and Azure deployment workflow are in main,
-but Azure has not been provisioned and no live deployment has been verified.
+GitHub `main` is at `9e242833bd9e0942e7bede88a9bc9d914e9573ac` and includes PR #26,
+which integrates the bilingual simulator dashboard. Its identifiers are workspace/editorial
+UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. The UI-only tag `v0.1.14` is
+published and its tag-triggered release-verification workflow passed (run
+`46767268514`). The main Pages deployment succeeded in run
+`46764677818`. The App code and Azure deployment workflow are in main, but Azure has not
+been provisioned and no live App deployment has been verified.
 
 The thesis evidence remains synthetic. The clean reproduction package matches all 50
 pinned deterministic artifacts. No synchronized CEX/DEX market evaluation has been
@@ -37,13 +39,22 @@ performed. The research site contains bilingual aggregate H1-H3 findings and sel
 3D/2D teaching replays; those replays are illustrative, not independent estimates.
 The full deployed accessibility review and measured mobile performance remain open.
 
-### Author checkout and release readiness
+### Latest published release and local candidate
 
-The prepared candidate branch is `release/v0.1.13`, based on GitHub main at `3c75a8d`.
-It advances manuscript v0.8.12 to v0.8.13, workspace/editorial UI v0.1.12 to v0.1.13,
-and UI checkpoint v22 to v23. All 17 release-verification gates pass. The release date
-belongs in snapshot/changelog metadata, not in version strings or PDF filenames. The
-candidate remains unpublished until its pull request is reviewed and merged.
+PR #26 merged the dashboard into `main` and published the UI-only tag `v0.1.14` at
+`9e242833bd9e0942e7bede88a9bc9d914e9573ac`. Manuscript v0.8.13 and its archived PDFs
+were not changed; the project/UI version advanced from v0.1.13 while the manuscript
+version remained fixed. The Pages deployment succeeded. The tag-triggered full release
+verification passed in run `46767268514`.
+The release date belongs in snapshot/changelog metadata, not in version strings or PDF
+filenames.
+
+A subsequent UI-only candidate is prepared locally on `main` as v0.1.15 / checkpoint
+v25; manuscript revision remains v0.8.13. The 17-gate `pnpm release:verify` passes,
+including bilingual blind-PDF compilation and layout checks. The candidate is not
+committed, tagged, or deployed. Direct-refresh and browser-history behavior still need
+post-correction browser review; deployed accessibility and mobile-performance criteria
+remain open under #14 and #23.
 
 Every manuscript/UI release must use pnpm release:patch. Manuscript and UI scopes are
 independent; select each changed surface and omit the other only when it is unchanged.
@@ -63,9 +74,10 @@ and the App deployment/product work remain IN PROGRESS; App issue #22's runtime 
 have moved to the same master tracker.
 
 The combined execution checklist is [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-Issue #23 is the sole open checklist for work consolidated from #14, #16, #18, and #22;
-those four source issues are closed as duplicate trackers. Issue #15's v0.8.13 candidate
-audit passed and is closed. Issue #17's App MVP implementation is complete. No real-market
+Issue #23 is the canonical checklist; issue #14 remains open as the empirical-validation
+and robustness acceptance record. Issues #16, #18, and #22 are closed as duplicate
+trackers, with their unfinished work retained in #23. Issue #15's v0.8.13 candidate audit
+passed and is closed. Issue #17's App MVP implementation is complete. No real-market
 performance, deployable forecast, operational threshold, or persistent/evolutionary-agent
 result is claimed.
 

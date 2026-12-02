@@ -353,12 +353,17 @@ async function updateUiCheckpoint() {
   if (await exists(destination)) throw new Error(`Refusing to overwrite existing UI checkpoint ${destination}.`);
   await mkdir(path.join(root, destination), { recursive: true });
 
-  const appPath = "apps/web/src/App.tsx";
-  const appSource = await read(appPath);
+  const versionedUiSourcePaths = [
+    "apps/web/src/App.tsx",
+    "apps/web/src/features/playground/SimulatorDashboard.tsx",
+  ];
   const marker = /data-ui-version="v\d+"/g;
-  const matches = [...appSource.matchAll(marker)];
-  if (matches.length !== 1) throw new Error(`${appPath} must contain exactly one internal UI checkpoint marker.`);
-  await writeFile(path.join(root, appPath), appSource.replace(marker, `data-ui-version="${checkpoint}"`));
+  for (const sourcePath of versionedUiSourcePaths) {
+    const source = await read(sourcePath);
+    const matches = [...source.matchAll(marker)];
+    if (matches.length !== 1) throw new Error(`${sourcePath} must contain exactly one internal UI checkpoint marker.`);
+    await writeFile(path.join(root, sourcePath), source.replace(marker, `data-ui-version="${checkpoint}"`));
+  }
 
   await cp(path.join(root, "apps/web/src"), path.join(root, destination, "src"), { recursive: true, errorOnExist: true });
   const workspaceVersion = (await read("VERSION")).trim();

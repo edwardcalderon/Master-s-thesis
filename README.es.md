@@ -4,13 +4,17 @@ Un espacio de investigación abierto y reproducible para una tesis de maestría.
 
 La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. La rama principal también incluye App, un tablero Expo independiente para telemetría CEX/DEX y escenarios acotados de la tesis. Su código está integrado; el despliegue en Azure y las comprobaciones operativas en vivo siguen pendientes en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-La candidata preparada es la interfaz/espacio de trabajo v0.1.14, el manuscrito v0.8.13 y el checkpoint de interfaz v24. Todas las comprobaciones de liberación pasan; aún no se ha fusionado ni publicado. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
+La línea base publicada es la interfaz/espacio de trabajo v0.1.14, el manuscrito v0.8.13 y el checkpoint de interfaz v24. El PR #26 está fusionado; pasaron la verificación de la etiqueta exclusiva de interfaz y el despliegue de Pages. La revisión del manuscrito y sus PDF archivados siguen en v0.8.13. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.14)
+## 📋 Últimos cambios (v0.1.15)
 
 ### Resumen
 
-- Añade un panel interactivo y bilingüe para el simulador.
+- Mejorar la navegación local al panel y aplazar las vistas interactivas y las secciones inferiores para reducir la carga inicial, conservando las rutas bilingües de investigación y evidencia.
+
+### Seguridad
+
+- Exigir una confirmación explícita de permiso escrito tanto en la CLI de Kraken como en la función de descarga directa; no se recopilaron datos CEX.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -41,7 +45,7 @@ pnpm install
 pnpm dev
 ```
 
-La aplicación web se ejecuta en `http://localhost:5173`. App tiene una guía independiente de desarrollo y despliegue en [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); su despliegue en Azure aún no se ha realizado. Las comprobaciones de producción son:
+Abre la URL local que muestra Vite (normalmente `http://localhost:5173`; Vite elige otro puerto si ese está ocupado). La acción **Abrir el panel de simulación** de la sección de evidencia permanece en el origen actual mediante `#simulator`, también durante el desarrollo local. App tiene una guía independiente de desarrollo y despliegue en [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); su despliegue en Azure aún no se ha realizado. Las comprobaciones de producción son:
 
 ```bash
 pnpm version:check
@@ -80,7 +84,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.14`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.15`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 
@@ -114,7 +118,7 @@ prepara los dos alcances en una sola orden. Toda superficie modificada que se va
 liberar debe incluirse. No edites manualmente las macros de versión, las versiones de
 paquetes, los checkpoints ni las etiquetas.
 
-La guarda de liberación por alcances se integró en `main` mediante el PR #21. Una persona administradora aún debe verificar la protección de rama y exigir su comprobación; la cuenta conectada de GitHub no pudo consultar esa configuración. El trabajo pendiente del proyecto está reunido en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+La guarda de liberación por alcances se integró en `main` mediante el PR #21. Una persona administradora aún debe verificar la protección de rama y exigir su comprobación; la cuenta conectada de GitHub no pudo consultar esa configuración. El trabajo restante está reunido en la lista canónica [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23); el issue #14 sigue abierto como registro de aceptación.
 
 Consulta el [proceso de liberación](docs/es/release-process.md) para ver la detección de
 alcances, los archivos bilingües requeridos, la aplicación de reglas local y en CI, las

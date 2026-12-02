@@ -8,6 +8,7 @@
     "english": "English",
     "spanish": "Español"
   },
+  "loadingInteractive": "Loading interactive content…",
   "dashboard": {
     "entryKicker": "INTERACTIVE SIMULATOR · BROWSER DASHBOARD",
     "entryTitle": "CEX/DEX mechanism playground.",
@@ -176,6 +177,7 @@
     "withdrawalText": "Proportional withdrawal preserves the marginal price; it changes depth before the same fixed sale.",
     "stochasticTab": "Seeded replay · model 0.4",
     "stochasticTitle": "Stochastic market sequence",
+    "stochasticLoading": "Loading the seeded scenario…",
     "stochasticIntro": "Explore one reproducible, seeded 20-tick path with noise, trend, panic, liquidity, and bounded arbitrage rules.",
     "stochasticScope": "Synthetic · local",
     "stochasticSeed": "Random seed",

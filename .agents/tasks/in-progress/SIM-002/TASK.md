@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-01; production `main` baseline v0.1.13 / manuscript v0.8.13.
+- **Updated:** 2026-12-01; production `main` baseline v0.1.14 / manuscript v0.8.13.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -489,10 +489,10 @@ Include supplementary run cex-dex-engineering-9438e194aa7e, with three order-siz
   this route; the archived single-path replay and aggregate replay now remain available
   as explicit disclosures.
 - The shell has responsive mid-screen and phone layouts and shares the existing theme,
-  locale dictionaries, and visual tokens. This release candidate is based on production
-  `main` at Project v0.1.13 / Manuscript v0.8.13. The optional UI release flow prepared
-  Project v0.1.14, Manuscript v0.8.13, and UI checkpoint v24; it does not alter the
-  manuscript revision.
+  locale dictionaries, and visual tokens. PR #26 merged it into production `main` at
+  `9e242833bd9e0942e7bede88a9bc9d914e9573ac`; UI-only tag `v0.1.14` is published, while
+  manuscript v0.8.13 and its PDFs remain unchanged. The tag-triggered release-verification
+  run `46767268514` passed.
 - This is a UI integration slice, not completion of SIM-002: guided H1/H2/H3 3D stories,
   event-driven synchronization, deployment review, full accessibility review, and
   measured mobile performance remain gated. `tsc --noEmit -p apps/web/tsconfig.json`,
@@ -504,13 +504,18 @@ Include supplementary run cex-dex-engineering-9438e194aa7e, with three order-siz
   caption, and Spanish/theme controls update the rendered state. These local checks do
   not cover deployed behavior, a full accessibility review, screen-reader use,
   reduced-motion behavior, or measured mobile performance.
-- Investigated the reported local-to-production redirect. The IDE's existing Vite
-  server on port 5173 serves the dirty `release/v0.1.12` checkout, whose
-  `EvidenceReplay.tsx` hard-codes the GitHub Pages dashboard URL and opens it in a new
-  tab. That checkout remains untouched. The current `main` candidate links to the
-  same-origin `#simulator` route; its loopback production preview on port 4175 serves
-  the new bundle, which contains the local route and no hard-coded production dashboard
-  URL. A release guard now checks this behavior. All 17 release-verification gates pass.
+- Investigated the reported local-to-production redirect. The IDE checkout is the dirty
+  `release/v0.1.12` branch; its `EvidenceReplay.tsx` hard-codes the GitHub Pages URL with
+  `#model`. That checkout remains untouched. Current `main` instead links to the
+  same-origin `#simulator` route. PinchTab on the clean `main` preview at port 4176
+  confirmed that clicking the CTA from the bottom of the landing page opens the dashboard
+  on localhost at its header (`scrollY = 0`). The production Vite build passed after the
+  route change. Direct-refresh and return navigation were checked before the latest
+  scroll correction and still need a post-fix browser rerun. The Pages deployment
+  succeeded in run `46764677818`; deployed-browser and complete accessibility/performance
+  checks remain open. The local release suite passed all 17 gates before tag publication.
+  The scroll correction is post-v0.1.14 working-tree code and is not committed or
+  released; run the post-fix refresh/history check before preparing its UI-only patch.
 
 ## Stochastic model parity — 2026-12-01
 
@@ -544,7 +549,58 @@ mobile performance review remain open.
   500 kB warning threshold. This is a targeted local modal/layout check, not a full
   screen-reader or deployed-site audit, and no mobile-class frame-time profile was run.
 - Posted this evidence to [issue #14](https://github.com/edwardcalderon/Master-s-thesis/issues/14#issuecomment-7316787542)
-  before the project follow-ups were consolidated. Issues #14, #16, #18, and #22 are
-  closed as duplicate trackers; all unfinished empirical, research, infrastructure, and
-  accessibility/performance work remains in the sole open [master issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+  before the project follow-ups were consolidated. Issue #14 remains open as the
+  acceptance record; #16, #18, and #22 are closed as duplicate trackers. The canonical
+  [master checklist #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23)
+  retains the unfinished empirical, research, infrastructure, and accessibility/performance work.
   Issue #15's audit of the v0.8.13 candidate passed and is closed.
+
+## Initial payload split — 2026-12-01
+
+- Deferred the dashboard route, below-fold findings/evidence sections, 3D model, question
+  example, archived path replay, and seeded sandbox into separate chunks. The research
+  view loads each section when it approaches the viewport; interactive scenarios load
+  only when opened. Bilingual loading announcements and an immediate-render fallback
+  for browsers without `IntersectionObserver` preserve the content path. The `#cite`
+  navigation target stays in the page shell while its content is deferred.
+- The production web build's initial JavaScript chunk fell from 640.82 kB minified
+  (183.34 kB gzip) to 343.24 kB (105.80 kB gzip), a 46.5% minified and 42.3% gzip
+  reduction. The main chunk is now below Vite's 500 kB warning threshold. Typecheck,
+  production build, bilingual/citation/question synchronization, PDF archive, version,
+  and whitespace checks pass; the manuscript revision and PDFs remain unchanged.
+- This UI work is still uncommitted on local `main`; the release remains v0.1.14 and
+  checkpoint v24. The open performance gate is not complete: the initial-chunk reduction
+  is a build measure, not mobile-device p95 frame-time evidence. Browser interaction,
+  direct-refresh/back navigation after the route correction, and deployed checks still
+  require review before preparing a UI-only release.
+
+## Local development route — 2026-12-01
+
+- Start only the public web app from the repository root with
+  `pnpm --filter @tesis/web dev`; open the URL Vite prints because it selects the next
+  available port when the default is occupied. This session served clean `main` at
+  `http://localhost:5176/` because ports 5173–5175 were already in use.
+- The evidence card CTA points to the same-origin `#simulator` view. The route is also
+  selected on direct load and synchronized on browser back/forward; neither path uses a
+  production hostname. Browser confirmation of direct refresh and return navigation
+  after the scroll correction remains outstanding.
+
+## Current local release-candidate audit — 2026-12-01
+
+- The published `main` baseline remains v0.1.14 / checkpoint v24. A UI-only candidate
+  is prepared locally on `main` as v0.1.15 / checkpoint v25; the manuscript remains
+  v0.8.13 and its archived bilingual PDFs are unchanged.
+- Candidate preparation exposed a stale checkpoint marker in
+  `SimulatorDashboard.tsx`. `scripts/release-patch.mjs` now updates both the app-shell
+  and dashboard markers, and the v25 snapshot matches them.
+- `pnpm release:verify` passes all 17 gates, including deterministic and stochastic
+  browser/Python parity, typecheck, lint, builds, PDF archive hashes, blind PDF builds,
+  and bilingual layout checks. `git diff --check` passes.
+- The source route and same-origin return links are wired. The local Vite process is
+  live at `http://localhost:5176/`; direct-refresh and browser back/return interactions
+  after the scroll correction are not browser-verified. Do not count source inspection
+  as interaction evidence.
+- The candidate remains uncommitted, untagged, and undeployed. SIM-002 stays in progress
+  pending browser/accessibility review, deployed checks, and measured mobile performance.
+  Issue #14 remains open for its empirical, advisor, and deployment acceptance criteria;
+  issue #23 remains the canonical continuation checklist.

@@ -1,3 +1,13 @@
+## [0.1.15] - 2026-12-02
+
+### Resumen
+
+- Mejorar la navegación local al panel y aplazar las vistas interactivas y las secciones inferiores para reducir la carga inicial, conservando las rutas bilingües de investigación y evidencia.
+
+### Seguridad
+
+- Exigir una confirmación explícita de permiso escrito tanto en la CLI de Kraken como en la función de descarga directa; no se recopilaron datos CEX.
+
 ## [0.1.14] - 2026-12-01
 
 ### Resumen

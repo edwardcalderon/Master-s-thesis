@@ -86,7 +86,13 @@
   {
     "version": "0.1.14",
     "date": "2026-12-01",
+    "status": "released",
+    "summary": "Publicadas la interfaz/espacio de trabajo v0.1.14 y el checkpoint v24 con el panel bilingüe del simulador. La verificación de la etiqueta fue aprobada; el manuscrito permanece en v0.8.13."
+  },
+  {
+    "version": "0.1.15",
+    "date": "2026-12-02",
     "status": "prepared",
-    "summary": "Preparadas la interfaz/espacio de trabajo v0.1.14 y el checkpoint v24 con el panel bilingüe del simulador. El manuscrito permanece en v0.8.13."
+    "summary": "Versión del espacio de trabajo/interfaz editorial v0.1.15 preparada; publicar tras la verificación de liberación."
   }
 ]

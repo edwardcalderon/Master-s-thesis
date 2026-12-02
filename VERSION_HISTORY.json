@@ -86,7 +86,13 @@
   {
     "version": "0.1.14",
     "date": "2026-12-01",
+    "status": "released",
+    "summary": "Released workspace/editorial UI v0.1.14 and checkpoint v24 with the bilingual simulator dashboard. Tag verification passed; manuscript remains v0.8.13."
+  },
+  {
+    "version": "0.1.15",
+    "date": "2026-12-02",
     "status": "prepared",
-    "summary": "Prepared workspace/editorial UI v0.1.14 and checkpoint v24 with the bilingual simulator dashboard. Manuscript remains v0.8.13."
+    "summary": "Prepared workspace/editorial UI version v0.1.15; publish after release verification."
   }
 ]

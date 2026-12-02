@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import type { Locale } from "@tesis/content";
 import { MODEL_VERSION, runFixedSale, runTracking } from "./model";
 import PriceLineChart from "./PriceLineChart";
@@ -19,7 +19,8 @@ import {
   type SavedScenarioStoreErrorCode,
 } from "./scenario";
 import TickSequence from "./TickSequence";
-import StochasticSandbox from "./StochasticSandbox";
+
+const StochasticSandbox = lazy(() => import("./StochasticSandbox"));
 
 type ScenarioStatus = "idle" | "copied" | "copyFailed" | "downloaded" | "imported" | "invalidJson" | "unsupportedVersion" | "invalidInputs" | "tooLarge" | "saved" | "appliedSaved" | "deletedSaved" | "nameRequired" | "nameTooLong" | "duplicateName" | "slotLimit" | "selectSaved" | "savedStoreInvalid" | "savedStoreUnsupported" | "storageUnavailable" | "storageFull";
 
@@ -103,6 +104,7 @@ export type PlaygroundCopy = {
   stochasticTitle: string;
   stochasticIntro: string;
   stochasticScope: string;
+  stochasticLoading: string;
   stochasticSeed: string;
   stochasticShock: string;
   stochasticCapacity: string;
@@ -397,7 +399,7 @@ export default function Playground({ locale, copy, presentation = "section" }: P
         <span className="playground-version mono">{copy.model} {mode === "stochastic" ? "0.4.0" : MODEL_VERSION}</span>
       </div>
 
-      {mode === "stochastic" ? <StochasticSandbox locale={locale} copy={copy} /> : <div className="playground-grid" id="playground-panel" aria-label={mode === "tracking" ? copy.trackingTitle : copy.depthTitle}>
+      {mode === "stochastic" ? <Suspense fallback={<p className="playground-scenario-status" role="status" aria-live="polite">{copy.stochasticLoading}</p>}><StochasticSandbox locale={locale} copy={copy} /></Suspense> : <div className="playground-grid" id="playground-panel" aria-label={mode === "tracking" ? copy.trackingTitle : copy.depthTitle}>
         <aside className="playground-controls" aria-label={copy.assumptions}>
           {mode === "tracking" ? <>
             <div className="playground-control-heading"><p className="eyebrow">{copy.trackingTab}</p><h3>{copy.trackingTitle}</h3><p>{copy.trackingIntro}</p></div>

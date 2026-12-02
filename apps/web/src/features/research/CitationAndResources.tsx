@@ -72,7 +72,7 @@ export default function CitationAndResources({ locale }: { locale: Locale }) {
     window.setTimeout(() => setCopyState("idle"), 2200);
   };
 
-  return <section id="cite" className="citation-section page-pad">
+  return <section className="citation-section page-pad">
     <div className="section-heading">
       <div className="section-heading-meta"><span className="section-index">{words.index}</span></div>
       <div className="section-heading-main"><h2>{words.title}</h2><p className="section-intro">{words.intro}</p></div>

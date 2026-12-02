@@ -19,12 +19,12 @@ La edición en inglés es la principal. Cada revisión del manuscrito debe inclu
 | App MVP | El código Expo/PocketBase del PR #20 ya está integrado en main. Azure aún no se ha aprovisionado; el despliegue, OTP y feeds reales, límites de red, copias y pruebas en dispositivos siguen pendientes en el #23. |
 | Validación externa | No se ha ejecutado una evaluación sincronizada de mercado. Siguen sin resolverse los derechos de datos CEX y una ventana de evaluación preinscrita. |
 | Revisión pendiente | El modelo 0.3.0 coincide con Python en 72 configuraciones de seguimiento (1.512 estados) y cinco casos de venta a distintas profundidades. Un port separado del modelo 0.4.0 coincide con Python en 144 trayectorias con semilla (3.024 estados), incluidas acciones de roles y conservación. El componente y las etiquetas bilingües del laboratorio estocástico ya pasan la comprobación TypeScript; siguen pendientes la revisión de la reproducción en navegador, la accesibilidad y el despliegue, y la medición del rendimiento móvil. H3 se mantiene agregado porque las fuentes no permiten una reproducción fiel por evento. |
-| Preparación de versión | Candidata preparada: manuscrito v0.8.13, interfaz/espacio de trabajo v0.1.13 y checkpoint v23. Las 17 comprobaciones de liberación pasan. La candidata aún no está fusionada ni publicada. |
-| Seguimiento | El issue maestro [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la única lista abierta del proyecto para las tareas consolidadas de los #14, #16, #18 y #22. La auditoría del manuscrito v0.8.13 en el #15 está completa. Esos cuatro issues de origen se cerraron como trackers duplicados; el #17 y los PR #20 y #21 están completos. |
+| Estado de versión | Línea base publicada: manuscrito v0.8.13, interfaz/espacio de trabajo v0.1.14 y checkpoint v24. El PR #26 está fusionado; pasaron la verificación de la etiqueta exclusiva de interfaz y el despliegue de Pages. El manuscrito y sus PDF archivados no cambiaron. |
+| Seguimiento | El [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica de continuación; el #14 sigue abierto como registro de aceptación. Los issues #16, #18 y #22 están cerrados como trackers duplicados. La auditoría del manuscrito v0.8.13 del #15 está completa y cerrada; también están completos el #17 y los PR #20, #21, #24 y #26. |
 
 Este estado separa la evidencia sintética completada del trabajo pendiente de validación externa y calidad del producto. “Reproducible” se refiere aquí a los artefactos y protocolos indicados; no implica validación de mercado.
 
-Las fuentes activas en inglés y español declaran v0.8.13. La instantánea v0.8.12 permanece intacta; las fuentes bilingües y los PDF nominales de v0.8.13 están archivados e indexados. La candidata actual superó las 17 comprobaciones de liberación el 2026-12-01; sigue sin publicarse a la espera de revisión y fusión del pull request. El modelo es un sistema CEX/DEX sintético y sin comisiones: el CEX aporta un precio de referencia exógeno y el DEX es una piscina de producto constante con dos activos. Los agentes siguen reglas y un orden de actualización fijo; la capacidad de arbitraje es finita por tick y el escenario prescribe un retiro único de liquidez. El aporte es una comparación acotada y específica del modelo sobre cómo la capacidad limitada de arbitraje y un retiro prescrito afectan el error de seguimiento y su persistencia después de un retorno sostenido a la banda de tolerancia. No afirma estudiar por primera vez la interacción CEX/DEX: trabajos previos sobre AMM y modelos basados en agentes ya analizan arbitrajistas, proveedores de liquidez y cambios de liquidez. La comparación actual de literatura nombra el análisis de AMM basado en agentes de Angeris et al. y el modelo de coexistencia entre libro de órdenes y AMM de Aoyagi e Ito para delimitar que esta tesis trata el CEX como referencia exógena y no modela un libro de órdenes ni la elección endógena de mercado. El modelo no estima la decisión de retiro de un proveedor ni demuestra desempeño de mercado.
+Las fuentes activas en inglés y español declaran v0.8.13. La instantánea v0.8.12 permanece intacta; las fuentes bilingües y los PDF nominales de v0.8.13 están archivados e indexados. El PR #26 integró el panel en `main` en el commit `9e242833bd9e0942e7bede88a9bc9d914e9573ac`; la etiqueta de interfaz `v0.1.14` y el despliegue de Pages superaron la verificación. El manuscrito sigue en v0.8.13 y sus PDF archivados no cambiaron con esa versión de interfaz. Hay una corrección posterior del desplazamiento del botón, local, sin commit ni publicación; siguen pendientes las comprobaciones de actualización directa y navegación de regreso tras ese cambio. El modelo es un sistema CEX/DEX sintético y sin comisiones: el CEX aporta un precio de referencia exógeno y el DEX es una piscina de producto constante con dos activos. Los agentes siguen reglas y un orden de actualización fijo; la capacidad de arbitraje es finita por tick y el escenario prescribe un retiro único de liquidez. El aporte es una comparación acotada y específica del modelo sobre cómo la capacidad limitada de arbitraje y un retiro prescrito afectan el error de seguimiento y su persistencia después de un retorno sostenido a la banda de tolerancia. No afirma estudiar por primera vez la interacción CEX/DEX: trabajos previos sobre AMM y modelos basados en agentes ya analizan arbitrajistas, proveedores de liquidez y cambios de liquidez. La comparación actual de literatura nombra el análisis de AMM basado en agentes de Angeris et al. y el modelo de coexistencia entre libro de órdenes y AMM de Aoyagi e Ito para delimitar que esta tesis trata el CEX como referencia exógena y no modela un libro de órdenes ni la elección endógena de mercado. El modelo no estima la decisión de retiro de un proveedor ni demuestra desempeño de mercado.
 
 El experimento principal comprende 13.500 trayectorias pareadas de 20 ticks. La confirmación con semillas nuevas cubre 576 celdas y 172.800 trayectorias; 206 celdas tienen una cobertura de recuperación con seguimiento inferior al 95 %, por lo que las tasas condicionales de salida se informan junto con esa cobertura. Son trayectorias pareadas de simulación, no observaciones independientes de mercado.
 
@@ -36,34 +36,30 @@ El piloto v0.8.1 de tres intercambios DEX públicos ya no se presenta como evide
 
 La compilación local de producción se comprobó en Chromium sin interfaz gráfica el 2026-12-01: los archivos válidos de escenarios de seguimiento y profundidad completaron el ciclo de exportación e importación; las salidas importadas se recalcularon; los archivos mal formados, incompatibles, fuera de rango o demasiado grandes se rechazaron sin cambiar las entradas activas; se informaron los errores de cuota y seguridad del almacenamiento local; y las secciones de hallazgos y evidencia congelada permanecieron intactas. Una vista previa comprobó la reproducción H1 sincronizada en el tick 3, en inglés y español, además del selector de profundidad H2 y sus cuatro trayectorias almacenadas: pares emparejados de liquidez estática/retiro en profundidades 0,5 y 1,0. A profundidad 1, ambas trayectorias seleccionadas vuelven en el tick 3, tienen el mismo error máximo y no salen de la banda en los cinco ticks siguientes; al avanzar al tick 1, el pie del evento se actualiza en ambos idiomas. En una pantalla de 390×844 en español no hay desbordamiento horizontal. Estas trayectorias H2 son ilustrativas y seleccionadas; no estiman los efectos por semilla. La alternativa bilingüe de Canvas 2D ahora informa el tick, los precios CEX/piscina, el error, las reservas y su producto; las pruebas locales en móvil simularon contexto no disponible y pérdida/restauración en ambos idiomas sin desbordamiento horizontal. El modelo determinista 0.3.0 coincide con Python en 72 configuraciones de seguimiento (1.512 estados) y cinco casos de venta a distintas profundidades. Un port separado del modelo 0.4.0 coincide con Python en 144 trayectorias con semilla (3.024 estados), incluidas acciones de roles, orden de eventos, saldos, métricas y conservación. El componente del laboratorio y su contenido bilingüe pasan la comprobación TypeScript actual; sigue pendiente revisar su reproducción en navegador. H3 se mantiene como comparación agregada porque las fuentes no permiten una trayectoria fiel por evento; siguen pendientes el comportamiento desplegado, una auditoría integral de accesibilidad y la medición del rendimiento móvil. PinchTab no permitió usar la API del portapapeles.
 
-Los resultados Monte Carlo archivados conservan sus identificadores y semillas históricas. Las preguntas aprobadas siguen en question-control.json. La robustez reservada y las repeticiones limpias de los protocolos sintéticos ya se completaron. El trabajo pendiente de investigación, despliegue de App, accesibilidad/rendimiento del laboratorio y gobernanza de versiones está únicamente en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Los issues #14, #16, #18 y #22 se cerraron como trackers duplicados, con sus tareas pendientes preservadas en el #23. La auditoría v0.8.13 del #15 está completa; el #17 también.
+Los resultados Monte Carlo archivados conservan sus identificadores y semillas históricas. Las preguntas aprobadas siguen en question-control.json. La robustez reservada y las repeticiones limpias de los protocolos sintéticos ya se completaron. El trabajo pendiente de investigación, despliegue de App, accesibilidad/rendimiento del laboratorio y gobernanza de versiones está en la lista canónica [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23); el #14 permanece abierto como registro de aceptación. Los issues #16, #18 y #22 se cerraron como trackers duplicados y sus tareas pendientes continúan en el #23. La auditoría v0.8.13 del #15 está completa y cerrada; el #17 también.
 
-## Estado de la rama principal y de la copia de trabajo — verificado el 2026-12-01
+## Estado de la rama principal y de la copia local — verificado el 2026-12-01
 
-GitHub main está en `3c75a8d` e incluye el PR #20; la fusión del flujo de
-liberación del PR #21, `a725dc4`, es antecesora. La
-línea base de la rama principal identifica la interfaz/espacio de trabajo como v0.1.12,
-el manuscrito como v0.8.12 y el checkpoint de interfaz como v22. El PR #21 incorporó a
-main el flujo de liberación por alcances. El registro de estado conserva una línea base;
-no representa una nueva versión preparada. La integración conectada no pudo leer las
-reglas de protección de ramas; una persona administradora debe confirmar que se exija el
-flujo de verificación de liberación.
+GitHub `main` está en `9e242833bd9e0942e7bede88a9bc9d914e9573ac`, donde se fusionó el
+PR #26 con el panel bilingüe del simulador. Los identificadores publicados son interfaz/
+espacio de trabajo v0.1.14, manuscrito v0.8.13 y checkpoint de interfaz v24. La etiqueta
+de interfaz `v0.1.14` y el despliegue de Pages superaron sus flujos de verificación; la
+etiqueta `manuscript-v0.8.13` y sus PDF corresponden a la versión anterior del manuscrito.
+Los PR #20, #21, #24 y #26 están fusionados. Una persona administradora aún debe confirmar
+la protección de rama y exigir el control de verificación de liberación.
 
-La candidata preparada está en la rama `release/v0.1.13`, basada en main del repositorio
-`3c75a8d`, con el manuscrito v0.8.13 y el checkpoint de interfaz v23. Las 17
-comprobaciones de liberación pasaron el 2026-12-01 y `release-state.json` registra los
-alcances seleccionados de manuscrito e interfaz. Aún no está fusionada ni publicada; las
-etiquetas se publicarán después de fusionar el pull request revisado. La fecha se registra
-en los metadatos de la instantánea y del changelog, no en el número de versión ni en los
-nombres de los PDF.
+La copia local de `main` contiene una corrección posterior del desplazamiento del botón,
+sin commit ni publicación. Siguen pendientes la comprobación de actualización directa y
+la navegación de regreso después de esa corrección; no forma parte de la línea base de
+producción v0.1.14. La fecha de liberación se registra en los metadatos de la instantánea
+y del changelog, no en el número de versión ni en los nombres de los PDF.
 
-La auditoría de la candidata en el #15 pasó: se revisaron los PDF bilingües, la integridad
+La auditoría del manuscrito en el #15 pasó: se revisaron los PDF bilingües, la integridad
 de las fuentes archivadas y los 50 hashes de reproducción anónima. El #15 está cerrado.
-Los issues #14, #16, #18
-y #22 se cerraron como trackers duplicados; su trabajo pendiente continúa en el #23. El
-issue #17 y los PR #20 y #21 están completos. El #23 enumera los pendientes de derechos
-de datos, pronóstico y estabilidad, operaciones de App, accesibilidad y rendimiento,
-manuscrito y gobernanza de liberaciones.
+El #14 permanece abierto como registro de aceptación; el #23 es la lista canónica de
+continuación, y los #16, #18 y #22 son trackers duplicados cerrados. Los pendientes de
+derechos de datos, pronóstico y estabilidad, operaciones de App, accesibilidad, rendimiento
+y gobernanza de liberaciones están en el #23.
 
 ## Control de cambios de las preguntas
 

@@ -6,15 +6,19 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
 
-The prepared candidate is workspace/editorial UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. All release-verification gates pass; the candidate is not yet merged or published. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
+The released baseline is workspace/editorial UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. PR #26 is merged; the UI-only tag verification and Pages deployment passed. The manuscript revision and archived PDFs remain v0.8.13. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-## 📋 Latest Changes (v0.1.14)
+## 📋 Latest Changes (v0.1.15)
 
 ### Summary
 
-- Add a bilingual interactive simulator dashboard.
+- Improve local dashboard navigation and defer interactive and below-fold views to reduce initial payload; retain the bilingual research and evidence paths.
+
+### Security
+
+- Require an explicit written-permission assertion at both the Kraken CLI and direct fetch boundary before collection; no CEX data were collected.
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 
@@ -26,7 +30,7 @@ For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub release
 
 ## Earlier preliminary analysis — 29 Oct 2026
 
-The material below documents an earlier mechanism-first analysis of CEX/DEX price tracking, bounded arbitrage, and liquidity fragility. It is historical context, not the current manuscript description. The prepared v0.8.13 bilingual manuscript is the current candidate; see the [thesis status](thesis/README.md) for the research question, contribution, evidence, limitations, and release readiness.
+The material below documents an earlier mechanism-first analysis of CEX/DEX price tracking, bounded arbitrage, and liquidity fragility. It is historical context, not the current manuscript description. The released v0.8.13 bilingual manuscript is the current revision; see the [thesis status](thesis/README.md) for the research question, contribution, evidence, limitations, and remaining work.
 
 - The public site publishes the final English and required Spanish PDFs after the paired build.
 - [Current reproducible MVP](experiments/cex_dex_mvp/README.md)
@@ -63,7 +67,7 @@ pnpm install
 pnpm dev
 ```
 
-The web app runs on `http://localhost:5173`. The App MVP has a separate setup and deployment guide in [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); its Azure deployment has not been performed. Production checks are:
+Open the local URL printed by Vite (usually `http://localhost:5173`; Vite selects another port if that one is occupied). The evidence section's **Open simulator dashboard** action stays on the current origin at `#simulator`, including during local development. The App MVP has a separate setup and deployment guide in [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); its Azure deployment has not been performed. Production checks are:
 
 ```bash
 pnpm version:check
@@ -99,7 +103,7 @@ See [`docs/language-policy.md`](docs/language-policy.md) for the source and publ
 [`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps. The scoped release command writes matched English and Spanish changelog summaries when the UI scope is selected. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.14`
+**Workspace/editorial UI version:** `v0.1.15`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 
@@ -132,7 +136,7 @@ when no manuscript release is included. If both surfaces change, prepare both in
 command. Every changed release surface must be selected. Do not update version macros,
 package versions, checkpoints, or tags manually.
 
-The scope-aware release guard was merged into `main` by PR #21. A repository administrator still needs to verify branch protection and require its release-verification status check; the connected GitHub account could not inspect that setting. The project's current remaining work is tracked in [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+The scope-aware release guard was merged into `main` by PR #21. A repository administrator still needs to verify branch protection and require its release-verification status check; the connected GitHub account could not inspect that setting. Remaining work is tracked in canonical checklist [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23); issue #14 remains open as the acceptance record.
 
 See the [release procedure](docs/release-process.md) for scope detection, paired archive
 requirements, local and CI enforcement, tag names, and the current release-readiness

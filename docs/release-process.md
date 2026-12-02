@@ -84,32 +84,37 @@ that still requires academic review.
 ## Enforcement status and current project state — checked 2026-12-01
 
 PR #21 installed the scope-aware pre-commit, CI, and tag checks. GitHub `main` now
-points to `a14fede732bf242c8abf87ab1e8096a3e7e01a85`, which merges PR #24 and includes
-the earlier App and release-flow work. Main carries workspace/editorial UI v0.1.13,
-manuscript v0.8.13, and UI checkpoint v23.
+points to `9e242833bd9e0942e7bede88a9bc9d914e9573ac`, which merges PR #26 and includes
+the bilingual simulator dashboard. Main carries workspace/editorial UI v0.1.14,
+manuscript v0.8.13, and UI checkpoint v24. PR #26 changed the UI scope only; the
+manuscript version and archived thesis PDFs remain at v0.8.13.
 
 The GitHub branch API reports `main` as unprotected. A repository administrator must
 enable branch protection or a ruleset and require
 “Verify thesis and editorial UI releases / release-verification” before relying on
 the workflow as a merge gate.
 
-PR #24 merged after all 17 release gates passed. GitHub Actions rebuilt the English and
-Spanish manuscripts, passed the bilingual layout check, and passed the main build and
-deployment checks. Both archived PDFs at `thesis/versions/v0.8.13/main.pdf` and
-`thesis/versions/v0.8.13/es/main.pdf` identify revision v0.8.13 in their metadata and
+PR #26 passed the pull-request release checks and merged. The main Pages deployment
+completed successfully (run `46764677818`). The UI-only tag `v0.1.14` was published on
+the merge commit; its tag-triggered release-verification workflow passed
+(run `46767268514`). The earlier manuscript release
+remains `v0.8.13`; its archived PDFs at `thesis/versions/v0.8.13/main.pdf` and
+`thesis/versions/v0.8.13/es/main.pdf` identify that revision in their metadata and
 cover pages.
 
-Tags `v0.1.13` and `manuscript-v0.8.13` were published on merge commit
-`a14fede732bf242c8abf87ab1e8096a3e7e01a85`. Both tag-triggered release-verification
-workflows completed successfully (runs `46753295179` and `46753295741`).
+Tags `v0.1.13` and `manuscript-v0.8.13` were published on the earlier manuscript merge
+commit `a14fede732bf242c8abf87ab1e8096a3e7e01a85`; their verification workflows passed
+(runs `46753295179` and `46753295741`). The `v0.1.14` tag advances only the workspace/UI
+version, following the configured independent-scope release flow.
 
-Current tracking is consolidated in the sole open
+Current tracking is consolidated in the canonical
 [master follow-up issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-Issue #14 remains open because empirical-data rights and validation, forecast/stability
-scope and advisor review, and full deployed accessibility/performance and infrastructure
-criteria remain incomplete. Issue #15 is closed after its v0.8.13 manuscript and
+Issue #14 remains open as the acceptance record because empirical-data rights and
+validation, forecast/stability scope and advisor review, and full deployed
+accessibility/performance and infrastructure criteria remain incomplete. Issue #15 is
+closed after its v0.8.13 manuscript and
 reproducibility acceptance audit passed. Issues #16, #18, and #22 are closed as duplicate
-trackers; their remaining work is carried in #23. PRs #20, #21, and #24 are merged.
+trackers; their remaining work is carried in #23. PRs #20, #21, #24, and #26 are merged.
 
 ---
 

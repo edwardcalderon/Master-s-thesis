@@ -59,7 +59,29 @@ robustness work with THESIS-006, but retain a separate real-data protocol and ho
 - Added [`RIGHTS_REVIEW_2026-11-30.md`](../../../../experiments/empirical_data/RIGHTS_REVIEW_2026-11-30.md), recording the current official Kraken API permission notice and the Open Price dataset/code license split.
 - The Kraken endpoint documentation establishes the available fields, not a redistribution license. Kraken's API notices require prior permission for certain uses; this project has no written permission and keeps all CEX and CEX-derived data private. No permission request has been sent.
 - The current Open Price repository marks its published data/documentation CC BY 4.0 and extraction code MIT; the checked-in DEX-only excerpt retains attribution and a checksum. Future data use must additionally pin the living source version, retrieval time, byte range, and hash.
-- Binance Vision was assessed as an alternative: its 2026-08-26 terms provide a non-commercial CC BY-NC-SA grant for academic research but include additional hosting restrictions. It is not selected because compatibility with public thesis outputs has not been resolved.
+- Binance Vision was assessed as an alternative: its 2026-08-26 terms provide a non-commercial CC BY-NC-SA grant for academic research but include additional hosting restrictions. A second-pass review on 2026-12-01 confirms the ShareAlike condition applies to redistributed derivative work, while raw datasets and derivative feeds cannot be hosted under the terms. The repository has no top-level license or existing CC BY-NC-SA boundary for thesis/site outputs. It is not selected until the intended public output licensing and hosting format are reviewed; no categorical rights claim is inferred.
 - The six-minute pilot remains pipeline-only. The evaluation pair/window, target, evaluation unit, chronological and pool holdouts, scenario inputs, and model-disagreement analysis are not frozen; no evaluation outcomes have been inspected under such a protocol.
+
+## Updated source-rights decision (2026-12-01)
+
+- A second review of Kraken's current Global Terms (updated 2026-11-18) found that §8
+  limits use of platform content to the user's own benefit and requires prior permission
+  for other purposes; §9 restricts third-party distribution and automated extraction.
+  The API guide also says API use is subject to Kraken terms and requires permission for
+  certain uses. No project permission is on file. **Do not run the Kraken collector** or
+  inspect its existing private capture as evaluation evidence until the applicable account
+  terms and written permission for the intended access, processing, retention, and public
+  outputs are resolved.
+- The ingestor now stops before making network requests unless the operator explicitly
+  confirms that written Kraken permission has been obtained. This flag is an operational
+  safeguard; it is not a rights grant and does not change the current unresolved status.
+- Binance Vision remains a possible alternative, not the selected source. Its current
+  terms permit non-commercial academic research under CC BY-NC-SA 4.0, require the same
+  license for redistributed derivatives, and prohibit hosting the source dataset or
+  derivative historical/real-time feeds. Selecting it requires the author/institution to
+  approve the license and distribution boundary for all affected figures and files.
+- No confirmatory CEX data have been collected or analyzed under a frozen protocol. A
+  rights-cleared source and written selection of the source/license path remain blocking
+  prerequisites for the evaluation design.
 
 **Current gate:** written CEX rights or a source with clearly compatible research and publication terms, followed by a predeclared evaluation protocol, are still required before confirmatory collection or analysis.

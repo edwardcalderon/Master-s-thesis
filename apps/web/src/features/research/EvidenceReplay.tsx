@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { contentByLocale, type Locale } from "@tesis/content";
 import trajectoryCsv from "../../../../../thesis/figures/data/trajectories.csv?raw";
 import runManifestJson from "../../../../../thesis/figures/data/manifest.json";
-import ConfirmationPathReplay from "./ConfirmationPathReplay";
 import { researchDataFiles } from "./researchDataFiles";
 import { useReducedMotion } from "./useReducedMotion";
+
+const ConfirmationPathReplay = lazy(() => import("./ConfirmationPathReplay"));
 
 type DashboardEntryCopy = {
   entryKicker: string;
@@ -275,7 +276,7 @@ function LineEvidenceChart({ points, tick, locale, labels }: { points: ChartPoin
   </figure>;
 }
 
-export default function EvidenceReplay({ locale, dashboardCopy }: { locale: Locale; dashboardCopy: DashboardEntryCopy }) {
+export default function EvidenceReplay({ locale, dashboardCopy, onOpenDashboard }: { locale: Locale; dashboardCopy: DashboardEntryCopy; onOpenDashboard: () => void }) {
   const t = copy[locale];
   const [caseReplayOpen, setCaseReplayOpen] = useState(false);
   const [condition, setCondition] = useState<(typeof conditions)[number]>("E3-adaptive-lp-high-arb");
@@ -355,12 +356,16 @@ export default function EvidenceReplay({ locale, dashboardCopy }: { locale: Loca
         <p>{dashboardCopy.entryDescription}</p>
         <div className="evidence-dashboard-badges"><span>{dashboardCopy.localBadge}</span><span>{dashboardCopy.syntheticBadge}</span></div>
       </div>
-      <a className="evidence-dashboard-link" href="#simulator"><span>{dashboardCopy.entryAction}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" /></svg></a>
+      <a className="evidence-dashboard-link" href="#simulator" onClick={(event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onOpenDashboard();
+      }}><span>{dashboardCopy.entryAction}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" /></svg></a>
     </article>
 
     <details className="evidence-replay-case" onToggle={(event) => setCaseReplayOpen(event.currentTarget.open)}>
       <summary>{dashboardCopy.caseDisclosure}</summary>
-      {caseReplayOpen && <div className="evidence-replay-case-content"><p>{dashboardCopy.caseNote}</p><ConfirmationPathReplay locale={locale} /></div>}
+      {caseReplayOpen && <div className="evidence-replay-case-content"><p>{dashboardCopy.caseNote}</p><Suspense fallback={<p className="evidence-replay-case-loading" role="status" aria-live="polite">{dashboardCopy.caseNote}</p>}><ConfirmationPathReplay locale={locale} /></Suspense></div>}
     </details>
 
     <details className="evidence-replay-aggregate">

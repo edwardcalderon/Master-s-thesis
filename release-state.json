@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.14",
+  "workspaceVersion": "0.1.15",
   "manuscriptRevision": "v0.8.13",
-  "uiCheckpoint": "v24",
+  "uiCheckpoint": "v25",
   "tags": [
-    "v0.1.14"
+    "v0.1.15"
   ],
   "summaries": {
-    "ui": "Add a bilingual interactive simulator dashboard."
+    "ui": "Improve local dashboard navigation and defer interactive and below-fold views to reduce initial payload; retain the bilingual research and evidence paths."
   }
 }

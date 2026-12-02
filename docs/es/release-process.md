@@ -86,33 +86,37 @@ académica.
 ## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-01
 
 El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. GitHub
-`main` apunta ahora a `a14fede732bf242c8abf87ab1e8096a3e7e01a85`, que integra el PR #24
-y conserva el trabajo previo de la App y del flujo de liberación. Main lleva la interfaz
-editorial/espacio de trabajo v0.1.13, el manuscrito v0.8.13 y el checkpoint de interfaz v23.
+`main` apunta ahora a `9e242833bd9e0942e7bede88a9bc9d914e9573ac`, que integra el PR #26
+con el panel bilingüe del simulador. Main lleva la interfaz editorial/espacio de trabajo
+v0.1.14, el manuscrito v0.8.13 y el checkpoint de interfaz v24. El PR #26 cambió solo
+el alcance de interfaz; la versión del manuscrito y los PDF archivados siguen en v0.8.13.
 
 La API de GitHub informa que `main` no está protegida. Una persona administradora debe
 activar la protección de rama o un conjunto de reglas y exigir
 “Verify thesis and editorial UI releases / release-verification” antes de depender del
 flujo como condición de fusión.
 
-El PR #24 se fusionó después de pasar las 17 comprobaciones de liberación. GitHub Actions
-reconstruyó los manuscritos en inglés y español, aprobó la comprobación de diseño bilingüe
-y pasó las comprobaciones de compilación y despliegue de main. Ambos PDF archivados en
-`thesis/versions/v0.8.13/main.pdf` y `thesis/versions/v0.8.13/es/main.pdf` identifican
-la revisión v0.8.13 en sus metadatos y portadas.
+El PR #26 pasó las comprobaciones de liberación de la solicitud de cambio y se fusionó.
+El despliegue de Pages de main terminó correctamente (ejecución `46764677818`). La
+etiqueta de alcance exclusivo de interfaz `v0.1.14` se publicó en el commit de integración;
+su flujo de verificación activado por etiqueta terminó correctamente (ejecución
+`46767268514`). La versión del manuscrito sigue en v0.8.13;
+los PDF archivados en `thesis/versions/v0.8.13/main.pdf` y
+`thesis/versions/v0.8.13/es/main.pdf` identifican esa revisión en metadatos y portadas.
 
 Las etiquetas `v0.1.13` y `manuscript-v0.8.13` se publicaron en el commit de integración
-`a14fede732bf242c8abf87ab1e8096a3e7e01a85`. Ambos flujos de verificación activados por
-las etiquetas finalizaron correctamente (ejecuciones `46753295179` y `46753295741`).
+anterior `a14fede732bf242c8abf87ab1e8096a3e7e01a85`; sus flujos de verificación finalizaron
+correctamente (ejecuciones `46753295179` y `46753295741`). La etiqueta `v0.1.14` solo
+avanza la versión de la interfaz/espacio de trabajo, según el flujo de liberación por alcance.
 
-El seguimiento está reunido en el único issue abierto
-[maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). El issue #14
-sigue abierto porque aún faltan los derechos y la validación con datos de mercado, el
+El seguimiento está reunido en el issue maestro canónico
+[#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). El issue #14 permanece
+abierto como registro de aceptación porque aún faltan los derechos y la validación con datos de mercado, el
 alcance de pronóstico/estabilidad y la revisión del asesor, además de la comprobación
 completa de accesibilidad/rendimiento desplegados y de infraestructura. El issue #15 se
 cerró después de aprobar su auditoría de aceptación del manuscrito v0.8.13 y su
 reproducibilidad. Los issues #16, #18 y #22 se cerraron como trackers duplicados; su
-trabajo pendiente continúa en el #23. Los PR #20, #21 y #24 están fusionados.
+trabajo pendiente continúa en el #23. Los PR #20, #21, #24 y #26 están fusionados.
 
 ---
 

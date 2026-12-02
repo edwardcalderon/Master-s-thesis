@@ -4,9 +4,9 @@
 run, no forecast claim is added, and no manuscript text is changed by this memo.
 
 **Prepared:** 2026-12-01
-**Purpose:** Make the remaining issue #18 choices explicit before any new fitting or
-evaluation. This memo describes what the current code implements and presents two
-candidate targets for advisor review.
+**Purpose:** Make the remaining forecast-target choices in canonical follow-up issue #23
+explicit before any new fitting or evaluation. This memo describes what the current code
+implements and presents two candidate targets for advisor review.
 
 ## Current evidence boundary
 
@@ -111,6 +111,11 @@ existing manifests. If the advisor finds neither target defensible, document the
 forecasting limitation and do not fit another map.
 
 ## Source identity inspected
+
+Rechecked against the current local `main` baseline, commit
+`9e242833bd9e0942e7bede88a9bc9d914e9573ac`, on 2026-12-01. All three hashes below
+match the checked-out files. The transition order and state inventory above match
+`run_condition`; this is a source audit only, not a new simulation or protocol freeze.
 
 | Source | SHA-256 |
 | --- | --- |
