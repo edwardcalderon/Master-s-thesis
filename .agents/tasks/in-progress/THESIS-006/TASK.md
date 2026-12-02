@@ -171,6 +171,19 @@ a cell split in the old 576-cell grid alone is not an unexamined regime holdout.
 remaining inventory and advisor review must precede any seed allocation. DATA-001
 remains paused.
 
+## Source transition consistency audit — 2026-12-02
+
+Checked the proposed dual-target state, noise branches, and event order against
+`make_noise_schedule`, `run_condition`, `capacity_fraction_for_input_limit`, and
+`arbitrage_order`. The listed state and six-step order match the current model. The
+current runner has no standalone transition-from-state function, so a future exact
+branch evaluator must first expose or reproduce one-tick transitions and establish
+pathwise parity with the current runner. This is a documented implementation
+prerequisite, not authorization to implement, fit, or run it. “Use both” means retain
+targets A and B as separate proposals; advisor review of both and the representative
+agent/ODD contract is still unconfirmed. No results or manuscript claims changed;
+DATA-001 remains paused.
+
 ## Local seed-column recheck — 2026-12-02
 
 The current local `experiments/cex_dex_mvp/output/` snapshot contains 181 CSV/CSV.GZ

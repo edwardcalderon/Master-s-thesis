@@ -48,6 +48,14 @@ on one of those branches, the implemented trend/panic, withdrawal, and bounded-a
 rules are deterministic. Treat the model's noise law as independent across future
 ticks; do not condition on the PRNG stream used to generate a realized path.
 
+**Implementation prerequisite:** the current `run_condition` implements a complete
+path in one imperative loop; there is no reusable one-tick transition function that
+accepts an arbitrary forecast-origin state and a noise branch. After advisor review
+and protocol freeze, implementation must expose or reproduce that transition as a
+single-step operation and establish pathwise parity with the existing runner before
+using it for branch enumeration. This is a design requirement only; it does not
+authorize implementation, fitting, or new runs now.
+
 The code's event order is: apply the scheduled CEX shock; execute noise; evaluate and
 execute trend/panic; apply at most one triggered proportional LP withdrawal; compute
 the pre-arbitrage error and active capacity; execute bounded arbitrage; record the close

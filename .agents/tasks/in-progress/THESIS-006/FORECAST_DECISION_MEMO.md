@@ -176,3 +176,28 @@ The SHA-256 values for `abm.py`, `run.py`, and `abm_config.json` are recorded in
 source-identity table above. The code implements the one-time shock, noise action,
 trend/panic thresholds, withdrawal trigger, and arbitrage band checks in
 `run_condition` and `arbitrage_order`.
+
+## Source transition consistency audit — 2026-12-02
+
+The forecast draft was checked against the current implementation without inspecting
+trajectory outputs. `make_noise_schedule` in `abm.py` draws activity and side once per
+tick; its declared model law is inactive with probability `1-p`, buy-X with `p/2`, and
+sell-X with `p/2`. `run_condition` initializes and carries reserves, role wallets,
+the panic count, the one-shot LP flag, tick, reference, and in-band streak. Its loop
+applies the shock, noise, trend/panic, possible proportional withdrawal, bounded
+arbitrage, close recording, and streak update in the order stated in the draft.
+`previous_dex_price` is the prior close and equals the current reserve-implied price at
+an end-of-tick origin. No delayed-order queue or additional random draw appears in the
+reviewed transition path. The arbitrage direction and capacity calculation agree with
+`arbitrage_order` and `capacity_fraction_for_input_limit`.
+
+One implementation constraint is now explicit in the draft: the current runner has no
+standalone transition-from-state function. A future branch enumerator must establish
+pathwise parity with the existing runner before it is used. The branch probabilities
+are exact for the declared independent-noise model law, not a claim about the
+deterministic PRNG stream or real-market randomness. This source audit found no mismatch
+requiring a change to the proposed state or event order. It does not constitute advisor
+review, protocol approval, or a protocol freeze. No code, results, manuscript, or
+release artifact changed; no run or seed allocation was made. The author's “use both”
+direction remains a choice of two separate targets, not evidence that the ODD review
+has occurred. DATA-001 remains paused.
