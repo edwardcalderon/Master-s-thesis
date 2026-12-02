@@ -185,5 +185,23 @@ All five ranges are already classified in the disposition table as used, exclude
 failed/provisional attempt. No local-only ID is an unassigned candidate range. The 2,500
 readable tracked IDs are all present in the 3,900-ID local snapshot. The opaque 9,061-byte
 historical blob remains outside this set comparison because its seed field cannot be
-read. External archives and previously inspected operating-condition cells remain
-unreconciled; no new seed allocation is authorized.
+read. Two retained `/tmp` reproduction copies have since been checked below; other
+external archives and previously inspected operating-condition cells remain
+unreconciled. No new seed allocation is authorized.
+
+### Retained v0.8.13 reproduction copies — 2026-12-02
+
+Two retained clean-archive reproduction output trees under `/tmp` were checked:
+`/tmp/manuscript-v0813-tag-audit-wc036xav/reproduction-output/` and
+`/tmp/thesis-v0.8.13-repro.fkscam/reproduction-output/`. Each contains 59 CSV/CSV.GZ
+files, of which 19 expose a numeric `seed` column. Each copy contains the same 2,800
+distinct IDs: 1,000–1,299; 2,000–2,299; 3,000–3,299; 4,000–4,299; 5,000–5,399;
+70,000–70,399; 70,800–71,199; and 84,000–84,399. Both ID sets are subsets of the
+3,900-ID current workspace output set and add no new IDs; 1,100 IDs from the workspace
+snapshot are absent from each reproduction copy. No parse errors occurred.
+
+This closes the seed-ID comparison for these two retained `/tmp` copies only. It does
+not establish that all external archives or other workspaces have been reconciled, nor
+does it resolve prior factor-cell exposure. The scan extracted seed values and did not
+inspect outcome or metric fields. No seed allocation, protocol freeze, or simulation
+was performed.

@@ -224,5 +224,19 @@ The readable tracked/local-output union remains at 3,900 unique IDs. A scan of l
 reachable Git history found one additional 9,061-byte `.csv.gz` blob under the v0.8.12
 snapshot whose bytes do not have the gzip signature; it was left unparsed, so its seed
 IDs are unknown. Tracked blobs were deduplicated by content and empirical-pilot files
-were excluded. Other local refs and external copies remain unaudited. No outcomes were
-inspected; cell exposure and advisor review remain open.
+were excluded. At this stage of the first pass, other local refs and retained external
+copies remained unaudited. No outcomes were inspected; cell exposure and advisor review
+remain open. Subsequent local-ref and retained-copy checks are recorded below.
+
+## Retained reproduction-copy seed audit — 2026-12-02
+
+Two retained v0.8.13 clean-archive reproduction output trees under `/tmp` were
+reconciled against the current local output snapshot. Each had 59 CSV/CSV.GZ files,
+including 19 with numeric `seed` fields, and each had the same 2,800 distinct IDs.
+Both sets are subsets of the current 3,900-ID workspace set and add no new seeds; the
+current snapshot contains 1,100 IDs absent from each copy. The scan extracted seed
+values only and did not inspect metric or trajectory outcomes. This closes the check for
+those two retained copies, not for every external archive or previously inspected
+factor cell. No new range, split, protocol, or simulation was selected. Advisor review
+of targets A and B and the representative-agent/ODD assumptions remains pending;
+DATA-001 remains paused.
