@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "preparedBy": "pnpm release:patch",
   "scopes": [
-    "ui"
+    "manuscript"
   ],
   "workspaceVersion": "0.1.14",
-  "manuscriptRevision": "v0.8.13",
+  "manuscriptRevision": "v0.8.14",
   "uiCheckpoint": "v24",
   "tags": [
-    "v0.1.14"
+    "manuscript-v0.8.14"
   ],
   "summaries": {
-    "ui": "Add a bilingual interactive simulator dashboard."
+    "manuscript": "Clarify the two no-panic persistence checks and their capacity rules"
   }
 }

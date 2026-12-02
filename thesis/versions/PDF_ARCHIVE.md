@@ -8,11 +8,11 @@ Este archivo conserva una pareja de PDF bilingües para cada una de las cinco in
 
 | Revision / Revisión | Source snapshot / Instantánea de fuentes | English PDF / PDF en inglés | Pages / Páginas | SHA-256 | PDF en español / Spanish PDF | Pages / Páginas | SHA-256 |
 |---|---|---|---:|---|---|---:|---|
-| v0.8.9 | [`v0.8.9/`](v0.8.9/) | [`main.pdf`](v0.8.9/main.pdf) | 72 | `bbcc3f6f3d56f0f6da68c9434ae2dd5a33a9060641a580d01d43b4101d87d361` | [`es/main.pdf`](v0.8.9/es/main.pdf) | 75 | `c479c8dcf86e06b7ca35fc73d75d4a5a13040a19b8a8babd5dfd5c863881c87a` |
 | v0.8.10 | [`v0.8.10/`](v0.8.10/) | [`main.pdf`](v0.8.10/main.pdf) | 74 | `fa81eb509b40c6a7a1695e113a458c81bfef79b0437341981d91d0bf9e42e6e3` | [`es/main.pdf`](v0.8.10/es/main.pdf) | 77 | `27f1b5799f77ff6af7b24663d8f276987e42092326744b9b4f127d362cc8d423` |
 | v0.8.11 | [`v0.8.11/`](v0.8.11/) | [`main.pdf`](v0.8.11/main.pdf) | 74 | `dce8127631a58d2441d12136db79d4cbf3b2ec4e09cc36715a4a943a374e93b6` | [`es/main.pdf`](v0.8.11/es/main.pdf) | 78 | `c92ab56848470e687e61bdba04b0f047beab4ecd40f6dd1c34ee28f5055eba98` |
 | v0.8.12 | [`v0.8.12/`](v0.8.12/) | [`main.pdf`](v0.8.12/main.pdf) | 74 | `6c467432039755e42a8214a73495e2ed18a75887395e517b6c8cf93d4875a3b4` | [`es/main.pdf`](v0.8.12/es/main.pdf) | 78 | `2680827bd78374fe216c23c8baa4f0539938f9bf1d11bc0748bdf746703437c1` |
 | v0.8.13 | [`v0.8.13/`](v0.8.13/) | [`main.pdf`](v0.8.13/main.pdf) | 74 | `6982a13a25741b7fd4e95dddeadfb953896fd7a4c8edede3e52678723542779b` | [`es/main.pdf`](v0.8.13/es/main.pdf) | 79 | `18267c6d2d24f5f3fa36ee7391400f5866bcef7bc27a41b6db47afa732e85c56` |
+| v0.8.14 | [`v0.8.14/`](v0.8.14/) | [`main.pdf`](v0.8.14/main.pdf) | 74 | `b807696dfe2baf0c21bf3cdeba6bc795d393e773e6f776a17ccf95698e098820` | [`es/main.pdf`](v0.8.14/es/main.pdf) | 79 | `1ddb81d2d1a03467adfda29a90864da9a7cefbb765000e8d0975ee176ca04e93` |
 
 El número de páginas es el que informa `pdfinfo`; las sumas SHA-256 identifican los bytes PDF guardados en este archivo. Compilar de nuevo con otra versión de TeX puede producir bytes distintos, aunque se usen las mismas fuentes.
 

@@ -1,0 +1,277 @@
+\chapter{Anexos técnicos}
+\label{cap:anexos}
+
+\section{Descripción ODD del modelo}
+\label{sec:odd}
+
+La descripción sigue el protocolo ODD \cite{grimm2020odd}.
+
+\subsection*{Visión general}
+
+\textbf{Propósito.} Estudiar cómo un AMM de producto constante sigue un precio de referencia exógeno después de una perturbación, bajo distintas capacidades de arbitraje, profundidades y reglas de provisión de liquidez.
+
+\textbf{Entidades y variables de estado.} El AMM (reservas $x_t$, $y_t$); la referencia CEX ($\pC_t$); cuatro billeteras: ruido, tendencia y pánico, arbitrajista y proveedor de liquidez, con inventarios en $X$ e $Y$. Las variables derivadas son $e_t$, $d_t$ y $z_t$.
+
+\textbf{Escalas.} Un tick es una unidad discreta de tiempo sin equivalencia calendario; el horizonte es de 20 ticks. Las reservas iniciales son $10\,000$ unidades por activo y el precio inicial es 1.
+
+\textbf{Resumen del proceso.} En cada tick: choque de la referencia (solo en el tick 1), orden de ruido, decisión de tendencia o pánico, regla de retiro por umbral, orden de arbitraje, registro y comprobaciones.
+
+\subsection*{Conceptos de diseño}
+
+\textbf{Emergencia.} La trayectoria del error de seguimiento resulta de la interacción entre el arbitraje acotado y el flujo de órdenes. \textbf{Respuestas basadas en reglas.} El proveedor retira liquidez una vez cuando el error supera $0.02\,\ln$; el agente de pánico reacciona una vez por ejecución cuando el retorno logarítmico del AMM es menor o igual a $-0.015\,\ln$ (aproximadamente $-1.49\,\%$ como retorno simple); el agente de tendencia sigue retornos logarítmicos de magnitud igual o superior a $0.001\,\ln$ (aproximadamente $0.10\,\%$). \textbf{Objetivos.} Ninguno de los agentes optimiza; las reglas son heurísticas. \textbf{Observación.} Los agentes observan el precio del AMM y, el arbitrajista, también la referencia. \textbf{Estocasticidad.} Solo el flujo de ruido es aleatorio (actividad y lado); la mecánica del AMM y las reglas son deterministas. \textbf{Interacción.} Indirecta, a través del precio y de las reservas.
+
+\subsection*{Detalles}
+
+\textbf{Inicialización.} Reservas $10\,000/10\,000$, precio inicial de la referencia 1; billeteras de ruido y de tendencia con dos veces las reservas iniciales, arbitrajista con cinco veces, proveedor con cero. \textbf{Entrada.} El choque de la referencia y el calendario de ruido pregenerado a partir de la semilla. \textbf{Submodelos.} Las ecuaciones~\eqref{eq:reservas} a~\eqref{eq:qstar} y las reglas de la sección de agentes del capítulo~\ref{cap:metodologia}. La tabla~\ref{tab:parametros} resume los parámetros.
+
+\begin{table}[htbp]
+\centering
+\caption{Parámetros del modelo ejecutado.}
+\label{tab:parametros}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Parámetro & Valor \\
+\midrule
+Reservas iniciales $x_0$ (activo $X$), $y_0$ (activo $Y$) & 10\,000 cada una \\
+Precio inicial de la referencia & 1 unidad $Y/X$ \\
+Horizonte & 20 ticks \\
+Tick del choque & 1 \\
+Semiancho de la banda $\gamma$ & $0.003\,\ln$ \\
+Ticks dentro de la banda para el retorno sostenido & 2 \\
+Capacidades de arbitraje $c$ & 0; 0.005; 0.03; 0.10 \\
+Inventario de ruido y tendencia (múltiplo de las reservas) & 2 \\
+Inventario del arbitrajista (múltiplo) & 5 \\
+Probabilidad de actividad del ruido & 0.7 \\
+Tamaño de la orden de ruido (fracción de la reserva inicial) & 0.004 \\
+Umbral de tendencia (retorno logarítmico) & $0.001\,\ln$ (retorno simple $\approx0.10\,\%$) \\
+Tamaño de la orden de tendencia (fracción de la reserva inicial de entrada) & 0.006 \\
+Umbral de pánico (retorno logarítmico) & $-0.015\,\ln$ \\
+Tamaño de la venta de pánico & 0.02 \\
+Ventas de pánico máximas por ejecución & 1 \\
+Disparador del retiro por umbral (error logarítmico) & $0.02\,\ln$ \\
+Fracción de reservas que se conserva & 0.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Contrato de ejecución y reproducibilidad}
+\label{sec:contrato}
+
+Cada ejecución del simulador queda descrita por los campos de la tabla~\ref{tab:contrato}.
+
+\begin{table}[htbp]
+\centering
+\caption{Contrato de ejecución.}
+\label{tab:contrato}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Campo & Contenido \\
+\midrule
+\code{run\_id} & Identificador derivado de los parámetros. \\
+Commit & Versión del código y estado del árbol de trabajo. \\
+Escenario & Condición, capacidad y regla de liquidez. \\
+Semilla & Semilla del flujo de ruido. \\
+Parámetros & Configuración completa del modelo y del protocolo. \\
+Reloj & Tick y acciones registradas. \\
+Series & Precios, reservas, errores, órdenes. \\
+Métricas & Las de la tabla~\ref{tab:metricas}. \\
+Comprobaciones & Conservación de activos, positividad y finitud. \\
+Entorno & Versión de Python y de la plataforma. \\
+Suma de verificación & SHA-256 de configuraciones, código y productos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Registro de la ejecución Monte Carlo archivada}
+
+\begin{itemize}
+  \raggedright
+  \item Identificador: \code{\RunID}, configuración archivada del análisis y del modelo.
+  \item Commit de código: \ifdefined\blindreviewmode\code{[omitido para revisión anónima]}\else\code{06778ccfb4db032d8ae143dcd4396d8786ee7814}\fi, con el árbol de trabajo limpio (\code{git\_working\_tree\_dirty} falso).
+  \item Recuento de trayectorias: 3\,000 de exploración y 13\,500 reservadas para evaluación.
+  \ifdefined\blindreviewmode
+  \item Las configuraciones, fuentes, ejecuciones y productos cuentan con sumas de verificación archivadas; sus valores se omiten en esta copia porque permiten localizar los artefactos públicos.
+  \else
+  \item SHA-256 de la configuración de confirmación archivada:\newline\code{dcf2ef01fdc7504834362f7cb38b93801b2effa861f6d0e3be8ed74796cef16f}; de la configuración del modelo:\newline\code{9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f}.
+  \item SHA-256 del código fuente: \code{confirm.py} \code{9b2c7df09f49bd2f\ldots}, \code{abm.py} \code{f15c666856519b8\ldots}, \code{run.py} \code{1530471be964587e\ldots}, \code{h1c.py} \code{6c26ed25f8796d1c\ldots} (valores completos en el resumen de la ejecución).
+  \item SHA-256 de los productos: \code{run\_metrics.csv} \code{2a0fbd17bb3e5eb6\ldots}; \code{inference.csv} \code{d4828a48cd0f8f2a\ldots}; \code{cell\_breakdown.csv} \code{0a87125ca4a09068\ldots}; \code{h3\_by\_condition.csv} \code{28d31f52e5c4be41\ldots};\newline\code{condition\_summary.csv} \code{ee6c02c5ac37544b\ldots};\newline\code{exploration\_fits.csv} \code{1f5f7ffbe00a86c6\ldots}; \code{sample\_size\_guidance.csv} \code{86d4a3a45fedd0a2\ldots}.
+  \fi
+\end{itemize}
+
+\subsection*{Reproducibilidad de resultados archivados y sensibilidad de ingeniería}
+
+\ifdefined\blindreviewmode
+Las configuraciones archivadas de simulación y los registros por trayectoria se mantienen sin cambios. Las tasas de salidas posteriores usan solo trayectorias recuperadas con al menos un tick posterior observado; los resúmenes se calcularon al reagrupar las trayectorias guardadas, sin repetir la simulación. El archivo registra la reproducción byte por byte de cinco flujos principales y nueve comprobaciones aprobadas de implementación y reglas. En esta copia se omiten los identificadores y hashes que permiten localizar el repositorio.
+\else
+Las configuraciones archivadas de simulación y los registros por trayectoria se mantienen sin cambios. Las tasas de salidas posteriores usan solo trayectorias recuperadas con al menos un tick posterior observado; los resúmenes se calcularon al reagrupar las trayectorias guardadas, sin repetir la simulación. El archivo registra la reproducción byte por byte de cinco flujos principales: mecánica determinista \code{cex-dex-mvp-f183520b90aa}, barrido \code{cex-dex-sweep-5e33d51c51a3}, selección estocástica \code{cex-dex-abm-a99f9be866b2}, mapa reservado \code{cex-dex-h1c-43e446f04adf} y la ejecución de evaluación principal \code{cex-dex-confirm-5b06486d695e}. El registro archivado indica que superaron las nueve comprobaciones automáticas de implementación y reglas.
+\fi
+
+La sensibilidad de ingeniería suplementaria usó 300 semillas nuevas (2000--2299) y generó 40\,500 trayectorias. El protocolo y la configuración documentan tres variantes del flujo de órdenes y las 15 celdas evaluadas. La unidad independiente es la semilla; los intervalos de recuperación por celda son Wilson y los intervalos pareados por profundidad son aproximaciones normales sin ajuste. La reproducción en una segunda carpeta generó artefactos numéricos y de configuración idénticos. Después, un reanálisis de las trayectorias guardadas corrigió el denominador de salidas posteriores, sin repetir la simulación; los recuentos y hashes corregidos están en \code{figures/data/engineering\_recovery\_departure\_diagnostic.csv} y \code{figures/data/revision\_findings\_manifest.json}.
+
+\ifdefined\blindreviewmode
+Los comandos y rutas específicos para regenerar la ejecución se omiten en esta copia de evaluación anónima.
+\else
+Los productos de la ejecución no se versionan en el repositorio. Para regenerarlos y exportar los datos de las figuras:
+
+\begin{verbatim}
+python3 experiments/cex_dex_mvp/confirm.py
+python3 experiments/cex_dex_mvp/export_thesis_data.py \
+  --run-dir experiments/cex_dex_mvp/output/confirm/<run_id>
+python3 experiments/cex_dex_mvp/check_invariants.py
+\end{verbatim}
+\fi
+
+La repetición de la ejecución produjo el mismo identificador y archivos de resultados idénticos byte a byte, salvo los campos \code{generated\_at\_utc} y \code{git\_working\_tree\_dirty} del resumen.
+
+\subsection*{Diagnósticos suplementarios de desplazamiento de precios}
+\label{sec:supplementary-diagnostics}
+
+Se conservan aquí dos cantidades descriptivas de la evaluación principal. El desplazamiento desde el precio previo al choque $M=\max_{1\le t\le H}|\log(p_t^D/p_0^D)|$ mide el cambio de precio del AMM respecto de su nivel previo al choque; no es el error de seguimiento poschoque ni el sobrepaso direccional. El pico de horizonte completo $P=\max_{0\le t\le20}|e_t|$ usa solo observaciones al final de cada tick e incluye el choque impuesto. Ninguno es un resultado principal.
+
+\begin{table}[htbp]
+\centering
+\caption{Resúmenes suplementarios de desplazamiento y error pico por condición.}
+\label{tab:displacement-diagnostics}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condición & Media del desplazamiento previo $M$ & Media del pico de horizonte completo $P$ \\
+\midrule
+E0 & 0.1012 & 0.176 \\
+E1-baja & 0.1305 & 0.127 \\
+E1-alta & 0.1220 & 0.064 \\
+E3 & 0.1335 & 0.073 \\
+E1-máx & 0.1197 & 0.008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Contraste suplementario pareado de respuesta máxima entre retiro por umbral y condición estática, por profundidad (300 semillas). Los intervalos aproximados del 95\,\% no están ajustados.}
+\label{tab:engineering-sensitivity}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variante de flujo de órdenes & Profundidad 0.5 & Profundidad 1 & Profundidad 2 \\
+\midrule
+Órdenes absolutas fijas & 0.03458 [0.03225, 0.03690] & 0.00000 & 0.00000 \\
+Órdenes proporcionales a reservas iniciales & 0.00000 & 0.00000 & 0.00000 \\
+Órdenes fijas, sin pánico & 0.01471 [0.01364, 0.01577] & 0.00000 & 0.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Reejecución del diagnóstico de razones de capacidad}
+
+La comprobación dirigida repitió 1\,800 trayectorias E3 poco profundas con las semillas archivadas 2000--2299: 900 con límite de arbitraje fijo en las reservas iniciales y pánico activo, y 900 con el mismo límite y pánico desactivado. En la variante con pánico, las tres celdas de choque produjeron 123, 101 y 53 trayectorias con salida, cada una con un solo episodio; los 277 episodios comenzaron en el tick del pánico. La variante sin pánico no produjo salidas posteriores: 0/300 en cada una de las tres celdas de choque, es decir, 0/900 al agruparlas. Todas las trayectorias se recuperaron con seguimiento posterior a la confirmación. El conteo de cero salidas comprueba las reglas del modelo bajo la condición suficiente de la \hyperref[sec:prop2-persistence]{Proposición 2}; no es un resultado de límite de confianza. La tabla de inventario registra el solapamiento de semillas. Esta única condición no valida un umbral universal.
+
+\ifdefined\blindreviewmode
+El identificador de ejecución y las sumas de verificación de fuentes y productos se omiten en esta copia anónima.
+\else
+Las referencias de reproducibilidad son:
+\begin{itemize}
+  \item Ejecución: \code{cex-dex-capacity-ratio-e269f980fd26}.
+  \item Protocolo: archivado junto con la configuración y los resultados del experimento.
+  \item Script: \code{analyze\_capacity\_ratio\_check.py}.
+  \item Manifiesto: \code{figures/data/fixed\_capacity\_ratio\_manifest.json}.
+\end{itemize}
+\fi
+
+\subsection*{Seguimiento focalizado del mecanismo de presión}
+
+El protocolo focalizado se fijó antes de estas corridas. Incluye 1\,800 trayectorias con profundidad 0.5, órdenes de tamaño fijo y límite de arbitraje basado en las reservas iniciales: 300 semillas por choque, con pánico activo y desactivado bajo calendarios de ruido pareados. La tabla de inventario registra el solapamiento de estos identificadores con el conjunto de selección del mapa híbrido.
+
+\ifdefined\blindreviewmode
+El registro de replicación incluye el identificador de ejecución, protocolo, configuración, script, manifiesto, rutas de salida y hashes. Los detalles identificadores se omiten en esta copia.
+\else
+Las referencias de reproducibilidad son:
+\begin{itemize}
+  \item Ejecución: \code{cex-dex-h2-pressure-confirmation-8dafbcadfd1e}.
+  \item Protocolo: archivado junto con la configuración y los resultados del experimento.
+  \item Configuración: \code{experiments/cex\_dex\_mvp/capacity\_ratio\_confirmation\_config.json}.
+  \item Script: \code{experiments/cex\_dex\_mvp/analyze\_capacity\_ratio\_confirmation.py}.
+  \item Manifiesto y resultados: \code{figures/data/capacity\_ratio\_confirmation\_manifest.json}, \code{capacity\_ratio\_confirmation\_paths.csv} y \code{capacity\_ratio\_confirmation\_summary.csv}.
+\end{itemize}
+El manifiesto registra los hashes de entradas y productos; el archivo de trayectorias exportado contiene 1\,800 filas y el resumen, seis celdas de variante y choque.
+\fi
+
+\subsection*{Comprobación predictiva de la razón de presión en la recuperación}
+
+El protocolo 0.8.8-r2 comparó un modelo logístico aditivo fijo de variables en el punto de recuperación con el mismo modelo ampliado mediante la característica preespecificada $\log(1+R_{\mathrm{rec}})$. El ajuste usó 42\,500 trayectorias en 425 celdas factoriales y 100 semillas; la confirmación usó 45\,300 trayectorias en 151 celdas reservadas y 300 semillas nuevas. El resultado a cinco ticks fue elegible en 38\,502 trayectorias de confirmación. La característica de razón de presión no cumplió el criterio principal de mejora del log loss y la puntuación de Brier fue peor. El análisis usó R 4.3.3, `stats::glm` y 2\,000 remuestreos pareados agrupados por semilla. Todos los productos numéricos coincidieron byte a byte en un segundo directorio de ejecución independiente.
+
+\ifdefined\blindreviewmode
+El paquete anónimo contiene el protocolo congelado, la configuración, el runner, el analizador, los registros completos por trayectoria, los resúmenes por celda y semilla, los coeficientes del modelo, los manifiestos y el registro de reproducibilidad en dos corridas. En esta copia se omiten la identidad del repositorio y los identificadores de ejecución.
+\else
+Los artefactos de reproducibilidad se conservan en \code{figures/data/pressure\_ratio\_prediction/}:
+\begin{itemize}
+  \item Ejecución: \code{cex-dex-pressure-r-prediction-5ea32fe22cc4}.
+  \item Protocolo/configuración: \code{PRESSURE\_RATIO\_PREDICTION\_PROTOCOL\_0.8.8-r2.md} y \code{pressure\_ratio\_prediction\_config.json}.
+  \item Runner/analizador: \code{experiments/cex\_dex\_mvp/run\_pressure\_ratio\_prediction.py} y \code{analyze\_pressure\_ratio\_prediction.R}.
+  \item Datos por trayectoria, predicciones, resúmenes por celda, coeficientes, hashes y comprobación de reproducción: \code{prediction\_cases.csv.gz}, \code{confirmation\_predictions.csv}, \code{prediction\_by\_cell.csv}, \code{model\_coefficients.csv}, \code{run\_manifest.json} y \code{reproducibility\_check.json}.
+\end{itemize}
+\fi
+
+\subsection*{Sensibilidad al flujo estocástico y al umbral de retiro}
+
+El protocolo 0.8.9-r3 cruzó 432 celdas: tres probabilidades de actividad del ruido, cuatro políticas de retiro único, tres escalas de profundidad, dos capacidades de arbitraje basadas en reservas actuales, tres choques de referencia y dos condiciones de pánico. Usó 100 semillas de desarrollo (84000--84099) y 300 de confirmación (84100--84399); solo las 129\,600 trayectorias de confirmación forman parte de los resúmenes de confirmación. En las comparaciones pareadas se reutilizaron, entre celdas, los sorteos de actividad y dirección del ruido específicos de cada semilla. Cada retiro activado redujo en 45\,\% las reservas activas cuando el valor absoluto del error logarítmico de seguimiento superó el umbral configurado. Las demás reglas de transición permanecieron iguales; los campos prearbitraje añadidos son diagnósticos de solo lectura.
+
+Las exportaciones de trayectorias, eventos, celdas y contrastes de la corrida principal r3 coincidieron byte a byte con una repetición independiente de confirmación. Los intervalos por semilla son intervalos $t$ bilaterales del 95\,\%, con 299 grados de libertad y sin ajuste para la familia completa de contrastes. La tabla agregada del capítulo de resultados presenta promedios con igual ponderación por contexto y rangos entre contextos, no intervalos de confianza agrupados. La recuperación y la cobertura de seguimiento de cinco ticks se informan por separado; la tasa condicional de salida no se interpreta sin su denominador elegible.
+
+Se excluyen las ejecuciones anteriores r1 y r2. El runner r1 superó el límite de memoria del entorno para las semillas 80000--80399. La corrida r2 completó las trayectorias de las semillas 83000--83399, pero no pudo serializar la tabla heterogénea de contrastes pareados; ninguno de sus resultados se acepta. El writer corregido de r3 se congeló con un nuevo rango de semillas antes de la ejecución.
+
+\ifdefined\blindreviewmode
+El paquete de artefactos contiene el protocolo y la configuración congelados, el modelo ejecutable y el runner, los resúmenes completos de trayectorias de desarrollo y confirmación, los hitos de eventos, todos los resultados por celda y contrastes pareados, los manifiestos principal y de repetición, y el registro de reproducibilidad byte a byte. También documenta las ejecuciones excluidas y el carácter sintético y condicionado al modelo de los resultados.
+\else
+El paquete reproducible está en \code{figures/data/flow\_withdrawal\_sensitivity/}. Incluye protocolo, configuración, manifiesto congelado, runner y fuentes del modelo, registros comprimidos de trayectorias y eventos, 432 resúmenes por celda, 2\,448 contrastes pareados, resúmenes descriptivos con igual ponderación por contexto, ambos manifiestos de ejecución y la comparación byte a byte. El manifiesto del paquete registra hashes SHA-256 y tamaños. El registro del intento fallido r2 y sus fuentes congeladas documentan los rangos de semillas excluidos.
+\fi
+
+\section{Plan de verificación}
+\label{sec:verificacion}
+
+La tabla~\ref{tab:verificacion} lista las nueve comprobaciones automáticas de \code{check\_invariants.py}. Todas pasaron para los resultados archivados. La lista combina comprobaciones mecánicas de implementación y comprobaciones de que ciertos comportamientos esperados se siguen de las reglas configuradas; aprobarlas no constituye evidencia independiente de efectos de mercado.
+
+\begin{table}[htbp]
+\centering
+\caption{Verificaciones del simulador y resultado.}
+\label{tab:verificacion}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+Id. & Comprobación & Resultado \\
+\midrule
+V01 & La venta de $X$ sin comisión conserva $k$ y mantiene reservas positivas. & pasa \\
+V02 & La compra de $X$ sin comisión conserva $k$ y mantiene reservas positivas. & pasa \\
+V03 & El retiro proporcional conserva el precio marginal. & pasa \\
+V04 & Los estados configurados de E0 a E3 tienen reservas positivas y finitas. & pasa \\
+V05 & La regla de arbitraje configurada acerca el precio de la piscina a la referencia en ambas direcciones del choque. & pasa \\
+V06 & El umbral fijo de retiro se activa con los choques ejecutados y aplica el retiro proporcional configurado. & pasa \\
+V07 & La comparación estática y de retiro por umbral comparte la trayectoria exógena y los ticks. & pasa \\
+V08 & El impacto de una venta fija crece con cada reducción de liquidez. & pasa \\
+V09 & Las condiciones pareadas comparten las órdenes de ruido y conservan los activos (24 trayectorias, 504 estados). & pasa \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estas comprobaciones verifican la implementación. La validación frente a mercados reales no se realizó. No hay una comprobación automática de que el simulador reproduzca hechos estilizados, ni se verificó el comportamiento con comisión, porque no está implementada.
+
+\section{Protocolo de literatura y auditoría de referencias}
+\label{sec:protocolo-literatura}
+
+La fuente BibTeX activa contiene 88 registros. La bibliografía compilada de esta revisión contiene 57 elementos citados: 56 trabajos académicos y un registro del repositorio. La verificación de metadatos frente a editoriales (Crossref) o repositorios de preprints cubrió título, autores, año, publicación, volumen y páginas de los trabajos citados. Los trabajos académicos se priorizaron por su relevancia: los centrales sustentan afirmaciones principales (mecánica del AMM, arbitraje, modelos basados en agentes y validación), los recomendados amplían el contexto y los de reserva apoyan una afirmación específica. Los siguientes casos se declaran para hacer explícito su estado:
+
+\begin{itemize}
+  \item Campbell et al., Bergault et al., Dean et al. y Cohen et al. se citan como preprints o documentos de trabajo, sin revisión por pares localizada.
+  \item En Dean et al., el registro de Crossref indica a Dean como primera autora, y otra base de datos bibliográfica indica otro nombre; se usa Crossref y se recomienda confirmarlo en la página del editor del documento de trabajo.
+  \item Windrum et al. (2007) se localizó solo por URL y no tiene DOI verificado en el registro consultado.
+  \item Schär (2021): las páginas se infirieron del registro y no se confirmaron en el sitio de la revista. Angeris et al. (2020): no se confirmaron volumen y número.
+\end{itemize}
+
+La lista detallada, con la evidencia por entrada, se conserva \ifdefined\blindreviewmode en los materiales del estudio.\else en el repositorio (\code{thesis/literature-audit/}).\fi\ Esta auditoría bibliográfica verifica los trabajos citados y organiza literatura relacionada; no es una búsqueda sistemática exhaustiva. No se afirma prioridad por ser el primer ABM que represente retiros de liquidez dependientes del error de seguimiento.
+
+\section{Protocolo de sensibilidad}
+\label{sec:sensibilidad}
+
+El trabajo de sensibilidad posterior debe variar los factores candidatos de la tabla~\ref{tab:factores}. Los cambios de un factor a la vez pueden servir de cribado; los diseños factoriales o de cribado \cite{morris1991factorial,saltelli2010variance} son preferibles si el objetivo es estudiar interacciones entre varios factores. Antes de ejecutar un nuevo experimento, se deben especificar el estimando principal, el contraste, la unidad de remuestreo por semilla, el objetivo de precisión práctica y la regla de parada; luego se registra la justificación del tamaño de muestra con el protocolo y los resultados. El archivo \code{figures/data/sample\_size\_guidance.csv} es específico de su protocolo y no constituye una guía general de tamaño de muestra.

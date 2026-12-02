@@ -447,7 +447,9 @@ let manuscriptRevision = null;
 if (includeManuscript) manuscriptRevision = await bumpManuscriptRevision();
 
 runPnpm(["version:sync"]);
-if (!includeManuscript || includeUi) runPnpm(["thesis:ui:sync"]);
+// The manuscript revision is bumped above; sync the site after that bump so its
+// abstract and revision metadata match the active bilingual LaTeX sources.
+runPnpm(["thesis:ui:sync"]);
 if (includeUi) await updateUiCheckpoint();
 else await syncUiCheckpointMetadata();
 
