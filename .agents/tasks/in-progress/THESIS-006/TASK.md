@@ -185,7 +185,9 @@ by this inventory. DATA-001 remains paused.
 
 The current tracked synthetic artifact scan found 2,500 distinct IDs across 21
 seed-bearing CSV content blobs; all were already present in the local output scan.
-The combined inventory remains at 3,900 unique IDs. The tracked blobs were deduplicated
-by content, and empirical-pilot files were excluded. Older removed/replaced Git blobs
-and external copies remain unaudited. No outcomes were inspected; cell exposure and
-advisor review remain open.
+The readable tracked/local-output union remains at 3,900 unique IDs. A scan of locally
+reachable Git history found one additional 9,061-byte `.csv.gz` blob under the v0.8.12
+snapshot whose bytes do not have the gzip signature; it was left unparsed, so its seed
+IDs are unknown. Tracked blobs were deduplicated by content and empirical-pilot files
+were excluded. Other local refs and external copies remain unaudited. No outcomes were
+inspected; cell exposure and advisor review remain open.

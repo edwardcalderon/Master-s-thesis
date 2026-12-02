@@ -143,8 +143,12 @@ unique IDs. Every tracked-artifact ID was already present in the local-output in
 so the combined current-tree/workspace union remains 3,900 unique IDs and adds no IDs
 outside the documented ranges.
 
-This checks the currently tracked tree and retained version snapshots, not every blob
-that may have been removed or replaced in older Git commits, nor any external archive.
-Repeated version snapshots were deduplicated by content; their repetitions are not
-independent samples. No result columns were inspected, and the factor-cell exposure and
-advisor-review requirements remain unresolved.
+A scan of CSV blobs reachable from local Git refs found 68 unique synthetic artifacts in
+the same path scope; 67 match blobs in the current tree. The single history-only blob is
+`thesis/versions/v0.8.12/experiments/cex_dex_mvp/fixtures/h2_review_engineering_metrics.csv.gz`.
+It is 9,061 bytes and lacks the gzip signature despite its extension, so it was left
+unparsed; its seed IDs are unknown. The 3,900-ID union therefore covers the readable
+current outputs and tracked artifacts only, not this opaque blob. Repeated version
+snapshots were deduplicated by content; their repetitions are not independent samples.
+No result columns were inspected. Other local refs not included in the scan and external
+archives remain outside scope; factor-cell exposure and advisor review remain unresolved.
