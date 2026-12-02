@@ -1,3 +1,10 @@
+## [0.1.15](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.14...v0.1.15) (2026-12-02)
+
+### Summary
+
+- Add verified scenario provenance and keyboard-accessible playground controls.
+- Restore the complete responsive seeded ABM simulator layout, with its 3D replay, metrics, and playback controls.
+
 ## [0.1.14](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.13...v0.1.14) (2026-12-01)
 
 ### Summary

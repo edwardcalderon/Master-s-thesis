@@ -1,3 +1,10 @@
+## [0.1.15] - 2026-12-02
+
+### Resumen
+
+- Añade procedencia verificable de escenarios y controles de teclado accesibles en el simulador.
+- Recupera el diseño adaptable completo del simulador ABM con semilla, la reproducción 3D, sus métricas y controles.
+
 ## [0.1.14] - 2026-12-01
 
 ### Resumen

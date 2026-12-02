@@ -104,16 +104,27 @@ El manuscrito v0.8.14 y sus PDF bilingües son la versión publicada vigente. La
 v0.8.14 aclara que las comprobaciones de persistencia con capacidad fija y vinculada a
 reservas son distintas, sin añadir evidencia nueva de simulación. El issue #15
 está cerrado tras aprobar los criterios del manuscrito, los PDF bilingües, el encuadre de
-la contribución y la reproducción limpia. El PR #27 sigue abierto y en borrador. Declara la interfaz v0.1.16 / checkpoint v26,
-pero la rama se llama `release/edcalderon/v0.1.15`. Su base es `main` en `8b7b561` y su
-cabeza es `5adf89c`, por lo que está desactualizado frente al `main` actual en `aeb17ab`.
-No existe una etiqueta v0.1.15, así que v0.1.16 saltaría el siguiente patch secuencial
-de la interfaz después de v0.1.14. Esta candidata no está fusionada, etiquetada ni
-desplegada y no debe liberarse en su estado actual. Siguen pendientes la revisión completa
-con tecnología de asistencia, las comprobaciones tras el despliegue y la medición de
-rendimiento en un dispositivo móvil físico. La siguiente candidata debe prepararse con la
-versión secuencial correcta desde `main` vigente y superar de nuevo todas las verificaciones
-antes de publicar una etiqueta.
+la contribución y la reproducción limpia. El árbol de trabajo local sincronizado con
+`main` ahora contiene una candidata de interfaz v0.1.15 / checkpoint v25; el manuscrito
+v0.8.14 permanece igual. Los artefactos se prepararon con `pnpm release:patch` y
+`pnpm release:verify` pasa las 18 comprobaciones tras corregir el flujo para incrementar
+a la vez los marcadores del sitio de investigación y del tablero. La candidata está
+comprometida como `77e61d3` en el checkout local `main` y enviada al PR borrador
+[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), basado en el `main` de
+producción actual `12a7b24`. Aún no está fusionada, etiquetada ni desplegada; producción
+permanece en interfaz v0.1.14 / checkpoint v24 / manuscrito v0.8.14. Las dos
+verificaciones obligatorias pasaron en la cabeza `5108deb`: CI de la aplicación,
+ejecución `46988738997`, y verificación de liberación, ejecución `46988738939`. La
+revisión y la fusión del PR siguen pendientes.
+
+El PR #27 sigue abierto, desactualizado y no debe fusionarse ni etiquetarse. Declara la
+interfaz v0.1.16 / checkpoint v26 desde una rama llamada
+`release/edcalderon/v0.1.15`; su base es `8b7b561` y su cabeza `5adf89c`, mientras que
+el `main` actual parte de `12a7b24`. Salta el siguiente patch secuencial de interfaz.
+La candidata preparada v0.1.15 requiere revisión y publicación mediante el flujo
+obligatorio de PR. Siguen pendientes la revisión completa con tecnología de asistencia,
+las comprobaciones tras el despliegue y la medición de rendimiento en un dispositivo
+móvil físico.
 
 El issue #14 sigue abierto como registro de aceptación de validación empírica y robustez;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica

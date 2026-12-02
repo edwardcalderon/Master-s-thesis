@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const snapshotRoot = process.argv[2];
@@ -168,6 +169,37 @@ const manuscriptChanged = manuscriptValue(beforeEnglish) !== manuscriptValue(aft
   || manuscriptValue(beforeSpanish) !== manuscriptValue(afterSpanish);
 const checkpointChanged = jsonValue(beforeCheckpoint, "current") !== jsonValue(afterCheckpoint, "current");
 
+function hasWorkspaceReleaseTag(version) {
+  try {
+    execFileSync("git", ["show-ref", "--verify", "--quiet", `refs/tags/v${version}`], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isPreparedCandidateCheckpointRefinement() {
+  if (workspaceChanged || !checkpointChanged || !stateSource) return false;
+  let state;
+  try {
+    state = JSON.parse(stateSource);
+  } catch {
+    return false;
+  }
+  const version = afterVersion?.trim();
+  return Boolean(version)
+    && afterPackage?.trim()
+    && jsonValue(afterPackage, "version") === version
+    && state.preparedBy === "pnpm release:patch"
+    && state.scopes?.includes("ui")
+    && state.workspaceVersion === version
+    && state.uiCheckpoint === jsonValue(afterCheckpoint, "current")
+    && state.tags?.includes(`v${version}`)
+    && !hasWorkspaceReleaseTag(version);
+}
+
+const preparedCandidateCheckpointRefinement = isPreparedCandidateCheckpointRefinement();
+
 // PR #21 introduces the release gate while carrying forward the already-prepared
 // v0.1.12 / manuscript-v0.8.12 / UI-v22 baseline. Accept that one-time bootstrap
 // only when the base has no baseline record and every recorded version matches.
@@ -209,8 +241,8 @@ if (JSON.stringify(versionScopes) !== JSON.stringify(requiredScopes)) {
 if (requiredScopes.includes("manuscript") && !manuscriptChanged) {
   throw new Error("Manuscript sources changed without advancing the bilingual manuscript revision. Run pnpm release:patch -- --manuscript.");
 }
-if (requiredScopes.includes("ui") && (!workspaceChanged || !checkpointChanged)) {
-  throw new Error("Editorial UI sources changed without advancing the workspace/UI version and checkpoint. Run pnpm release:patch -- --ui.");
+if (requiredScopes.includes("ui") && ((!workspaceChanged && !preparedCandidateCheckpointRefinement) || !checkpointChanged)) {
+  throw new Error("Editorial UI sources changed without advancing the workspace/UI version and checkpoint, or without updating the checkpoint of an untagged prepared candidate. Run pnpm release:patch -- --ui.");
 }
 
 if (!stateSource || !changedFiles.includes("release-state.json")) {

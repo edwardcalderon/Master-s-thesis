@@ -1,8 +1,9 @@
 # THESIS-006 — Robustness and regime-complete analysis of the hybrid map
 
 - **Owner:** `edcalderon`
-- **Status:** IN PROGRESS
+- **Status:** IN PROGRESS — advisor response on the two author-proposed targets and representative-agent/ODD assumptions is still pending.
 - **Created:** 2026-11-26
+- **Updated:** 2026-12-02; active published manuscript v0.8.14.
 - **Focus:** CURRENT FOCUS
 - **Scope:** Follow up the completed first hybrid comparison in THESIS-005 and the exploratory H2 mechanism pilot reported in manuscript v0.8.4 and the subsequent v0.8.11 source audit.
 - **GitHub tracking:** canonical continuation tracker [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issue #14 is open as the acceptance record for unresolved validation and robustness work. Issue #18 is closed as a duplicate tracker; its forecast/state/stability work remains in #23. Issue #15 is closed after the v0.8.13 manuscript and reproducibility acceptance audit. Issue #12 is historical tracking.
@@ -11,9 +12,10 @@
 
 Determine whether the band-aware reduced map remains informative across more realistic
 operating regimes and whether any stability statement can be justified for a more
-complete hybrid representation. Preserve v0.8.4 as the current assessment baseline,
+complete hybrid representation. Preserve v0.8.4 as the frozen assessment baseline,
 v0.8.3 as the prior assessment snapshot, and v0.8.0 as the historical first hybrid-map
-comparison; no extension may overwrite them.
+comparison; the active published bilingual manuscript is v0.8.14. No extension may
+overwrite those assessment artifacts.
 
 The approved main question evaluates tracking-error trajectories over the tested
 capacity/depth grid. It does not claim regime-classification accuracy. The v0.8.4 H2
@@ -250,3 +252,36 @@ the 3,900-ID workspace inventory. No outcomes or metrics were read. This resolve
 seed comparison for the three retained local copies found, but not other external
 archives or previously inspected operating-condition cells. Advisor review remains
 pending, and no seed allocation, protocol freeze, or run is authorized.
+
+## Dual-target draft consistency review — 2026-12-02
+
+The advisor-review draft was checked against the active `abm.py` transition. Its
+forecast-origin convention matches the event order: the origin is an end-of-tick close,
+so the next transition begins with noise and the remaining agent rules. Target A
+correctly separates the second close that confirms sustained return from the runner's
+stored first-close landmark; it requires five complete follow-up closes and uses the
+same strict outside-band threshold implied by the runner's `band + 1e-12` in-band test.
+Target B's stated origins end at tick 19 for a 20-tick horizon, leaving one next close.
+The three noise branches collapse the runner's independent activation/side draws into
+inactive, buy-X, and sell-X probabilities, without conditioning on the stored seed or
+future schedule. A and B also retain separate outcomes, eligible populations, scores,
+and seed-clustered uncertainty.
+
+This source and specification consistency check found no internal timing mismatch to
+correct. It does not review or approve the proposed predictor family, score hierarchy,
+operating-condition holdouts, seed split, or representative-agent/ODD assumptions. The
+advisor's response remains pending; no protocol freeze, fitting, seed allocation, or
+THESIS-006 forecast evaluation was made. The deterministic and seeded parity commands
+run for UI/software validation only; no THESIS-006 trajectory-result tables were
+inspected. No manuscript change or release was made.
+
+## v0.8.14 tag reproduction recheck — 2026-12-02
+
+A fresh source-only archive was extracted from tag `manuscript-v0.8.14` at commit
+`aeb17abc91e645de6d4bbe51eb9dc6f00bfd14f7`. The bundled anonymous evaluation package
+completed with Python 3.12.3 and R 4.3.3; source-integrity checks passed and all 50
+deterministic output artifacts matched their pinned SHA-256 references. Outputs and the
+reproduction report are under `/tmp/thesis-v0.8.14-reproduction-audit/`; no repository
+files changed. This reruns the accepted evaluation package from the latest manuscript
+tag. It does not select seeds, freeze or extend the THESIS-006 protocol, or add new
+evidence. Advisor review remains pending; DATA-001 remains paused.

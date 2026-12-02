@@ -5,6 +5,7 @@ set -eu
 pnpm secrets:check
 # === secrets-check: end ===
 
+pnpm playground:provenance:check -- --index
 pnpm release:preparation:check
 
 # Ordinary commits need the scope guard, not the full release suite. A versioned

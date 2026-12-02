@@ -108,7 +108,7 @@ const english = {
   canvasFallbackPool: "DEX pool price",
   canvasFallbackError: "Tracking error e (ln)",
   canvasFallbackProduct: "Reserve product k = x·y",
-  canvasDescription: "Three-dimensional view of a synthetic constant-product pool. Two glass tanks represent X and Y reserves; a floor curve represents x times y equals k; a ring marks the CEX reference and band; an orb marks the pool price; four agents submit orders. The view can be rotated by pointer drag or arrow keys."
+  canvasDescription: "Three-dimensional view of a synthetic constant-product pool. Two glass tanks represent X and Y reserves; a floor curve represents x times y equals k; a ring marks the CEX reference and band; an orb marks the pool price; four agents submit orders. Rotate the view with the arrow keys or pointer drag; press Home to reset the camera."
 };
 
 type Copy = { [Key in keyof typeof english]: string };
@@ -221,7 +221,7 @@ const spanish: Copy = {
   canvasFallbackPool: "Precio de la piscina DEX",
   canvasFallbackError: "Error de seguimiento e (ln)",
   canvasFallbackProduct: "Producto de reservas k = x·y",
-  canvasDescription: "Vista tridimensional de una piscina sintética de producto constante. Dos tanques de vidrio representan las reservas X e Y; una curva en el suelo representa x por y igual a k; un anillo marca la referencia CEX y su banda; una esfera indica el precio de la piscina; cuatro agentes envían órdenes. La vista se puede rotar arrastrando el puntero o usando las flechas del teclado."
+  canvasDescription: "Vista tridimensional de una piscina sintética de producto constante. Dos tanques de vidrio representan las reservas X e Y; una curva en el suelo representa x por y igual a k; un anillo marca la referencia CEX y su banda; una esfera indica el precio de la piscina; cuatro agentes envían órdenes. Rote la vista con las flechas del teclado o arrastrando el puntero; pulse Inicio para restablecer la cámara."
 };
 
 export const microworldCopy = { en: english, es: spanish } satisfies Record<Locale, Copy>;

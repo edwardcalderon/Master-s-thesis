@@ -275,6 +275,7 @@ export default function WorldCanvas({ world, settings, locale, copy, resetKey, r
       className="microworld-canvas"
       role="img"
       aria-label={copy.canvasDescription}
+      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
       aria-hidden={canvasAvailable === false}
       tabIndex={canvasAvailable === false ? -1 : 0}
       onPointerDown={onPointerDown}

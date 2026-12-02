@@ -26,6 +26,8 @@ These folders preserve source checkpoints for the web interface. They do not rep
 - `v22/` records the current site source with the repository data panel and manuscript v0.8.12.
 - `v23/` records Improve responsive research evidence, playback controls, data provenance, and the shared 3D microworld across bilingual sections. (workspace/editorial UI 0.1.13; manuscript v0.8.13).
 - `v24/` records Add a bilingual interactive simulator dashboard. (workspace/editorial UI 0.1.14; manuscript v0.8.13).
+- `v25/` records Add verified scenario provenance and keyboard-accessible playground controls (workspace/editorial UI 0.1.15; manuscript v0.8.14).
+- `v26/` records the restored responsive seeded ABM simulator layout, with its 3D replay, metrics, and playback controls (workspace/editorial UI 0.1.15; manuscript v0.8.14).
 - `current.json` identifies the active UI checkpoint. It also records synchronized project/manuscript versions.
 
 Keep released checkpoint folders unchanged. Use `pnpm release:patch -- --ui --ui-summary "..."` to capture the live `src/` tree in the next checkpoint. Manuscript-only patches leave the UI checkpoint unchanged.

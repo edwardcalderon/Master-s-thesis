@@ -253,7 +253,8 @@ function App() {
     onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
   />;
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v24" data-current-section={currentSection}>
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v26" data-current-section={currentSection}>
+    <a className="skip-link" href="#top">{copy.header.skipToContent}</a>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>
         <span className="brand-mark" aria-hidden="true">
@@ -313,7 +314,7 @@ function App() {
       </dialog>
     </header>
 
-    <main id="top">
+    <main id="top" tabIndex={-1}>
       <section className="hero hero-compact page-pad" aria-labelledby="page-title">
         <div className="hero-copy">
           <h1 id="page-title">{content.thesis.title}</h1>

@@ -100,13 +100,25 @@ workflow as a merge gate.
 Manuscript v0.8.14 and its bilingual PDFs are the current published release. Revision
 v0.8.14 clarifies the abstract's distinct fixed-capacity and reserve-linked persistence
 checks without adding new simulation evidence. Issue #15 remains closed after its v0.8.13
-manuscript, bilingual PDF, contribution-framing, and clean reproduction criteria passed. Draft PR #27 remains open and in draft. It declares UI v0.1.16 / checkpoint v26, but its
-branch is named `release/edcalderon/v0.1.15`. Its base is `main` at `8b7b561` and its head
-is `5adf89c`, so it is stale against current `main` at `aeb17ab`. No v0.1.15 tag exists;
-v0.1.16 would skip the next sequential UI patch after published v0.1.14. Keep this candidate in draft and reprepare the next release from
-current `main`; do not tag the stale branch. Full assistive-technology screen-reader
+manuscript, bilingual PDF, contribution-framing, and clean reproduction criteria passed.
+The synchronized local `main` worktree now contains a prepared UI-only candidate v0.1.15 /
+checkpoint v25; manuscript v0.8.14 is unchanged. The release artifacts were generated
+with `pnpm release:patch`, and `pnpm release:verify` passes all 18 checks after the patch
+flow was fixed to advance the research and dashboard checkpoint markers together. The
+candidate is committed as `77e61d3` on local `main` and pushed to draft PR
+[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
+`main` at `12a7b24`. It is not merged, tagged, or deployed; production remains UI
+v0.1.14 / checkpoint v24 / manuscript v0.8.14. Both required workflows passed on PR
+head `5108deb`: App CI run `46988738997` and release verification run `46988738939`.
+Review and merge remain pending.
+
+Draft PR #27 remains open but stale and must not be merged or tagged. It declares UI
+v0.1.16 / checkpoint v26 from a branch named `release/edcalderon/v0.1.15`; its base is
+`8b7b561` and its head is `5adf89c`, while current `main` starts at `12a7b24`. It skips
+the next sequential UI patch. The prepared v0.1.15 candidate must be reviewed and
+published through the required release PR flow. Full assistive-technology screen-reader
 review, deployed-site checks, and measured physical-device mobile performance remain
-release gates.
+acceptance items.
 
 Issue #14 remains open as the empirical-validation and robustness acceptance record;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical
