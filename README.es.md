@@ -6,15 +6,11 @@ La experiencia pública toma como referencia algunos elementos útiles de [GeoAu
 
 La línea base publicada es la interfaz/espacio de trabajo v0.1.14, el manuscrito v0.8.13 y el checkpoint de interfaz v24. El PR #26 está fusionado; pasaron la verificación de la etiqueta exclusiva de interfaz y el despliegue de Pages. El siguiente parche exclusivo de interfaz, v0.1.15 / checkpoint v25, está en el [PR borrador #27](https://github.com/edwardcalderon/Master-s-thesis/pull/27); su CI de liberación pasó, pero siguen pendientes las comprobaciones en navegador y del sitio desplegado. Aún no tiene etiqueta ni se ha publicado; la revisión del manuscrito y sus PDF archivados siguen en v0.8.13. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.15)
+## 📋 Últimos cambios (v0.1.16)
 
 ### Resumen
 
-- Mejorar la navegación local al panel y aplazar las vistas interactivas y las secciones inferiores para reducir la carga inicial, conservando las rutas bilingües de investigación y evidencia.
-
-### Seguridad
-
-- Exigir una confirmación explícita de permiso escrito tanto en la CLI de Kraken como en la función de descarga directa; no se recopilaron datos CEX.
+- Corregir la procedencia de escenarios y verificar los hashes del modelo
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -84,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.15`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.16`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 

@@ -1,3 +1,9 @@
+## [0.1.16](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.15...v0.1.16) (2026-12-02)
+
+### Summary
+
+- Correct scenario export provenance and verify model source hashes
+
 ## [0.1.15](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.14...v0.1.15) (2026-12-02)
 
 ### Summary

@@ -136,3 +136,18 @@ scenario share/export reproduction documentation, and full keyboard review remai
 `pnpm --filter @tesis/web build`, the deterministic replay `--check`, and
 `git diff --check` pass. The build reports the existing JavaScript chunk warning above
 500 kB, which remains a bundle-size review item.
+
+## Provenance hash audit — 2026-12-02
+
+The deterministic scenario export had a stale `modelSource.sha256`: its pinned value
+matched the `model.ts` file from commit `cb03d126` (workspace v0.1.4), while the current
+model source hash is `bb53f62e…18a5` after reserve fields were added to each tracking
+state. The deterministic config hash and both stochastic source/config hashes match.
+
+The current local patch updates the deterministic source pin and bilingual scenario
+guidance, and adds `pnpm playground:provenance:check` to `release:verify` for all four
+source/configuration pins. The focused provenance check, deterministic and stochastic
+browser/Python parity checks, web typecheck, and `git diff --check` pass. The release flow prepared UI version v0.1.16 and checkpoint v26. The full
+`pnpm release:verify` run passed all 18 gates, including source provenance, simulator
+parity, type checks, build, and bilingual blind-PDF/layout checks. No tag or release has
+been created; the candidate is awaiting review in PR #27.

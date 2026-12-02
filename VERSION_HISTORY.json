@@ -94,5 +94,11 @@
     "date": "2026-12-02",
     "status": "prepared",
     "summary": "Prepared workspace/editorial UI version v0.1.15; publish after release verification."
+  },
+  {
+    "version": "0.1.16",
+    "date": "2026-12-02",
+    "status": "prepared",
+    "summary": "Prepared workspace/editorial UI version v0.1.16; publish after release verification."
   }
 ]

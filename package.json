@@ -1,6 +1,6 @@
 {
   "name": "master-thesis-lab",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "private": true,
   "packageManager": "pnpm@9.15.5",
   "engines": {
@@ -28,6 +28,7 @@
     "thesis:pdf:en-blind": "make -C thesis pdf-en-blind",
     "thesis:pdf:es-blind": "make -C thesis pdf-es-blind",
     "playground:parity:check": "sh scripts/check-browser-model-parity.sh",
+    "playground:provenance:check": "node scripts/check-playground-provenance.mjs",
     "playground:stochastic:parity:check": "node scripts/check-browser-stochastic-parity.mjs",
     "experiment:mvp:run": "python3 experiments/cex_dex_mvp/run.py",
     "experiment:mvp:check": "python3 experiments/cex_dex_mvp/check_invariants.py",

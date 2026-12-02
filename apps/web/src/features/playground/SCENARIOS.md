@@ -31,6 +31,7 @@ Open the local site, go to **Model of simulation**, then import the scenario JSO
 - Tracking inputs: CEX log shock −0.20 to +0.20 in 0.01 increments; capacity 0, 0.005, or 0.03; band 0.001 to 0.020 in 0.001 increments; delay 0–5 ticks; horizon 5–40 ticks. The shock is fixed at tick 1 and sustained return requires two in-band ticks.
 - Depth inputs: fixed X sale 100–2,000 in 50-unit increments; remaining reserves 0.20–1.00 in 0.05 increments.
 - Imports are limited to 32 KB and require matching source/configuration hashes. The file is a parameter snapshot for this browser model, not a thesis confirmation bundle, market-data record, or evidence of an empirical result.
+- A source or configuration change invalidates an older export, even when its inputs still fit the controls. Export it again from the checkout whose hashes are recorded in the file.
 
 ## Español
 
@@ -63,3 +64,4 @@ Abra el sitio local, vaya a **Modelo de simulación** e importe el JSON. Para ve
 - Entradas de seguimiento: choque logarítmico del CEX entre −0,20 y +0,20, en incrementos de 0,01; capacidad 0, 0,005 o 0,03; banda entre 0,001 y 0,020, en incrementos de 0,001; retraso de 0 a 5 ticks; horizonte de 5 a 40 ticks. El choque se aplica en el tick 1 y el retorno sostenido requiere dos ticks dentro de la banda.
 - Entradas de profundidad: venta fija de X entre 100 y 2.000 unidades, en incrementos de 50; reservas restantes entre 0,20 y 1,00, en incrementos de 0,05.
 - La importación admite archivos de hasta 32 KB y exige hashes coincidentes del código y la configuración. El archivo guarda parámetros de este modelo web; no es un paquete confirmatorio de la tesis, un registro de datos de mercado ni evidencia de un resultado empírico.
+- Un cambio en el código o la configuración invalida una exportación anterior, aunque sus entradas sigan dentro de los rangos admitidos. Exporte de nuevo el escenario desde la copia cuyos hashes quedan registrados en el archivo.

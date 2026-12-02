@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.15",
+  "workspaceVersion": "0.1.16",
   "manuscriptRevision": "v0.8.13",
-  "uiCheckpoint": "v25",
+  "uiCheckpoint": "v26",
   "tags": [
-    "v0.1.15"
+    "v0.1.16"
   ],
   "summaries": {
-    "ui": "Improve local dashboard navigation and defer interactive and below-fold views to reduce initial payload; retain the bilingual research and evidence paths."
+    "ui": "Correct scenario export provenance and verify model source hashes"
   }
 }

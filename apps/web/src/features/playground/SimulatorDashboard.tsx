@@ -52,7 +52,7 @@ export default function SimulatorDashboard({
     titleRef.current?.focus({ preventScroll: true });
   }, []);
 
-  return <div className="site-shell simulator-dashboard-shell" data-theme={theme} data-reading="off" data-ui-version="v25">
+  return <div className="site-shell simulator-dashboard-shell" data-theme={theme} data-reading="off" data-ui-version="v26">
     <header className="simulator-dashboard-topbar page-pad">
       <a className="simulator-dashboard-brand" href="#top" aria-label={copy.returnToResearch}>
         <span className="simulator-dashboard-mark" aria-hidden="true">MT</span>

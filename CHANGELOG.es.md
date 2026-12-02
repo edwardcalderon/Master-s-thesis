@@ -1,3 +1,9 @@
+## [0.1.16] - 2026-12-02
+
+### Resumen
+
+- Corregir la procedencia de escenarios y verificar los hashes del modelo
+
 ## [0.1.15] - 2026-12-02
 
 ### Resumen
