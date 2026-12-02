@@ -160,11 +160,15 @@ must not be shown as thesis findings. Keep Lean verification and routine CI on G
 
 ## Current Azure state recheck — 2026-12-02
 
-Read-only Azure CLI checks found the subscription enabled and the `rg-microworld`
-resource group containing a running Linux App Service on F1 with HTTPS-only enabled.
-The root health route (`/`, as defined in `infra/azure/webapp/app.py`) returned HTTP
-200. A request to `/api/health` returned 404 because that route is not defined. A
-subscription-wide resource-type count found zero `Microsoft.Compute/virtualMachines`.
+Read-only Azure CLI metadata returned two subscriptions whose names indicate Azure
+for Students: one is `Enabled` and the default subscription, and one is `Warned` and
+nondefault. `quotaId` and `spendingLimit` were null for both entries; that metadata does
+not reveal Sponsorship credit balance or expiry. Separately, the checked
+`rg-microworld` resource group contains a running Linux App Service on F1 with
+HTTPS-only enabled. Its root health route (`/`, as defined in
+`infra/azure/webapp/app.py`) returned HTTP 200. `/api/health` returned 404 because
+that route is not defined. A subscription-wide resource-type count found zero
+`Microsoft.Compute/virtualMachines`.
 
 The existing optional App Service is separate from the App MVP's requested single-VM
 deployment. It does not satisfy the VM, DNS, certificate-renewal, backup/restore, OTP
@@ -178,8 +182,9 @@ wholly unprovisioned; record precisely which deployment target is still outstand
   an interactive browser session is not available in this environment.
 - Observe one later scheduled shared-world refresh and preserve the fallback path if
   the feed is disabled or stale.
-- Check student credit/expiry in Sponsorships. F1 has a published $0 list price but a
-  daily CPU quota and no SLA; keep the endpoint optional and monitor quota usage.
+- Check the actual student credit balance and expiry in the Sponsorships portal; the
+  Azure CLI metadata above cannot establish either value. Keep the optional endpoint
+  bounded and monitor quota usage.
 - Replace `tick.py`'s placeholder evolution rule with real, reviewed tick semantics
   once THESIS-001 has a view on what a "live" instance of the model should mean.
 - The legacy `/api/scenario` mutation/dispatch route remains unconfigured. Do not expose
