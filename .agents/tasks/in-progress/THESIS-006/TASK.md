@@ -77,8 +77,10 @@ pressure-to-capacity diagnostic.
 - DATA-001 remains the separate real-market data and rights gate.
 - SIM-001 remains responsible for browser evidence and accessibility handoff; SIM-002
   remains the separate 3D replay/sandbox task.
-- The shared persistent/evolutionary world is outside this task. It requires a distinct
-  model, hypotheses, data/state retention design, and research scope.
+- The shared persistent/evolutionary world is explicitly deferred from the current
+  thesis and #14 acceptance scope; it is outside this task. Reopening it requires a
+  distinct model, hypotheses, data/state retention design, research scope, and advisor
+  approval.
 
 ## Next action
 
