@@ -170,3 +170,15 @@ The factor scan shows prior studies already cover the common shock/depth combina
 a cell split in the old 576-cell grid alone is not an unexamined regime holdout. The
 remaining inventory and advisor review must precede any seed allocation. DATA-001
 remains paused.
+
+## Local seed-column recheck — 2026-12-02
+
+The current local `experiments/cex_dex_mvp/output/` snapshot contains 181 CSV/CSV.GZ
+files; 73 expose a numeric `seed` column, covering 3,900 distinct IDs. All IDs fall
+inside the already documented ranges; none appear in 60,000–60,399 or 80,000–80,399 in
+these exports. The scan read seed values only, not metrics or trajectory outcomes. The
+run-output CSVs are not tracked in Git, so this is a local snapshot, not a complete
+repository-history or external-archive reconciliation. The seed/cell audit remains
+first-pass; advisor approval of both targets and the representative-agent/ODD
+assumptions remains pending. No seed allocation, protocol freeze, or run is authorized
+by this inventory. DATA-001 remains paused.

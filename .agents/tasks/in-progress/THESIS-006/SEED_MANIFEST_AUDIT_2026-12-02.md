@@ -1,8 +1,9 @@
 # THESIS-006 seed and manifest inventory — 2026-12-02
 
-**Status:** First-pass audit of the checked-in synthetic CEX/DEX experiment tree. It
-does not allocate seeds or establish a new held-out split. No simulation outcomes were
-opened for this inventory.
+**Status:** First-pass audit of checked-in synthetic CEX/DEX configurations and
+manifests, supplemented by a snapshot of generated outputs in the current local
+workspace. It does not allocate seeds or establish a new held-out split. No simulation
+outcomes were inspected for this inventory.
 
 ## Declared ranges and disposition
 
@@ -43,8 +44,10 @@ review.
 - Top-level JSON configurations under `experiments/cex_dex_mvp/` and every JSON run
   manifest/config under its `output/` tree were scanned for seed assignments,
   development/selection/confirmation ranges, and forbidden ranges.
-- Seed-keyed CSV files under the same experiment tree were inspected for actual `seed`
-  values. `seed_index` columns were not treated as random seed IDs.
+- Actual `seed` values were read from the generated CSV outputs in the current local
+  `experiments/cex_dex_mvp/output/` tree. `seed_index` columns were not treated as
+  random seed IDs. These run-output CSVs are not tracked in Git, so their inventory is
+  a workspace snapshot rather than a reproducible artifact in the repository.
 - The frozen protocol text and explicit exclusion records were read for the distinction
   between accepted runs, smoke checks, and failed/provisional attempts.
 - Repeated/archive copies of a manifest were consolidated by normalized range; they
@@ -89,9 +92,10 @@ operating-condition holdout across the project.
 
 ## Limits and required completion before allocation
 
-This audit covers the checked-in `experiments/cex_dex_mvp/` configs, manifests, seed CSVs,
-and associated protocol/exclusion records. It does not yet prove that every historical
-working copy, temporary output, notebook, or external archive has been reconciled; nor
+This audit covers the checked-in `experiments/cex_dex_mvp/` configs, manifests, and
+associated protocol/exclusion records, plus the current local generated-output snapshot.
+It does not yet prove that every historical working copy, temporary output, notebook,
+or external archive has been reconciled; nor
 does it identify operating-condition cells that are genuinely unexamined across all
 prior analyses. It is therefore a first-pass inventory, not the final allocation audit.
 The known factor levels above also show why a new evaluation must predeclare target-
@@ -109,4 +113,22 @@ Before selecting any new range or calling an evaluation held out:
    frozen. Record the exact seed IDs, cell IDs, hashes, and exclusions in a pre-run
    manifest.
 
-No range was selected. No result or confirmation outcome was inspected for this audit.
+No range was selected. No simulation or forecast outcome was inspected for this audit;
+this inventory makes no stability claim.
+
+## Local output seed-column recheck — 2026-12-02
+
+A second read-only scan covered the current local generated output tree. It enumerated
+181 CSV/CSV.GZ files; 73 contained a numeric `seed` column. Those columns contained
+3,900 distinct seed IDs, from 0 through 84,399, with no nonnumeric values and no IDs
+outside the ranges listed above. The unique IDs split as follows: 1,900 in 0–5,399;
+1,200 in 70,000–71,199; and 800 in 83,000–84,399. The declared exclusion ranges
+60,000–60,399 and 80,000–80,399 contributed no seed IDs to these current CSV exports.
+
+The scan used the `seed` field only; it did not inspect or summarize metrics, trajectory
+outcomes, or confirmation results. None of the 181 output CSV candidates is tracked in
+Git, so this evidence describes the current workspace snapshot and cannot establish
+completeness across other workspaces, temporary directories, repository history, or
+external archives. It also does not identify genuinely unexamined factor cells. The
+inventory remains first-pass; no seed range or cell split is selected, and advisor
+review remains required before any protocol freeze or run.
