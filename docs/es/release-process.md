@@ -101,13 +101,16 @@ release-verification” antes de depender del flujo como condición de fusión.
 
 El manuscrito v0.8.13 y sus PDF bilingües siguen siendo la versión aceptada. El issue #15
 está cerrado tras aprobar los criterios del manuscrito, los PDF bilingües, el encuadre de
-la contribución y la reproducción limpia. La candidata actual v0.1.15 / checkpoint v25
-es solo de interfaz y está en el PR borrador #27. Sus verificaciones de liberación y CI de
-la aplicación pasaron en la última cabeza sincronizada; cualquier actualización posterior
-desde `main` requiere nuevas comprobaciones. Aún no está fusionada, etiquetada ni
-desplegada. Siguen pendientes la revisión completa con tecnología de asistencia, las
-comprobaciones tras el despliegue y la medición de rendimiento en móvil; por eso todavía
-no se debe publicar la siguiente etiqueta.
+la contribución y la reproducción limpia. El PR borrador #27 declara la interfaz v0.1.16 /
+checkpoint v26, aunque la rama se llama `release/edcalderon/v0.1.15`. En esta revisión
+apuntaba a `main` en `8b7b561`, anterior al `main` auditado en `8106be5`; GitHub informó
+que no era fusionable. No existe una etiqueta o referencia publicada v0.1.15, por lo que v0.1.16
+saltaría el siguiente patch secuencial. Esta candidata no está fusionada, etiquetada ni
+desplegada y no debe liberarse en su estado actual. Siguen pendientes la revisión completa
+con tecnología de asistencia, las comprobaciones tras el despliegue y la medición de
+rendimiento en un dispositivo móvil físico. La siguiente candidata debe prepararse con la
+versión secuencial correcta desde `main` vigente y superar de nuevo todas las verificaciones
+antes de publicar una etiqueta.
 
 El issue #14 sigue abierto como registro de aceptación de validación empírica y robustez;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica
@@ -117,6 +120,11 @@ tareas pendientes se conservan en el #23. Una comprobación de Azure de solo lec
 ninguna máquina virtual Compute en la suscripción. Esto no satisface el despliegue de la
 VM de la App ni sus comprobaciones operativas. DATA-001 sigue pausada por instrucción de
 la persona responsable; no se recopilaron ni analizaron datos de mercado.
+
+En THESIS-006, la decisión del autor de evaluar ambos objetivos por separado no equivale a
+una aprobación de la dirección. La revisión de los objetivos y de los supuestos ODD/agentes
+representativos sigue pendiente; el protocolo está en borrador y no se han seleccionado
+semillas ni iniciado nuevas ejecuciones.
 
 ---
 

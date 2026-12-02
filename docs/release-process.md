@@ -98,12 +98,14 @@ workflow as a merge gate.
 
 Manuscript v0.8.13 and its bilingual PDFs remain the accepted manuscript release. Issue
 #15 is closed after the manuscript, bilingual PDF, contribution-framing, and clean
-reproduction criteria passed. The current v0.1.15 / checkpoint v25 candidate is UI-only
-in draft PR #27. Its release verification and App CI passed on the last synchronized
-candidate head; a later `main` sync requires fresh checks. It is not merged, tagged, or
-deployed. Full assistive-technology screen-reader review, post-merge deployed behavior,
-and measured mobile performance remain release gates, so the next tag is not ready to
-publish.
+reproduction criteria passed. Draft PR #27 declares UI v0.1.16 / checkpoint v26, but its
+branch is named `release/edcalderon/v0.1.15`. At the time of this audit, it targeted
+`main` at `8b7b561`, behind the audited `main` baseline `8106be5`; GitHub reported it as
+unmergeable. No v0.1.15 tag exists; v0.1.16 would skip the next sequential patch after
+published v0.1.14. Keep this candidate in draft and reprepare the next release from
+current `main`; do not tag the stale branch. Full assistive-technology screen-reader
+review, deployed-site checks, and measured physical-device mobile performance remain
+release gates.
 
 Issue #14 remains open as the empirical-validation and robustness acceptance record;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical
@@ -111,6 +113,9 @@ continuation checklist. Issues #16, #18, and #22 are closed duplicate trackers, 
 unfinished work retained in #23. On 2026-12-02, a read-only Azure recheck found the
 optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM in the
 subscription. This does not satisfy the App MVP VM deployment or its operational checks.
+For THESIS-006, the author selected both forecast targets for separate evaluation; this is
+not advisor approval. Review of the targets and representative-agent / ODD assumptions
+remains pending, the protocol is not frozen, and no new run is authorized.
 DATA-001 remains paused at the maintainer's direction; no market data were collected or
 analyzed.
 

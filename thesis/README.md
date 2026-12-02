@@ -9,7 +9,7 @@ together.
 - English PDF: `main.pdf`
 - Spanish PDF: `es/main.pdf`
 
-## Research status — checked 2026-12-01
+## Research status — checked 2026-12-02
 
 ### Status at a glance
 
@@ -18,15 +18,15 @@ together.
 | Thesis contribution | A bounded comparison inside a declared synthetic CEX/DEX model. It does not establish market behavior or provider decision-making. |
 | Evidence | 13,500 paired main paths and 172,800 fresh-seed confirmation paths across 576 cells. Four clean-archive runs of the anonymous package reproduce all 50 pinned artifacts, including a fresh run from the v0.8.13 archived bundle. |
 | Web laboratory | Bilingual aggregate H1-H3 evidence and selected 3D/2D paths are available. Selected paths are illustrations, not independent estimates; deployed accessibility and measured mobile performance remain open. |
-| App MVP | PR #20's Expo/PocketBase code is merged on main. Azure has not been provisioned; deployment, live OTP/feed, network-boundary, backup, and device checks remain open under #23. |
-| External validation | No synchronized market evaluation has been run. CEX data rights and a preregistered evaluation window remain unresolved. |
-| Remaining review | Browser model 0.3.0 matches Python across 72 tracking configurations (1,512 states) and five fixed-sale cases. A separate model 0.4.0 port matches Python across 144 seeded paths (3,024 tick states), including role actions and conservation. Its sandbox component and bilingual labels now pass TypeScript checks; browser-level replay review, full accessibility/deployment checks, and measured mobile performance remain open. H3 remains aggregate because the source artifacts do not support a faithful event-level trace. |
-| Release readiness | Prepared candidate: manuscript v0.8.13, workspace/editorial UI v0.1.13, checkpoint v23. All 17 release-verification gates pass. The candidate is not merged or published. |
-| Tracking | Master follow-up [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the sole open project checklist for work consolidated from #14, #16, #18, and #22. The v0.8.13 manuscript audit in #15 is complete. Those four source issues are closed as duplicate trackers; #17 and PRs #20 and #21 are complete. |
+| App MVP | PR #20's Expo/PocketBase code is merged on `main`. A read-only Azure recheck on 2026-12-02 found the optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM. The target single-VM deployment and live OTP/feed, network-boundary, backup, and device checks remain open under #23. |
+| External validation | No synchronized market evaluation has been run. CEX data rights and a preregistered evaluation window remain unresolved; DATA-001 is paused and no market data were collected or analyzed. |
+| Remaining review | Browser model 0.3.0 matches Python across 72 tracking configurations (1,512 states) and five fixed-sale cases. A separate model 0.4.0 port matches Python across 144 seeded paths (3,024 tick states), including role actions and conservation. The author selected forecast targets A and B for separate evaluation, but advisor review of both targets and the representative-agent/ODD assumptions remains unrecorded; no new protocol or run is approved. Full assistive-technology, deployed-site, and physical-device performance checks remain open. H3 remains aggregate because the source artifacts do not support a faithful event-level trace. |
+| Release readiness | Published baseline: manuscript v0.8.13, workspace/editorial UI v0.1.14, checkpoint v24. Draft PR #27 declares UI v0.1.16/checkpoint v26 but is based on stale `main` and skips the next sequential patch. It remains unreleasable pending corrected versioning and outstanding review gates. |
+| Tracking | Issue [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) remains open as the acceptance record; [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical continuation checklist. Issue #15 is closed after its v0.8.13 manuscript/reproduction audit. Issues #16, #18, and #22 are closed duplicate trackers; #17 and PRs #20, #21, #24, and #26 are complete. |
 
 This status distinguishes completed synthetic evidence from open external-validation and product-quality work. “Reproducible” here refers to the named artifacts and protocols; it does not imply market validation.
 
-The active English and Spanish sources declare v0.8.13. The v0.8.12 snapshot remains unchanged; the v0.8.13 bilingual sources and named PDFs are archived and indexed. The current candidate passed all 17 release-verification gates on 2026-12-01; it remains unpublished pending pull-request review and merge. The model is a synthetic, zero-fee CEX/DEX system: the CEX provides an exogenous reference price, and the DEX is a two-asset constant-product pool. Rule-based agents follow a fixed update order; arbitrage capacity is finite per tick, and the scenario prescribes a one-time liquidity withdrawal. The contribution is a narrow, model-specific comparison of how bounded arbitrage capacity and a prescribed withdrawal affect tracking error and persistence after a sustained return to the tolerance band. It does not claim to study CEX/DEX interaction for the first time: related AMM and agent-based work already studies arbitrage, liquidity provision, and liquidity changes. The current literature comparison names Angeris et al.'s agent-based AMM analysis and Aoyagi and Ito's coexisting limit-order-book/AMM model to delimit the thesis's exogenous CEX reference and lack of an order book or endogenous venue choice. The model does not estimate a provider's withdrawal decision or establish market performance.
+The active English and Spanish sources declare v0.8.13. The v0.8.12 snapshot remains unchanged; the v0.8.13 bilingual sources and named PDFs are archived and indexed. The latest `pnpm release:verify` passed on the audited `main` baseline; the published UI baseline is v0.1.14/checkpoint v24. The model is a synthetic, zero-fee CEX/DEX system: the CEX provides an exogenous reference price, and the DEX is a two-asset constant-product pool. Rule-based agents follow a fixed update order; arbitrage capacity is finite per tick, and the scenario prescribes a one-time liquidity withdrawal. The contribution is a narrow, model-specific comparison of how bounded arbitrage capacity and a prescribed withdrawal affect tracking error and persistence after a sustained return to the tolerance band. It does not claim to study CEX/DEX interaction for the first time: related AMM and agent-based work already studies arbitrage, liquidity provision, and liquidity changes. The current literature comparison names Angeris et al.'s agent-based AMM analysis and Aoyagi and Ito's coexisting limit-order-book/AMM model to delimit the thesis's exogenous CEX reference and lack of an order book or endogenous venue choice. The model does not estimate a provider's withdrawal decision or establish market performance.
 
 The main experiment comprises 13,500 paired paths over 20 ticks. Fresh-seed confirmation spans 576 cells and 172,800 paths; 206 cells have less than 95% recovery-with-follow-up coverage, so conditional departure rates are reported with coverage. These are paired simulation paths, not independent market observations.
 
@@ -38,32 +38,26 @@ The v0.8.1 pilot of three public DEX swaps is no longer presented as thesis evid
 
 The local production build was checked in headless Chromium on 2026-12-01: valid tracking and depth scenario files round-tripped; imported outputs were recalculated; malformed, unsupported, out-of-range, and oversized files were rejected without changing active inputs; local-storage quota/security errors were reported; and the frozen findings and evidence sections remained unchanged. A separate production preview checked the synchronized H1 replay at tick 3 in English and Spanish, plus the H2 depth selector and all four stored paths: matched static/withdrawal pairs at depths 0.5 and 1.0. At depth 1, both selected paths return at tick 3, have equal maximum errors, and show no five-tick departure; stepping to tick 1 updates the event caption in both languages. At 390×844, the Spanish page has no horizontal overflow. These H2 paths are selected illustrations, not seed-level estimates. The bilingual Canvas 2D fallback now reports the tick, CEX and pool prices, error, reserves, and reserve product; local phone-width checks simulated an unavailable context and context loss/restoration in both languages without horizontal overflow. The deterministic model 0.3.0 matches Python across 72 tracking configurations (1,512 states) and five fixed-sale cases. A separate seeded model-0.4.0 port matches Python across 144 paths (3,024 tick states), including role actions, event order, wallet balances, metrics, and conservation. Its sandbox component and bilingual copy pass the current TypeScript check; browser-level replay review remains open. H3 remains an aggregate comparison because the source artifacts do not support a faithful event-level trace; deployed behavior, full accessibility review, and measured mobile performance remain open. The PinchTab clipboard API was unavailable.
 
-The archived Monte Carlo outputs retain their historical identifiers and seed records. The approved questions remain in question-control.json. Fresh held-out robustness and clean reruns for the named synthetic protocols are complete. Remaining research, App deployment, browser accessibility/performance, and repository-governance work is tracked only in [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issues #14, #16, #18, and #22 were closed as duplicate trackers, with their remaining work preserved in #23. The v0.8.13 audit in #15 is complete; issue #17 is complete.
+The archived Monte Carlo outputs retain their historical identifiers and seed records. The approved questions remain in question-control.json. Fresh held-out robustness and clean reruns for the named synthetic protocols are complete. Remaining research, App deployment, browser accessibility/performance, and repository-governance work is tracked in [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23), while #14 remains open as the acceptance record. Issues #16, #18, and #22 are closed duplicate trackers, with their remaining work preserved in #23. The v0.8.13 audit in #15 is complete and closed; issue #17 is complete.
 
-## Default branch and author checkout — checked 2026-12-01
+## Default branch and release status — checked 2026-12-02
 
-GitHub main is at `3c75a8d` and includes PR #20; the PR #21 release-flow merge
-`a725dc4` is an ancestor. The default-branch
-baseline identifies workspace/editorial UI v0.1.12, manuscript v0.8.12, and UI checkpoint
-v22. PR #21 installs the scoped release-patch flow on main. The release-state record is
-a carried baseline, not a newly prepared release. Repository branch-protection settings
-could not be read with the connected account; a repository administrator must confirm
-that the release-verification job is required.
+At the start of this status audit, GitHub `main` and the clean local checkout matched at
+`8106be5e309bd760868fdb243333efbd5a65b53e`. The published baseline is workspace/editorial UI v0.1.14, UI checkpoint v24,
+and manuscript v0.8.13. The current repository tags are `v0.1.14` and
+`manuscript-v0.8.13`.
 
-The prepared candidate is on branch `release/v0.1.13`, based on repository main
-`3c75a8d`, with manuscript v0.8.13 and UI checkpoint v23. All 17 release-verification
-gates passed on 2026-12-01, and `release-state.json` records the selected manuscript and
-UI scopes. It is not merged or published; publish tags only after the reviewed PR is
-merged. Record the release date in snapshot and changelog metadata, not in version
-identifiers or PDF filenames.
+Draft PR #27 is not a valid next release candidate. At the time of this audit, its base
+was `main` at `8b7b561`, its head was `5adf89c`, and GitHub reported it as unmergeable.
+The branch name
+is `release/edcalderon/v0.1.15`, while its title and package contents declare v0.1.16 / UI
+checkpoint v26. No v0.1.15 tag exists, so publishing v0.1.16 would skip the next
+sequential patch. Keep the PR in draft; reprepare the candidate on current `main` with
+the next sequential identifiers after the remaining review gates and fresh verification
+are complete. Do not publish a tag from this stale branch. Record release dates in
+snapshot and changelog metadata, not in version identifiers or PDF filenames.
 
-All remaining project work is tracked in the single open [master follow-up issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-The final manuscript-candidate audit in #15 passed: both-language PDFs, archived source
-integrity, and all 50 anonymous reproduction hashes were checked. Issue #15 is closed.
-Issues #14, #16, #18, and #22
-are closed as duplicate trackers only; their remaining work is in #23. Issue #17 and PRs
-#20 and #21 are complete. Remaining market-rights, forecast/stability, App operations,
-accessible replay, performance, and release-governance criteria are listed in #23.
+Issue #14 remains open as the acceptance record, and [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical continuation checklist. The v0.8.13 manuscript audit in #15 is complete and the issue is closed. Issues #16, #18, and #22 are closed duplicate trackers; issue #17 and PRs #20, #21, #24, and #26 are complete. DATA-001 remains paused with no market-data collection or analysis. The author selected both THESIS-006 forecast targets, but advisor review of the targets and representative-agent/ODD assumptions is not documented and the protocol remains unfrozen. Full assistive-technology review, deployed-site checks, physical-device mobile-performance measurement, and optional App operations remain open in #23.
 
 ## Research-question change control
 
