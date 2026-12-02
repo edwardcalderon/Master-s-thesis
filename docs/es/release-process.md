@@ -88,24 +88,27 @@ académica.
 El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. El PR #26
 integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
 despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
-(ejecuciones `46764677818` y `46767268514`). Después, `main` recibió actualizaciones
-documentales del estado de tareas y del alcance de estabilidad de THESIS-006. Los
-identificadores publicados siguen siendo interfaz editorial/espacio de trabajo v0.1.14,
-checkpoint v24 y manuscrito v0.8.13. Esas actualizaciones no cambiaron versiones, fuentes
-del manuscrito ni PDF.
+(ejecuciones `46764677818` y `46767268514`). Después, `main` recibió actualizaciones documentales del estado de tareas y del alcance
+de estabilidad de THESIS-006. Los identificadores publicados son interfaz editorial/espacio
+de trabajo v0.1.14, checkpoint v24 y manuscrito v0.8.14 (`manuscript-v0.8.14`). La
+liberación solo del manuscrito pasó la verificación de etiqueta y las comprobaciones de los
+PDF bilingües; la publicación en Pages también finalizó correctamente. La versión y el
+checkpoint de interfaz no cambiaron.
 
 La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
 `main` no está protegida. Una persona administradora debe activar la protección de rama
 o un conjunto de reglas y exigir “Verify thesis and editorial UI releases /
 release-verification” antes de depender del flujo como condición de fusión.
 
-El manuscrito v0.8.13 y sus PDF bilingües siguen siendo la versión aceptada. El issue #15
+El manuscrito v0.8.14 y sus PDF bilingües son la versión publicada vigente. La revisión
+v0.8.14 aclara que las comprobaciones de persistencia con capacidad fija y vinculada a
+reservas son distintas, sin añadir evidencia nueva de simulación. El issue #15
 está cerrado tras aprobar los criterios del manuscrito, los PDF bilingües, el encuadre de
-la contribución y la reproducción limpia. El PR borrador #27 declara la interfaz v0.1.16 /
-checkpoint v26, aunque la rama se llama `release/edcalderon/v0.1.15`. En esta revisión
-apuntaba a `main` en `8b7b561`, anterior al `main` auditado en `8106be5`; GitHub informó
-que no era fusionable. No existe una etiqueta o referencia publicada v0.1.15, por lo que v0.1.16
-saltaría el siguiente patch secuencial. Esta candidata no está fusionada, etiquetada ni
+la contribución y la reproducción limpia. El PR #27 sigue abierto y en borrador. Declara la interfaz v0.1.16 / checkpoint v26,
+pero la rama se llama `release/edcalderon/v0.1.15`. Su base es `main` en `8b7b561` y su
+cabeza es `5adf89c`, por lo que está desactualizado frente al `main` actual en `aeb17ab`.
+No existe una etiqueta v0.1.15, así que v0.1.16 saltaría el siguiente patch secuencial
+de la interfaz después de v0.1.14. Esta candidata no está fusionada, etiquetada ni
 desplegada y no debe liberarse en su estado actual. Siguen pendientes la revisión completa
 con tecnología de asistencia, las comprobaciones tras el despliegue y la medición de
 rendimiento en un dispositivo móvil físico. La siguiente candidata debe prepararse con la

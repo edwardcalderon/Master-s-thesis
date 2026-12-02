@@ -87,22 +87,23 @@ PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged t
 bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
 and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
 Subsequent `main` commits document current task status and the bounded THESIS-006
-stability scope. The published identifiers remain workspace/editorial UI v0.1.14, UI
-checkpoint v24, and manuscript v0.8.13. These documentation updates did not change
-release versions, manuscript sources, or PDFs.
+stability scope. The current published identifiers are workspace/editorial UI v0.1.14,
+UI checkpoint v24, and manuscript v0.8.14 (`manuscript-v0.8.14`). The manuscript-only
+release passed tag verification and bilingual PDF checks; the Pages publication also
+completed successfully. UI version and checkpoint did not change.
 
 The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
 repository administrator must enable branch protection or a ruleset and require
 “Verify thesis and editorial UI releases / release-verification” before relying on the
 workflow as a merge gate.
 
-Manuscript v0.8.13 and its bilingual PDFs remain the accepted manuscript release. Issue
-#15 is closed after the manuscript, bilingual PDF, contribution-framing, and clean
-reproduction criteria passed. Draft PR #27 declares UI v0.1.16 / checkpoint v26, but its
-branch is named `release/edcalderon/v0.1.15`. At the time of this audit, it targeted
-`main` at `8b7b561`, behind the audited `main` baseline `8106be5`; GitHub reported it as
-unmergeable. No v0.1.15 tag exists; v0.1.16 would skip the next sequential patch after
-published v0.1.14. Keep this candidate in draft and reprepare the next release from
+Manuscript v0.8.14 and its bilingual PDFs are the current published release. Revision
+v0.8.14 clarifies the abstract's distinct fixed-capacity and reserve-linked persistence
+checks without adding new simulation evidence. Issue #15 remains closed after its v0.8.13
+manuscript, bilingual PDF, contribution-framing, and clean reproduction criteria passed. Draft PR #27 remains open and in draft. It declares UI v0.1.16 / checkpoint v26, but its
+branch is named `release/edcalderon/v0.1.15`. Its base is `main` at `8b7b561` and its head
+is `5adf89c`, so it is stale against current `main` at `aeb17ab`. No v0.1.15 tag exists;
+v0.1.16 would skip the next sequential UI patch after published v0.1.14. Keep this candidate in draft and reprepare the next release from
 current `main`; do not tag the stale branch. Full assistive-technology screen-reader
 review, deployed-site checks, and measured physical-device mobile performance remain
 release gates.

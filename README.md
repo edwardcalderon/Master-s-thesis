@@ -6,7 +6,7 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
 
-The published baseline is workspace/editorial UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. Draft PR #27 is not releasable: it is stale against `main` and declares v0.1.16, which skips the next sequential patch. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md) for current gates.
+The published baseline is workspace/editorial UI v0.1.14, manuscript v0.8.14, and UI checkpoint v24. Draft PR #27 is not releasable: it is stale against `main` and declares v0.1.16, which skips the next sequential UI patch. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md) for current gates.
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
@@ -26,7 +26,7 @@ For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub release
 
 ## Earlier preliminary analysis — 29 Oct 2026
 
-The material below documents an earlier mechanism-first analysis of CEX/DEX price tracking, bounded arbitrage, and liquidity fragility. It is historical context, not the current manuscript description. The accepted v0.8.13 bilingual manuscript is the current release; see the [thesis status](thesis/README.md) for the research question, contribution, evidence, limitations, and release readiness.
+The material below documents an earlier mechanism-first analysis of CEX/DEX price tracking, bounded arbitrage, and liquidity fragility. It is historical context, not the current manuscript description. The current bilingual manuscript release is v0.8.14; see the [thesis status](thesis/README.md) for the research question, contribution, evidence, limitations, and release readiness.
 
 - The public site publishes the final English and required Spanish PDFs after the paired build.
 - [Current reproducible MVP](experiments/cex_dex_mvp/README.md)

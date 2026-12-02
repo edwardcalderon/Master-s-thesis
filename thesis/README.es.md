@@ -19,12 +19,12 @@ La edición en inglés es la principal. Cada revisión del manuscrito debe inclu
 | App MVP | El código Expo/PocketBase está integrado. La comprobación de Azure del 2026-12-02 encontró un App Service Linux F1 opcional activo, pero ninguna máquina virtual Compute; por tanto, el despliegue del MVP y las verificaciones de OTP/feed, límites de red, copias y dispositivos siguen pendientes en el #23. |
 | Validación externa | No se ha ejecutado una evaluación sincronizada de mercado. Los derechos de datos CEX y el protocolo de evaluación siguen sin resolverse; DATA-001 está pausado y no se recopilaron ni analizaron datos de mercado. |
 | Revisión pendiente | Los modelos 0.3.0 y 0.4.0 conservan las comprobaciones de paridad ya documentadas. Siguen pendientes las revisiones de tecnología de asistencia, comportamiento desplegado y rendimiento en un dispositivo móvil físico. En THESIS-006, el autor indicó evaluar por separado ambos objetivos de pronóstico; la revisión de la dirección, incluidas las hipótesis de agentes representativos/ODD, no está documentada y el protocolo no está congelado. H3 sigue siendo una comparación agregada, no una reproducción fiel por evento. |
-| Preparación de versión | Baseline publicado: interfaz/espacio de trabajo v0.1.14, checkpoint v24, manuscrito v0.8.13. `pnpm release:verify` pasó en `main`; los cambios posteriores son solo documentales. El PR #27 no es una candidata lista para liberar: declara v0.1.16/checkpoint v26, tiene una base desactualizada y omite el siguiente patch secuencial. |
+| Preparación de versión | Baseline publicado: manuscrito v0.8.14, interfaz/espacio de trabajo v0.1.14, checkpoint v24. La v0.8.14 aclara que dos resultados de persistencia usan reglas de capacidad distintas; no añade evidencia nueva de simulación. La verificación de etiqueta, CI de App y publicación de Pages pasaron. El PR #27 declara v0.1.16/checkpoint v26 sobre una base desactualizada y omite el siguiente patch secuencial de la interfaz. |
 | Seguimiento | El issue [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) permanece abierto como registro de aceptación; [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica de continuación. El #15 está cerrado tras completar la auditoría de manuscrito y reproducción v0.8.13. Los #16, #18 y #22 se cerraron como trackers duplicados; sus tareas restantes siguen en #23. |
 
 Este estado separa la evidencia sintética completada del trabajo pendiente de validación externa y calidad del producto. “Reproducible” se refiere aquí a los artefactos y protocolos indicados; no implica validación de mercado.
 
-Las fuentes activas en inglés y español declaran v0.8.13. La instantánea v0.8.12 permanece intacta; las fuentes bilingües y los PDF nominales de v0.8.13 están archivados e indexados. El manuscrito v0.8.13 es la revisión aceptada; la versión publicada del sitio es v0.1.14/checkpoint v24. El modelo es un sistema CEX/DEX sintético y sin comisiones: el CEX aporta un precio de referencia exógeno y el DEX es una piscina de producto constante con dos activos. Los agentes siguen reglas y un orden de actualización fijo; la capacidad de arbitraje es finita por tick y el escenario prescribe un retiro único de liquidez. El aporte es una comparación acotada y específica del modelo sobre cómo la capacidad limitada de arbitraje y un retiro prescrito afectan el error de seguimiento y su persistencia después de un retorno sostenido a la banda de tolerancia. No afirma estudiar por primera vez la interacción CEX/DEX: trabajos previos sobre AMM y modelos basados en agentes ya analizan arbitrajistas, proveedores de liquidez y cambios de liquidez. La comparación actual de literatura nombra el análisis de AMM basado en agentes de Angeris et al. y el modelo de coexistencia entre libro de órdenes y AMM de Aoyagi e Ito para delimitar que esta tesis trata el CEX como referencia exógena y no modela un libro de órdenes ni la elección endógena de mercado. El modelo no estima la decisión de retiro de un proveedor ni demuestra desempeño de mercado.
+Las fuentes activas en inglés y español declaran v0.8.14. La instantánea v0.8.13 permanece intacta; las fuentes bilingües y los PDF nominales de v0.8.14 están archivados e indexados. La revisión v0.8.14 aclara en ambos resúmenes que las comprobaciones de persistencia con capacidad fija y vinculada a reservas usan reglas distintas; no añade evidencia nueva de simulación. La verificación de etiqueta, CI de App y publicación de Pages pasaron. La interfaz publicada permanece en v0.1.14/checkpoint v24. El modelo es un sistema CEX/DEX sintético y sin comisiones: el CEX aporta un precio de referencia exógeno y el DEX es una piscina de producto constante con dos activos. Los agentes siguen reglas y un orden de actualización fijo; la capacidad de arbitraje es finita por tick y el escenario prescribe un retiro único de liquidez. El aporte es una comparación acotada y específica del modelo sobre cómo la capacidad limitada de arbitraje y un retiro prescrito afectan el error de seguimiento y su persistencia después de un retorno sostenido a la banda de tolerancia. No afirma estudiar por primera vez la interacción CEX/DEX: trabajos previos sobre AMM y modelos basados en agentes ya analizan arbitrajistas, proveedores de liquidez y cambios de liquidez. La comparación actual de literatura nombra el análisis de AMM basado en agentes de Angeris et al. y el modelo de coexistencia entre libro de órdenes y AMM de Aoyagi e Ito para delimitar que esta tesis trata el CEX como referencia exógena y no modela un libro de órdenes ni la elección endógena de mercado. El modelo no estima la decisión de retiro de un proveedor ni demuestra desempeño de mercado.
 
 El experimento principal comprende 13.500 trayectorias pareadas de 20 ticks. La confirmación con semillas nuevas cubre 576 celdas y 172.800 trayectorias; 206 celdas tienen una cobertura de recuperación con seguimiento inferior al 95 %, por lo que las tasas condicionales de salida se informan junto con esa cobertura. Son trayectorias pareadas de simulación, no observaciones independientes de mercado.
 
@@ -40,22 +40,20 @@ Los resultados Monte Carlo archivados conservan sus identificadores y semillas h
 
 ## Estado de main y de la liberación — verificado el 2026-12-02
 
-Al inicio de esta revisión, `main` local y GitHub coincidían en el commit
-`8106be5e309bd760868fdb243333efbd5a65b53e`. La versión publicada es la interfaz/espacio
-de trabajo v0.1.14/checkpoint v24; el manuscrito aceptado y sus PDF bilingües son v0.8.13.
-`pnpm release:verify` pasó en este estado. Los cambios documentales posteriores no
-modificaron el manuscrito, los PDF ni la versión de la interfaz.
+La etiqueta `manuscript-v0.8.14` apunta al commit de liberación
+`aeb17abc91e645de6d4bbe51eb9dc6f00bfd14f7`. En el momento de la liberación, `main`
+local y GitHub coincidían en ese commit. Los identificadores publicados son interfaz/espacio
+de trabajo v0.1.14, checkpoint v24 y manuscrito v0.8.14. La verificación de etiqueta,
+CI de App y publicación de Pages pasaron.
 
-El PR borrador #27 no es publicable. Su título y contenido declaran v0.1.16/checkpoint
-v26, pero la rama se llama `release/edcalderon/v0.1.15`; en esta revisión GitHub informó
-que se basaba en `8b7b561`, anterior al `main` auditado, y que no era fusionable. No existe una etiqueta o
+El PR #27 sigue abierto y en borrador; no es la siguiente versión publicable de la interfaz. Su título y contenido declaran v0.1.16/checkpoint v26, pero la rama se llama `release/edcalderon/v0.1.15`. Su base es `main` en `8b7b561` y su cabeza es `5adf89c`, por lo que está desactualizado frente al `main` actual en `aeb17ab`. No existe una etiqueta o
 referencia publicada v0.1.15; por tanto, liberar v0.1.16 saltaría el siguiente patch
 secuencial. No se debe etiquetar esta candidata. La revisión con tecnología de asistencia,
 las comprobaciones tras el despliegue y la medición de rendimiento en un dispositivo móvil
 físico siguen pendientes. La siguiente candidata debe prepararse desde el `main` vigente
 con la secuencia correcta y volver a superar sus verificaciones antes de publicar.
 
-El issue #15 está cerrado tras la auditoría de manuscrito y reproducción v0.8.13. El #14
+El issue #15 está cerrado tras la auditoría de manuscrito y reproducción v0.8.13; la v0.8.14 es una aclaración posterior del resumen. El #14
 permanece abierto como registro de aceptación y el #23 como lista canónica de continuación.
 DATA-001 sigue pausado: no se recopilaron ni analizaron datos de mercado. El autor indicó
 evaluar ambos objetivos de pronóstico por separado, pero no hay constancia de aprobación
