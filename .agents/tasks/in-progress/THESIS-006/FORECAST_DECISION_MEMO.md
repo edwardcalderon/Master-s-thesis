@@ -125,5 +125,49 @@ match the checked-out files. The transition order and state inventory above matc
 | Source | SHA-256 |
 | --- | --- |
 | `experiments/cex_dex_mvp/abm.py` | `0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89` |
+| `experiments/cex_dex_mvp/run.py` | `1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2` |
+| `experiments/cex_dex_mvp/abm_config.json` | `9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f` |
 | `experiments/cex_dex_mvp/config.json` | `395f68690c6b8ef704cb357dad40cf3b41fb582c4b6fa880c235bf4fd1da9680` |
 | `experiments/cex_dex_mvp/REALIZED_FLOW_PRESSURE_PROTOCOL_0.8.10-r2.md` | `1e3fcda31fe9e0370ee1053ac585968ff80480d08abd8379700af021743bb80f` |
+
+## Bounded no-trade mode audit — 2026-12-02
+
+This is a source-level conditional analysis, not a simulation, a frozen forecast
+protocol, or a manuscript result. It narrows what can be said about stability under
+the implemented baseline rules.
+
+Assume the one-time CEX shock has already occurred, the reference remains fixed, no
+noise order is active, and the current pool error is inside the no-arbitrage band. In
+the baseline model, the band is `0.003` log-price units and the adaptive-withdrawal
+trigger is `0.02` log-price units. More generally, the argument requires band width
+`b` to be below the withdrawal trigger. The relevant physical state is the positive
+reserve pair `(x, y)`, fixed reference price `p^c`, and all role-wallet balances. The
+LP-withdrawn flag and panic-order count are discrete mode state; they remain unchanged
+in this no-event regime.
+
+Define the in-band set in the physical state projection as
+
+`E_b = { (x, y, p^c, wallets) : x > 0, y > 0, p^c > 0, wallets >= 0, |ln(y / (x p^c))| <= b }`.
+
+Inside this set, the pool price does not move between ticks, so the trend/panic
+thresholds do not fire. `arbitrage_order` returns no order at or inside the band. If
+the adaptive LP has not withdrawn, the error is below its larger trigger; if it has
+withdrawn, the one-shot flag prevents a second withdrawal. With no active exogenous
+order or new CEX shock, reserves, reference, and wallets therefore remain unchanged:
+the continuous physical transition is the identity and its within-mode Jacobian is
+`I`. Its spectral radius is one, so this mode is neutral rather than contractive: it
+does not imply convergence toward a point. The tick and in-band bookkeeping counters
+still advance, so this is an invariant set for the physical-state projection, not a
+fixed point of the complete logged state.
+
+The invariance depends on the zero-disturbance assumptions. A later noise order or CEX
+shock can move the system out of the set. This calculation does not prove global
+recovery into the band, persistence under stochastic order flow, or stability of the
+full hybrid simulator. In particular, it supplies no stochastic-stability claim and
+does not select either forecast target above. No new run or manuscript edit was made;
+advisor review remains required before freezing a forecast evaluation.
+
+The SHA-256 values for `abm.py`, `run.py`, and `abm_config.json` are recorded in the
+source-identity table above. The code implements the one-time shock, noise action,
+trend/panic thresholds, withdrawal trigger, and arbitrage band checks in
+`run_condition` and `arbitrage_order`.
