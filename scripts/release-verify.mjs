@@ -17,6 +17,7 @@ const checks = [
   ["Simulator unit tests", "experiment:mvp:test"],
   ["Browser and simulator model parity", "playground:parity:check"],
   ["Stochastic browser and simulator parity", "playground:stochastic:parity:check"],
+  ["Deterministic and seeded playground source/configuration hashes", "playground:provenance:check"],
   ["Workspace lint", "lint"],
   ["Workspace type checks", "typecheck"],
   ["Workspace tests", "test"],

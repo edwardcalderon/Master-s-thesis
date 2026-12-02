@@ -103,11 +103,10 @@ server/database and 3D continuously evolving world remain out of scope here.
   [SIM-002](../SIM-002/TASK.md). Use v0.6.0 data and visualise first recovery versus terminal tracking and later departures; keep the
   older H1c holdout labeled historical. SIM-002 also owns the illustrative event traces
   needed for faithful 3D playback. Do not load full trajectory sweeps by default.
-- Add scenario share/export metadata and document exact reproduction steps and run provenance.
 - Review client bundle size and use a Web Worker only if profiling demonstrates a need.
 
 
-## Current interface and provenance status — 2026-12-01
+## Interface and provenance status — as of 2026-12-01
 
 The landing page distinguishes Project v0.1.14 from Manuscript version v0.8.13. The
 release checkpoint gate verifies that the research view and standalone simulator
@@ -130,8 +129,9 @@ timed playback is disabled, explanatory notes are visible in both languages, and
 tick stepping works. The mobile navigation opens with Enter, closes with Escape, and
 returns focus to its trigger. Evidence playback stops at tick 20 when repeat is off and
 wraps when repeat is on; switching to a background tab pauses it at the current tick.
-These are targeted checks, not a full playground keyboard/focus audit. Deployed checks,
-scenario share/export reproduction documentation, and full keyboard review remain open.
+These are targeted checks, not a full playground keyboard/focus audit. Deployed checks
+and full keyboard/focus review remain open. Scenario export/import reproduction steps
+are documented in English and Spanish; the 2026-12-02 follow-up below adds hash checks.
 `pnpm --filter @tesis/web lint`,
 `pnpm --filter @tesis/web build`, the deterministic replay `--check`, and
 `git diff --check` pass. The build reports the existing JavaScript chunk warning above
@@ -151,3 +151,44 @@ status subprocess that the default sandbox blocked. The rerun on `18a0cc7` made 
 checked-in manuscript/UI source, version, tag, or archive changes; generated PDFs are
 local build outputs and the working tree remained clean.
 The existing browser and deployment acceptance gaps above remain open.
+
+## Keyboard and scenario-provenance follow-up — 2026-12-02
+
+The deterministic E0/E1 and E2 JSON exports include validated inputs, reported-result
+snapshots, model/configuration versions, and source/configuration SHA-256 pins. The
+seeded model 0.4 export includes the seed, playback tick, bounded inputs, model/config
+versions, and source/configuration pins. `apps/web/src/features/playground/SCENARIOS.md`
+documents English and Spanish restore and reproduction instructions. A checksum audit
+found that the deterministic model pin had remained at the pre-v0.1.13 checksum after
+the tracking result added reserve fields; it now matches the current source. The new
+`playground:provenance:check` gate checks both model/config pairs and runs on pre-commit
+and during the full release verification.
+
+The local keyboard walkthrough on 2026-12-02 verified the first-stop skip link on the
+research and dashboard views, activation of its main-content target, keyboard selection
+of the event-flow stage and E0/E1/E2/seeded modes, accessible names on bounded controls,
+slider adjustment, the focusable 3D scene, and the seeded playback controls. The canvas
+description now lists arrow-key rotation and Home reset; its supported shortcuts are
+also exposed with `aria-keyshortcuts`. Focus indicators now cover form controls and
+disclosures. This is a targeted keyboard pass in the local build, in both interface
+languages where rendered; it is not a complete screen-reader or deployed-site audit.
+The full keyboard/focus and deployment acceptance gates remain open.
+
+## Local-main provenance and release status — 2026-12-02
+
+The published baseline is UI v0.1.14 / checkpoint v24 and manuscript v0.8.14. Local
+`main` now has a prepared UI-only candidate v0.1.15 / checkpoint v25; the manuscript
+revision remains v0.8.14. The patch contains a staged-source-aware provenance checker
+for deterministic and seeded model/configuration pairs, bilingual reproduction steps,
+skip links for the research and dashboard main regions, and clearer keyboard guidance
+for the 3D canvas. The release preparation exposed a missed checkpoint marker in the
+simulator dashboard; the release script now advances both live UI markers together.
+
+`pnpm release:verify` passes all 18 gates, including four provenance pins, citation and
+language parity, archived bilingual PDF hashes, UI checkpoint matching, simulator
+invariants, 72 deterministic tracking paths, five fixed-sale depth cases, 144 seeded
+ABM paths, workspace lint/type checks, and manuscript layout/blind-PDF checks. The
+candidate is not committed, pushed, merged, tagged, or deployed; production remains
+v0.1.14 / v24. Draft PR #27 is stale and skips the next sequential patch, so it must not
+be merged or tagged. Full assistive-technology, deployed-site, and physical-device
+performance reviews remain open.

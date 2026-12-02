@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "preparedBy": "pnpm release:patch",
   "scopes": [
-    "manuscript"
+    "ui"
   ],
-  "workspaceVersion": "0.1.14",
+  "workspaceVersion": "0.1.15",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v24",
+  "uiCheckpoint": "v25",
   "tags": [
-    "manuscript-v0.8.14"
+    "v0.1.15"
   ],
   "summaries": {
-    "manuscript": "Clarify the two no-panic persistence checks and their capacity rules"
+    "ui": "Add verified scenario provenance and keyboard-accessible playground controls"
   }
 }

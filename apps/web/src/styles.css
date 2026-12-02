@@ -7,6 +7,9 @@ button, a { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-shell :is(input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link { background: var(--ink); color: var(--canvas); left: 1rem; padding: .7rem 1rem; position: fixed; top: .75rem; transform: translateY(-160%); z-index: 1001; }
+.skip-link:focus-visible { transform: translateY(0); }
 
 .site-shell {
   --canvas: #f7f5ef;

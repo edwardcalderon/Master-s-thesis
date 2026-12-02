@@ -27,7 +27,8 @@
     "scopeLabel": "ALCANCE DE LOS DATOS",
     "scopeValue": "Sintéticos · sin flujo en vivo",
     "returnToResearch": "Volver al resumen de investigación",
-    "returnToEvidence": "Consultar la evidencia y sus límites"
+    "returnToEvidence": "Consultar la evidencia y sus límites",
+    "skipToContent": "Saltar al contenido principal"
   },
   "header": {
     "home": "Inicio de Master Thesis Lab",
@@ -36,6 +37,7 @@
     "projectVersion": "Proyecto",
     "navigation": "Navegación principal",
     "currentSection": "Sección actual",
+    "skipToContent": "Saltar al contenido principal",
     "openNavigation": "Abrir navegación",
     "closeNavigation": "Cerrar navegación",
     "overview": "Hallazgos",

@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-02; production baseline v0.1.14 / UI checkpoint v24 / manuscript v0.8.13.
+- **Updated:** 2026-12-02; production baseline v0.1.14 / UI checkpoint v24 / manuscript v0.8.14.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -20,7 +20,7 @@ The interface is an explanatory and teaching artifact; improved comprehension is
 hypothesis for a later pedagogical evaluation. Visual realism must not imply market
 calibration, external validity, heterogeneous populations, or learning agents.
 
-Implementation is in progress under the v0.8.13 evidence contract. The current replay
+Implementation is in progress under the v0.8.14 evidence contract. The current replay
 is explanatory and synthetic. It contains a representative confirmation path and three
 fixed-rule matched pairs (one H1 pair and two H2 depth pairs); those examples do not complete SIM-002 or substitute for the
 broader stochastic evidence.
@@ -550,15 +550,19 @@ mobile performance review remain open.
   remains the canonical continuation checklist. Issue #15's v0.8.13 manuscript and
   reproducibility audit passed and is closed.
 
-## Release candidate status — 2026-12-02
+## Release candidate status — as of 2026-12-02
 
-Production remains workspace/editorial UI v0.1.14 / checkpoint v24 / manuscript v0.8.13.
-Draft PR #27 proposes the UI-only v0.1.15 / checkpoint v25; it does not change the
-accepted manuscript or its PDFs. Release verification and App CI passed on the last
-synchronized candidate head. The candidate remains unmerged, untagged, and undeployed.
+Production remains workspace/editorial UI v0.1.14 / checkpoint v24 / manuscript v0.8.14.
+Local `main` now contains a prepared UI-only candidate v0.1.15 / checkpoint v25, with
+manuscript v0.8.14 unchanged. The release preparation and all 18 `pnpm release:verify`
+gates pass. The candidate is not committed, pushed, merged, tagged, or deployed.
+Draft PR #27 declares UI v0.1.16 / checkpoint v26 from branch
+`release/edcalderon/v0.1.15`, based on an older `main`; it is unmerged, untagged, and
+reported non-mergeable. It is not the sequential next patch and must not be merged or
+tagged.
 
 The full assistive-technology screen-reader review, post-merge deployed-site checks, and
 measured mobile performance remain open. Issue #14 remains open as the acceptance record,
-#15 remains closed after the v0.8.13 manuscript and reproduction audit, and #23 remains
-the canonical continuation checklist. DATA-001 stays paused; no market-data work is
-authorized by this status update.
+#15 remains closed after its v0.8.13 manuscript and reproduction audit, and #23 remains
+the canonical continuation checklist. DATA-001 stays paused; no market-data work was
+performed.

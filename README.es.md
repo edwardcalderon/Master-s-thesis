@@ -6,11 +6,11 @@ La experiencia pública toma como referencia algunos elementos útiles de [GeoAu
 
 La versión publicada es la interfaz/espacio de trabajo v0.1.14, con checkpoint v24; el manuscrito bilingüe vigente es v0.8.14. El PR #27 sigue en borrador y no está listo para publicación: declara v0.1.16 y omite el siguiente patch secuencial de la interfaz. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md) para ver los bloqueos actuales.
 
-## 📋 Últimos cambios (v0.1.14)
+## 📋 Últimos cambios (v0.1.15)
 
 ### Resumen
 
-- Añade un panel interactivo y bilingüe para el simulador.
+- Añade procedencia verificable de escenarios y controles de teclado accesibles en el simulador
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -80,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.14`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.15`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 

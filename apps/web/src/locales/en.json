@@ -27,7 +27,8 @@
     "scopeLabel": "DATA SCOPE",
     "scopeValue": "Synthetic · no live feed",
     "returnToResearch": "Return to research overview",
-    "returnToEvidence": "Review the linked evidence and limitations"
+    "returnToEvidence": "Review the linked evidence and limitations",
+    "skipToContent": "Skip to main content"
   },
   "header": {
     "home": "Master Thesis Lab home",
@@ -36,6 +37,7 @@
     "projectVersion": "Project",
     "navigation": "Primary navigation",
     "currentSection": "Current section",
+    "skipToContent": "Skip to main content",
     "openNavigation": "Open navigation",
     "closeNavigation": "Close navigation",
     "overview": "Findings",

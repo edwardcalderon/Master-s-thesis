@@ -18,7 +18,7 @@ export const MAX_SAVED_SCENARIOS_BYTES = 64 * 1024;
 export const MODEL_CONFIG_PATH = "experiments/cex_dex_mvp/config.json";
 export const MODEL_CONFIG_SHA256 = "395f68690c6b8ef704cb357dad40cf3b41fb582c4b6fa880c235bf4fd1da9680";
 export const MODEL_SOURCE_PATH = "apps/web/src/features/playground/model.ts";
-export const MODEL_SOURCE_SHA256 = "74571555fd54d6df0476eac36d0e58add4d2090aff284c7750397201ee4125eb";
+export const MODEL_SOURCE_SHA256 = "bb53f62eeb07741d2ec230d5d288817512b8664e1c0ac0e13054be936dea18a5";
 
 export type ScenarioMode = "tracking" | "depth";
 export type ScenarioInputs =

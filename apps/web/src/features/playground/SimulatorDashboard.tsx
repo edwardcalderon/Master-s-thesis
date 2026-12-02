@@ -14,6 +14,7 @@ export type SimulatorDashboardCopy = {
   scopeValue: string;
   returnToResearch: string;
   returnToEvidence: string;
+  skipToContent: string;
 };
 
 type Props = {
@@ -52,7 +53,8 @@ export default function SimulatorDashboard({
     titleRef.current?.focus({ preventScroll: true });
   }, []);
 
-  return <div className="site-shell simulator-dashboard-shell" data-theme={theme} data-reading="off" data-ui-version="v24">
+  return <div className="site-shell simulator-dashboard-shell" data-theme={theme} data-reading="off" data-ui-version="v25">
+    <a className="skip-link" href="#simulator">{copy.skipToContent}</a>
     <header className="simulator-dashboard-topbar page-pad">
       <a className="simulator-dashboard-brand" href="#top" aria-label={copy.returnToResearch}>
         <span className="simulator-dashboard-mark" aria-hidden="true">MT</span>
@@ -70,7 +72,7 @@ export default function SimulatorDashboard({
       </div>
     </header>
 
-    <main id="simulator" className="simulator-dashboard-main">
+    <main id="simulator" className="simulator-dashboard-main" tabIndex={-1}>
       <section className="simulator-dashboard-intro page-pad" aria-labelledby="simulator-dashboard-title">
         <div className="simulator-dashboard-copy">
           <p className="eyebrow">{copy.kicker}</p>
