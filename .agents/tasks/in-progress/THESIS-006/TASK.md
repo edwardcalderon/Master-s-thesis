@@ -207,6 +207,15 @@ opaque-blob note without changing the 3,900 readable-ID union or authorizing all
 No metrics or trajectory outcomes were inspected. External archives and advisor review
 remain unresolved.
 
+### Workspace-only seed-range reconciliation — 2026-12-02
+
+The 1,400 seed IDs present in the local outputs but absent from all readable tracked
+synthetic CSV blobs fall in `0–299`, `1,000–1,299`, `4,000–4,299`, `5,000–5,099`, and
+`83,000–83,399`. Each range is already marked used/excluded or failed/provisional in the
+inventory. No workspace-only IDs form an unassigned candidate range. This remains a
+local-output inventory; external copies and cell exposure are still unaudited, and no
+new allocation or run is authorized.
+
 The current tracked synthetic artifact scan found 2,500 distinct IDs across 21
 seed-bearing CSV content blobs; all were already present in the local output scan.
 The readable tracked/local-output union remains at 3,900 unique IDs. A scan of locally

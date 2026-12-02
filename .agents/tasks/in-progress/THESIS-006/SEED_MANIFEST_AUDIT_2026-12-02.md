@@ -175,3 +175,15 @@ synthetic CSV blobs (67 current-tree blobs plus this one opaque historical blob)
 seed IDs; every readable tracked ID is present in the local output snapshot. External
 archives remain unaudited. The current workspace has 1,400 additional distinct seed IDs
 not represented in those reachable tracked CSV blobs; these remain local-only evidence.
+
+### Workspace-only seed-range reconciliation — 2026-12-02
+
+A seed-field-only set comparison between all readable CSVs in reachable local Git refs
+and the 73 seed-bearing local output files identifies the 1,400 workspace-only IDs as
+exactly `0–299`, `1,000–1,299`, `4,000–4,299`, `5,000–5,099`, and `83,000–83,399`.
+All five ranges are already classified in the disposition table as used, excluded, or a
+failed/provisional attempt. No local-only ID is an unassigned candidate range. The 2,500
+readable tracked IDs are all present in the 3,900-ID local snapshot. The opaque 9,061-byte
+historical blob remains outside this set comparison because its seed field cannot be
+read. External archives and previously inspected operating-condition cells remain
+unreconciled; no new seed allocation is authorized.
