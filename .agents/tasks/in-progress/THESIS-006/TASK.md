@@ -240,3 +240,13 @@ those two retained copies, not for every external archive or previously inspecte
 factor cell. No new range, split, protocol, or simulation was selected. Advisor review
 of targets A and B and the representative-agent/ODD assumptions remains pending;
 DATA-001 remains paused.
+
+### Third retained reproduction tree — 2026-12-02
+
+The additional `/tmp/issue15-reproduction-output-8b7b561/` tree was checked with the
+same seed-column-only method. It also contains 59 CSV/CSV.GZ files, 19 seed-bearing
+files, and the same 2,800 IDs as the two previously audited copies; it adds no IDs to
+the 3,900-ID workspace inventory. No outcomes or metrics were read. This resolves the
+seed comparison for the three retained local copies found, but not other external
+archives or previously inspected operating-condition cells. Advisor review remains
+pending, and no seed allocation, protocol freeze, or run is authorized.

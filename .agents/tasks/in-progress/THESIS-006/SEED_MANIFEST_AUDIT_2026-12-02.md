@@ -205,3 +205,15 @@ not establish that all external archives or other workspaces have been reconcile
 does it resolve prior factor-cell exposure. The scan extracted seed values and did not
 inspect outcome or metric fields. No seed allocation, protocol freeze, or simulation
 was performed.
+
+### Additional retained issue #15 reproduction tree — 2026-12-02
+
+A third retained output tree at `/tmp/issue15-reproduction-output-8b7b561/` was checked
+using only CSV seed columns. It contains 59 CSV/CSV.GZ files; 19 expose numeric `seed`
+fields. The scan found 2,800 distinct IDs, with no parse errors, matching exactly the
+two previously checked reproduction copies: 1,000–1,299; 2,000–2,299; 3,000–3,299;
+4,000–4,299; 5,000–5,399; 70,000–70,399; 70,800–71,199; and 84,000–84,399. It adds
+no IDs to the 3,900-ID workspace inventory. No metrics or outcomes were inspected.
+This accounts for the three retained local `/tmp` copies found in this audit; external
+archives, other workspaces, the opaque historical blob, and factor-cell exposure remain
+unresolved. No seed allocation, protocol freeze, or simulation was performed.
