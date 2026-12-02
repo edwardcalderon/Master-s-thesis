@@ -1440,6 +1440,16 @@ h1 { font: 500 clamp(3.1rem, 6.8vw, 6rem)/.98 var(--display); letter-spacing: -.
   .system-storyboard * { animation: none !important; }
 }
 
+@media (max-width: 380px) {
+  .site-shell[data-ui-version="v25"] .playground-tabs { flex-wrap: wrap; }
+  .site-shell[data-ui-version="v25"] .playground-tab {
+    flex: 1 1 6rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
 /* UI v14: use the reference's editorial type scale across every section. */
 .site-shell[data-ui-version="v25"] { font-size: 16px; line-height: 1.65; }
 .site-shell[data-ui-version="v25"] :is(.hero-kicker, .eyebrow, .section-index, .note-heading, .label, .manifest-item > span, .notebook-index, .notebook-meta, .pdf-page-label, .playground-version, .playground-run-mark, .playground-chart-legend, .depth-card > p, .depth-card small, .playground-invariant .mono, .playground-footnote .mono, .hybrid-analysis-tag, .hybrid-primary-number span, .hybrid-primary-stats span, .hybrid-procedure > span, .revision-findings-heading .eyebrow, .revision-run-tag, .revision-tabs button, .revision-depth-labels, .revision-shock span, .revision-ablation-row small, .revision-capacity-grid article > div small, .revision-provenance > span, .tick-flow-heading .mono, .tick-flow-stage-index, .tick-flow-select small, .tick-flow-focus-heading > .mono, .tick-flow-transform-cell > span, .tick-sequence-cycle .mono, .finding-evidence-tag, .finding-interval, .finding-depth, .finding-rate-value, .finding-end-rate strong, .finding-heatmap thead th, .finding-heatmap tbody th, .finding-heat-cell, .finding-status .mono, .evidence-ledger thead th, .evidence-run-record .mono, .thesis-download-foot .mono, .citation-card-heading .mono, .citation-resource-card > .mono, .reproduce-run-grid .mono, .reproduce-command-card > .mono, .microworld-live-label, .microworld-tick, .microworld-orbit-hint, .microworld-history-label, .microworld-control-symbol) { font-size: .72rem; }
@@ -1540,8 +1550,8 @@ h1 { font: 500 clamp(3.1rem, 6.8vw, 6rem)/.98 var(--display); letter-spacing: -.
   .site-shell[data-ui-version="v25"] .question-example-body a svg { transition: none; }
 }
 
-/* Keep the full navigation legible between tablet and desktop widths. */
-@media (min-width: 1161px) and (max-width: 1500px) {
+/* Keep navigation aligned whenever a single row would crowd the header. */
+@media (min-width: 1161px) {
   .site-shell[data-ui-version="v25"] .topbar {
     display: grid;
     gap: 0 1rem;
@@ -1646,7 +1656,7 @@ h1 { font: 500 clamp(3.1rem, 6.8vw, 6rem)/.98 var(--display); letter-spacing: -.
 .site-shell[data-ui-version="v25"] .mobile-menu-links a[aria-current="location"] .mobile-menu-index,
 .site-shell[data-ui-version="v25"] .mobile-menu-links a[aria-current="location"] > span:nth-child(2) { color: var(--accent); }
 
-@media (min-width: 1161px) and (max-width: 1500px) {
+@media (min-width: 1161px) {
   .site-shell[data-ui-version="v25"][data-reading="on"] .topbar {
     grid-template-rows: 48px auto;
     min-height: 82px;
