@@ -133,3 +133,18 @@ No run, fit, seed selection, or manuscript change was made. Advisor review is st
 required to select/reject the target and review the ODD assumptions before the protocol
 and seed split can be frozen. The external data-rights gate remains separate under
 DATA-001. A status note was added to [issue #18](https://github.com/edwardcalderon/Master-s-thesis/issues/18#issuecomment-7316928383) before it was consolidated. Issue #18 is now closed as a tracker; its unresolved target-selection, state-completeness, stability, and advisor-review work remains open under [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+
+## Bounded no-trade mode audit — 2026-12-02
+
+A source-level analysis is recorded in [`FORECAST_DECISION_MEMO.md`](FORECAST_DECISION_MEMO.md).
+For the baseline model after its one-time shock, with no active noise order and a fixed
+CEX reference, the physical-state projection of the in-band no-trade regime is
+conditionally invariant when the band is below the LP-withdrawal trigger. In that
+mode the continuous transition is the identity (`J = I`, spectral radius 1), so the
+mode is neutral rather than contractive. Tick and in-band counters still advance; this
+is not a fixed point of the full logged state. The result does not establish global
+recovery or stochastic stability and is not a manuscript finding.
+
+No fitting, seed selection, simulation, or manuscript change was made. Advisor review
+is still required before selecting a forecast target or freezing any new evaluation.
+DATA-001 remains paused; market-data work remains separate and unauthorized.
