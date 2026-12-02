@@ -137,12 +137,13 @@ async function check() {
   }
 
   const workspaceVersion = (await read("VERSION")).trim();
-  const [english, spanish, appSource, dashboardSource, evidenceSource] = await Promise.all([
+  const [english, spanish, appSource, dashboardSource, evidenceSource, stylesheet] = await Promise.all([
     read("thesis/main.tex"),
     read("thesis/es/main.tex"),
     read("apps/web/src/App.tsx"),
     read("apps/web/src/features/playground/SimulatorDashboard.tsx"),
     read("apps/web/src/features/research/EvidenceReplay.tsx"),
+    read("apps/web/src/styles.css"),
   ]);
   const enRevision = english.match(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/)?.[1];
   const esRevision = spanish.match(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/)?.[1];
@@ -157,6 +158,10 @@ async function check() {
   }
   if (!dashboardSource.includes(`data-ui-version="${history.current}"`)) {
     throw new Error(`The simulator dashboard's data-ui-version marker must match ${history.current}.`);
+  }
+  const styleScopes = [...stylesheet.matchAll(/data-ui-version="(v\d+)"/g)].map((match) => match[1]);
+  if (!styleScopes.length || styleScopes.some((version) => version !== history.current)) {
+    throw new Error(`Checkpoint-scoped rules in apps/web/src/styles.css must all match ${history.current}.`);
   }
   if (!evidenceSource.includes('href="#simulator"') || /dashboardUrl\s*=/.test(evidenceSource)) {
     throw new Error("The simulator dashboard action must use the local #simulator route instead of a hard-coded production URL.");
