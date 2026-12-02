@@ -555,7 +555,9 @@ mobile performance review remain open.
 Production remains workspace/editorial UI v0.1.14 / checkpoint v24 / manuscript v0.8.14.
 Local `main` now contains a prepared UI-only candidate v0.1.15 / checkpoint v25, with
 manuscript v0.8.14 unchanged. The release preparation and all 18 `pnpm release:verify`
-gates pass. The candidate is not committed, pushed, merged, tagged, or deployed.
+gates pass. Candidate commit `77e61d3` is on local `main` and pushed to draft PR
+[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
+`main` at `12a7b24`. It is not merged, tagged, or deployed.
 Draft PR #27 declares UI v0.1.16 / checkpoint v26 from branch
 `release/edcalderon/v0.1.15`, based on an older `main`; it is unmerged, untagged, and
 reported non-mergeable. It is not the sequential next patch and must not be merged or

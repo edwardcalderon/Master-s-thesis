@@ -108,9 +108,12 @@ la contribución y la reproducción limpia. El árbol de trabajo local sincroniz
 `main` ahora contiene una candidata de interfaz v0.1.15 / checkpoint v25; el manuscrito
 v0.8.14 permanece igual. Los artefactos se prepararon con `pnpm release:patch` y
 `pnpm release:verify` pasa las 18 comprobaciones tras corregir el flujo para incrementar
-a la vez los marcadores del sitio de investigación y del tablero. La candidata aún no
-está comprometida, enviada, fusionada, etiquetada ni desplegada; producción permanece en
-interfaz v0.1.14 / checkpoint v24 / manuscrito v0.8.14.
+a la vez los marcadores del sitio de investigación y del tablero. La candidata está
+comprometida como `77e61d3` en el checkout local `main` y enviada al PR borrador
+[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), basado en el `main` de
+producción actual `12a7b24`. Aún no está fusionada, etiquetada ni desplegada; producción
+permanece en interfaz v0.1.14 / checkpoint v24 / manuscrito v0.8.14. Faltan la CI y la
+revisión obligatoria del PR.
 
 El PR #27 sigue abierto, desactualizado y no debe fusionarse ni etiquetarse. Declara la
 interfaz v0.1.16 / checkpoint v26 desde una rama llamada

@@ -187,8 +187,10 @@ simulator dashboard; the release script now advances both live UI markers togeth
 `pnpm release:verify` passes all 18 gates, including four provenance pins, citation and
 language parity, archived bilingual PDF hashes, UI checkpoint matching, simulator
 invariants, 72 deterministic tracking paths, five fixed-sale depth cases, 144 seeded
-ABM paths, workspace lint/type checks, and manuscript layout/blind-PDF checks. The
-candidate is not committed, pushed, merged, tagged, or deployed; production remains
-v0.1.14 / v24. Draft PR #27 is stale and skips the next sequential patch, so it must not
-be merged or tagged. Full assistive-technology, deployed-site, and physical-device
+ABM paths, workspace lint/type checks, and manuscript layout/blind-PDF checks. Candidate
+commit `77e61d3` is on local `main` and pushed to draft PR
+[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
+`main` at `12a7b24`. It is not merged, tagged, or deployed; production remains v0.1.14 /
+v24. Draft PR #27 declares v0.1.16 / v26 from an older base and must not be merged or
+tagged ahead of #28. Full assistive-technology, deployed-site, and physical-device
 performance reviews remain open.

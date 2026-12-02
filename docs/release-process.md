@@ -104,9 +104,11 @@ manuscript, bilingual PDF, contribution-framing, and clean reproduction criteria
 The synchronized local `main` worktree now contains a prepared UI-only candidate v0.1.15 /
 checkpoint v25; manuscript v0.8.14 is unchanged. The release artifacts were generated
 with `pnpm release:patch`, and `pnpm release:verify` passes all 18 checks after the patch
-flow was fixed to advance the research and dashboard checkpoint markers together. This
-candidate is not committed, pushed, merged, tagged, or deployed; production remains UI
-v0.1.14 / checkpoint v24 / manuscript v0.8.14.
+flow was fixed to advance the research and dashboard checkpoint markers together. The
+candidate is committed as `77e61d3` on local `main` and pushed to draft PR
+[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
+`main` at `12a7b24`. It is not merged, tagged, or deployed; production remains UI
+v0.1.14 / checkpoint v24 / manuscript v0.8.14. Required PR CI and review are pending.
 
 Draft PR #27 remains open but stale and must not be merged or tagged. It declares UI
 v0.1.16 / checkpoint v26 from a branch named `release/edcalderon/v0.1.15`; its base is
