@@ -148,3 +148,22 @@ recovery or stochastic stability and is not a manuscript finding.
 No fitting, seed selection, simulation, or manuscript change was made. Advisor review
 is still required before selecting a forecast target or freezing any new evaluation.
 DATA-001 remains paused; market-data work remains separate and unauthorized.
+
+## Dual-target author direction — 2026-12-02
+
+The author selected both forecast questions for separate evaluation: (A) five-tick
+departure risk after the second close confirming sustained return, and (B) a one-step
+predictive distribution for signed tracking error from each post-shock close. The
+specification is recorded in
+[`FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md`](FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md),
+with the rationale and prior options in
+[`FORECAST_DECISION_MEMO.md`](FORECAST_DECISION_MEMO.md).
+
+This records the author's direction only; it does not assert advisor approval or freeze
+the protocol. Advisor review of both targets, forecast origins, the fixed post-shock
+reference, and representative-agent/ODD assumptions remains required. No model was
+fitted; no simulation or seed allocation was performed; no manuscript or release files
+were changed. A first-pass inventory is in
+[`SEED_MANIFEST_AUDIT_2026-12-02.md`](SEED_MANIFEST_AUDIT_2026-12-02.md); it is not yet a
+complete audit of temporary/external copies or previously inspected condition cells.
+That audit and advisor review must precede any seed allocation. DATA-001 remains paused.

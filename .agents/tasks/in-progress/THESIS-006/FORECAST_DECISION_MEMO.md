@@ -1,17 +1,19 @@
 # Forecast target and state decision memo
 
-**Status:** Internal discussion draft; not a frozen protocol. No new simulations were
-run, no forecast claim is added, and no manuscript text is changed by this memo.
+**Status:** Internal decision record; its proposed dual-target follow-up remains a
+draft, not a frozen protocol. No new simulations were run, no forecast claim is added,
+and no manuscript text is changed by this memo.
 
 **Prepared:** 2026-12-01
-**Purpose:** Make the remaining issue #18 choices explicit before any new fitting or
-evaluation. This memo describes what the current code implements and presents two
-candidate targets for advisor review.
+**Purpose:** Record what the current code implements and the target decision for the
+issue #18 work now continued under #23, before any new fitting or evaluation.
 
 **Tracking update — 2026-12-02:** Issue #18 is closed as a duplicate tracker. The
-forecast-target, state-completeness, and stability decisions in this draft remain open
-under the canonical continuation tracker, issue #23. Neither candidate target has been
-selected or frozen.
+forecast-target, state-completeness, and stability decisions remain open under the
+canonical continuation tracker, issue #23. The author has directed that both A and B be
+evaluated as separate targets. This is not advisor approval: neither target protocol is
+frozen, and representative-agent/ODD review remains pending. See
+[`FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md`](FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md).
 
 ## Current evidence boundary
 
@@ -63,7 +65,7 @@ capacity, then execute bounded arbitrage; (6) record the close and update sustai
 return state. A forecast protocol must name whether its origin is before or after each
 of these events.
 
-## Candidate targets for advisor decision
+## Candidate targets and current author direction
 
 ### A. Five-tick departure after sustained return
 
@@ -99,21 +101,29 @@ of these events.
 - **Trade-off:** Avoids conditioning on recovery and uses a clear forecast origin, but
   requires a new probabilistic model and evaluation design.
 
+**Author direction recorded 2026-12-02:** retain both A and B, evaluated separately.
+The exact origin, scoring, state, baselines, and seed/cell design remain subject to
+advisor review and protocol freeze. The implementation stores the sustained-return
+landmark as the first close in the qualifying pair; for A, the forecast is made at the
+second close, after sustained return is confirmed. The full draft specification is in
+[`FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md`](FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md).
+
 ## Decision required before any run
 
-The advisor should select or reject A and B, approve the observation unit and origin,
-decide whether the current post-shock constant reference is adequate for the question,
-and review the representative-role/ODD assumptions. The stability claim should remain
+The advisor should review A and B separately, approve or revise the observation unit
+and origin, decide whether the current post-shock constant reference is adequate for
+both questions, and review the representative-role/ODD assumptions. This user/author
+direction is not evidence that this review occurred. The stability claim should remain
 limited to the already analyzed reduced map unless a specific operating mode, reference
 state, disturbance set, invariant/equilibrium set, and valid criterion are approved and
 checked. This memo makes no new stability assertion.
 
-After that review, freeze a protocol with the selected target, exact state and available
-inputs, event ordering, disjoint selection and confirmation seed/cell split, baselines,
-metrics, coverage rules, stopping/exclusion rules, source hashes, and an independent
-reproduction. Do not select new seeds here: first reconcile candidate ranges against all
-existing manifests. If the advisor finds neither target defensible, document the
-forecasting limitation and do not fit another map.
+After that review, freeze a protocol with the approved target set, exact state and
+available inputs, event ordering, disjoint selection and confirmation seed/cell split,
+baselines, metrics, coverage rules, stopping/exclusion rules, source hashes, and an
+independent reproduction. Do not select new seeds here: first reconcile candidate
+ranges against all existing manifests. If the advisor rejects one or both targets,
+record the decision and do not fit a corresponding map.
 
 ## Source identity inspected
 
