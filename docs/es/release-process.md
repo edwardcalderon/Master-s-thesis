@@ -112,8 +112,10 @@ a la vez los marcadores del sitio de investigación y del tablero. La candidata 
 comprometida como `77e61d3` en el checkout local `main` y enviada al PR borrador
 [#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), basado en el `main` de
 producción actual `12a7b24`. Aún no está fusionada, etiquetada ni desplegada; producción
-permanece en interfaz v0.1.14 / checkpoint v24 / manuscrito v0.8.14. Faltan la CI y la
-revisión obligatoria del PR.
+permanece en interfaz v0.1.14 / checkpoint v24 / manuscrito v0.8.14. Las dos
+verificaciones obligatorias pasaron en la cabeza `5108deb`: CI de la aplicación,
+ejecución `46988738997`, y verificación de liberación, ejecución `46988738939`. La
+revisión y la fusión del PR siguen pendientes.
 
 El PR #27 sigue abierto, desactualizado y no debe fusionarse ni etiquetarse. Declara la
 interfaz v0.1.16 / checkpoint v26 desde una rama llamada

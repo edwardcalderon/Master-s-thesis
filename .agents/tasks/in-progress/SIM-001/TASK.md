@@ -191,6 +191,7 @@ ABM paths, workspace lint/type checks, and manuscript layout/blind-PDF checks. C
 commit `77e61d3` is on local `main` and pushed to draft PR
 [#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
 `main` at `12a7b24`. It is not merged, tagged, or deployed; production remains v0.1.14 /
-v24. Draft PR #27 declares v0.1.16 / v26 from an older base and must not be merged or
-tagged ahead of #28. Full assistive-technology, deployed-site, and physical-device
-performance reviews remain open.
+v24. Both required PR workflows passed on latest head `5108deb`: App CI run `46988738997`
+and release verification run `46988738939`. Draft PR #27 declares v0.1.16 / v26 from an
+older base and must not be merged or tagged ahead of #28. Full assistive-technology,
+deployed-site, and physical-device performance reviews remain open.

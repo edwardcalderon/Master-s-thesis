@@ -558,6 +558,8 @@ manuscript v0.8.14 unchanged. The release preparation and all 18 `pnpm release:v
 gates pass. Candidate commit `77e61d3` is on local `main` and pushed to draft PR
 [#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
 `main` at `12a7b24`. It is not merged, tagged, or deployed.
+Both required PR workflows passed on latest head `5108deb`: App CI run `46988738997` and
+release verification run `46988738939`.
 Draft PR #27 declares UI v0.1.16 / checkpoint v26 from branch
 `release/edcalderon/v0.1.15`, based on an older `main`; it is unmerged, untagged, and
 reported non-mergeable. It is not the sequential next patch and must not be merged or

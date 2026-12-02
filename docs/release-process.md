@@ -108,7 +108,9 @@ flow was fixed to advance the research and dashboard checkpoint markers together
 candidate is committed as `77e61d3` on local `main` and pushed to draft PR
 [#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
 `main` at `12a7b24`. It is not merged, tagged, or deployed; production remains UI
-v0.1.14 / checkpoint v24 / manuscript v0.8.14. Required PR CI and review are pending.
+v0.1.14 / checkpoint v24 / manuscript v0.8.14. Both required workflows passed on PR
+head `5108deb`: App CI run `46988738997` and release verification run `46988738939`.
+Review and merge remain pending.
 
 Draft PR #27 remains open but stale and must not be merged or tagged. It declares UI
 v0.1.16 / checkpoint v26 from a branch named `release/edcalderon/v0.1.15`; its base is
