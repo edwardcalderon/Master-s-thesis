@@ -166,4 +166,7 @@ fitted; no simulation or seed allocation was performed; no manuscript or release
 were changed. A first-pass inventory is in
 [`SEED_MANIFEST_AUDIT_2026-12-02.md`](SEED_MANIFEST_AUDIT_2026-12-02.md); it is not yet a
 complete audit of temporary/external copies or previously inspected condition cells.
-That audit and advisor review must precede any seed allocation. DATA-001 remains paused.
+The factor scan shows prior studies already cover the common shock/depth combinations;
+a cell split in the old 576-cell grid alone is not an unexamined regime holdout. The
+remaining inventory and advisor review must precede any seed allocation. DATA-001
+remains paused.

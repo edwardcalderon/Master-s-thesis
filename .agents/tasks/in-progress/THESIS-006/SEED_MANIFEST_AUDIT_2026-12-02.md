@@ -56,6 +56,37 @@ Key records include `confirm_config.json`, `engineering_config.json`,
 flow/withdrawal protocols and manifests, the r1 realized-flow exclusion record, and the
 r2 realized-flow manifest/reproducibility record.
 
+## Operating-condition exposure found in checked-in designs
+
+These are levels already configured or represented in prior study designs and output
+copies. Their presence does not mean every level has accepted confirmatory evidence;
+it does mean they cannot be called globally unseen without a finer cell/output audit.
+
+| Factor | Previously configured levels or regimes | Source examples |
+| --- | --- | --- |
+| Initial depth scale | 0.5, 1.0, 2.0 | `confirm_config.json`, THESIS-006 and flow/withdrawal protocols, Hybrid config |
+| CEX log shock | -0.20, -0.10, -0.05, -0.025, -0.015, +0.05, +0.10, +0.20 | `confirm_config.json`, `hybrid_config.json`, `thesis006_factorial_config.json`, flow/withdrawal config, `sweep.json` |
+| Arbitrage capacity fraction | 0, 0.005, 0.01, 0.03, 0.10 | `config.json`, `confirm_config.json`, capacity-ratio configs, `sweep.json` |
+| Capacity basis | Current reserves; initial reserves | THESIS-006 factorial and capacity-ratio protocols |
+| No-arbitrage band | 0, 0.003, 0.01 log-price units | `sweep.json`, THESIS-006 factorial; baseline is 0.003 |
+| Execution delay | 0, 1, 2 ticks | `sweep.json`; main model uses zero delay |
+| Order scaling | Fixed absolute; reserve proportional | THESIS-006 factorial |
+| Noise activity probability | 0.35, 0.70, 1.00; baseline 0.70 | Flow/withdrawal sensitivity r3 and `abm_config.json` |
+| Noise order size | 0.004 of depth-1 initial reserve in flow/withdrawal r3; other baseline configurations also exist | Flow/withdrawal sensitivity r3 |
+| Panic policy | Enabled; disabled | THESIS-006 factorial and flow/withdrawal r3 |
+| LP withdrawal policy | Static; one-time trigger at 0.01, 0.02, 0.04; exploratory E3 sweep also declares 0.08 | Flow/withdrawal r3 and `sweep.json` |
+| Reserves remaining after withdrawal | 0.55 in flow/withdrawal r3; exploratory sweeps declare 0.25, 0.40, 0.45, 0.55, 0.70, 0.75, 0.85, and 1.0 | Flow/withdrawal r3 and `sweep.json` |
+
+The Hybrid comparison separately used depth 1.0 and shocks -0.10/+0.10 for selection,
+then depths 0.5/2.0 and shocks -0.20/-0.05/+0.05/+0.20 for confirmation. Those regimes
+are already exposed in the prior H3 results. The THESIS-006 factorial and pressure-ratio
+studies used the same eight-factor grid at depths 0.5/1/2, shocks -0.015/-0.025/-0.10,
+capacities 0.005/0.03, capacity basis current/initial, fixed/proportional order scaling,
+panic on/off, LP static/adaptive, and bands 0.003/0.01. Pressure studies split that grid
+into 425 fitting and 151 confirmation cells, but the parent THESIS-006 study had already
+evaluated all 576 cells. Therefore the pressure-study cell holdout is not an unexamined
+operating-condition holdout across the project.
+
 ## Limits and required completion before allocation
 
 This audit covers the checked-in `experiments/cex_dex_mvp/` configs, manifests, seed CSVs,
@@ -63,6 +94,9 @@ and associated protocol/exclusion records. It does not yet prove that every hist
 working copy, temporary output, notebook, or external archive has been reconciled; nor
 does it identify operating-condition cells that are genuinely unexamined across all
 prior analyses. It is therefore a first-pass inventory, not the final allocation audit.
+The known factor levels above also show why a new evaluation must predeclare target-
+specific cell exclusions and cannot claim novel shock/depth generalization merely from
+holding out cells within a previously studied grid.
 
 Before selecting any new range or calling an evaluation held out:
 

@@ -131,8 +131,11 @@ depth, and operating-condition combinations from selection. The first-pass range
 inventory is in [`SEED_MANIFEST_AUDIT_2026-12-02.md`](SEED_MANIFEST_AUDIT_2026-12-02.md);
 it confirms that accepted, failed, provisional, replay, and development ranges all need
 explicit handling. That inventory is not yet exhaustive for external/temporary copies
-or previously inspected factor cells. Do not select or run new seed ranges until those
-checks and advisor review are complete.
+or previously inspected factor cells. Existing studies already represent many of the
+baseline shock/depth combinations; a split inside the prior 576-cell grid alone would
+not establish an unexamined operating-condition holdout. Do not select or run new seed
+ranges or claim unseen-regime generalization until those checks and advisor review are
+complete.
 
 The proposed fitted candidate must explicitly represent capacity binding and available
 arbitrage inventory, the one-shot LP withdrawal mode, panic-order availability, and the
