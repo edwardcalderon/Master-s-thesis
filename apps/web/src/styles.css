@@ -694,12 +694,6 @@ h1 { font: 500 clamp(3.1rem, 6.8vw, 6rem)/.98 var(--display); letter-spacing: -.
   .site-shell[data-ui-version="v25"] .hero-facts > div:last-child { grid-column: 1 / -1; }
 }
 
-@media (max-width: 860px) {
-  .site-shell[data-ui-version="v25"] .hero-compact { grid-template-columns: minmax(0, 1fr); }
-  .site-shell[data-ui-version="v25"] .hero-copy { max-width: 760px; }
-  .site-shell[data-ui-version="v25"] .hero-model-wrap { justify-self: center; max-width: 760px; width: 100%; }
-}
-
 @media (max-width: 760px) {
   .site-shell[data-ui-version="v25"] .hero-compact {
     grid-template-columns: minmax(0, 1fr);
@@ -999,6 +993,12 @@ h1 { font: 500 clamp(3.1rem, 6.8vw, 6rem)/.98 var(--display); letter-spacing: -.
 @media (max-width: 1020px) {
   .site-shell[data-ui-version="v25"] .hero-compact { grid-template-columns: minmax(0, .86fr) minmax(320px, 1.14fr); }
   .site-shell[data-ui-version="v25"] .hero-compact h1 { max-width: 15ch; }
+}
+
+@media (min-width: 761px) and (max-width: 860px) {
+  .site-shell[data-ui-version="v25"] .hero-compact { grid-template-columns: minmax(0, 1fr); }
+  .site-shell[data-ui-version="v25"] .hero-copy { max-width: 760px; }
+  .site-shell[data-ui-version="v25"] .hero-model-wrap { justify-self: center; max-width: 760px; width: 100%; }
 }
 
 @media (max-width: 760px) {
