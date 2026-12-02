@@ -25,11 +25,11 @@ maintained in English.
 
 ### Default-branch baseline
 
-GitHub `main` is at `50f89cf`, a documentation-only sync after PR #26. The published
-baseline remains workspace/editorial UI v0.1.14, UI checkpoint v24, and manuscript
-v0.8.13. PR #26 integrated the bilingual dashboard; its Pages deployment and tag release
-verification passed. The documentation sync did not change versioned manuscript or UI
-sources.
+GitHub `main` includes PR #26 and subsequent documentation-only status and THESIS-006
+scope updates. The published baseline remains workspace/editorial UI v0.1.14, UI
+checkpoint v24, and manuscript v0.8.13. PR #26 integrated the bilingual dashboard; its
+Pages deployment and tag release verification passed. The later documentation commits
+did not change versioned manuscript or UI sources.
 
 The thesis evidence remains synthetic. The clean reproduction package matches all 50
 pinned deterministic artifacts. No synchronized CEX/DEX market evaluation has been
@@ -39,12 +39,12 @@ The full deployed accessibility review and measured mobile performance remain op
 
 ### Current release candidate
 
-Draft PR #27 proposes UI-only v0.1.15 / checkpoint v25 at head
-`6d22864306799a4b819e3d5f65794ed8b69074cc`; manuscript v0.8.13 is unchanged. Its 17
-release gates and both final-head CI workflows passed. It remains unmerged, untagged, and
-undeployed. Full assistive-technology screen-reader review, post-merge deployed checks,
-and measured mobile performance remain open. Do not publish its tag before those release
-criteria and review are complete.
+Draft PR #27 proposes UI-only v0.1.15 / checkpoint v25; manuscript v0.8.13 is unchanged.
+Its release verification and App CI passed on the last synchronized candidate head; a
+later `main` sync requires fresh checks. It remains unmerged, untagged, and undeployed.
+Full assistive-technology screen-reader review, post-merge deployed checks, and measured
+mobile performance remain open. Do not publish its tag before those release criteria and
+review are complete.
 
 Every manuscript/UI release must use pnpm release:patch. Manuscript and UI scopes are
 independent; select each changed surface and omit the other only when it is unchanged.

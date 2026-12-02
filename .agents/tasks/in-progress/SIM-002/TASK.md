@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-01; production `main` baseline v0.1.14 / manuscript v0.8.13.
+- **Updated:** 2026-12-02; production baseline v0.1.14 / UI checkpoint v24 / manuscript v0.8.13.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -549,86 +549,21 @@ mobile performance review remain open.
   500 kB warning threshold. This is a targeted local modal/layout check, not a full
   screen-reader or deployed-site audit, and no mobile-class frame-time profile was run.
 - Posted this evidence to [issue #14](https://github.com/edwardcalderon/Master-s-thesis/issues/14#issuecomment-7316787542)
-  before the project follow-ups were consolidated. Issue #14 was reopened on 2026-12-01
-  as the acceptance record; #16, #18, and #22 are closed duplicate trackers. The canonical
-  [continuation checklist #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23)
-  retains unfinished empirical, research, infrastructure, and accessibility/performance
-  work. Issue #15's v0.8.13 manuscript and reproducibility audit passed and is closed.
+  before the project follow-ups were consolidated. The note below is historical: on
+  2026-12-01, issue #14 was reopened as the acceptance record; issues #16, #18, and #22
+  remain closed duplicate trackers, and [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23)
+  remains the canonical continuation checklist. Issue #15's v0.8.13 manuscript and
+  reproducibility audit passed and is closed.
 
-## Initial payload split — 2026-12-01
+## Release candidate status — 2026-12-02
 
-- Deferred the dashboard route, below-fold findings/evidence sections, 3D model, question
-  example, archived path replay, and seeded sandbox into separate chunks. The research
-  view loads each section when it approaches the viewport; interactive scenarios load
-  only when opened. Bilingual loading announcements and an immediate-render fallback
-  for browsers without `IntersectionObserver` preserve the content path. The `#cite`
-  navigation target stays in the page shell while its content is deferred.
-- The production web build's initial JavaScript chunk fell from 640.82 kB minified
-  (183.34 kB gzip) to 343.24 kB (105.80 kB gzip), a 46.5% minified and 42.3% gzip
-  reduction. The main chunk is now below Vite's 500 kB warning threshold. Typecheck,
-  production build, bilingual/citation/question synchronization, PDF archive, version,
-  and whitespace checks pass; the manuscript revision and PDFs remain unchanged.
-- This UI work is still uncommitted on local `main`; the release remains v0.1.14 and
-  checkpoint v24. The open performance gate is not complete: the initial-chunk reduction
-  is a build measure, not mobile-device p95 frame-time evidence. Browser interaction,
-  direct-refresh/back navigation after the route correction, and deployed checks still
-  require review before preparing a UI-only release.
+Production remains workspace/editorial UI v0.1.14 / checkpoint v24 / manuscript v0.8.13.
+Draft PR #27 proposes the UI-only v0.1.15 / checkpoint v25; it does not change the
+accepted manuscript or its PDFs. Release verification and App CI passed on the last
+synchronized candidate head. The candidate remains unmerged, untagged, and undeployed.
 
-## Local development route — 2026-12-01
-
-- Start only the public web app from the repository root with
-  `pnpm --filter @tesis/web dev`; open the URL Vite prints because it selects the next
-  available port when the default is occupied. This session served clean `main` at
-  `http://localhost:5176/` because ports 5173–5175 were already in use.
-- The evidence card CTA points to the same-origin `#simulator` view. The route is also
-  selected on direct load and synchronized on browser back/forward; neither path uses a
-  production hostname. Browser confirmation of direct refresh and return navigation
-  after the scroll correction remains outstanding.
-
-## Candidate preparation — 2026-12-01 (historical status)
-
-- The published `main` baseline remains v0.1.14 / checkpoint v24. A UI-only candidate
-  is prepared locally on `main` as v0.1.15 / checkpoint v25; the manuscript remains
-  v0.8.13 and its archived bilingual PDFs are unchanged.
-- Candidate preparation exposed a stale checkpoint marker in
-  `SimulatorDashboard.tsx`. `scripts/release-patch.mjs` now updates both the app-shell
-  and dashboard markers, and the v25 snapshot matches them.
-- `pnpm release:verify` passes all 17 gates, including deterministic and stochastic
-  browser/Python parity, typecheck, lint, builds, PDF archive hashes, blind PDF builds,
-  and bilingual layout checks. `git diff --check` passes.
-- The source route and same-origin return links are wired. The local Vite process is
-  live at `http://localhost:5176/`; direct-refresh and browser back/return interactions
-  after the scroll correction are not browser-verified. Do not count source inspection
-  as interaction evidence.
-- The candidate remains uncommitted, untagged, and undeployed. SIM-002 stays in progress
-  pending browser/accessibility review, deployed checks, and measured mobile performance.
-  Issue #14 remains open for its empirical, advisor, and deployment acceptance criteria;
-  issue #23 remains the canonical continuation checklist.
-
-## Integrated local development runner — 2026-12-02
-
-- Added `pnpm run dev:all` (also the `pnpm dev` default) using `concurrently` to start
-  the thesis site, Expo dashboard, and foreground PocketBase/Mailpit stack together.
-  `pnpm run dev:web` remains available for site-only work.
-- The endpoints are Vite `127.0.0.1:5173`, Expo web/Metro `127.0.0.1:8081`, PocketBase
-  `127.0.0.1:8090`, and Mailpit `127.0.0.1:8025`. Ctrl+C stops all foreground services.
-- Verification from the synchronized local `main` checkout returned HTTP 200 from all
-  four services. Vite-served `EvidenceReplay` links to same-origin `#simulator`; served
-  `App.tsx` selects the dashboard on direct hash load and hash changes. This is local
-  HTTP/source verification, not a visual browser click-through or deployed-site check.
-- The first Docker image pull using the host credential context was rejected by GHCR.
-  A clean temporary Docker config pulled the pinned public images without reading or
-  changing user credentials; PocketBase and Mailpit then started successfully.
-- This does not close SIM-002: post-correction browser navigation, accessibility,
-  deployed checks, and measured mobile performance remain open under #14 and #23.
-
-## PR #27 release update — 2026-12-02
-
-- The v0.1.15 / checkpoint v25 candidate is committed and pushed in draft PR #27;
-  published `main` remains v0.1.14 / checkpoint v24 and manuscript v0.8.13.
-- All 17 local release gates passed. PR release-verification and App CI also passed on
-  commit `1ec2ae799b056f41ce6b3105f2182847410f94fe`, including both blind PDF builds.
-- The PR remains draft because direct-refresh/back navigation, responsive browser
-  review, and deployed-site review are outstanding. No release tag has been created.
-- SIM-002 remains in progress for these checks, accessibility, and measured mobile
-  performance; #14 and #23 retain the broader acceptance work.
+The full assistive-technology screen-reader review, post-merge deployed-site checks, and
+measured mobile performance remain open. Issue #14 remains open as the acceptance record,
+#15 remains closed after the v0.8.13 manuscript and reproduction audit, and #23 remains
+the canonical continuation checklist. DATA-001 stays paused; no market-data work is
+authorized by this status update.
