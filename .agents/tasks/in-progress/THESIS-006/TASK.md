@@ -182,3 +182,10 @@ repository-history or external-archive reconciliation. The seed/cell audit remai
 first-pass; advisor approval of both targets and the representative-agent/ODD
 assumptions remains pending. No seed allocation, protocol freeze, or run is authorized
 by this inventory. DATA-001 remains paused.
+
+The current tracked synthetic artifact scan found 2,500 distinct IDs across 21
+seed-bearing CSV content blobs; all were already present in the local output scan.
+The combined inventory remains at 3,900 unique IDs. The tracked blobs were deduplicated
+by content, and empirical-pilot files were excluded. Older removed/replaced Git blobs
+and external copies remain unaudited. No outcomes were inspected; cell exposure and
+advisor review remain open.

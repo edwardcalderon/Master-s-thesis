@@ -132,3 +132,19 @@ completeness across other workspaces, temporary directories, repository history,
 external archives. It also does not identify genuinely unexamined factor cells. The
 inventory remains first-pass; no seed range or cell split is selected, and advisor
 review remains required before any protocol freeze or run.
+
+## Tracked synthetic artifact recheck — 2026-12-02
+
+The current Git tree contains 67 distinct synthetic CSV content blobs across the active
+experiment outputs and retained thesis-version snapshots, after deduplication by Git
+blob ID and exclusion of empirical-pilot paths. Twenty-one blobs contain a numeric
+`seed` column. Reading only those columns yielded 1,396,756 seed entries and 2,500
+unique IDs. Every tracked-artifact ID was already present in the local-output inventory,
+so the combined current-tree/workspace union remains 3,900 unique IDs and adds no IDs
+outside the documented ranges.
+
+This checks the currently tracked tree and retained version snapshots, not every blob
+that may have been removed or replaced in older Git commits, nor any external archive.
+Repeated version snapshots were deduplicated by content; their repetitions are not
+independent samples. No result columns were inspected, and the factor-cell exposure and
+advisor-review requirements remain unresolved.
