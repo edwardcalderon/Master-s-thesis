@@ -5,7 +5,7 @@
 - **Created:** 2026-11-26
 - **Focus:** CURRENT FOCUS
 - **Scope:** Follow up the completed first hybrid comparison in THESIS-005 and the exploratory H2 mechanism pilot reported in manuscript v0.8.4 and the subsequent v0.8.11 source audit.
-- **GitHub tracking:** canonical checklist [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23); issue #14 remains open as the acceptance record, while #18 is closed as a duplicate tracker. Issue #12 is historical tracking.
+- **GitHub tracking:** canonical continuation tracker [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issue #14 is open as the acceptance record for unresolved validation and robustness work. Issue #18 is closed as a duplicate tracker; its forecast/state/stability work remains in #23. Issue #15 is closed after the v0.8.13 manuscript and reproducibility acceptance audit. Issue #12 is historical tracking.
 
 ## Goal
 
@@ -132,9 +132,4 @@ does not add a stability claim.
 No run, fit, seed selection, or manuscript change was made. Advisor review is still
 required to select/reject the target and review the ODD assumptions before the protocol
 and seed split can be frozen. The external data-rights gate remains separate under
-DATA-001. A status note was added to [issue #18](https://github.com/edwardcalderon/Master-s-thesis/issues/18#issuecomment-7316928383) before consolidation. Issue #18 is now closed as a duplicate tracker; its unresolved target-selection, state-completeness, stability, and advisor-review work remains open under [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issue #14 remains open as the broader acceptance record.
-
-Per maintainer direction on 2026-12-02, DATA-001 market-data work is paused. Continue
-with synthetic-only work; do not collect or inspect new market data unless the user
-explicitly resumes that work. Existing synthetic results and the open advisor-dependent
-forecast/stability decisions remain unchanged.
+DATA-001. A status note was added to [issue #18](https://github.com/edwardcalderon/Master-s-thesis/issues/18#issuecomment-7316928383) before it was consolidated. Issue #18 is now closed as a tracker; its unresolved target-selection, state-completeness, stability, and advisor-review work remains open under [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).

@@ -81,40 +81,37 @@ checks the manuscript/site text sync and the approved research-question wording.
 structural checks do not determine whether a source supports the sentence that cites it;
 that still requires academic review.
 
-## Enforcement status and current project state — checked 2026-12-01
+## Enforcement status and current project state — checked 2026-12-02
 
-PR #21 installed the scope-aware pre-commit, CI, and tag checks. GitHub `main` now
-points to `9e242833bd9e0942e7bede88a9bc9d914e9573ac`, which merges PR #26 and includes
-the bilingual simulator dashboard. Main carries workspace/editorial UI v0.1.14,
-manuscript v0.8.13, and UI checkpoint v24. PR #26 changed the UI scope only; the
-manuscript version and archived thesis PDFs remain at v0.8.13.
+PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged the
+bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
+and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
+The current `main` head is `50f89cf`, a documentation-only status sync after that
+release. The published identifiers remain workspace/editorial UI v0.1.14, UI checkpoint
+v24, and manuscript v0.8.13. The documentation sync did not change release versions,
+manuscript sources, or PDFs.
 
-The GitHub branch API reports `main` as unprotected. A repository administrator must
-enable branch protection or a ruleset and require
-“Verify thesis and editorial UI releases / release-verification” before relying on
-the workflow as a merge gate.
+The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
+repository administrator must enable branch protection or a ruleset and require
+“Verify thesis and editorial UI releases / release-verification” before relying on the
+workflow as a merge gate.
 
-PR #26 passed the pull-request release checks and merged. The main Pages deployment
-completed successfully (run `46764677818`). The UI-only tag `v0.1.14` was published on
-the merge commit; its tag-triggered release-verification workflow passed
-(run `46767268514`). The earlier manuscript release
-remains `v0.8.13`; its archived PDFs at `thesis/versions/v0.8.13/main.pdf` and
-`thesis/versions/v0.8.13/es/main.pdf` identify that revision in their metadata and
-cover pages.
+Manuscript v0.8.13 and its bilingual PDFs remain the accepted manuscript release. Issue
+#15 is closed after the manuscript, bilingual PDF, contribution-framing, and clean
+reproduction criteria passed. The current v0.1.15 / checkpoint v25 candidate is UI-only
+in draft PR #27 at `6d22864306799a4b819e3d5f65794ed8b69074cc`; its 17 release gates and
+both final-head CI workflows passed. It is not merged, tagged, or deployed. Full
+assistive-technology screen-reader review, post-merge deployed behavior, and measured
+mobile performance remain release gates, so the next tag is not ready to publish.
 
-Tags `v0.1.13` and `manuscript-v0.8.13` were published on the earlier manuscript merge
-commit `a14fede732bf242c8abf87ab1e8096a3e7e01a85`; their verification workflows passed
-(runs `46753295179` and `46753295741`). The `v0.1.14` tag advances only the workspace/UI
-version, following the configured independent-scope release flow.
-
-Current tracking is consolidated in the canonical
-[master follow-up issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-Issue #14 remains open as the acceptance record because empirical-data rights and
-validation, forecast/stability scope and advisor review, and full deployed
-accessibility/performance and infrastructure criteria remain incomplete. Issue #15 is
-closed after its v0.8.13 manuscript and
-reproducibility acceptance audit passed. Issues #16, #18, and #22 are closed as duplicate
-trackers; their remaining work is carried in #23. PRs #20, #21, #24, and #26 are merged.
+Issue #14 remains open as the empirical-validation and robustness acceptance record;
+[#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical
+continuation checklist. Issues #16, #18, and #22 are closed duplicate trackers, with
+unfinished work retained in #23. On 2026-12-02, a read-only Azure recheck found the
+optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM in the
+subscription. This does not satisfy the App MVP VM deployment or its operational checks.
+DATA-001 remains paused at the maintainer's direction; no market data were collected or
+analyzed.
 
 ---
 

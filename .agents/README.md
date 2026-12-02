@@ -7,6 +7,7 @@ Only the web app UI and final thesis PDF pair are required in English and Spanis
 
 - **TODO** — work not yet started and queued for later.
 - **IN PROGRESS** — started work, including the current focus.
+- **PAUSED** — started work held by explicit maintainer direction; do not resume until explicitly authorized.
 - **DONE** — acceptance criteria are met and the result is present in the repository.
 - **BLOCKED** — work cannot proceed until a named dependency is resolved.
 
@@ -20,15 +21,16 @@ scope changes. Do not mark work DONE merely because a document describes it.
 The status folders live under `tasks/`:
 
 - `tasks/todo/` — queued work that has not started.
-- `tasks/in-progress/` — started work; one may be marked CURRENT FOCUS.
+- `tasks/in-progress/` — started or paused work; one active task may be marked CURRENT FOCUS.
 - `tasks/done/` — completed work and its completion evidence.
 
 Each task folder is named by its stable ID and contains `TASK.md`. `TASKS.md` is the
 overview; the task file is the detailed record. Keep status in both locations
-synchronized. To change a status, move the whole task folder to its new status folder,
-update `TASK.md`, and then update the overview. A task moves to DONE only when its
-acceptance criteria are met. Add a `tasks/blocked/` folder if a task actually becomes
-blocked; include the blocking dependency in its record.
+synchronized. Move task folders when changing between TODO, IN PROGRESS, and DONE; a
+PAUSED task remains in `tasks/in-progress/` until explicitly resumed. Update `TASK.md`
+and the overview together. A task moves to DONE only when its acceptance criteria are
+met. Add a `tasks/blocked/` folder if a task actually becomes blocked; include the
+blocking dependency in its record.
 
 ## Branch and production-worktree behavior
 

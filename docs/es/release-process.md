@@ -83,40 +83,40 @@ redacción aprobada de las preguntas de investigación. Estas comprobaciones est
 no determinan si una fuente respalda la oración que la cita; eso requiere revisión
 académica.
 
-## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-01
+## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-02
 
-El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. GitHub
-`main` apunta ahora a `9e242833bd9e0942e7bede88a9bc9d914e9573ac`, que integra el PR #26
-con el panel bilingüe del simulador. Main lleva la interfaz editorial/espacio de trabajo
-v0.1.14, el manuscrito v0.8.13 y el checkpoint de interfaz v24. El PR #26 cambió solo
-el alcance de interfaz; la versión del manuscrito y los PDF archivados siguen en v0.8.13.
+El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. El PR #26
+integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
+despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
+(ejecuciones `46764677818` y `46767268514`). La cabeza actual de `main` es `50f89cf`, un
+commit documental de actualización de estado posterior a esa liberación. Los
+identificadores publicados siguen siendo interfaz editorial/espacio de trabajo v0.1.14,
+checkpoint v24 y manuscrito v0.8.13. El commit documental no cambió versiones, fuentes
+del manuscrito ni PDF.
 
-La API de GitHub informa que `main` no está protegida. Una persona administradora debe
-activar la protección de rama o un conjunto de reglas y exigir
-“Verify thesis and editorial UI releases / release-verification” antes de depender del
-flujo como condición de fusión.
+La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
+`main` no está protegida. Una persona administradora debe activar la protección de rama
+o un conjunto de reglas y exigir “Verify thesis and editorial UI releases /
+release-verification” antes de depender del flujo como condición de fusión.
 
-El PR #26 pasó las comprobaciones de liberación de la solicitud de cambio y se fusionó.
-El despliegue de Pages de main terminó correctamente (ejecución `46764677818`). La
-etiqueta de alcance exclusivo de interfaz `v0.1.14` se publicó en el commit de integración;
-su flujo de verificación activado por etiqueta terminó correctamente (ejecución
-`46767268514`). La versión del manuscrito sigue en v0.8.13;
-los PDF archivados en `thesis/versions/v0.8.13/main.pdf` y
-`thesis/versions/v0.8.13/es/main.pdf` identifican esa revisión en metadatos y portadas.
+El manuscrito v0.8.13 y sus PDF bilingües siguen siendo la versión aceptada. El issue #15
+está cerrado tras aprobar los criterios del manuscrito, los PDF bilingües, el encuadre de
+la contribución y la reproducción limpia. La candidata actual v0.1.15 / checkpoint v25
+es solo de interfaz y está en el PR borrador #27, cabeza
+`6d22864306799a4b819e3d5f65794ed8b69074cc`; pasó las 17 comprobaciones de liberación y
+los dos flujos CI de esa cabeza. Aún no está fusionada, etiquetada ni desplegada. Siguen
+pendientes la revisión completa con tecnología de asistencia, las comprobaciones tras el
+despliegue y la medición de rendimiento en móvil; por eso todavía no se debe publicar la
+siguiente etiqueta.
 
-Las etiquetas `v0.1.13` y `manuscript-v0.8.13` se publicaron en el commit de integración
-anterior `a14fede732bf242c8abf87ab1e8096a3e7e01a85`; sus flujos de verificación finalizaron
-correctamente (ejecuciones `46753295179` y `46753295741`). La etiqueta `v0.1.14` solo
-avanza la versión de la interfaz/espacio de trabajo, según el flujo de liberación por alcance.
-
-El seguimiento está reunido en el issue maestro canónico
-[#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). El issue #14 permanece
-abierto como registro de aceptación porque aún faltan los derechos y la validación con datos de mercado, el
-alcance de pronóstico/estabilidad y la revisión del asesor, además de la comprobación
-completa de accesibilidad/rendimiento desplegados y de infraestructura. El issue #15 se
-cerró después de aprobar su auditoría de aceptación del manuscrito v0.8.13 y su
-reproducibilidad. Los issues #16, #18 y #22 se cerraron como trackers duplicados; su
-trabajo pendiente continúa en el #23. Los PR #20, #21, #24 y #26 están fusionados.
+El issue #14 sigue abierto como registro de aceptación de validación empírica y robustez;
+[#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica
+de continuación. Los issues #16, #18 y #22 están cerrados como trackers duplicados; sus
+tareas pendientes se conservan en el #23. Una comprobación de Azure de solo lectura del
+2026-12-02 encontró activo el App Service Linux F1 opcional con HTTPS obligatorio, pero
+ninguna máquina virtual Compute en la suscripción. Esto no satisface el despliegue de la
+VM de la App ni sus comprobaciones operativas. DATA-001 sigue pausada por instrucción de
+la persona responsable; no se recopilaron ni analizaron datos de mercado.
 
 ---
 
