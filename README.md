@@ -6,7 +6,7 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
 
-The released baseline is workspace/editorial UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. PR #26 is merged; the UI-only tag verification and Pages deployment passed. The manuscript revision and archived PDFs remain v0.8.13. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
+The released baseline is workspace/editorial UI v0.1.14, manuscript v0.8.13, and UI checkpoint v24. PR #26 is merged; the UI-only tag verification and Pages deployment passed. The next UI-only patch, v0.1.15 / checkpoint v25, is in draft [PR #27](https://github.com/edwardcalderon/Master-s-thesis/pull/27); its release CI passes, while browser/deployed review remains pending. It is not tagged or published, and the manuscript revision and archived PDFs remain v0.8.13. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 

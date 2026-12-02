@@ -585,7 +585,7 @@ mobile performance review remain open.
   production hostname. Browser confirmation of direct refresh and return navigation
   after the scroll correction remains outstanding.
 
-## Current local release-candidate audit — 2026-12-01
+## Candidate preparation — 2026-12-01 (historical status)
 
 - The published `main` baseline remains v0.1.14 / checkpoint v24. A UI-only candidate
   is prepared locally on `main` as v0.1.15 / checkpoint v25; the manuscript remains
@@ -621,3 +621,14 @@ mobile performance review remain open.
   changing user credentials; PocketBase and Mailpit then started successfully.
 - This does not close SIM-002: post-correction browser navigation, accessibility,
   deployed checks, and measured mobile performance remain open under #14 and #23.
+
+## PR #27 release update — 2026-12-02
+
+- The v0.1.15 / checkpoint v25 candidate is committed and pushed in draft PR #27;
+  published `main` remains v0.1.14 / checkpoint v24 and manuscript v0.8.13.
+- All 17 local release gates passed. PR release-verification and App CI also passed on
+  commit `1ec2ae799b056f41ce6b3105f2182847410f94fe`, including both blind PDF builds.
+- The PR remains draft because direct-refresh/back navigation, responsive browser
+  review, and deployed-site review are outstanding. No release tag has been created.
+- SIM-002 remains in progress for these checks, accessibility, and measured mobile
+  performance; #14 and #23 retain the broader acceptance work.
