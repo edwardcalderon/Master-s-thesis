@@ -86,10 +86,10 @@ that still requires academic review.
 PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged the
 bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
 and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
-The current `main` head is `50f89cf`, a documentation-only status sync after that
-release. The published identifiers remain workspace/editorial UI v0.1.14, UI checkpoint
-v24, and manuscript v0.8.13. The documentation sync did not change release versions,
-manuscript sources, or PDFs.
+Subsequent `main` commits document current task status and the bounded THESIS-006
+stability scope. The published identifiers remain workspace/editorial UI v0.1.14, UI
+checkpoint v24, and manuscript v0.8.13. These documentation updates did not change
+release versions, manuscript sources, or PDFs.
 
 The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
 repository administrator must enable branch protection or a ruleset and require
@@ -99,10 +99,11 @@ workflow as a merge gate.
 Manuscript v0.8.13 and its bilingual PDFs remain the accepted manuscript release. Issue
 #15 is closed after the manuscript, bilingual PDF, contribution-framing, and clean
 reproduction criteria passed. The current v0.1.15 / checkpoint v25 candidate is UI-only
-in draft PR #27 at `6d22864306799a4b819e3d5f65794ed8b69074cc`; its 17 release gates and
-both final-head CI workflows passed. It is not merged, tagged, or deployed. Full
-assistive-technology screen-reader review, post-merge deployed behavior, and measured
-mobile performance remain release gates, so the next tag is not ready to publish.
+in draft PR #27. Its release verification and App CI passed on the last synchronized
+candidate head; a later `main` sync requires fresh checks. It is not merged, tagged, or
+deployed. Full assistive-technology screen-reader review, post-merge deployed behavior,
+and measured mobile performance remain release gates, so the next tag is not ready to
+publish.
 
 Issue #14 remains open as the empirical-validation and robustness acceptance record;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical

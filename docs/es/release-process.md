@@ -88,10 +88,10 @@ académica.
 El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. El PR #26
 integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
 despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
-(ejecuciones `46764677818` y `46767268514`). La cabeza actual de `main` es `50f89cf`, un
-commit documental de actualización de estado posterior a esa liberación. Los
+(ejecuciones `46764677818` y `46767268514`). Después, `main` recibió actualizaciones
+documentales del estado de tareas y del alcance de estabilidad de THESIS-006. Los
 identificadores publicados siguen siendo interfaz editorial/espacio de trabajo v0.1.14,
-checkpoint v24 y manuscrito v0.8.13. El commit documental no cambió versiones, fuentes
+checkpoint v24 y manuscrito v0.8.13. Esas actualizaciones no cambiaron versiones, fuentes
 del manuscrito ni PDF.
 
 La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
@@ -102,12 +102,12 @@ release-verification” antes de depender del flujo como condición de fusión.
 El manuscrito v0.8.13 y sus PDF bilingües siguen siendo la versión aceptada. El issue #15
 está cerrado tras aprobar los criterios del manuscrito, los PDF bilingües, el encuadre de
 la contribución y la reproducción limpia. La candidata actual v0.1.15 / checkpoint v25
-es solo de interfaz y está en el PR borrador #27, cabeza
-`6d22864306799a4b819e3d5f65794ed8b69074cc`; pasó las 17 comprobaciones de liberación y
-los dos flujos CI de esa cabeza. Aún no está fusionada, etiquetada ni desplegada. Siguen
-pendientes la revisión completa con tecnología de asistencia, las comprobaciones tras el
-despliegue y la medición de rendimiento en móvil; por eso todavía no se debe publicar la
-siguiente etiqueta.
+es solo de interfaz y está en el PR borrador #27. Sus verificaciones de liberación y CI de
+la aplicación pasaron en la última cabeza sincronizada; cualquier actualización posterior
+desde `main` requiere nuevas comprobaciones. Aún no está fusionada, etiquetada ni
+desplegada. Siguen pendientes la revisión completa con tecnología de asistencia, las
+comprobaciones tras el despliegue y la medición de rendimiento en móvil; por eso todavía
+no se debe publicar la siguiente etiqueta.
 
 El issue #14 sigue abierto como registro de aceptación de validación empírica y robustez;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica
