@@ -544,7 +544,8 @@ mobile performance review remain open.
   500 kB warning threshold. This is a targeted local modal/layout check, not a full
   screen-reader or deployed-site audit, and no mobile-class frame-time profile was run.
 - Posted this evidence to [issue #14](https://github.com/edwardcalderon/Master-s-thesis/issues/14#issuecomment-7316787542)
-  before the project follow-ups were consolidated. Issues #14, #16, #18, and #22 are
-  closed as duplicate trackers; all unfinished empirical, research, infrastructure, and
-  accessibility/performance work remains in the sole open [master issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-  Issue #15's audit of the v0.8.13 candidate passed and is closed.
+  before the project follow-ups were consolidated. The note below is historical: on
+  2026-12-01, issue #14 was reopened as the acceptance record; issues #16, #18, and #22
+  remain closed duplicate trackers, and [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23)
+  remains the canonical continuation checklist. Issue #15's v0.8.13 manuscript and
+  reproducibility audit passed and is closed.

@@ -5,7 +5,7 @@
 - **Created:** 2026-11-26
 - **Focus:** CURRENT FOCUS
 - **Scope:** Follow up the completed first hybrid comparison in THESIS-005 and the exploratory H2 mechanism pilot reported in manuscript v0.8.4 and the subsequent v0.8.11 source audit.
-- **GitHub tracking:** sole open consolidated tracker [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issues #14 and #18 are closed as duplicate trackers, with remaining work retained in #23. Issue #12 is historical tracking.
+- **GitHub tracking:** canonical continuation tracker [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issue #14 is open as the acceptance record for unresolved validation and robustness work. Issue #18 is closed as a duplicate tracker; its forecast/state/stability work remains in #23. Issue #15 is closed after the v0.8.13 manuscript and reproducibility acceptance audit. Issue #12 is historical tracking.
 
 ## Goal
 

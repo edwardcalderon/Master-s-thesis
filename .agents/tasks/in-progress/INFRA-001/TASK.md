@@ -158,6 +158,19 @@ must not be shown as thesis findings. Keep Lean verification and routine CI on G
 - The enhanced run endpoint computes directly in Azure and needs no GitHub token. The
   legacy `/api/scenario` route remains unconfigured and is not called by the dashboard.
 
+## Current Azure state recheck — 2026-12-02
+
+Read-only Azure CLI checks found the subscription enabled and the `rg-microworld`
+resource group containing a running Linux App Service on F1 with HTTPS-only enabled.
+The root health route (`/`, as defined in `infra/azure/webapp/app.py`) returned HTTP
+200. A request to `/api/health` returned 404 because that route is not defined. A
+subscription-wide resource-type count found zero `Microsoft.Compute/virtualMachines`.
+
+The existing optional App Service is separate from the App MVP's requested single-VM
+deployment. It does not satisfy the VM, DNS, certificate-renewal, backup/restore, OTP
+SMTP, or end-to-end mobile-app deployment checks in issue #23. Do not describe Azure as
+wholly unprovisioned; record precisely which deployment target is still outstanding.
+
 ## Remaining work
 
 - In a browser, confirm the live snapshot/trajectory and submit an enhanced paired run;

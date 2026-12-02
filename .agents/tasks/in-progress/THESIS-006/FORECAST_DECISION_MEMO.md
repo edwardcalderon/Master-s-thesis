@@ -8,6 +8,11 @@ run, no forecast claim is added, and no manuscript text is changed by this memo.
 evaluation. This memo describes what the current code implements and presents two
 candidate targets for advisor review.
 
+**Tracking update — 2026-12-02:** Issue #18 is closed as a duplicate tracker. The
+forecast-target, state-completeness, and stability decisions in this draft remain open
+under the canonical continuation tracker, issue #23. Neither candidate target has been
+selected or frozen.
+
 ## Current evidence boundary
 
 The active H3 evaluation is a recursive reduced-map comparison. The recursive rollout

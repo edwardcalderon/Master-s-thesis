@@ -1,7 +1,7 @@
 # DATA-001 — Bounded empirical validation path
 
 - **Owner:** `edcalderon`
-- **Status:** IN PROGRESS
+- **Status:** PAUSED — maintainer direction, 2026-12-02. Do not resume market-data work without explicit authorization.
 - **Goal:** Validate selected v0.8.0 model findings and v0.6.0 monitoring/order-scaling requirements on one predeclared real CEX/DEX pair after access and data rights are established.
 
 ## Acceptance criteria
@@ -63,3 +63,11 @@ robustness work with THESIS-006, but retain a separate real-data protocol and ho
 - The six-minute pilot remains pipeline-only. The evaluation pair/window, target, evaluation unit, chronological and pool holdouts, scenario inputs, and model-disagreement analysis are not frozen; no evaluation outcomes have been inspected under such a protocol.
 
 **Current gate:** written CEX rights or a source with clearly compatible research and publication terms, followed by a predeclared evaluation protocol, are still required before confirmatory collection or analysis.
+
+## Maintainer pause — 2026-12-02
+
+Pause CEX access requests, new CEX/DEX window collection, inspection of held-out market
+outcomes, and market-validation analyses until the maintainer explicitly resumes this
+work. Continue synthetic-only follow-up and use only the existing frozen evidence.
+The six-minute pilot remains pipeline-only; it does not satisfy the rights, protocol,
+or validation gates above.
