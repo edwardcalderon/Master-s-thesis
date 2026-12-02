@@ -42,10 +42,10 @@ Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](
 
 ```bash
 pnpm install
-pnpm dev
+pnpm run dev:all
 ```
 
-Abre la URL local que muestra Vite (normalmente `http://localhost:5173`; Vite elige otro puerto si ese está ocupado). La acción **Abrir el panel de simulación** de la sección de evidencia permanece en el origen actual mediante `#simulator`, también durante el desarrollo local. App tiene una guía independiente de desarrollo y despliegue en [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); su despliegue en Azure aún no se ha realizado. Las comprobaciones de producción son:
+Esto inicia el sitio de la tesis en `http://localhost:5173`, el panel Expo servido por Metro en `http://localhost:8081`, PocketBase en `http://localhost:8090` y Mailpit en `http://localhost:8025`. Pulsa Ctrl+C para detener juntos los servicios en primer plano. Usa `pnpm run dev:web` para ejecutar solo el sitio. La acción **Abrir el panel de simulación** de la sección de evidencia permanece en el origen actual mediante `#simulator`, también durante el desarrollo local. App tiene una guía independiente de desarrollo y despliegue en [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); su despliegue en Azure aún no se ha realizado. Las comprobaciones de producción son:
 
 ```bash
 pnpm version:check

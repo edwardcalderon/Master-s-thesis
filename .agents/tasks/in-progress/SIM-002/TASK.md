@@ -604,3 +604,20 @@ mobile performance review remain open.
   pending browser/accessibility review, deployed checks, and measured mobile performance.
   Issue #14 remains open for its empirical, advisor, and deployment acceptance criteria;
   issue #23 remains the canonical continuation checklist.
+
+## Integrated local development runner — 2026-12-02
+
+- Added `pnpm run dev:all` (also the `pnpm dev` default) using `concurrently` to start
+  the thesis site, Expo dashboard, and foreground PocketBase/Mailpit stack together.
+  `pnpm run dev:web` remains available for site-only work.
+- The endpoints are Vite `127.0.0.1:5173`, Expo web/Metro `127.0.0.1:8081`, PocketBase
+  `127.0.0.1:8090`, and Mailpit `127.0.0.1:8025`. Ctrl+C stops all foreground services.
+- Verification from the synchronized local `main` checkout returned HTTP 200 from all
+  four services. Vite-served `EvidenceReplay` links to same-origin `#simulator`; served
+  `App.tsx` selects the dashboard on direct hash load and hash changes. This is local
+  HTTP/source verification, not a visual browser click-through or deployed-site check.
+- The first Docker image pull using the host credential context was rejected by GHCR.
+  A clean temporary Docker config pulled the pinned public images without reading or
+  changing user credentials; PocketBase and Mailpit then started successfully.
+- This does not close SIM-002: post-correction browser navigation, accessibility,
+  deployed checks, and measured mobile performance remain open under #14 and #23.

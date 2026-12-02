@@ -133,3 +133,8 @@ No run, fit, seed selection, or manuscript change was made. Advisor review is st
 required to select/reject the target and review the ODD assumptions before the protocol
 and seed split can be frozen. The external data-rights gate remains separate under
 DATA-001. A status note was added to [issue #18](https://github.com/edwardcalderon/Master-s-thesis/issues/18#issuecomment-7316928383) before consolidation. Issue #18 is now closed as a duplicate tracker; its unresolved target-selection, state-completeness, stability, and advisor-review work remains open under [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issue #14 remains open as the broader acceptance record.
+
+Per maintainer direction on 2026-12-02, DATA-001 market-data work is paused. Continue
+with synthetic-only work; do not collect or inspect new market data unless the user
+explicitly resumes that work. Existing synthetic results and the open advisor-dependent
+forecast/stability decisions remain unchanged.

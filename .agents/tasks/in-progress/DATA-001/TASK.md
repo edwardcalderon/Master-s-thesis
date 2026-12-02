@@ -85,3 +85,13 @@ robustness work with THESIS-006, but retain a separate real-data protocol and ho
   prerequisites for the evaluation design.
 
 **Current gate:** written CEX rights or a source with clearly compatible research and publication terms, followed by a predeclared evaluation protocol, are still required before confirmatory collection or analysis.
+
+## User direction — 2026-12-02
+
+- Pause market-data work. Do not request CEX access, collect new CEX/DEX windows,
+  inspect held-out market outcomes, or run market-validation analyses unless the user
+  explicitly resumes this work.
+- Continue with synthetic-only follow-up and the existing frozen evidence. Existing
+  pilot files remain pipeline checks; they are not market-validation results.
+- This pause does not resolve redistribution rights, freeze an empirical protocol, or
+  satisfy DATA-001. Keep the task and its acceptance gate open.

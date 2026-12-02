@@ -64,10 +64,10 @@ The E0-E3 outputs are synthetic mechanism checks, not empirical market validatio
 
 ```bash
 pnpm install
-pnpm dev
+pnpm run dev:all
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`; Vite selects another port if that one is occupied). The evidence section's **Open simulator dashboard** action stays on the current origin at `#simulator`, including during local development. The App MVP has a separate setup and deployment guide in [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); its Azure deployment has not been performed. Production checks are:
+This starts the thesis site at `http://localhost:5173`, the Expo dashboard served by Metro at `http://localhost:8081`, PocketBase at `http://localhost:8090`, and Mailpit at `http://localhost:8025`. Press Ctrl+C to stop the foreground services together. Use `pnpm run dev:web` to run only the thesis site. The evidence section's **Open simulator dashboard** action stays on the current origin at `#simulator`, including during local development. The App MVP has a separate setup and deployment guide in [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); its Azure deployment has not been performed. Production checks are:
 
 ```bash
 pnpm version:check
