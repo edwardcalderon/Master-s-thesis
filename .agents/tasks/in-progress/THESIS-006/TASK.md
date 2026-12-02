@@ -196,6 +196,17 @@ first-pass; advisor approval of both targets and the representative-agent/ODD
 assumptions remains pending. No seed allocation, protocol freeze, or run is authorized
 by this inventory. DATA-001 remains paused.
 
+### Same-path fixture clarification — 2026-12-02
+
+The current tracked H2 engineering fixture is a valid gzip CSV (blob
+`ca0d9568c7581c04a5ed30543bde12e954264c67`) with 40,500 rows and seeds 2,000–2,299;
+those IDs are already in the local output snapshot. A distinct 9,061-byte historical
+blob at the same path is not decodable as standard gzip/zlib/bzip2/xz or UTF-8 CSV, so
+its seed IDs remain unknown and outside the readable-ID count. This clarifies the prior
+opaque-blob note without changing the 3,900 readable-ID union or authorizing allocation.
+No metrics or trajectory outcomes were inspected. External archives and advisor review
+remain unresolved.
+
 The current tracked synthetic artifact scan found 2,500 distinct IDs across 21
 seed-bearing CSV content blobs; all were already present in the local output scan.
 The readable tracked/local-output union remains at 3,900 unique IDs. A scan of locally

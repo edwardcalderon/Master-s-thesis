@@ -150,5 +150,28 @@ It is 9,061 bytes and lacks the gzip signature despite its extension, so it was 
 unparsed; its seed IDs are unknown. The 3,900-ID union therefore covers the readable
 current outputs and tracked artifacts only, not this opaque blob. Repeated version
 snapshots were deduplicated by content; their repetitions are not independent samples.
-No result columns were inspected. Other local refs not included in the scan and external
-archives remain outside scope; factor-cell exposure and advisor review remain unresolved.
+No result columns were inspected. This initial scan did not cover other local refs or
+external archives; factor-cell exposure and advisor review remain unresolved. The
+subsequent all-local-ref rescan and corrected current-blob identification are recorded
+below.
+
+### Same-path blob clarification — 2026-12-02
+
+The current `main` tree contains a different blob at that fixture path:
+`ca0d9568c7581c04a5ed30543bde12e954264c67` (609,646 bytes). It is a valid gzip CSV with
+40,500 rows; reading only its `seed` field yields 300 IDs, 2,000–2,299. Each of the five
+matching local engineering-output copies contains the same 300 IDs. These are already
+within the declared used range and add no seed IDs to the 3,900-ID local-output union.
+The two checked-in preliminary CSV artifacts were checked at the header only and have no
+`seed` field.
+
+The 9,061-byte history-only blob (`d9d879e8185b96eabee19a4b3baf34af945a1490`) is a
+separate object at the same historical path, not the current fixture. It does not decode
+as gzip, zlib, bzip2, or xz, and it is not parseable as a UTF-8 CSV. Its seed IDs remain
+unknown and are not included in the 3,900-ID count. No metrics or outcome columns were
+read from either fixture version. The all-local-ref inventory remains 68 unique
+synthetic CSV blobs (67 current-tree blobs plus this one opaque historical blob), with
+21 readable seed-bearing blobs, 1,396,756 seed entries, and 2,500 distinct readable
+seed IDs; every readable tracked ID is present in the local output snapshot. External
+archives remain unaudited. The current workspace has 1,400 additional distinct seed IDs
+not represented in those reachable tracked CSV blobs; these remain local-only evidence.
