@@ -14,7 +14,8 @@ The public experience is inspired by the useful parts of [GeoAuPredict](https://
 
 ### Summary
 
-- Add verified scenario provenance and keyboard-accessible playground controls
+- Add verified scenario provenance and keyboard-accessible playground controls.
+- Restore the complete responsive seeded ABM simulator layout, with its 3D replay, metrics, and playback controls.
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 

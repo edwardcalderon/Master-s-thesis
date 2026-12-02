@@ -82,7 +82,7 @@ function gitPathExists(relativePath, revision) {
   }
 }
 
-function checkCheckpointImmutability(current) {
+function checkCheckpointImmutability() {
   const baseRef = process.env.RELEASE_BASE_REF ?? "origin/main";
   execFileSync("git", ["rev-parse", "--verify", `${baseRef}^{commit}`], { cwd: root, stdio: "ignore" });
   const status = execFileSync("git", ["status", "--porcelain", "--untracked-files=all", "--", "apps/web/ui-versions"], {
@@ -99,8 +99,8 @@ function checkCheckpointImmutability(current) {
   const allowed = new Set(["apps/web/ui-versions/current.json", "apps/web/ui-versions/README.md"]);
   const violations = [];
   const isNewCheckpoint = (filePath, state, base) => {
-    const currentPath = `apps/web/ui-versions/${current}/`;
-    return filePath.startsWith(currentPath) && !gitPathExists(filePath, base) && (state.includes("?") || state.includes("A"));
+    const isCheckpointSource = /^apps\/web\/ui-versions\/v\d+\//.test(filePath);
+    return isCheckpointSource && !gitPathExists(filePath, base) && (state.includes("?") || state.includes("A"));
   };
 
   for (const line of status.split(/\r?\n/).filter(Boolean)) {
@@ -131,18 +131,19 @@ async function check() {
   }
 
   if (process.argv.includes("--immutability-only")) {
-    checkCheckpointImmutability(history.current);
+    checkCheckpointImmutability();
     console.log("✓ existing UI checkpoints are unchanged");
     return;
   }
 
   const workspaceVersion = (await read("VERSION")).trim();
-  const [english, spanish, appSource, dashboardSource, evidenceSource] = await Promise.all([
+  const [english, spanish, appSource, dashboardSource, evidenceSource, stylesheet] = await Promise.all([
     read("thesis/main.tex"),
     read("thesis/es/main.tex"),
     read("apps/web/src/App.tsx"),
     read("apps/web/src/features/playground/SimulatorDashboard.tsx"),
     read("apps/web/src/features/research/EvidenceReplay.tsx"),
+    read("apps/web/src/styles.css"),
   ]);
   const enRevision = english.match(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/)?.[1];
   const esRevision = spanish.match(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/)?.[1];
@@ -154,6 +155,11 @@ async function check() {
   }
   if (!appSource.includes(`data-ui-version="${history.current}"`)) {
     throw new Error(`The live UI's data-ui-version marker must match ${history.current}.`);
+  }
+  const scopedVersions = [...stylesheet.matchAll(/data-ui-version=["'](v\d+)["']/g)].map((match) => match[1]);
+  const staleScopes = [...new Set(scopedVersions.filter((version) => version !== history.current))];
+  if (staleScopes.length) {
+    throw new Error(`The active stylesheet contains UI selectors scoped to stale checkpoint(s) ${staleScopes.join(", ")}; all version-scoped selectors must target ${history.current}.`);
   }
   if (!dashboardSource.includes(`data-ui-version="${history.current}"`)) {
     throw new Error(`The simulator dashboard's data-ui-version marker must match ${history.current}.`);
@@ -170,7 +176,7 @@ async function check() {
   }
 
   await checkLiveSourceMatchesCheckpoint(history.current);
-  checkCheckpointImmutability(history.current);
+  checkCheckpointImmutability();
   console.log(`✓ UI checkpoint ${history.current}, workspace version, and manuscript revision are synchronized`);
 }
 

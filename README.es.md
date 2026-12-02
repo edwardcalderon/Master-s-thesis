@@ -10,7 +10,8 @@ La versión publicada es la interfaz/espacio de trabajo v0.1.14, con checkpoint 
 
 ### Resumen
 
-- Añade procedencia verificable de escenarios y controles de teclado accesibles en el simulador
+- Añade procedencia verificable de escenarios y controles de teclado accesibles en el simulador.
+- Recupera el diseño adaptable completo del simulador ABM con semilla, la reproducción 3D, sus métricas y controles.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
