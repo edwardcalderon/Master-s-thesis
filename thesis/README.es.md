@@ -19,7 +19,7 @@ La edición en inglés es la principal. Cada revisión del manuscrito debe inclu
 | App MVP | El código Expo/PocketBase está integrado. La comprobación de Azure del 2026-12-02 encontró un App Service Linux F1 opcional activo, pero ninguna máquina virtual Compute; por tanto, el despliegue del MVP y las verificaciones de OTP/feed, límites de red, copias y dispositivos siguen pendientes en el #23. |
 | Validación externa | No se ha ejecutado una evaluación sincronizada de mercado. Los derechos de datos CEX y el protocolo de evaluación siguen sin resolverse; DATA-001 está pausado y no se recopilaron ni analizaron datos de mercado. |
 | Revisión pendiente | Los modelos 0.3.0 y 0.4.0 conservan las comprobaciones de paridad ya documentadas. Siguen pendientes las revisiones de tecnología de asistencia, comportamiento desplegado y rendimiento en un dispositivo móvil físico. En THESIS-006, el autor indicó evaluar por separado ambos objetivos de pronóstico; la revisión de la dirección, incluidas las hipótesis de agentes representativos/ODD, no está documentada y el protocolo no está congelado. H3 sigue siendo una comparación agregada, no una reproducción fiel por evento. |
-| Preparación de versión | Baseline publicado: manuscrito v0.8.14, interfaz/espacio de trabajo v0.1.14, checkpoint v24. La v0.8.14 aclara que dos resultados de persistencia usan reglas de capacidad distintas; no añade evidencia nueva de simulación. La verificación local de v0.1.16/checkpoint v27 pasó; la candidata sigue sin etiqueta ni publicación mientras espera la revisión y fusión del PR. |
+| Preparación de versión | Baseline publicado: manuscrito v0.8.14, interfaz/espacio de trabajo v0.1.14, checkpoint v24. Los PR #28 y #27 se fusionaron en `main` en `0cf5e9f`, preparando la interfaz v0.1.16/checkpoint v27; el manuscrito v0.8.14 no cambió. La verificación de liberación y ambos flujos obligatorios pasaron; v0.1.16 aún no tiene etiqueta ni publicación. |
 | Seguimiento | El issue [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) permanece abierto como registro de aceptación; [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica de continuación. El #15 está cerrado tras completar la auditoría de manuscrito y reproducción v0.8.13. Los #16, #18 y #22 se cerraron como trackers duplicados; sus tareas restantes siguen en #23. |
 
 Este estado separa la evidencia sintética completada del trabajo pendiente de validación externa y calidad del producto. “Reproducible” se refiere aquí a los artefactos y protocolos indicados; no implica validación de mercado.
@@ -47,11 +47,11 @@ de trabajo v0.1.14, checkpoint v24 y manuscrito v0.8.14. La verificación de eti
 CI de App y publicación de Pages pasaron.
 
 Los cambios de interfaz del PR #28 (v0.1.15) y los cambios secuenciales del PR #27
-(v0.1.16) están integrados en la fusión local de `main`. El checkpoint activo es v27; el
-manuscrito bilingüe y sus PDF archivados permanecen en v0.8.14. La verificación local de
-la candidata v0.1.16 pasó; sigue sin etiqueta ni publicación y espera la revisión y fusión
-del PR. Las fechas se registran en el changelog, no en los identificadores de versión
-ni en los nombres de PDF.
+(v0.1.16) se fusionaron en `main` en `0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`.
+El checkpoint activo es v27; el manuscrito bilingüe y sus PDF archivados permanecen en
+v0.8.14. La verificación de liberación y ambos flujos obligatorios pasaron; v0.1.16 aún
+no tiene etiqueta ni publicación. Las fechas se registran en el changelog, no en los
+identificadores de versión ni en los nombres de PDF.
 
 El issue #15 está cerrado tras la auditoría de manuscrito y reproducción v0.8.13; la v0.8.14 es una aclaración posterior del resumen. El #14
 permanece abierto como registro de aceptación y el #23 como lista canónica de continuación.

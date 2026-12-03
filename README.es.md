@@ -4,7 +4,7 @@ Un espacio de investigación abierto y reproducible para una tesis de maestría.
 
 La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. La rama principal también incluye App, un tablero Expo independiente para telemetría CEX/DEX y escenarios acotados de la tesis. Su código está integrado; el despliegue en Azure y las comprobaciones operativas en vivo siguen pendientes en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-La versión publicada sigue siendo la interfaz/espacio de trabajo v0.1.14, con checkpoint v24 y manuscrito v0.8.14. El `main` local contiene ahora la candidata secuencial v0.1.16/checkpoint v27; el manuscrito permanece en v0.8.14. La verificación local de liberación pasó; la candidata sigue sin etiqueta ni publicación y espera la revisión y fusión del PR. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
+La versión publicada sigue siendo la interfaz/espacio de trabajo v0.1.14, con checkpoint v24 y manuscrito v0.8.14. Los PR #28 y #27 ya se fusionaron en `main` (commit `0cf5e9f`), que prepara la interfaz v0.1.16/checkpoint v27; el manuscrito permanece en v0.8.14. La verificación de liberación y ambos flujos obligatorios pasaron; v0.1.16 aún no tiene etiqueta ni publicación. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
 ## 📋 Últimos cambios (v0.1.16)
 

@@ -21,7 +21,7 @@ together.
 | App MVP | PR #20's Expo/PocketBase code is merged on `main`. A read-only Azure recheck on 2026-12-02 found the optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM. The target single-VM deployment and live OTP/feed, network-boundary, backup, and device checks remain open under #23. |
 | External validation | No synchronized market evaluation has been run. CEX data rights and a preregistered evaluation window remain unresolved; DATA-001 is paused and no market data were collected or analyzed. |
 | Remaining review | Browser model 0.3.0 matches Python across 72 tracking configurations (1,512 states) and five fixed-sale cases. A separate model 0.4.0 port matches Python across 144 seeded paths (3,024 tick states), including role actions and conservation. The author selected forecast targets A and B for separate evaluation, but advisor review of both targets and the representative-agent/ODD assumptions remains unrecorded; no new protocol or run is approved. Full assistive-technology, deployed-site, and physical-device performance checks remain open. H3 remains aggregate because the source artifacts do not support a faithful event-level trace. |
-| Release readiness | Published baseline: manuscript v0.8.14, workspace/editorial UI v0.1.14, checkpoint v24. Local `main` contains the prepared sequential UI candidate v0.1.16/checkpoint v27; manuscript v0.8.14 is unchanged. Local release verification passed; the candidate remains untagged and unpublished pending PR review and merge. |
+| Release readiness | Published baseline: manuscript v0.8.14, workspace/editorial UI v0.1.14, checkpoint v24. PRs #28 and #27 are merged to `main` at `0cf5e9f`, preparing UI v0.1.16/checkpoint v27; manuscript v0.8.14 is unchanged. Release verification and required workflows passed; v0.1.16 remains untagged and unpublished. |
 | Tracking | Issue [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) remains open as the acceptance record; [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical continuation checklist. Issue #15 is closed after its v0.8.13 manuscript/reproduction audit. Issues #16, #18, and #22 are closed duplicate trackers; #17 and PRs #20, #21, #24, and #26 are complete. |
 
 This status distinguishes completed synthetic evidence from open external-validation and product-quality work. “Reproducible” here refers to the named artifacts and protocols; it does not imply market validation.
@@ -47,11 +47,11 @@ The `manuscript-v0.8.14` tag points to release commit
 at that commit. The published identifiers are workspace/editorial UI v0.1.14, UI
 checkpoint v24, and manuscript v0.8.14. Tag verification, App CI, and Pages publication passed.
 
-PR #28's v0.1.15 UI changes and PR #27's sequential v0.1.16 changes are integrated in the
-local merge on `main`. The active UI checkpoint is v27; the bilingual manuscript and its
-archived PDFs remain v0.8.14. Local release verification passed; candidate v0.1.16 remains
-untagged and unpublished pending PR review and merge. Record release dates in changelog metadata, not in
-version identifiers or PDF filenames.
+PR #28's v0.1.15 UI changes and PR #27's sequential v0.1.16 changes are merged on `main`
+at `0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. The active UI checkpoint is v27; the
+bilingual manuscript and its archived PDFs remain v0.8.14. Release verification and both
+required workflows passed; v0.1.16 remains untagged and unpublished. Record release dates
+in changelog metadata, not in version identifiers or PDF filenames.
 
 Issue #14 remains open as the acceptance record, and [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical continuation checklist. The v0.8.13 manuscript audit in #15 is complete and the issue remains closed; v0.8.14 is a subsequent abstract clarification. Issues #16, #18, and #22 are closed duplicate trackers; issue #17 and PRs #20, #21, #24, and #26 are complete. DATA-001 remains paused with no market-data collection or analysis. The author selected both THESIS-006 forecast targets, but advisor review of the targets and representative-agent/ODD assumptions is not documented and the protocol remains unfrozen. Full assistive-technology review, deployed-site checks, physical-device mobile-performance measurement, and optional App operations remain open in #23.
 

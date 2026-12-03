@@ -557,15 +557,15 @@ mobile performance review remain open.
 
 ## Release candidate status — as of 2026-12-02
 
-Production remains workspace/editorial UI v0.1.14 / checkpoint v24 / manuscript v0.8.14.
-PR #28 has been merged to local and remote `main` as `de97cf0` (UI v0.1.15 / checkpoint
-v26). A local merge of PR #27 is in progress on `main`; conflict resolution advances it
-sequentially to UI v0.1.16 / checkpoint v27 while preserving manuscript v0.8.14. The
-seeded replay CSS is component-scoped so its layout works under both v26 and v27 markers;
-the v27 snapshot is synchronized. `pnpm release:verify` passes all 19 gates. Chromium
-review at 1429, 768, and 390 CSS px confirms the controls and metrics are laid out and
-there is no horizontal overflow. The candidate is still untagged and undeployed; PR #27
-remains draft pending its updated head and merge.
+The published baseline remains workspace/editorial UI v0.1.14 / checkpoint v24 /
+manuscript v0.8.14. PR #28 (v0.1.15 / checkpoint v26) and PR #27 (v0.1.16 / checkpoint
+v27) are merged to local and remote `main`; the merge commit is
+`0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. The bilingual manuscript and archived PDFs
+remain v0.8.14. The seeded replay CSS is component-scoped so its layout survives checkpoint
+changes, and the v27 snapshot is synchronized. `pnpm release:verify` passes all 19 gates;
+both PR workflows passed. Chromium review at 1429, 768, and 390 CSS px confirms the
+controls and metrics are laid out without horizontal overflow. UI v0.1.16 remains untagged
+and undeployed.
 
 Full assistive-technology screen-reader review, deployed-site checks, and measured mobile
 performance remain open. Issue #14 remains open as the acceptance record, #15 remains
