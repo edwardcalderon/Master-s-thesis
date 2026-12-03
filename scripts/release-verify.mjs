@@ -7,6 +7,7 @@ const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 
 const checks = [
   ["Release version ledger", "version:validate"],
+  ["Manuscript-only release synchronization", "release:manuscript-sync:check"],
   ["Bilingual sources and synchronized website content", "language:check"],
   ["Citation keys, metadata, language parity, and archived revision", "thesis:citations:check"],
   ["Archived bilingual PDF hashes and active revision", "thesis:pdf-archive:check"],
