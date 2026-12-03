@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-02; production baseline v0.1.17 / UI checkpoint v28 / manuscript v0.8.14. PR #29 merged; tag verification, App CI, and Pages deployment passed.
+- **Updated:** 2026-12-02; production UI v0.1.18 / checkpoint v29 / manuscript v0.8.14. PR #30 merged and deployed; full release verification, App CI, and Pages deployment passed. Full assistive-technology review and physical-device performance remain open.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -555,7 +555,7 @@ mobile performance review remain open.
   remains the canonical continuation checklist. Issue #15's v0.8.13 manuscript and
   reproducibility audit passed and is closed.
 
-## Release status — as of 2026-12-02
+## Previous release status — UI v0.1.17 / checkpoint v28 — 2026-12-02
 
 Production `main` and `origin/main` are synchronized at
 `6ed060927011eea54939d4be85b634560f71e2ce`, with UI v0.1.17/checkpoint v28 and
@@ -570,7 +570,7 @@ device performance remain open. Issue #14 remains open as the acceptance record,
 remains closed after its v0.8.13 manuscript/reproduction audit, and #23 remains the
 canonical continuation checklist. DATA-001 stays paused; no market-data work was done.
 
-## Targeted post-merge deployed replay check — 2026-12-02
+## Targeted deployed replay check on UI v0.1.17 — 2026-12-02
 
 The published `#simulator` route on `main` (`179c955d38ea1ff80cc55270525d115761398305`)
 loaded in English and Spanish at UI v0.1.17 / checkpoint v28 with manuscript v0.8.14.

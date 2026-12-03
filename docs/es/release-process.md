@@ -104,7 +104,8 @@ release-verification” antes de depender del flujo como condición de fusión.
 El commit de lanzamiento v0.1.18 del PR #30 es
 `92e960c36a7c28c87c9455bb18b70519eb461de3`. El manuscrito activo sigue en v0.8.14; el
 PR #30 cambió solo la interfaz editorial y su checkpoint. `main` y `origin/main` están
-sincronizadas en `8d64fa5`, que solo agrega documentación bilingüe de estado. Pasaron la
+sincronizadas; los commits posteriores a la etiqueta solo actualizan documentación de
+estado. Pasaron la
 validación de la etiqueta v0.1.18, las 19 comprobaciones locales de liberación, la
 compilación y el diseño de los PDF bilingües, la verificación activada por la etiqueta,
 CI de App y publicación de Pages.

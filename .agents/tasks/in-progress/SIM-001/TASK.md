@@ -175,7 +175,7 @@ disclosures. This is a targeted keyboard pass in the local build, in both interf
 languages where rendered; it is not a complete screen-reader or deployed-site audit.
 The full keyboard/focus and deployment acceptance gates remain open.
 
-## Current release and provenance status — 2026-12-02
+## Previous release and provenance status — before UI v0.1.18 — 2026-12-02
 
 Production `main` and `origin/main` are synchronized at
 `6ed060927011eea54939d4be85b634560f71e2ce`: UI v0.1.17/checkpoint v28 and manuscript
@@ -190,7 +190,7 @@ physical-device performance remain open. These are tracked in #14 and the canoni
 continuation issue #23. #15 remains closed after its v0.8.13 manuscript/reproduction
 acceptance audit; DATA-001 remains paused, and THESIS-006 still awaits advisor review.
 
-## Post-merge deployed route and viewport check — 2026-12-02
+## Deployed route and viewport check on UI v0.1.17 — 2026-12-02
 
 On synchronized `main` at `179c955d38ea1ff80cc55270525d115761398305`, the published
 `#simulator` route rendered the v0.1.17 / checkpoint v28 dashboard with manuscript
