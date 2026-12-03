@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-02; production UI v0.1.18 / checkpoint v29 / manuscript v0.8.14. PR #30 merged and deployed; full release verification, App CI, and Pages deployment passed. Full assistive-technology review and physical-device performance remain open.
+- **Updated:** 2026-12-03; production UI v0.1.18 / checkpoint v29 / manuscript v0.8.14. PR #30 merged and deployed; current-main release verification passes all 20 gates. Full assistive-technology review and physical-device performance remain open.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -595,3 +595,18 @@ emulation enabled. A Chromium accessibility-tree snapshot in that Spanish mobile
 reported 24 interactive-role nodes and no unnamed interactive controls. This is targeted
 DOM/AX-tree evidence, not a complete screen-reader audit, full keyboard review, or a
 physical-device performance measurement; those items remain open in #14 and #23.
+
+## Current-main release and payload recheck — 2026-12-03
+
+Current `main` is `1fa6c6c` (UI v0.1.18 / checkpoint v29; manuscript v0.8.14). A fresh
+`pnpm release:verify` run passed all 20 gates, including deterministic and seeded
+browser/Python parity, model/configuration provenance, bilingual synchronization,
+archived PDF integrity, and the English/Spanish blind-PDF build/layout checks. The
+production web build reports the entry JavaScript at 343.67 kB raw / 105.93 kB gzip and
+CSS at 152.33 kB raw / 25.24 kB gzip. This records packaged size only; it does not
+measure p95 frame time on a mobile-class reference device.
+
+No graphical session was available for a screen-reader walkthrough, and `adb devices -l`
+reported no attached Android device. The new build measurement does not close SIM-002's
+accessibility or performance gate. Issue #14 remains the acceptance record and #23 the
+continuation tracker.

@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS
 - **Focus:** Secondary implementation track; THESIS-001 remains the current focus.
 - **Started:** 2026-11-13
-- **Updated:** 2026-12-02; production UI v0.1.18/checkpoint v29 and manuscript v0.8.14. PR #30 merged; tag verification, App CI, and Pages deployment passed. Targeted deployed skip-link check passed; full assistive-technology and physical-device checks remain open.
+- **Updated:** 2026-12-03; production UI v0.1.18/checkpoint v29 and manuscript v0.8.14. PR #30 merged; tag verification, App CI, and Pages deployment passed. Current `main` release verification passes all 20 gates. Targeted deployed skip-link check passed; full assistive-technology and physical-device checks remain open.
 
 ## Goal
 
@@ -236,3 +236,19 @@ Spanish page also fits at 390 px with reduced-motion emulation enabled. The brow
 restored to English and its original viewport afterward. This check covers the landing
 page and emulated sizes only; it does not finish SIM-001's full keyboard, assistive-
 technology, or physical-device performance review.
+
+## Current-main release and payload recheck — 2026-12-03
+
+Current `main` is `1fa6c6c` (UI v0.1.18 / checkpoint v29; manuscript v0.8.14). A fresh
+`pnpm release:verify` run passed all 20 gates, including bilingual source/site sync,
+55 shared citation keys, five archived PDF pairs, simulator invariants and parity,
+workspace lint/type/tests, production build, and named/blind English and Spanish PDF
+layout checks. The standalone web build reports the entry JavaScript at 343.67 kB raw /
+105.93 kB gzip and CSS at 152.33 kB raw / 25.24 kB gzip. This is a build artifact size,
+not a runtime frame-time measurement. `git status` remained clean after both builds.
+
+The environment has no graphical session (`DISPLAY` and `WAYLAND_DISPLAY` are unset),
+and `adb devices -l` returned no attached devices. Therefore a real screen-reader
+walkthrough and physical-device performance measurement were not possible here. The
+targeted deployed DOM/keyboard checks above remain useful but do not satisfy those
+acceptance gates; issue #14 and continuation #23 stay open.
