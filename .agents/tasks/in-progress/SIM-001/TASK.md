@@ -206,3 +206,17 @@ complete the full keyboard/focus or assistive-technology review and are not phys
 device performance measurements. `pnpm release:verify` passed all 19 gates on this
 current main checkout. The verifier produced no tracked changes; this ledger update is
 documentation-only.
+
+## Landing-page skip-link correction — 2026-12-02
+
+A fresh keyboard check of the deployed research landing page found that the first Tab
+focused the brand link and that the page had no skip link. This differed from the
+simulator route, which already exposed one, and from the earlier local-only check.
+The prepared UI patch adds the localized link before the sticky header, makes the main
+target focusable, and applies theme-aware visible-on-focus styling. In the local preview,
+PinchTab confirmed that the first Tab focuses “Saltar al contenido principal” and Enter
+moves focus to `main#top`; the single link targets `#top`. Web TypeScript lint and all 19
+`pnpm release:verify` gates pass for UI v0.1.18 / checkpoint v29 (manuscript v0.8.14).
+The patch is prepared locally but is not yet merged or deployed, so the production
+keyboard check remains outstanding. The targeted check is not a full screen-reader or
+assistive-technology review.

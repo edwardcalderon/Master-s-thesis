@@ -1,3 +1,9 @@
+## [0.1.18] - 2026-12-03
+
+### Resumen
+
+- Añade un enlace localizado para saltar al contenido y un destino principal enfocable en la página de investigación.
+
 ## [0.1.17] - 2026-12-03
 
 ### Resumen
