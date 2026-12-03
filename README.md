@@ -6,17 +6,15 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
 
-The published baseline remains workspace/editorial UI v0.1.14, manuscript v0.8.14, and UI checkpoint v24. PRs #28 and #27 are merged to `main` (merge commit `0cf5e9f`), preparing UI v0.1.16/checkpoint v27 with manuscript v0.8.14 unchanged. Release verification and both required workflows passed; v0.1.16 remains untagged and unpublished. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
+The latest published UI release is v0.1.16/checkpoint v27; the bilingual manuscript is v0.8.14. PR #28 (v0.1.15/v26) and PR #27 (v0.1.16/v27) are merged, and both sequential UI tags are published. The current Pages deployment and v0.1.16 release verification passed. The prepared v0.1.17/v28 UI candidate has passed all 19 release-verification gates and remains untagged and undeployed pending review. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-## 📋 Latest Changes (v0.1.16)
+## 📋 Latest Changes (v0.1.17)
 
 ### Summary
 
-- Repair the seeded simulator tab layout across desktop, tablet, and mobile widths; keep metric labels and values legible.
-- Add a same-origin simulator route, defer below-fold interactive views, and provide a concurrent local development command.
-- Verify scenario provenance and require an explicit written-permission assertion before empirical CEX data acquisition. No market data were collected.
+- Improve the seeded simulator layout on tablet and mobile widths
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 
@@ -101,7 +99,7 @@ See [`docs/language-policy.md`](docs/language-policy.md) for the source and publ
 [`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps. The scoped release command writes matched English and Spanish changelog summaries when the UI scope is selected. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.16`
+**Workspace/editorial UI version:** `v0.1.17`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 

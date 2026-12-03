@@ -4,6 +4,7 @@
 - **Status:** IN PROGRESS
 - **Focus:** Secondary implementation track; THESIS-001 remains the current focus.
 - **Started:** 2026-11-13
+- **Updated:** 2026-12-02; production UI v0.1.16/checkpoint v27 and manuscript v0.8.14. Prepared UI v0.1.17/checkpoint v28 passed release verification and remains untagged and undeployed pending review.
 
 ## Goal
 
@@ -174,24 +175,25 @@ disclosures. This is a targeted keyboard pass in the local build, in both interf
 languages where rendered; it is not a complete screen-reader or deployed-site audit.
 The full keyboard/focus and deployment acceptance gates remain open.
 
-## Local-main provenance and release status — 2026-12-02
+## Current release and provenance status — 2026-12-02
 
-The published baseline is UI v0.1.14 / checkpoint v24 and manuscript v0.8.14. Local
-`main` now has a prepared UI-only candidate v0.1.15 / checkpoint v25; the manuscript
-revision remains v0.8.14. The patch contains a staged-source-aware provenance checker
-for deterministic and seeded model/configuration pairs, bilingual reproduction steps,
-skip links for the research and dashboard main regions, and clearer keyboard guidance
-for the 3D canvas. The release preparation exposed a missed checkpoint marker in the
-simulator dashboard; the release script now advances both live UI markers together.
+Production `main` and `origin/main` are synchronized at
+`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`: UI v0.1.16/checkpoint v27 and manuscript
+v0.8.14. PR #28 published v0.1.15/checkpoint v26 at
+`de97cf03e1612a0eda8f27c4ba9e20141d91ba81`; PR #27 published v0.1.16/checkpoint v27
+at `0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. Both sequential UI tags are published;
+v0.1.16 release verification, main CI, and Pages deployment passed.
 
-`pnpm release:verify` passes all 18 gates, including four provenance pins, citation and
-language parity, archived bilingual PDF hashes, UI checkpoint matching, simulator
-invariants, 72 deterministic tracking paths, five fixed-sale depth cases, 144 seeded
-ABM paths, workspace lint/type checks, and manuscript layout/blind-PDF checks. Candidate
-commit `77e61d3` is on local `main` and pushed to draft PR
-[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
-`main` at `12a7b24`. It is not merged, tagged, or deployed; production remains v0.1.14 /
-v24. Both required PR workflows passed on candidate review head `5108deb`: App CI run
-`46988738997` and release verification run `46988738939`. Draft PR #27 declares v0.1.16
-/ v26 from an older base and must not be merged or tagged ahead of #28. Full assistive-technology,
-deployed-site, and physical-device performance reviews remain open.
+The prepared UI-only candidate is v0.1.17/checkpoint v28. It contains responsive seeded
+simulator layout improvements and Vite `--force` startup settings so the standard local dev
+runner does not reuse stale optimized workspace dependencies. The fresh local preview
+was reviewed at 1092, 768, and 390 CSS px; layout stays in two columns at tablet width
+and stacks on phone width. `pnpm release:verify` passed all 19 gates after the current
+documentation changes, including source/citation parity, simulator/provenance checks,
+production build, and bilingual named/blind PDF layout checks. The candidate remains
+untagged and undeployed pending review.
+
+Full assistive-technology review, post-merge deployed-site checks, and measured
+physical-device performance remain open. These are tracked in #14 and the canonical
+continuation issue #23. #15 remains closed after its v0.8.13 manuscript/reproduction
+acceptance audit; DATA-001 remains paused, and THESIS-006 still awaits advisor review.

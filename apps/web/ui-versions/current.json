@@ -1,5 +1,5 @@
 {
-  "current": "v27",
+  "current": "v28",
   "checkpoints": [
     {
       "version": "v1",
@@ -134,9 +134,14 @@
     {
       "version": "v27",
       "path": "v27/src",
+      "status": "archived"
+    },
+    {
+      "version": "v28",
+      "path": "v28/src",
       "status": "current"
     }
   ],
-  "releaseVersion": "0.1.16",
+  "releaseVersion": "0.1.17",
   "manuscriptRevision": "v0.8.14"
 }

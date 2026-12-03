@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.16",
+  "workspaceVersion": "0.1.17",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v27",
+  "uiCheckpoint": "v28",
   "tags": [
-    "v0.1.16"
+    "v0.1.17"
   ],
   "summaries": {
-    "ui": "Repair the responsive seeded simulator tab, add a same-origin dashboard route and concurrent local services, and verify scenario provenance."
+    "ui": "Improve the seeded simulator layout on tablet and mobile widths"
   }
 }

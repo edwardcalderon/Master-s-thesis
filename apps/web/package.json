@@ -1,11 +1,11 @@
 {
   "name": "@tesis/web",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "type": "module",
   "scripts": {
     "sync:manuscript-copy": "node ../../scripts/sync-manuscript-ui.mjs",
-    "dev": "pnpm run sync:manuscript-copy && vite",
+    "dev": "pnpm run sync:manuscript-copy && vite --force",
     "build": "pnpm run sync:manuscript-copy && vite build",
     "preview": "vite preview",
     "lint": "pnpm run sync:manuscript-copy && tsc --noEmit",

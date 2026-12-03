@@ -4,15 +4,13 @@ Un espacio de investigación abierto y reproducible para una tesis de maestría.
 
 La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. La rama principal también incluye App, un tablero Expo independiente para telemetría CEX/DEX y escenarios acotados de la tesis. Su código está integrado; el despliegue en Azure y las comprobaciones operativas en vivo siguen pendientes en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-La versión publicada sigue siendo la interfaz/espacio de trabajo v0.1.14, con checkpoint v24 y manuscrito v0.8.14. Los PR #28 y #27 ya se fusionaron en `main` (commit `0cf5e9f`), que prepara la interfaz v0.1.16/checkpoint v27; el manuscrito permanece en v0.8.14. La verificación de liberación y ambos flujos obligatorios pasaron; v0.1.16 aún no tiene etiqueta ni publicación. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
+La última versión publicada de la interfaz es v0.1.16/checkpoint v27; el manuscrito bilingüe está en v0.8.14. Los PR #28 (v0.1.15/v26) y #27 (v0.1.16/v27) se fusionaron y ambas etiquetas secuenciales están publicadas. El despliegue actual de Pages y la verificación de liberación de v0.1.16 pasaron. El candidato preparado v0.1.17/v28 pasó las 19 comprobaciones de liberación y sigue sin etiqueta ni despliegue mientras espera revisión. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.16)
+## 📋 Últimos cambios (v0.1.17)
 
 ### Resumen
 
-- Corregir la disposición del simulador con semilla en escritorio, tableta y móvil, y separar con claridad las etiquetas y los valores métricos.
-- Añadir una ruta local al simulador, cargar de forma diferida las vistas interactivas y ofrecer un comando de desarrollo local concurrente.
-- Verificar la procedencia de los escenarios y exigir una afirmación explícita de permiso escrito antes de adquirir datos empíricos de CEX. No se recopilaron datos de mercado.
+- Mejorar la disposición del simulador con semilla en tabletas y móviles
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -82,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.16`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.17`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 
