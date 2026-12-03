@@ -89,11 +89,11 @@ El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas.
 integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
 despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
 (ejecuciones `46764677818` y `46767268514`). Las versiones publicadas actuales son el
-manuscrito v0.8.14 y la interfaz v0.1.16/checkpoint v27. El PR #28 publicó
-v0.1.15/checkpoint v26 en `de97cf03e1612a0eda8f27c4ba9e20141d91ba81`; el PR #27 publicó
-v0.1.16/checkpoint v27 en `0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. Ambas etiquetas
-existen. La verificación de v0.1.16 pasó en la ejecución `47013172289`; CI y Pages para
-el `main` actual pasaron en las ejecuciones `47005445094` y `47005445096`.
+manuscrito v0.8.14 y la interfaz v0.1.17/checkpoint v28. El PR #29 se fusionó en
+`6ed060927011eea54939d4be85b634560f71e2ce` y la etiqueta `v0.1.17` apunta a ese commit.
+La verificación activada por etiqueta, CI de App y publicación de Pages pasaron en las
+ejecuciones `47023308767`, `47023308910` y `47022269547`. Las fuentes y los PDF del
+manuscrito siguen en v0.8.14.
 
 La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
 `main` no está protegida. Una persona administradora debe activar la protección de rama
@@ -101,14 +101,11 @@ o un conjunto de reglas y exigir “Verify thesis and editorial UI releases /
 release-verification” antes de depender del flujo como condición de fusión.
 
 La producción `main` y `origin/main` están sincronizadas en
-`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`. El manuscrito activo permanece en v0.8.14;
-los dos PR de interfaz no modificaron sus fuentes. El candidato preparado solo de interfaz
-v0.1.17/checkpoint v28 pasó las 19 comprobaciones de `pnpm release:verify`, incluida la
-sincronización bilingüe, los archivos PDF, la compilación de producción y el diseño de
-los PDF nominales/anónimos. Un análisis separado con los patrones de credenciales
-configurados no encontró coincidencias en las 68 rutas modificadas/no rastreadas; el
-verificador de archivos preparados no tuvo archivos preparados durante la ejecución
-local. El candidato sigue sin etiqueta ni despliegue mientras espera revisión.
+`6ed060927011eea54939d4be85b634560f71e2ce`. La interfaz publicada es v0.1.17/checkpoint
+v28 y el manuscrito activo sigue en v0.8.14. El PR #29 cambió solo la interfaz y su
+checkpoint. Pasaron la validación de la etiqueta v0.1.17, las 19 comprobaciones locales
+de liberación, la compilación y el diseño de los PDF bilingües, la verificación activada
+por la etiqueta, CI de App y publicación de Pages.
 
 Los issues #14 y #23 siguen abiertos; el #15 sigue cerrado tras aprobar la auditoría del
 manuscrito v0.8.13 y su reproducción limpia. DATA-001 permanece pausada; no se recopilaron

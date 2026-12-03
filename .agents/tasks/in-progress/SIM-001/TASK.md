@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS
 - **Focus:** Secondary implementation track; THESIS-001 remains the current focus.
 - **Started:** 2026-11-13
-- **Updated:** 2026-12-02; production UI v0.1.16/checkpoint v27 and manuscript v0.8.14. Prepared UI v0.1.17/checkpoint v28 passed release verification and remains untagged and undeployed pending review.
+- **Updated:** 2026-12-02; production UI v0.1.17/checkpoint v28 and manuscript v0.8.14. PR #29 merged; tag verification, App CI, and Pages deployment passed.
 
 ## Goal
 
@@ -178,20 +178,12 @@ The full keyboard/focus and deployment acceptance gates remain open.
 ## Current release and provenance status — 2026-12-02
 
 Production `main` and `origin/main` are synchronized at
-`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`: UI v0.1.16/checkpoint v27 and manuscript
-v0.8.14. PR #28 published v0.1.15/checkpoint v26 at
-`de97cf03e1612a0eda8f27c4ba9e20141d91ba81`; PR #27 published v0.1.16/checkpoint v27
-at `0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. Both sequential UI tags are published;
-v0.1.16 release verification, main CI, and Pages deployment passed.
-
-The prepared UI-only candidate is v0.1.17/checkpoint v28. It contains responsive seeded
-simulator layout improvements and Vite `--force` startup settings so the standard local dev
-runner does not reuse stale optimized workspace dependencies. The fresh local preview
-was reviewed at 1092, 768, and 390 CSS px; layout stays in two columns at tablet width
-and stacks on phone width. `pnpm release:verify` passed all 19 gates after the current
-documentation changes, including source/citation parity, simulator/provenance checks,
-production build, and bilingual named/blind PDF layout checks. The candidate remains
-untagged and undeployed pending review.
+`6ed060927011eea54939d4be85b634560f71e2ce`: UI v0.1.17/checkpoint v28 and manuscript
+v0.8.14. PR #29 published the responsive seeded-simulator update and Vite `--force`
+development startup settings. Tag `v0.1.17` points to the merge commit. The tag guard,
+all 19 release-verification gates, bilingual PDF builds/layout checks, App CI, and Pages
+deployment passed. The local preview was reviewed at 1092, 768, and 390 CSS px; it keeps
+two columns at tablet width and stacks on phone width.
 
 Full assistive-technology review, post-merge deployed-site checks, and measured
 physical-device performance remain open. These are tracked in #14 and the canonical

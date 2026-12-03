@@ -86,12 +86,11 @@ that still requires academic review.
 PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged the
 bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
 and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
-The current published identifiers are manuscript v0.8.14 and UI v0.1.16/checkpoint v27.
-PR #28 published v0.1.15/checkpoint v26 at `de97cf03e1612a0eda8f27c4ba9e20141d91ba81`;
-PR #27 then published v0.1.16/checkpoint v27 at
-`0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. Both tags exist. The v0.1.16 release
-verification passed in run `47013172289`; CI and Pages deployment for current `main`
-passed in runs `47005445094` and `47005445096`.
+The current published identifiers are manuscript v0.8.14 and UI v0.1.17/checkpoint v28.
+PR #29 merged at `6ed060927011eea54939d4be85b634560f71e2ce`, and tag `v0.1.17` points
+to that commit. Tag-triggered release verification, app CI, and Pages deployment passed
+in runs `47023308767`, `47023308910`, and `47022269547`. The manuscript sources and PDFs
+remain v0.8.14.
 
 The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
 repository administrator must enable branch protection or a ruleset and require
@@ -99,13 +98,10 @@ repository administrator must enable branch protection or a ruleset and require
 workflow as a merge gate.
 
 Production `main` and `origin/main` are synchronized at
-`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`. The active manuscript remains v0.8.14;
-the two UI PRs did not change its sources. The prepared UI-only v0.1.17/checkpoint v28
-candidate passed all 19 `pnpm release:verify` gates, including bilingual synchronization,
-PDF archive checks, production build, and named/blind PDF layout checks. A separate scan
-using the configured credential patterns found no matches in the 68 changed/untracked
-paths; the staged-file scanner had no staged files during the local release run. This
-candidate remains untagged and undeployed pending review.
+`6ed060927011eea54939d4be85b634560f71e2ce`. The active manuscript remains v0.8.14;
+PR #29 changed only the editorial UI and its release checkpoint. The v0.1.17 tag guard,
+all 19 local release-verification gates, bilingual PDF builds/layout checks, tag-triggered
+release verification, app CI, and Pages deployment passed.
 
 Issues #14 and #23 remain open; #15 remains closed after its v0.8.13 manuscript and
 clean-reproduction acceptance audit. DATA-001 remains paused; no market data were
