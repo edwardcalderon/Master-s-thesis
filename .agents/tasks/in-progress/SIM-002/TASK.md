@@ -583,6 +583,15 @@ viewports at 390×844, 768×1024, and 1280×900 reported no document horizontal 
 This is a targeted deployed browser check, not a full keyboard/focus or screen-reader
 audit, a reduced-motion review of every mode, or physical-device performance evidence.
 Those acceptance items remain open, along with the paused DATA-001 rights/validation
-work and pending THESIS-006 advisor review. The current bilingual manuscript/UI/PDF
-release consistency is covered by the 19-gate `pnpm release:verify` pass on this main
-checkout.
+work and pending THESIS-006 advisor review. At that release, bilingual manuscript/UI/PDF
+consistency was covered by the 19-gate `pnpm release:verify` pass.
+
+## Current deployed simulator check — UI v0.1.18 / checkpoint v29 — 2026-12-02
+
+The deployed `#simulator` route reports UI checkpoint v29 and manuscript v0.8.14. The
+English dashboard has no document horizontal overflow at emulated viewport widths of
+390, 768, or 1280 CSS px. The Spanish dashboard fits at 390 px with reduced-motion
+emulation enabled. A Chromium accessibility-tree snapshot in that Spanish mobile state
+reported 24 interactive-role nodes and no unnamed interactive controls. This is targeted
+DOM/AX-tree evidence, not a complete screen-reader audit, full keyboard review, or a
+physical-device performance measurement; those items remain open in #14 and #23.

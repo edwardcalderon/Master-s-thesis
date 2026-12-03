@@ -225,3 +225,14 @@ page, PinchTab confirmed that the first Tab focuses the skip link, Enter focuses
 `main#top`, and the live UI checkpoint is v29. This targeted keyboard check does not
 complete the broader screen-reader/assistive-technology or physical-device performance
 review; those acceptance items remain open in #14 and #23.
+
+## Production landing-page responsive recheck — 2026-12-02
+
+The current deployed page was inspected with browser-use after the v0.1.18 release. It
+reports project v0.1.18, manuscript v0.8.14, and checkpoint v29. After reload, the first
+Tab focuses “Skip to main content” (`#top`) and Enter focuses `main#top`. English and
+Spanish landing-page renders fit emulated 390, 768, and 1280 CSS-pixel viewports; the
+Spanish page also fits at 390 px with reduced-motion emulation enabled. The browser was
+restored to English and its original viewport afterward. This check covers the landing
+page and emulated sizes only; it does not finish SIM-001's full keyboard, assistive-
+technology, or physical-device performance review.
