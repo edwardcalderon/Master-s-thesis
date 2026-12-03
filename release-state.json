@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.17",
+  "workspaceVersion": "0.1.18",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v28",
+  "uiCheckpoint": "v29",
   "tags": [
-    "v0.1.17"
+    "v0.1.18"
   ],
   "summaries": {
-    "ui": "Improve the seeded simulator layout on tablet and mobile widths"
+    "ui": "Add a localized skip link to the research landing page and a focusable main-content target."
   }
 }

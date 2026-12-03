@@ -6,11 +6,11 @@ La experiencia pública toma como referencia algunos elementos útiles de [GeoAu
 
 La última versión publicada de la interfaz es v0.1.17/checkpoint v28; el manuscrito bilingüe está en v0.8.14. El PR #29 se fusionó en `6ed060927011eea54939d4be85b634560f71e2ce`; pasaron la verificación de liberación activada por la etiqueta, CI de App y publicación de Pages. Las fuentes y los PDF del manuscrito no cambiaron. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.17)
+## 📋 Últimos cambios (v0.1.18)
 
 ### Resumen
 
-- Mejorar la disposición del simulador con semilla en tabletas y móviles
+- Añade un enlace localizado para saltar al contenido y un destino principal enfocable en la página de investigación.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -80,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.17`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.18`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 

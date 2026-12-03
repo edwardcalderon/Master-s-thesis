@@ -30,6 +30,7 @@ These folders preserve source checkpoints for the web interface. They do not rep
 - `v26/` records the restored responsive seeded ABM simulator layout, with its 3D replay, metrics, and playback controls (workspace/editorial UI 0.1.15; manuscript v0.8.14).
 - `v27/` records the responsive seeded simulator repair, local dashboard routing, concurrent development services, and scenario provenance checks (workspace/editorial UI 0.1.16; manuscript v0.8.14).
 - `v28/` records Improve the seeded simulator layout on tablet and mobile widths (workspace/editorial UI 0.1.17; manuscript v0.8.14).
+- `v29/` records Add a localized skip link to the research landing page and a focusable main-content target. (workspace/editorial UI 0.1.18; manuscript v0.8.14).
 - `current.json` identifies the active UI checkpoint. It also records synchronized project/manuscript versions.
 
 Keep released checkpoint folders unchanged. Use `pnpm release:patch -- --ui --ui-summary "..."` to capture the live `src/` tree in the next checkpoint. Manuscript-only patches leave the UI checkpoint unchanged.

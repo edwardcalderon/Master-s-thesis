@@ -1,3 +1,9 @@
+## [0.1.18](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.17...v0.1.18) (2026-12-03)
+
+### Summary
+
+- Add a localized skip link to the research landing page and a focusable main-content target.
+
 ## [0.1.17](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.16...v0.1.17) (2026-12-03)
 
 ### Summary
