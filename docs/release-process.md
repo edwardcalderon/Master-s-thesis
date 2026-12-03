@@ -86,11 +86,11 @@ that still requires academic review.
 PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged the
 bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
 and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
-The current published identifiers are manuscript v0.8.14 and UI v0.1.17/checkpoint v28.
-PR #29 merged at `6ed060927011eea54939d4be85b634560f71e2ce`, and tag `v0.1.17` points
-to that commit. Tag-triggered release verification, app CI, and Pages deployment passed
-in runs `47023308767`, `47023308910`, and `47022269547`. The manuscript sources and PDFs
-remain v0.8.14.
+The current published identifiers are manuscript v0.8.14 and UI v0.1.18/checkpoint v29.
+PR #30 merged at `92e960c36a7c28c87c9455bb18b70519eb461de3`, and tag `v0.1.18` points
+to that commit. Its tag-triggered release verification, app CI, and Pages deployment
+passed in runs `47034253176`, `47034253197`, and `47034005926`. The manuscript sources
+and PDFs remain v0.8.14. PR #29 / UI v0.1.17 / checkpoint v28 is the preceding release.
 
 The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
 repository administrator must enable branch protection or a ruleset and require
@@ -98,10 +98,15 @@ repository administrator must enable branch protection or a ruleset and require
 workflow as a merge gate.
 
 Production `main` and `origin/main` are synchronized at
-`6ed060927011eea54939d4be85b634560f71e2ce`. The active manuscript remains v0.8.14;
-PR #29 changed only the editorial UI and its release checkpoint. The v0.1.17 tag guard,
+`92e960c36a7c28c87c9455bb18b70519eb461de3`. The active manuscript remains v0.8.14;
+PR #30 changed only the editorial UI and its release checkpoint. The v0.1.18 tag guard,
 all 19 local release-verification gates, bilingual PDF builds/layout checks, tag-triggered
 release verification, app CI, and Pages deployment passed.
+
+The deployed keyboard smoke check confirms that the first Tab focuses the localized skip
+link, Enter moves focus to `main#top`, and the page reports UI checkpoint v29. This is a
+targeted check; the broader assistive-technology review and physical-device performance
+evidence remain open under issues #14 and #23.
 
 Issues #14 and #23 remain open; #15 remains closed after its v0.8.13 manuscript and
 clean-reproduction acceptance audit. DATA-001 remains paused; no market data were

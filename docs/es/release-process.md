@@ -89,11 +89,12 @@ El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas.
 integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
 despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
 (ejecuciones `46764677818` y `46767268514`). Las versiones publicadas actuales son el
-manuscrito v0.8.14 y la interfaz v0.1.17/checkpoint v28. El PR #29 se fusionó en
-`6ed060927011eea54939d4be85b634560f71e2ce` y la etiqueta `v0.1.17` apunta a ese commit.
+manuscrito v0.8.14 y la interfaz v0.1.18/checkpoint v29. El PR #30 se fusionó en
+`92e960c36a7c28c87c9455bb18b70519eb461de3` y la etiqueta `v0.1.18` apunta a ese commit.
 La verificación activada por etiqueta, CI de App y publicación de Pages pasaron en las
-ejecuciones `47023308767`, `47023308910` y `47022269547`. Las fuentes y los PDF del
-manuscrito siguen en v0.8.14.
+ejecuciones `47034253176`, `47034253197` y `47034005926`. Las fuentes y los PDF del
+manuscrito siguen en v0.8.14. El PR #29 / interfaz v0.1.17 / checkpoint v28 corresponde
+a la versión anterior.
 
 La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
 `main` no está protegida. Una persona administradora debe activar la protección de rama
@@ -101,11 +102,17 @@ o un conjunto de reglas y exigir “Verify thesis and editorial UI releases /
 release-verification” antes de depender del flujo como condición de fusión.
 
 La producción `main` y `origin/main` están sincronizadas en
-`6ed060927011eea54939d4be85b634560f71e2ce`. La interfaz publicada es v0.1.17/checkpoint
-v28 y el manuscrito activo sigue en v0.8.14. El PR #29 cambió solo la interfaz y su
-checkpoint. Pasaron la validación de la etiqueta v0.1.17, las 19 comprobaciones locales
-de liberación, la compilación y el diseño de los PDF bilingües, la verificación activada
-por la etiqueta, CI de App y publicación de Pages.
+`92e960c36a7c28c87c9455bb18b70519eb461de3`. El manuscrito activo sigue en v0.8.14; el
+PR #30 cambió solo la interfaz editorial y su checkpoint. Pasaron la validación de la
+etiqueta v0.1.18, las 19 comprobaciones locales de liberación, la compilación y el diseño
+de los PDF bilingües, la verificación activada por la etiqueta, CI de App y publicación
+de Pages.
+
+La comprobación de teclado en producción confirma que la primera pulsación de Tab enfoca
+el enlace para saltar al contenido, Enter mueve el foco a `main#top` y la página informa
+el checkpoint de interfaz v29. Es una comprobación acotada; la revisión integral con
+tecnologías de asistencia y las mediciones en dispositivos físicos siguen abiertas en
+los issues #14 y #23.
 
 Los issues #14 y #23 siguen abiertos; el #15 sigue cerrado tras aprobar la auditoría del
 manuscrito v0.8.13 y su reproducción limpia. DATA-001 permanece pausada; no se recopilaron

@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS
 - **Focus:** Secondary implementation track; THESIS-001 remains the current focus.
 - **Started:** 2026-11-13
-- **Updated:** 2026-12-02; production UI v0.1.17/checkpoint v28 and manuscript v0.8.14. PR #29 merged; tag verification, App CI, and Pages deployment passed.
+- **Updated:** 2026-12-02; production UI v0.1.18/checkpoint v29 and manuscript v0.8.14. PR #30 merged; tag verification, App CI, and Pages deployment passed. Targeted deployed skip-link check passed; full assistive-technology and physical-device checks remain open.
 
 ## Goal
 
@@ -212,11 +212,16 @@ documentation-only.
 A fresh keyboard check of the deployed research landing page found that the first Tab
 focused the brand link and that the page had no skip link. This differed from the
 simulator route, which already exposed one, and from the earlier local-only check.
-The prepared UI patch adds the localized link before the sticky header, makes the main
-target focusable, and applies theme-aware visible-on-focus styling. In the local preview,
+The correction adds the localized link before the sticky header, makes the main target
+focusable, and applies theme-aware visible-on-focus styling. In the local preview,
 PinchTab confirmed that the first Tab focuses “Saltar al contenido principal” and Enter
 moves focus to `main#top`; the single link targets `#top`. Web TypeScript lint and all 19
-`pnpm release:verify` gates pass for UI v0.1.18 / checkpoint v29 (manuscript v0.8.14).
-The patch is prepared locally but is not yet merged or deployed, so the production
-keyboard check remains outstanding. The targeted check is not a full screen-reader or
-assistive-technology review.
+`pnpm release:verify` gates passed for UI v0.1.18 / checkpoint v29 (manuscript v0.8.14).
+
+PR #30 merged at `92e960c36a7c28c87c9455bb18b70519eb461de3`; annotated tag `v0.1.18`
+points to that commit. Tag-triggered release verification (run `47034253176`), App CI
+(run `47034253197`), and Pages deployment (run `47034005926`) passed. On the deployed
+page, PinchTab confirmed that the first Tab focuses the skip link, Enter focuses
+`main#top`, and the live UI checkpoint is v29. This targeted keyboard check does not
+complete the broader screen-reader/assistive-technology or physical-device performance
+review; those acceptance items remain open in #14 and #23.
