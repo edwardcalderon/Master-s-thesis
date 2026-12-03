@@ -4,7 +4,7 @@
 - **Status:** IN PROGRESS — bilingual aggregate H1–H3 evidence, representative and paired replays, local scenario persistence/import checks, a Canvas 2D fallback, browser/Python parity for models 0.3.0 and 0.4.0, and a distinct 0.4.0 sandbox are implemented. Full accessibility/deployment review and measured mobile performance remain open.
 - **Priority:** Presentation follow-up to the manuscript evidence work.
 - **Started:** 2026-11-30
-- **Updated:** 2026-12-02; production baseline v0.1.14 / UI checkpoint v24 / manuscript v0.8.14.
+- **Updated:** 2026-12-02; production baseline v0.1.16 / UI checkpoint v27 / manuscript v0.8.14. Prepared UI v0.1.17 / checkpoint v28 has passed release verification and remains untagged and undeployed pending review.
 - **Dependencies:** SIM-001 browser model and bilingual UI; THESIS-003 evidence provenance;
   the v0.8.0 manuscript, frozen confirmation, engineering sensitivity, and hybrid-map export.
 
@@ -557,17 +557,20 @@ mobile performance review remain open.
 
 ## Release candidate status — as of 2026-12-02
 
-The published baseline remains workspace/editorial UI v0.1.14 / checkpoint v24 /
-manuscript v0.8.14. PR #28 (v0.1.15 / checkpoint v26) and PR #27 (v0.1.16 / checkpoint
-v27) are merged to local and remote `main`; the merge commit is
-`0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. The bilingual manuscript and archived PDFs
-remain v0.8.14. The seeded replay CSS is component-scoped so its layout survives checkpoint
-changes, and the v27 snapshot is synchronized. `pnpm release:verify` passes all 19 gates;
-both PR workflows passed. Chromium review at 1429, 768, and 390 CSS px confirms the
-controls and metrics are laid out without horizontal overflow. UI v0.1.16 remains untagged
-and undeployed.
+Production `main` and `origin/main` are synchronized at
+`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`, with UI v0.1.16/checkpoint v27 and
+manuscript v0.8.14. PR #28 and PR #27 are merged; tags v0.1.15/v26 and v0.1.16/v27
+are published. The v0.1.16 tagged release verification, main CI, and Pages deployment
+passed. The paired manuscript sources and archived PDFs remain v0.8.14.
 
-Full assistive-technology screen-reader review, deployed-site checks, and measured mobile
-performance remain open. Issue #14 remains open as the acceptance record, #15 remains
-closed after its v0.8.13 manuscript and reproduction audit, and #23 remains the canonical
-continuation checklist. DATA-001 stays paused; no market-data work was performed.
+The prepared UI-only candidate is v0.1.17/checkpoint v28. Its seeded simulator layout was
+reviewed at 1092, 768, and 390 CSS px; controls and metrics fit tablet and phone layouts.
+`pnpm release:verify` passed all 19 gates after the current documentation changes. A
+configured-pattern scan of all 68 changed/untracked paths found no credential matches;
+the verifier's staged-only secret gate had no staged files. This candidate remains
+untagged and undeployed pending review.
+
+Full assistive-technology review, post-merge deployed-site checks, and measured physical-
+device performance remain open. Issue #14 remains open as the acceptance record, #15
+remains closed after its v0.8.13 manuscript/reproduction audit, and #23 remains the
+canonical continuation checklist. DATA-001 stays paused; no market-data work was done.

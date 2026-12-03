@@ -1,3 +1,9 @@
+## [0.1.17] - 2026-12-03
+
+### Resumen
+
+- Mejorar la disposición del simulador con semilla en tabletas y móviles
+
 ## [0.1.16](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.15...v0.1.16) (2026-12-02)
 
 ### Resumen

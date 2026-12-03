@@ -86,39 +86,36 @@ that still requires academic review.
 PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged the
 bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
 and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
-Subsequent `main` commits document current task status and the bounded THESIS-006
-stability scope. The current published identifiers are workspace/editorial UI v0.1.14,
-UI checkpoint v24, and manuscript v0.8.14 (`manuscript-v0.8.14`). The manuscript-only
-release passed tag verification and bilingual PDF checks; the Pages publication also
-completed successfully. UI version and checkpoint did not change.
+The current published identifiers are manuscript v0.8.14 and UI v0.1.16/checkpoint v27.
+PR #28 published v0.1.15/checkpoint v26 at `de97cf03e1612a0eda8f27c4ba9e20141d91ba81`;
+PR #27 then published v0.1.16/checkpoint v27 at
+`0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. Both tags exist. The v0.1.16 release
+verification passed in run `47013172289`; CI and Pages deployment for current `main`
+passed in runs `47005445094` and `47005445096`.
 
 The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
 repository administrator must enable branch protection or a ruleset and require
 “Verify thesis and editorial UI releases / release-verification” before relying on the
 workflow as a merge gate.
 
-Manuscript v0.8.14 and its bilingual PDFs are the current published release. Revision
-v0.8.14 clarifies the abstract's distinct fixed-capacity and reserve-linked persistence
-checks without adding new simulation evidence. Issue #15 remains closed after its v0.8.13
-manuscript, bilingual PDF, contribution-framing, and clean reproduction criteria passed.
-The synchronized local `main` worktree now contains a prepared UI-only candidate v0.1.15 /
-checkpoint v25; manuscript v0.8.14 is unchanged. The release artifacts were generated
-with `pnpm release:patch`, and `pnpm release:verify` passes all 18 checks after the patch
-flow was fixed to advance the research and dashboard checkpoint markers together. The
-candidate is committed as `77e61d3` on local `main` and pushed to draft PR
-[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
-`main` at `12a7b24`. It is not merged, tagged, or deployed; production remains UI
-v0.1.14 / checkpoint v24 / manuscript v0.8.14. Both required workflows passed on PR
-head `5108deb`: App CI run `46988738997` and release verification run `46988738939`.
-Review and merge remain pending.
+Production `main` and `origin/main` are synchronized at
+`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`. The active manuscript remains v0.8.14;
+the two UI PRs did not change its sources. The prepared UI-only v0.1.17/checkpoint v28
+candidate passed all 19 `pnpm release:verify` gates, including bilingual synchronization,
+PDF archive checks, production build, and named/blind PDF layout checks. A separate scan
+using the configured credential patterns found no matches in the 68 changed/untracked
+paths; the staged-file scanner had no staged files during the local release run. This
+candidate remains untagged and undeployed pending review.
 
-Draft PR #27 remains open but stale and must not be merged or tagged. It declares UI
-v0.1.16 / checkpoint v26 from a branch named `release/edcalderon/v0.1.15`; its base is
-`8b7b561` and its head is `5adf89c`, while current `main` starts at `12a7b24`. It skips
-the next sequential UI patch. The prepared v0.1.15 candidate must be reviewed and
-published through the required release PR flow. Full assistive-technology screen-reader
-review, deployed-site checks, and measured physical-device mobile performance remain
-acceptance items.
+Issues #14 and #23 remain open; #15 remains closed after its v0.8.13 manuscript and
+clean-reproduction acceptance audit. DATA-001 remains paused; no market data were
+collected or analyzed. THESIS-006 still lacks advisor review of both forecast targets
+and representative-agent/ODD assumptions. Full assistive-technology review and
+physical-device performance evidence remain incomplete. #23 already serves as the
+canonical continuation checklist; do not create a duplicate issue. A UI-only release
+may proceed after its own sequential release artifacts and checks are complete, but it
+does not satisfy or close #14. Keep #14 open until its separate acceptance criteria are
+evidenced.
 
 Issue #14 remains open as the empirical-validation and robustness acceptance record;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical

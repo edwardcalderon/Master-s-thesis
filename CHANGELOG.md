@@ -1,3 +1,9 @@
+## [0.1.17](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.16...v0.1.17) (2026-12-03)
+
+### Summary
+
+- Improve the seeded simulator layout on tablet and mobile widths
+
 ## [0.1.16](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.15...v0.1.16) (2026-12-02)
 
 ### Summary

@@ -1,6 +1,6 @@
 {
   "name": "master-thesis-lab",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "packageManager": "pnpm@9.15.5",
   "engines": {
@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "pnpm run dev:all",
     "dev:all": "sh scripts/dev-all.sh",
-    "dev:web": "pnpm thesis:ui:sync && pnpm --filter @tesis/web run sync:manuscript-copy && pnpm --filter @tesis/web exec vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:web": "pnpm thesis:ui:sync && pnpm --filter @tesis/web run sync:manuscript-copy && pnpm --filter @tesis/web exec vite --host 127.0.0.1 --port 5173 --strictPort --force",
     "build": "pnpm thesis:ui:sync && turbo build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",

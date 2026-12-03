@@ -88,43 +88,37 @@ académica.
 El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. El PR #26
 integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
 despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
-(ejecuciones `46764677818` y `46767268514`). Después, `main` recibió actualizaciones documentales del estado de tareas y del alcance
-de estabilidad de THESIS-006. Los identificadores publicados son interfaz editorial/espacio
-de trabajo v0.1.14, checkpoint v24 y manuscrito v0.8.14 (`manuscript-v0.8.14`). La
-liberación solo del manuscrito pasó la verificación de etiqueta y las comprobaciones de los
-PDF bilingües; la publicación en Pages también finalizó correctamente. La versión y el
-checkpoint de interfaz no cambiaron.
+(ejecuciones `46764677818` y `46767268514`). Las versiones publicadas actuales son el
+manuscrito v0.8.14 y la interfaz v0.1.16/checkpoint v27. El PR #28 publicó
+v0.1.15/checkpoint v26 en `de97cf03e1612a0eda8f27c4ba9e20141d91ba81`; el PR #27 publicó
+v0.1.16/checkpoint v27 en `0cf5e9f249a1d7d8d2195ecfa7e0f448ccae72bd`. Ambas etiquetas
+existen. La verificación de v0.1.16 pasó en la ejecución `47013172289`; CI y Pages para
+el `main` actual pasaron en las ejecuciones `47005445094` y `47005445096`.
 
 La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
 `main` no está protegida. Una persona administradora debe activar la protección de rama
 o un conjunto de reglas y exigir “Verify thesis and editorial UI releases /
 release-verification” antes de depender del flujo como condición de fusión.
 
-El manuscrito v0.8.14 y sus PDF bilingües son la versión publicada vigente. La revisión
-v0.8.14 aclara que las comprobaciones de persistencia con capacidad fija y vinculada a
-reservas son distintas, sin añadir evidencia nueva de simulación. El issue #15
-está cerrado tras aprobar los criterios del manuscrito, los PDF bilingües, el encuadre de
-la contribución y la reproducción limpia. El árbol de trabajo local sincronizado con
-`main` ahora contiene una candidata de interfaz v0.1.15 / checkpoint v25; el manuscrito
-v0.8.14 permanece igual. Los artefactos se prepararon con `pnpm release:patch` y
-`pnpm release:verify` pasa las 18 comprobaciones tras corregir el flujo para incrementar
-a la vez los marcadores del sitio de investigación y del tablero. La candidata está
-comprometida como `77e61d3` en el checkout local `main` y enviada al PR borrador
-[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), basado en el `main` de
-producción actual `12a7b24`. Aún no está fusionada, etiquetada ni desplegada; producción
-permanece en interfaz v0.1.14 / checkpoint v24 / manuscrito v0.8.14. Las dos
-verificaciones obligatorias pasaron en la cabeza `5108deb`: CI de la aplicación,
-ejecución `46988738997`, y verificación de liberación, ejecución `46988738939`. La
-revisión y la fusión del PR siguen pendientes.
+La producción `main` y `origin/main` están sincronizadas en
+`5ea78d8616e817f5bb5b87c2991e51c0ea33e6df`. El manuscrito activo permanece en v0.8.14;
+los dos PR de interfaz no modificaron sus fuentes. El candidato preparado solo de interfaz
+v0.1.17/checkpoint v28 pasó las 19 comprobaciones de `pnpm release:verify`, incluida la
+sincronización bilingüe, los archivos PDF, la compilación de producción y el diseño de
+los PDF nominales/anónimos. Un análisis separado con los patrones de credenciales
+configurados no encontró coincidencias en las 68 rutas modificadas/no rastreadas; el
+verificador de archivos preparados no tuvo archivos preparados durante la ejecución
+local. El candidato sigue sin etiqueta ni despliegue mientras espera revisión.
 
-El PR #27 sigue abierto, desactualizado y no debe fusionarse ni etiquetarse. Declara la
-interfaz v0.1.16 / checkpoint v26 desde una rama llamada
-`release/edcalderon/v0.1.15`; su base es `8b7b561` y su cabeza `5adf89c`, mientras que
-el `main` actual parte de `12a7b24`. Salta el siguiente patch secuencial de interfaz.
-La candidata preparada v0.1.15 requiere revisión y publicación mediante el flujo
-obligatorio de PR. Siguen pendientes la revisión completa con tecnología de asistencia,
-las comprobaciones tras el despliegue y la medición de rendimiento en un dispositivo
-móvil físico.
+Los issues #14 y #23 siguen abiertos; el #15 sigue cerrado tras aprobar la auditoría del
+manuscrito v0.8.13 y su reproducción limpia. DATA-001 permanece pausada; no se recopilaron
+ni analizaron datos de mercado. THESIS-006 todavía requiere revisión de la dirección sobre
+ambos objetivos y los supuestos de agentes representativos/ODD. Siguen incompletas la
+revisión integral con tecnología de asistencia y la medición de rendimiento en dispositivo
+físico. El #23 ya es la lista canónica de continuación; no se debe crear un issue duplicado.
+Una versión solo de interfaz puede publicarse después de completar sus artefactos y
+comprobaciones secuenciales, pero no satisface ni cierra el #14. Mantén abierto el #14 hasta
+que se documente su aceptación independiente.
 
 El issue #14 sigue abierto como registro de aceptación de validación empírica y robustez;
 [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica
