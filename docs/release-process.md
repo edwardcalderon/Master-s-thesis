@@ -97,9 +97,11 @@ repository administrator must enable branch protection or a ruleset and require
 “Verify thesis and editorial UI releases / release-verification” before relying on the
 workflow as a merge gate.
 
-Production `main` and `origin/main` are synchronized at
+PR #30's v0.1.18 release commit is
 `92e960c36a7c28c87c9455bb18b70519eb461de3`. The active manuscript remains v0.8.14;
-PR #30 changed only the editorial UI and its release checkpoint. The v0.1.18 tag guard,
+PR #30 changed only the editorial UI and its release checkpoint. Current `main` and
+`origin/main` are synchronized at `8d64fa5`, which adds only bilingual status documentation.
+The v0.1.18 tag guard,
 all 19 local release-verification gates, bilingual PDF builds/layout checks, tag-triggered
 release verification, app CI, and Pages deployment passed.
 
