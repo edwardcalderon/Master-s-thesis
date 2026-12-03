@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.15",
+  "workspaceVersion": "0.1.16",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v26",
+  "uiCheckpoint": "v27",
   "tags": [
-    "v0.1.15"
+    "v0.1.16"
   ],
   "summaries": {
-    "ui": "Add verified scenario provenance and keyboard-accessible playground controls; restore the responsive seeded ABM simulator layout"
+    "ui": "Repair the responsive seeded simulator tab, add a same-origin dashboard route and concurrent local services, and verify scenario provenance."
   }
 }

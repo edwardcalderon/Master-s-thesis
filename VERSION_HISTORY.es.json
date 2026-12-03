@@ -94,5 +94,11 @@
     "date": "2026-12-02",
     "status": "prepared",
     "summary": "Preparadas la interfaz/espacio de trabajo v0.1.15 y el checkpoint v26 con el simulador ABM adaptable completo. El manuscrito permanece en v0.8.14."
+  },
+  {
+    "version": "0.1.16",
+    "date": "2026-12-02",
+    "status": "prepared",
+    "summary": "Preparadas la interfaz/espacio de trabajo v0.1.16 y el checkpoint v27 con un simulador adaptable con semilla, una ruta local al panel y procedencia verificable de escenarios. El manuscrito permanece en v0.8.14."
   }
 ]

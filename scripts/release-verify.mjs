@@ -16,6 +16,7 @@ const checks = [
   ["Simulator invariants", "experiment:mvp:check"],
   ["Simulator unit tests", "experiment:mvp:test"],
   ["Browser and simulator model parity", "playground:parity:check"],
+  ["Browser scenario source/configuration provenance", "playground:provenance:check"],
   ["Stochastic browser and simulator parity", "playground:stochastic:parity:check"],
   ["Deterministic and seeded playground source/configuration hashes", "playground:provenance:check"],
   ["Workspace lint", "lint"],

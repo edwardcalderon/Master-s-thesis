@@ -8,6 +8,7 @@
     "english": "English",
     "spanish": "Español"
   },
+  "loadingInteractive": "Cargando el contenido interactivo…",
   "dashboard": {
     "entryKicker": "SIMULADOR INTERACTIVO · PANEL DEL NAVEGADOR",
     "entryTitle": "Micromundo de mecanismos CEX/DEX.",
@@ -178,6 +179,7 @@
     "withdrawalText": "El retiro proporcional conserva el precio marginal y cambia la profundidad antes de ejecutar la misma venta fija.",
     "stochasticTab": "Reproducción con semilla · modelo 0.4",
     "stochasticTitle": "Secuencia estocástica del mercado",
+    "stochasticLoading": "Cargando el escenario con semilla…",
     "stochasticIntro": "Explora una trayectoria reproducible de 20 ticks con reglas de ruido, tendencia, pánico, liquidez y arbitraje acotado.",
     "stochasticScope": "Sintético · local",
     "stochasticSeed": "Semilla aleatoria",

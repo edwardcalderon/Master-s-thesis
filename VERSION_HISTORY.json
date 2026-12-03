@@ -94,5 +94,11 @@
     "date": "2026-12-02",
     "status": "prepared",
     "summary": "Prepared workspace/editorial UI v0.1.15 and checkpoint v26 with the complete responsive seeded ABM simulator. Manuscript remains v0.8.14."
+  },
+  {
+    "version": "0.1.16",
+    "date": "2026-12-02",
+    "status": "prepared",
+    "summary": "Prepared workspace/editorial UI v0.1.16 and checkpoint v27 with a responsive seeded simulator, same-origin dashboard route, and verified scenario provenance. Manuscript remains v0.8.14."
   }
 ]

@@ -1,3 +1,11 @@
+## [0.1.16](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.15...v0.1.16) (2026-12-02)
+
+### Resumen
+
+- Corregir la disposición del simulador con semilla en escritorio, tableta y móvil, y separar con claridad las etiquetas y los valores métricos.
+- Añadir una ruta local al simulador, cargar de forma diferida las vistas interactivas y ofrecer un comando de desarrollo local concurrente.
+- Verificar la procedencia de los escenarios y exigir una afirmación explícita de permiso escrito antes de adquirir datos empíricos de CEX. No se recopilaron datos de mercado.
+
 ## [0.1.15] - 2026-12-02
 
 ### Resumen

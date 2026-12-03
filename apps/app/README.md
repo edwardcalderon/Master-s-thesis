@@ -9,12 +9,20 @@ App is the independent Expo dashboard for the thesis. In production the Expo web
 From the repository root:
 
 ```bash
+pnpm run dev:all
+```
+
+This starts the thesis site at `http://localhost:5173`, the Expo dashboard at `http://localhost:8081`, PocketBase at `http://localhost:8090`, and Mailpit at `http://localhost:8025`. Expo serves the web dashboard through Metro on port `8081`. Press Ctrl+C to stop all foreground services. The thesis-site dashboard link opens its local `#simulator` view.
+
+To run only the App and backend separately:
+
+```bash
 cp apps/app/.env.example apps/app/.env
 sh infra/dev-up.sh
 pnpm app:dev
 ```
 
-Open the Expo URL for the dashboard and `http://localhost:8025` for the Mailpit inbox. OTP email is delivered to Mailpit during local development; no fixed demo code or Supabase project is used. The PocketBase admin explorer is at `http://localhost:8090/_/` with local-only credentials `admin@example.test` / `local-only-change-me-123`.
+Open `http://localhost:8081` for the dashboard and `http://localhost:8025` for the Mailpit inbox. OTP email is delivered to Mailpit during local development; no fixed demo code or Supabase project is used. The PocketBase admin explorer is at `http://localhost:8090/_/` with local-only credentials `admin@example.test` / `local-only-change-me-123`.
 
 The backend collections are initialized by checked-in PocketBase migrations. The `users` auth collection stores only email and PocketBase auth fields. Email OTP is eight digits and expires after five minutes. The shared `app_records` collection is ready for user-owned records from future thesis apps; it starts empty. Superusers can browse collections and records in PocketBase's built-in dashboard.
 

@@ -68,3 +68,4 @@ infra/azure/**/*.auto.tfvars
 infra/azure/**/.terraform/
 infra/azure/**/*.tfstate
 infra/azure/**/*.tfstate.*
+apps/app/.expo/

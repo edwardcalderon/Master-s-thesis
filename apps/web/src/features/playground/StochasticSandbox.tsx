@@ -375,7 +375,7 @@ export default function StochasticSandbox({ locale, copy }: Props) {
           <h3>{copy.stochasticTitle}</h3>
           <p>{copy.stochasticIntro}</p>
         </div>
-        <label className="range-control">
+        <label className="range-control stochastic-seed-control">
           <span>{copy.stochasticSeed}<strong>{seed}</strong></span>
           <input type="number" min="0" max="999999999" step="1" value={seed} onChange={(event) => {
             const value = Number(event.target.value);

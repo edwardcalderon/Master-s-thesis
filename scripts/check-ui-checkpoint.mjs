@@ -82,7 +82,7 @@ function gitPathExists(relativePath, revision) {
   }
 }
 
-function checkCheckpointImmutability() {
+function checkCheckpointImmutability(current) {
   const baseRef = process.env.RELEASE_BASE_REF ?? "origin/main";
   execFileSync("git", ["rev-parse", "--verify", `${baseRef}^{commit}`], { cwd: root, stdio: "ignore" });
   const status = execFileSync("git", ["status", "--porcelain", "--untracked-files=all", "--", "apps/web/ui-versions"], {
@@ -98,19 +98,20 @@ function checkCheckpointImmutability() {
   );
   const allowed = new Set(["apps/web/ui-versions/current.json", "apps/web/ui-versions/README.md"]);
   const violations = [];
-  const isNewCheckpoint = (filePath, state, base) => {
-    const isCheckpointSource = /^apps\/web\/ui-versions\/v\d+\//.test(filePath);
-    return isCheckpointSource && !gitPathExists(filePath, base) && (state.includes("?") || state.includes("A"));
-  };
+  const currentPath = `apps/web/ui-versions/${current}/`;
+  const isNewWorkingCheckpoint = (filePath, state) =>
+    filePath.startsWith(currentPath) && !gitPathExists(filePath, "HEAD") && (state.includes("?") || state.includes("A"));
+  const isNewCheckpointInRelease = (filePath, state) =>
+    /^apps\/web\/ui-versions\/v\d+\//.test(filePath) && state === "A" && !gitPathExists(filePath, baseRef);
 
   for (const line of status.split(/\r?\n/).filter(Boolean)) {
     const state = line.slice(0, 2).trim();
     const filePath = line.slice(3).replace(/^"|"$/g, "");
-    if (!allowed.has(filePath) && !isNewCheckpoint(filePath, state, "HEAD")) violations.push(filePath);
+    if (!allowed.has(filePath) && !isNewWorkingCheckpoint(filePath, state)) violations.push(filePath);
   }
   for (const line of baseDiff.split(/\r?\n/).filter(Boolean)) {
     const [state, filePath] = line.split(/\s+/, 2);
-    if (filePath && !allowed.has(filePath) && !isNewCheckpoint(filePath, state, baseRef)) violations.push(filePath);
+    if (filePath && !allowed.has(filePath) && !isNewCheckpointInRelease(filePath, state)) violations.push(filePath);
   }
   if (violations.length) {
     throw new Error(`Released UI checkpoints are immutable. Restore existing checkpoint files; add changes under a new checkpoint instead:\n- ${[...new Set(violations)].join("\n- ")}`);
@@ -131,7 +132,7 @@ async function check() {
   }
 
   if (process.argv.includes("--immutability-only")) {
-    checkCheckpointImmutability();
+    checkCheckpointImmutability(history.current);
     console.log("✓ existing UI checkpoints are unchanged");
     return;
   }
@@ -156,13 +157,12 @@ async function check() {
   if (!appSource.includes(`data-ui-version="${history.current}"`)) {
     throw new Error(`The live UI's data-ui-version marker must match ${history.current}.`);
   }
-  const scopedVersions = [...stylesheet.matchAll(/data-ui-version=["'](v\d+)["']/g)].map((match) => match[1]);
-  const staleScopes = [...new Set(scopedVersions.filter((version) => version !== history.current))];
-  if (staleScopes.length) {
-    throw new Error(`The active stylesheet contains UI selectors scoped to stale checkpoint(s) ${staleScopes.join(", ")}; all version-scoped selectors must target ${history.current}.`);
-  }
   if (!dashboardSource.includes(`data-ui-version="${history.current}"`)) {
     throw new Error(`The simulator dashboard's data-ui-version marker must match ${history.current}.`);
+  }
+  const styleScopes = [...stylesheet.matchAll(/data-ui-version="(v\d+)"/g)].map((match) => match[1]);
+  if (!styleScopes.length || styleScopes.some((version) => version !== history.current)) {
+    throw new Error(`Checkpoint-scoped rules in apps/web/src/styles.css must all match ${history.current}.`);
   }
   if (!evidenceSource.includes('href="#simulator"') || /dashboardUrl\s*=/.test(evidenceSource)) {
     throw new Error("The simulator dashboard action must use the local #simulator route instead of a hard-coded production URL.");
@@ -176,7 +176,7 @@ async function check() {
   }
 
   await checkLiveSourceMatchesCheckpoint(history.current);
-  checkCheckpointImmutability();
+  checkCheckpointImmutability(history.current);
   console.log(`✓ UI checkpoint ${history.current}, workspace version, and manuscript revision are synchronized`);
 }
 

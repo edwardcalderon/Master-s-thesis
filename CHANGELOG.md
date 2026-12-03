@@ -1,3 +1,11 @@
+## [0.1.16](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.15...v0.1.16) (2026-12-02)
+
+### Summary
+
+- Repair the seeded simulator tab layout across desktop, tablet, and mobile widths; keep metric labels and values legible.
+- Add a same-origin simulator route, defer below-fold interactive views, and provide a concurrent local development command.
+- Verify scenario provenance and require an explicit written-permission assertion before empirical CEX data acquisition. No market data were collected.
+
 ## [0.1.15](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.14...v0.1.15) (2026-12-02)
 
 ### Summary
