@@ -569,3 +569,20 @@ Full assistive-technology review, post-merge deployed-site checks, and measured 
 device performance remain open. Issue #14 remains open as the acceptance record, #15
 remains closed after its v0.8.13 manuscript/reproduction audit, and #23 remains the
 canonical continuation checklist. DATA-001 stays paused; no market-data work was done.
+
+## Targeted post-merge deployed replay check — 2026-12-02
+
+The published `#simulator` route on `main` (`179c955d38ea1ff80cc55270525d115761398305`)
+loaded in English and Spanish at UI v0.1.17 / checkpoint v28 with manuscript v0.8.14.
+In English, selecting `ABM · SEEDED REPLAY · MODEL 0.4` rendered its seed, shock,
+capacity, capacity-basis, and liquidity-rule inputs; the accessible tree named the
+playback controls and scene description. The “Next tick” control advanced the seeded
+path from tick 0 to tick 1, updating the event caption and metrics. Selected emulated
+viewports at 390×844, 768×1024, and 1280×900 reported no document horizontal overflow.
+
+This is a targeted deployed browser check, not a full keyboard/focus or screen-reader
+audit, a reduced-motion review of every mode, or physical-device performance evidence.
+Those acceptance items remain open, along with the paused DATA-001 rights/validation
+work and pending THESIS-006 advisor review. The current bilingual manuscript/UI/PDF
+release consistency is covered by the 19-gate `pnpm release:verify` pass on this main
+checkout.

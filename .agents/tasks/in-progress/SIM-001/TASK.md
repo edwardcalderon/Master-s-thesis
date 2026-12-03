@@ -189,3 +189,20 @@ Full assistive-technology review, post-merge deployed-site checks, and measured
 physical-device performance remain open. These are tracked in #14 and the canonical
 continuation issue #23. #15 remains closed after its v0.8.13 manuscript/reproduction
 acceptance audit; DATA-001 remains paused, and THESIS-006 still awaits advisor review.
+
+## Post-merge deployed route and viewport check — 2026-12-02
+
+On synchronized `main` at `179c955d38ea1ff80cc55270525d115761398305`, the published
+`#simulator` route rendered the v0.1.17 / checkpoint v28 dashboard with manuscript
+v0.8.14. The English and Spanish locale controls switched the rendered interface; the
+accessible tree exposed named event-stage buttons, model tabs, sliders, comboboxes,
+scenario actions, and chart descriptions. In seeded model 0.4, activating “Next tick”
+moved the path from tick 0 to tick 1 and updated its event caption and metrics.
+
+Read-only DOM measurements found `scrollWidth === clientWidth` at emulated viewports
+390×844 (mobile), 768×1024 (tablet), and 1280×900 (desktop). These checks confirm the
+direct deployed route, selected controls, and those emulated widths only; they do not
+complete the full keyboard/focus or assistive-technology review and are not physical-
+device performance measurements. `pnpm release:verify` passed all 19 gates on this
+current main checkout. The verifier produced no tracked changes; this ledger update is
+documentation-only.
