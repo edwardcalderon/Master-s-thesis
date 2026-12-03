@@ -202,7 +202,14 @@ def fetch_kraken_trades(
     end: dt.datetime,
     market: str,
     max_trades: int,
+    *,
+    permission_confirmed: bool,
 ) -> tuple[list[dict[str, Any]], int]:
+    if not permission_confirmed:
+        raise IngestError(
+            "Kraken acquisition stopped before any network request: a written-permission "
+            "assertion is required at the fetch boundary."
+        )
     cursor = start
     cursor_query = iso_utc(start)
     by_id: dict[str, dict[str, Any]] = {}
@@ -652,6 +659,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--start", required=True, help="Inclusive UTC start timestamp (ISO-8601).")
     parser.add_argument("--end", required=True, help="Exclusive UTC end timestamp (ISO-8601).")
     parser.add_argument("--market", default="ETH/USDT", help="Kraken spot market symbol, default ETH/USDT.")
+    parser.add_argument(
+        "--confirm-written-kraken-permission",
+        action="store_true",
+        help=(
+            "Assert that project-specific written permission covering automated Kraken data access, "
+            "processing, and intended outputs has been obtained. This flag does not grant permission."
+        ),
+    )
     parser.add_argument("--raw-output", type=Path, default=Path("data/raw/empirical-private"))
     parser.add_argument("--processed-output", type=Path, default=Path("data/processed/empirical-private"))
     parser.add_argument("--max-cex-trades", type=int, default=100_000)
@@ -668,6 +683,14 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    if not args.confirm_written_kraken_permission:
+        raise IngestError(
+            "Kraken acquisition stopped before any network request: the project has no written "
+            "permission on file for the automated collection and intended outputs. Review the "
+            "current Kraken Global Terms and API notices; pass --confirm-written-kraken-permission "
+            "only after applicable written permission has been obtained. The flag is an operator "
+            "assertion, not a rights grant."
+        )
     start, end = parse_utc(args.start), parse_utc(args.end)
     if start >= end:
         raise IngestError("--start must be earlier than --end.")
@@ -676,7 +699,13 @@ def main() -> int:
     max_source_bytes = args.max_source_mib * 1024 * 1024
 
     print(f"Fetching Kraken {args.market} public trades for [{iso_utc(start)}, {iso_utc(end)})", flush=True)
-    cex_rows, cex_requests = fetch_kraken_trades(start, end, args.market, args.max_cex_trades)
+    cex_rows, cex_requests = fetch_kraken_trades(
+        start,
+        end,
+        args.market,
+        args.max_cex_trades,
+        permission_confirmed=args.confirm_written_kraken_permission,
+    )
     print(f"Fetching the matching Uniswap V2 WETH/USDT event window ({args.max_source_mib} MiB cap)", flush=True)
     dex_rows, dex_bytes, dex_metadata = fetch_openprice_swaps(start, end, max_source_bytes)
     if args.enrich_gas:
@@ -708,7 +737,9 @@ def main() -> int:
                 "market": args.market,
                 "url": KRAKEN_DOC_URL,
                 "terms_url": "https://docs-legacy.kraken.com/api/docs/guides/global-intro/",
-                "license_status": "no open redistribution license or project-specific written permission identified; Kraken API notices require prior permission for certain uses; see experiments/empirical_data/RIGHTS_REVIEW_2026-11-30.md",
+                "global_terms_url": "https://www.kraken.com/legal/global-terms",
+                "permission_assertion": "operator confirmed written permission with --confirm-written-kraken-permission; this flag is not a rights grant",
+                "license_status": "no open redistribution license or project-specific written permission identified by default; see experiments/empirical_data/RIGHTS_REVIEW_2026-11-30.md",
                 "redistribution": "project policy: keep raw, aligned, and CEX-derived values private; do not publish before rights review",
                 "records": len(cex_rows),
                 "requests": cex_requests,

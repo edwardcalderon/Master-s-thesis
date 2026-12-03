@@ -141,16 +141,17 @@ async function preflightScopes() {
     if (await exists(`apps/web/ui-versions/${nextCheckpoint}`)) {
       throw new Error(`Refusing to overwrite existing UI checkpoint apps/web/ui-versions/${nextCheckpoint}.`);
     }
-    const [appSource, dashboardSource, index] = await Promise.all([
+    const [appSource, index, stylesheet] = await Promise.all([
       read("apps/web/src/App.tsx"),
-      read("apps/web/src/features/playground/SimulatorDashboard.tsx"),
       read("apps/web/ui-versions/README.md"),
+      read("apps/web/src/styles.css"),
     ]);
     if ([...appSource.matchAll(/data-ui-version="v\d+"/g)].length !== 1) {
       throw new Error("apps/web/src/App.tsx must contain exactly one internal UI checkpoint marker.");
     }
-    if ([...dashboardSource.matchAll(/data-ui-version="v\d+"/g)].length !== 1) {
-      throw new Error("apps/web/src/features/playground/SimulatorDashboard.tsx must contain exactly one internal UI checkpoint marker.");
+    const styleScopes = [...stylesheet.matchAll(/data-ui-version="(v\d+)"/g)].map((match) => match[1]);
+    if (!styleScopes.length || styleScopes.some((version) => version !== current.current)) {
+      throw new Error(`apps/web/src/styles.css checkpoint scopes must all match ${current.current}.`);
     }
     if (!index.includes("- `current.json` identifies the active UI checkpoint.")) {
       throw new Error("apps/web/ui-versions/README.md is missing its current-checkpoint index entry.");
@@ -357,19 +358,25 @@ async function updateUiCheckpoint() {
   if (await exists(destination)) throw new Error(`Refusing to overwrite existing UI checkpoint ${destination}.`);
   await mkdir(path.join(root, destination), { recursive: true });
 
-  const markerPaths = [
+  const versionedUiSourcePaths = [
     "apps/web/src/App.tsx",
     "apps/web/src/features/playground/SimulatorDashboard.tsx",
   ];
-  const marker = /data-ui-version="v\d+"/g;
-  for (const markerPath of markerPaths) {
-    const source = await read(markerPath);
+  const marker = /data-ui-version="(v\d+)"/g;
+  for (const sourcePath of versionedUiSourcePaths) {
+    const source = await read(sourcePath);
     const matches = [...source.matchAll(marker)];
-    if (matches.length !== 1) {
-      throw new Error(`${markerPath} must contain exactly one internal UI checkpoint marker.`);
-    }
-    await writeFile(path.join(root, markerPath), source.replace(marker, `data-ui-version="${checkpoint}"`));
+    if (matches.length !== 1) throw new Error(`${sourcePath} must contain exactly one internal UI checkpoint marker.`);
+    await writeFile(path.join(root, sourcePath), source.replace(marker, `data-ui-version="${checkpoint}"`));
   }
+
+  const stylesheetPath = "apps/web/src/styles.css";
+  const stylesheet = await read(stylesheetPath);
+  const styleMatches = [...stylesheet.matchAll(marker)];
+  if (!styleMatches.length || styleMatches.some((match) => match[1] !== current.current)) {
+    throw new Error(`${stylesheetPath} checkpoint scopes must all match ${current.current} before preparing ${checkpoint}.`);
+  }
+  await writeFile(path.join(root, stylesheetPath), stylesheet.replace(marker, `data-ui-version="${checkpoint}"`));
 
   await cp(path.join(root, "apps/web/src"), path.join(root, destination, "src"), { recursive: true, errorOnExist: true });
   const workspaceVersion = (await read("VERSION")).trim();
@@ -458,9 +465,7 @@ let manuscriptRevision = null;
 if (includeManuscript) manuscriptRevision = await bumpManuscriptRevision();
 
 runPnpm(["version:sync"]);
-// The manuscript revision is bumped above; sync the site after that bump so its
-// abstract and revision metadata match the active bilingual LaTeX sources.
-runPnpm(["thesis:ui:sync"]);
+if (!includeManuscript || includeUi) runPnpm(["thesis:ui:sync"]);
 if (includeUi) await updateUiCheckpoint();
 else await syncUiCheckpointMetadata();
 

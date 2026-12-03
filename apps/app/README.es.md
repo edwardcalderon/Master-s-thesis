@@ -9,12 +9,20 @@ App es el tablero Expo independiente de la tesis. En producción, PocketBase sir
 Desde la raíz del repositorio:
 
 ```bash
+pnpm run dev:all
+```
+
+Esto inicia el sitio de la tesis en `http://localhost:5173`, el panel Expo en `http://localhost:8081`, PocketBase en `http://localhost:8090` y Mailpit en `http://localhost:8025`. Expo sirve el panel web mediante Metro en el puerto `8081`. Pulsa Ctrl+C para detener todos los servicios en primer plano. El enlace del panel en el sitio abre la vista local `#simulator`.
+
+Para ejecutar solo App y el backend por separado:
+
+```bash
 cp apps/app/.env.example apps/app/.env
 sh infra/dev-up.sh
 pnpm app:dev
 ```
 
-Abre la URL de Expo para ver el tablero y `http://localhost:8025` para la bandeja de Mailpit. Durante el desarrollo, Mailpit recibe los correos OTP. El explorador administrativo de PocketBase está en `http://localhost:8090/_/` y usa credenciales exclusivamente locales: `admin@example.test` / `local-only-change-me-123`.
+Abre `http://localhost:8081` para ver el tablero y `http://localhost:8025` para la bandeja de Mailpit. Durante el desarrollo, Mailpit recibe los correos OTP. El explorador administrativo de PocketBase está en `http://localhost:8090/_/` y usa credenciales exclusivamente locales: `admin@example.test` / `local-only-change-me-123`.
 
 Las colecciones se inicializan mediante migraciones versionadas. La colección de autenticación `users` guarda el correo y los campos propios de PocketBase. El OTP tiene ocho dígitos y vence a los cinco minutos. La colección compartida `app_records` queda disponible para registros propiedad de usuarios de futuras aplicaciones; empieza vacía. Los superusuarios pueden explorar colecciones y registros desde el panel integrado de PocketBase.
 

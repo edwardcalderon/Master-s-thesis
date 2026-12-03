@@ -489,10 +489,10 @@ Include supplementary run cex-dex-engineering-9438e194aa7e, with three order-siz
   this route; the archived single-path replay and aggregate replay now remain available
   as explicit disclosures.
 - The shell has responsive mid-screen and phone layouts and shares the existing theme,
-  locale dictionaries, and visual tokens. This release candidate is based on production
-  `main` at Project v0.1.13 / Manuscript v0.8.13. The optional UI release flow prepared
-  Project v0.1.14, Manuscript v0.8.13, and UI checkpoint v24; it does not alter the
-  manuscript revision.
+  locale dictionaries, and visual tokens. PR #26 merged it into production `main` at
+  `9e242833bd9e0942e7bede88a9bc9d914e9573ac`; UI-only tag `v0.1.14` is published, while
+  manuscript v0.8.13 and its PDFs remain unchanged. The tag-triggered release-verification
+  run `46767268514` passed.
 - This is a UI integration slice, not completion of SIM-002: guided H1/H2/H3 3D stories,
   event-driven synchronization, deployment review, full accessibility review, and
   measured mobile performance remain gated. `tsc --noEmit -p apps/web/tsconfig.json`,
@@ -504,13 +504,18 @@ Include supplementary run cex-dex-engineering-9438e194aa7e, with three order-siz
   caption, and Spanish/theme controls update the rendered state. These local checks do
   not cover deployed behavior, a full accessibility review, screen-reader use,
   reduced-motion behavior, or measured mobile performance.
-- Investigated the reported local-to-production redirect. The IDE's existing Vite
-  server on port 5173 serves the dirty `release/v0.1.12` checkout, whose
-  `EvidenceReplay.tsx` hard-codes the GitHub Pages dashboard URL and opens it in a new
-  tab. That checkout remains untouched. The current `main` candidate links to the
-  same-origin `#simulator` route; its loopback production preview on port 4175 serves
-  the new bundle, which contains the local route and no hard-coded production dashboard
-  URL. A release guard now checks this behavior. All 17 release-verification gates pass.
+- Investigated the reported local-to-production redirect. The IDE checkout is the dirty
+  `release/v0.1.12` branch; its `EvidenceReplay.tsx` hard-codes the GitHub Pages URL with
+  `#model`. That checkout remains untouched. Current `main` instead links to the
+  same-origin `#simulator` route. PinchTab on the clean `main` preview at port 4176
+  confirmed that clicking the CTA from the bottom of the landing page opens the dashboard
+  on localhost at its header (`scrollY = 0`). The production Vite build passed after the
+  route change. Direct-refresh and return navigation were checked before the latest
+  scroll correction and still need a post-fix browser rerun. The Pages deployment
+  succeeded in run `46764677818`; deployed-browser and complete accessibility/performance
+  checks remain open. The local release suite passed all 17 gates before tag publication.
+  The scroll correction is post-v0.1.14 working-tree code and is not committed or
+  released; run the post-fix refresh/history check before preparing its UI-only patch.
 
 ## Stochastic model parity — 2026-12-01
 
@@ -553,20 +558,16 @@ mobile performance review remain open.
 ## Release candidate status — as of 2026-12-02
 
 Production remains workspace/editorial UI v0.1.14 / checkpoint v24 / manuscript v0.8.14.
-Local `main` now contains a prepared UI-only candidate v0.1.15 / checkpoint v25, with
-manuscript v0.8.14 unchanged. The release preparation and all 18 `pnpm release:verify`
-gates pass. Candidate commit `77e61d3` is on local `main` and pushed to draft PR
-[#28](https://github.com/edwardcalderon/Master-s-thesis/pull/28), based on production
-`main` at `12a7b24`. It is not merged, tagged, or deployed.
-Both required PR workflows passed on candidate review head `5108deb`: App CI run
-`46988738997` and release verification run `46988738939`.
-Draft PR #27 declares UI v0.1.16 / checkpoint v26 from branch
-`release/edcalderon/v0.1.15`, based on an older `main`; it is unmerged, untagged, and
-reported non-mergeable. It is not the sequential next patch and must not be merged or
-tagged.
+PR #28 has been merged to local and remote `main` as `de97cf0` (UI v0.1.15 / checkpoint
+v26). A local merge of PR #27 is in progress on `main`; conflict resolution advances it
+sequentially to UI v0.1.16 / checkpoint v27 while preserving manuscript v0.8.14. The
+seeded replay CSS is component-scoped so its layout works under both v26 and v27 markers;
+the v27 snapshot is synchronized. `pnpm release:verify` passes all 19 gates. Chromium
+review at 1429, 768, and 390 CSS px confirms the controls and metrics are laid out and
+there is no horizontal overflow. The candidate is still untagged and undeployed; PR #27
+remains draft pending its updated head and merge.
 
-The full assistive-technology screen-reader review, post-merge deployed-site checks, and
-measured mobile performance remain open. Issue #14 remains open as the acceptance record,
-#15 remains closed after its v0.8.13 manuscript and reproduction audit, and #23 remains
-the canonical continuation checklist. DATA-001 stays paused; no market-data work was
-performed.
+Full assistive-technology screen-reader review, deployed-site checks, and measured mobile
+performance remain open. Issue #14 remains open as the acceptance record, #15 remains
+closed after its v0.8.13 manuscript and reproduction audit, and #23 remains the canonical
+continuation checklist. DATA-001 stays paused; no market-data work was performed.

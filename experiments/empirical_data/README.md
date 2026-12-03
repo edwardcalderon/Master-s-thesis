@@ -39,12 +39,17 @@ download cap. The upstream multi-gigabyte file is not copied into Git or Azure.
 
 ## Reproduce a bounded capture
 
-Python 3.11+ standard library only; acquisition uses no user API keys.
+Python 3.11+ standard library only. The checked-in Kraken collector is disabled by
+default because the project's written permission and data-rights review is unresolved.
+Do not run it until written permission covers automated acquisition, processing,
+retention, and the intended public outputs. The command requires an explicit operator
+assertion after that permission is obtained; the flag itself is not permission.
 
 ```sh
 python3 experiments/empirical_data/ingest.py \
   --start 2026-11-26T04:00:00Z \
   --end 2026-11-26T04:06:00Z \
+  --confirm-written-kraken-permission \
   --raw-output data/raw/empirical-private \
   --processed-output data/processed/empirical-private \
   --max-source-mib 32
@@ -52,8 +57,9 @@ python3 experiments/empirical_data/ingest.py \
 
 The checked-in [DEX-only pilot sample](../../data/samples/empirical-pilot/) contains
 three swaps from this six-minute window. CEX rows, their derived minute aggregates,
-and run manifests are written to Git-ignored local paths. The actual local pilot
-produced a six-minute UTC alignment grid; it is for pipeline inspection only.
+and run manifests are written to Git-ignored local paths. The existing local pilot
+produced a six-minute UTC alignment grid; it is for pipeline inspection only. No new
+Kraken request is authorized by this historical example.
 
 The join aggregates CEX executions and DEX block-time events separately into UTC
 minutes. It sorts CEX executions by exchange trade timestamp and DEX events by block,
@@ -91,12 +97,14 @@ az deployment group create \
 ```
 
 Grant the operator `Storage Blob Data Contributor` on the account. Then upload a
-bounded private capture through Azure CLI OAuth/RBAC:
+bounded private capture through Azure CLI OAuth/RBAC only after written Kraken
+permission has been obtained and documented:
 
 ```sh
 export AZURE_STORAGE_ACCOUNT='<historicalDataStorageAccountName deployment output>'
 python3 experiments/empirical_data/ingest.py \
   --start 2026-11-26T04:00:00Z --end 2026-11-26T04:06:00Z \
+  --confirm-written-kraken-permission \
   --upload --azure-prefix microworld
 ```
 

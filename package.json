@@ -1,13 +1,15 @@
 {
   "name": "master-thesis-lab",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "private": true,
   "packageManager": "pnpm@9.15.5",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "pnpm thesis:ui:sync && turbo dev",
+    "dev": "pnpm run dev:all",
+    "dev:all": "sh scripts/dev-all.sh",
+    "dev:web": "pnpm thesis:ui:sync && pnpm --filter @tesis/web run sync:manuscript-copy && pnpm --filter @tesis/web exec vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "pnpm thesis:ui:sync && turbo build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
@@ -26,8 +28,8 @@
     "thesis:pdf:en-blind": "make -C thesis pdf-en-blind",
     "thesis:pdf:es-blind": "make -C thesis pdf-es-blind",
     "playground:parity:check": "sh scripts/check-browser-model-parity.sh",
-    "playground:stochastic:parity:check": "node scripts/check-browser-stochastic-parity.mjs",
     "playground:provenance:check": "node scripts/check-playground-provenance.mjs",
+    "playground:stochastic:parity:check": "node scripts/check-browser-stochastic-parity.mjs",
     "experiment:mvp:run": "python3 experiments/cex_dex_mvp/run.py",
     "experiment:mvp:check": "python3 experiments/cex_dex_mvp/check_invariants.py",
     "experiment:mvp:sweep": "python3 experiments/cex_dex_mvp/sweep.py",
@@ -64,6 +66,7 @@
   },
   "devDependencies": {
     "@edcalderon/versioning": "1.5.13",
+    "concurrently": "9.2.1",
     "husky": "^9.1.7",
     "turbo": "^2.3.3",
     "typescript": "^5.7.2"

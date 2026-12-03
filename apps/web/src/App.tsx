@@ -1,21 +1,22 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { contentByLocale, release, type Locale } from "@tesis/content";
 import englishMessages from "./locales/en.json";
 import spanishMessages from "./locales/es.json";
 import Playground from "./features/playground/Playground";
-import SimulatorDashboard from "./features/playground/SimulatorDashboard";
-import MicroworldDisplay from "./features/microworld/MicroworldDisplay";
-import PrimaryFindings from "./features/findings/PrimaryFindings";
-import QuestionEvidence from "./features/findings/QuestionEvidence";
-import FlowWithdrawalSensitivity from "./features/findings/FlowWithdrawalSensitivity";
-import EvidenceLedger from "./features/findings/EvidenceLedger";
-import RevisionFindings from "./features/playground/RevisionFindings";
-import EvidenceReplay from "./features/research/EvidenceReplay";
-import HybridEvidence from "./features/playground/HybridEvidence";
-import CitationAndResources from "./features/research/CitationAndResources";
-import ReproducibilityData from "./features/research/ReproducibilityData";
-import QuestionExampleModal from "./features/research/QuestionExampleModal";
 import MetricTooltip from "./features/ui/MetricTooltip";
+
+const SimulatorDashboard = lazy(() => import("./features/playground/SimulatorDashboard"));
+const MicroworldDisplay = lazy(() => import("./features/microworld/MicroworldDisplay"));
+const PrimaryFindings = lazy(() => import("./features/findings/PrimaryFindings"));
+const QuestionEvidence = lazy(() => import("./features/findings/QuestionEvidence"));
+const FlowWithdrawalSensitivity = lazy(() => import("./features/findings/FlowWithdrawalSensitivity"));
+const EvidenceLedger = lazy(() => import("./features/findings/EvidenceLedger"));
+const RevisionFindings = lazy(() => import("./features/playground/RevisionFindings"));
+const EvidenceReplay = lazy(() => import("./features/research/EvidenceReplay"));
+const HybridEvidence = lazy(() => import("./features/playground/HybridEvidence"));
+const CitationAndResources = lazy(() => import("./features/research/CitationAndResources"));
+const ReproducibilityData = lazy(() => import("./features/research/ReproducibilityData"));
+const QuestionExampleModal = lazy(() => import("./features/research/QuestionExampleModal"));
 
 type IconName = "arrow" | "book" | "check" | "code" | "download" | "external" | "file" | "github" | "menu" | "close" | "moon" | "play" | "sun";
 type Theme = "light" | "dark";
@@ -58,6 +59,33 @@ function SectionHeading({ index, title, children }: { index: string; title: stri
       <h2>{title}</h2>
       {children && <p className="section-intro">{children}</p>}
     </div>
+  </div>;
+}
+
+function DeferredContent({ children, label, className, id }: { children: ReactNode; label: string; className?: string; id?: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+
+  useEffect(() => {
+    if (nearViewport) return;
+    const container = containerRef.current;
+    if (!container || typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setNearViewport(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "720px 0px" });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [nearViewport]);
+
+  const fallback = <p className="deferred-content-status" role="status">{label}</p>;
+  return <div id={id} ref={containerRef} className={className ?? "deferred-content"}>
+    {nearViewport ? <Suspense fallback={fallback}>{children}</Suspense> : fallback}
   </div>;
 }
 
@@ -112,12 +140,23 @@ function App() {
   useEffect(() => {
     const syncView = () => setView(window.location.hash === "#simulator" ? "simulator" : "research");
     window.addEventListener("hashchange", syncView);
-    return () => window.removeEventListener("hashchange", syncView);
+    window.addEventListener("popstate", syncView);
+    return () => {
+      window.removeEventListener("hashchange", syncView);
+      window.removeEventListener("popstate", syncView);
+    };
   }, []);
 
   useEffect(() => {
-    if (view !== "research") return;
     const frame = window.requestAnimationFrame(() => {
+      if (view === "simulator") {
+        const root = document.documentElement;
+        const scrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        root.scrollTop = 0;
+        root.style.scrollBehavior = scrollBehavior;
+        return;
+      }
       const targetId = window.location.hash.slice(1);
       if (!targetId || targetId === "top") {
         window.scrollTo(0, 0);
@@ -212,6 +251,16 @@ function App() {
     window.setTimeout(() => setCopied(false), 2200);
   };
 
+  const openSimulatorDashboard = () => {
+    const root = document.documentElement;
+    const scrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    root.scrollTop = 0;
+    root.style.scrollBehavior = scrollBehavior;
+    window.history.pushState(null, "", "#simulator");
+    setView("simulator");
+  };
+
   const nextTheme = theme === "light" ? "dark" : "light";
   const readingLabel = readingMode ? copy.header.exitReading : copy.header.enterReading;
   const pdfStatus = pdfAvailable && pdfSpanishAvailable
@@ -238,7 +287,7 @@ function App() {
 
   const pathCount = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-US").format(13_500);
 
-  if (view === "simulator") return <SimulatorDashboard
+  if (view === "simulator") return <Suspense fallback={<main className="simulator-dashboard-main"><p className="deferred-content-status" role="status">{copy.loadingInteractive}</p></main>}><SimulatorDashboard
     locale={locale}
     copy={copy.dashboard}
     playgroundCopy={copy.playground}
@@ -251,10 +300,9 @@ function App() {
     themeAction={theme === "light" ? copy.header.useDark : copy.header.useLight}
     onLocaleChange={setLocale}
     onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
-  />;
+  /></Suspense>;
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v26" data-current-section={currentSection}>
-    <a className="skip-link" href="#top">{copy.header.skipToContent}</a>
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v27" data-current-section={currentSection}>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>
         <span className="brand-mark" aria-hidden="true">
@@ -314,7 +362,7 @@ function App() {
       </dialog>
     </header>
 
-    <main id="top" tabIndex={-1}>
+    <main id="top">
       <section className="hero hero-compact page-pad" aria-labelledby="page-title">
         <div className="hero-copy">
           <h1 id="page-title">{content.thesis.title}</h1>
@@ -334,7 +382,7 @@ function App() {
             <a className="button button-quiet" href="#document">{copy.hero.read} <Icon name="book" size={16} /></a>
           </div>
         </div>
-        <div className="hero-model-wrap"><MicroworldDisplay locale={locale} /></div>
+        <DeferredContent className="hero-model-wrap" label={copy.loadingInteractive}><MicroworldDisplay locale={locale} /></DeferredContent>
       </section>
 
       <section id="question" className="abstract-section page-pad" aria-label={copy.question.title}>
@@ -382,17 +430,21 @@ function App() {
 
       <section id="findings" className="findings-section page-pad">
         <SectionHeading index="03" title={copy.findings.title}>{copy.findings.intro}</SectionHeading>
-        <PrimaryFindings locale={locale} />
-        <QuestionEvidence locale={locale} />
-        <FlowWithdrawalSensitivity locale={locale} />
-        <RevisionFindings locale={locale} />
-        <HybridEvidence locale={locale} />
+        <DeferredContent label={copy.loadingInteractive}>
+          <PrimaryFindings locale={locale} />
+          <QuestionEvidence locale={locale} />
+          <FlowWithdrawalSensitivity locale={locale} />
+          <RevisionFindings locale={locale} />
+          <HybridEvidence locale={locale} />
+        </DeferredContent>
       </section>
 
       <section id="evidence" className="evidence-section page-pad">
         <SectionHeading index="04" title={copy.evidence.title}>{copy.evidence.intro}</SectionHeading>
-        <EvidenceLedger locale={locale} />
-        <EvidenceReplay locale={locale} dashboardCopy={copy.dashboard} />
+        <DeferredContent label={copy.loadingInteractive}>
+          <EvidenceLedger locale={locale} />
+          <EvidenceReplay locale={locale} dashboardCopy={copy.dashboard} onOpenDashboard={openSimulatorDashboard} />
+        </DeferredContent>
       </section>
 
       <section id="document" className="thesis-section page-pad">
@@ -425,7 +477,7 @@ function App() {
           <article><span className="mono">{copy.reproduce.exploratory}</span><strong>cex-dex-h2-review-81af3e984e2c</strong><small>9,000 {copy.reproduce.paths} · {copy.reproduce.seeds} 2000–2299 · {copy.reproduce.replayed}</small></article>
           <article><span className="mono">{copy.reproduce.heldOut}</span><strong>cex-dex-hybrid-1d1d9d2f8c5b</strong><small>300 {copy.reproduce.paths} · {copy.reproduce.selection} 3000–3299 · {copy.reproduce.confirmation.toLowerCase()} 4000–4299</small></article>
         </div>
-        <ReproducibilityData locale={locale} />
+        <DeferredContent label={copy.loadingInteractive}><ReproducibilityData locale={locale} /></DeferredContent>
         <div className="reproduce-content">
           <article className="reproduce-command-card">
             <span className="mono">{copy.reproduce.workflow}</span>
@@ -454,11 +506,11 @@ function App() {
         </div>
       </section>
 
-      <CitationAndResources locale={locale} />
+      <DeferredContent id="cite" label={copy.loadingInteractive}><CitationAndResources locale={locale} /></DeferredContent>
     </main>
 
     <footer className="footer page-pad"><span>© {new Date().getFullYear()} {copy.footer.copyright}</span><span>{copy.footer.tagline}</span><div className="footer-links"><a href={release.trackerUrl} target="_blank" rel="noreferrer"><span className="mono">{release.tag}</span> {copy.footer.release} <Icon name="external" size={14} /></a><a href="https://github.com/edwardcalderon/Master-s-thesis" target="_blank" rel="noreferrer">{copy.footer.repository} <Icon name="external" size={14} /></a></div></footer>
-    {activeQuestionExample && <QuestionExampleModal locale={locale} example={activeQuestionExample} onClose={() => setActiveQuestionExample(null)} />}
+    {activeQuestionExample && <Suspense fallback={<p className="deferred-content-status" role="status">{copy.loadingInteractive}</p>}><QuestionExampleModal locale={locale} example={activeQuestionExample} onClose={() => setActiveQuestionExample(null)} /></Suspense>}
   </div>;
 }
 
