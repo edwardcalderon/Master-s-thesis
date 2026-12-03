@@ -465,7 +465,9 @@ let manuscriptRevision = null;
 if (includeManuscript) manuscriptRevision = await bumpManuscriptRevision();
 
 runPnpm(["version:sync"]);
-if (!includeManuscript || includeUi) runPnpm(["thesis:ui:sync"]);
+// The manuscript revision is bumped above; always refresh derived bilingual site
+// metadata here, including manuscript-only releases that keep the UI checkpoint.
+runPnpm(["thesis:ui:sync"]);
 if (includeUi) await updateUiCheckpoint();
 else await syncUiCheckpointMetadata();
 

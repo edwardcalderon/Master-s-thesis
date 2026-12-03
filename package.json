@@ -47,6 +47,7 @@
     "readme:update": "node scripts/version.mjs readme",
     "secrets:check": "pnpm exec versioning check-secrets",
     "release:patch": "node scripts/release-patch.mjs",
+    "release:manuscript-sync:check": "node scripts/check-release-manuscript-sync.mjs",
     "release:preparation:check": "sh scripts/check-release-preparation.sh",
     "release:state:check": "node scripts/check-release-state.mjs",
     "release:tag:check": "node scripts/check-release-tag.mjs",
