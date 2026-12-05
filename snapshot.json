@@ -1,0 +1,13 @@
+{
+  "model_version": "infra-001-placeholder-0.1",
+  "synthetic": true,
+  "updated_at": "2026-12-05T09:20:37.701859+00:00",
+  "tick": 1050,
+  "cex_price": 1.0343718785517653,
+  "dex_price": 1.0330698015112554,
+  "log_error": -0.0012596023628838147,
+  "no_arbitrage_band_log": 0.003,
+  "capacity_fraction": 0.5,
+  "last_event": "arbitrage-none",
+  "checksum": "24ae2642f7afe8abe4f66115083ba31ad9e57f15fcb1304c8a961bb333447540"
+}
