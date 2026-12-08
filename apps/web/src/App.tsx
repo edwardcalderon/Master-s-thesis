@@ -321,7 +321,7 @@ function App() {
     onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
   />;
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v31" data-current-section={currentSection}>
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v32" data-current-section={currentSection}>
     <a className="skip-link" href="#top">{copy.header.skipToContent}</a>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>

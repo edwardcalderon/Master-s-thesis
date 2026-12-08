@@ -1,11 +1,21 @@
-FROM python:3.12-slim
+FROM node:22-bookworm-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/jupyterhub-venv/bin:${PATH}"
 
 WORKDIR /srv/jupyterhub
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/jupyterhub-venv
+
 COPY infra/azure/notebook-hub/requirements-hub.txt /tmp/requirements-hub.txt
-RUN python -m pip install --no-cache-dir -r /tmp/requirements-hub.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements-hub.txt \
+    && npm install --global configurable-http-proxy@5.3.0 \
+    && configurable-http-proxy --version \
+    && jupyterhub --version
+
 COPY infra/azure/notebook-hub/jupyterhub_config.py /etc/jupyterhub/jupyterhub_config.py
 
 EXPOSE 8000

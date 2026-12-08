@@ -1,3 +1,9 @@
+## [0.1.21] - 2026-12-08
+
+### Resumen
+
+- Corrige la apertura de cuadernos e incluye el proxy de JupyterHub.
+
 ## [0.1.20] - 2026-12-08
 
 ### Resumen

@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.20",
+  "workspaceVersion": "0.1.21",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v31",
+  "uiCheckpoint": "v32",
   "tags": [
-    "v0.1.20"
+    "v0.1.21"
   ],
   "summaries": {
-    "ui": "Add a bilingual browser notebook playground and thesis lab."
+    "ui": "Fix notebook opening and include the JupyterHub proxy."
   }
 }

@@ -33,6 +33,7 @@ These folders preserve source checkpoints for the web interface. They do not rep
 - `v29/` records Add a localized skip link to the research landing page and a focusable main-content target. (workspace/editorial UI 0.1.18; manuscript v0.8.14).
 - `v30/` records Add a bilingual browser notebook playground and thesis lab. (workspace/editorial UI 0.1.19; manuscript v0.8.14).
 - `v31/` records Add a bilingual browser notebook playground and thesis lab. (workspace/editorial UI 0.1.20; manuscript v0.8.14).
+- `v32/` records Fix notebook opening and include the JupyterHub proxy. (workspace/editorial UI 0.1.21; manuscript v0.8.14).
 - `current.json` identifies the active UI checkpoint. It also records synchronized project/manuscript versions.
 
 Keep released checkpoint folders unchanged. Use `pnpm release:patch -- --ui --ui-summary "..."` to capture the live `src/` tree in the next checkpoint. Manuscript-only patches leave the UI checkpoint unchanged.

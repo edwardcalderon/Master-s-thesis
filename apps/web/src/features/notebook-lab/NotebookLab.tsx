@@ -44,7 +44,7 @@ type NotebookLabProps = {
   onThemeToggle: () => void;
 };
 
-const NOTEBOOK_URL = "./notebook-lab/lab/index.html?path=files/03-main-thesis-lab.ipynb";
+const NOTEBOOK_URL = "./notebook-lab/lab/index.html?path=03-main-thesis-lab.ipynb";
 const MAIN_NOTEBOOK_SOURCE = "./notebooks/03-main-thesis-lab.ipynb";
 const STABILITY_NOTEBOOK_SOURCE = "./notebooks/04-amm-control-stability-baseline.ipynb";
 
