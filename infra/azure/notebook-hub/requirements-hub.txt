@@ -1,0 +1,4 @@
+jupyterhub==6.2.0
+docker==7.1.0
+oauthenticator==17.5.0
+dockerspawner==14.0.0

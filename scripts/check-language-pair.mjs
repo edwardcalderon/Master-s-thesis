@@ -43,6 +43,22 @@ async function readJson(relativePath) {
   return JSON.parse(await readFile(path.join(rootDir, relativePath), "utf8"));
 }
 
+async function checkApplicationHref(href, locale, section) {
+  if (/^(?:https?:|mailto:)/.test(href)) return;
+
+  const relativePath = href.replace(/^\.\//, "").split(/[?#]/, 1)[0];
+  if (relativePath) {
+    await access(path.join(rootDir, relativePath));
+    return;
+  }
+
+  const route = href.match(/^#([a-z0-9_-]+)$/i)?.[1];
+  requireCondition(
+    route && webAppSource.includes(`"#${route}"`),
+    locale + " " + section + " href must resolve to a file or a declared app route: " + href
+  );
+}
+
 async function requirePairExists(pair, kind) {
   requireCondition(pair?.en && pair?.es, "Every " + kind + " pair must declare en and es paths.");
   await access(path.join(rootDir, pair.en));
@@ -132,10 +148,10 @@ for (const locale of locales) {
   );
 
   for (const href of contentData.docs.map((item) => item.href)) {
-    await access(path.join(rootDir, href.replace(/^\.\//, "")));
+    await checkApplicationHref(href, locale, "document");
   }
   for (const href of contentData.notebooks.map((item) => item.href)) {
-    await access(path.join(rootDir, href.replace(/^\.\//, "")));
+    await checkApplicationHref(href, locale, "notebook");
   }
 }
 

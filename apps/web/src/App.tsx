@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "rea
 import { contentByLocale, release, type Locale } from "@tesis/content";
 import englishMessages from "./locales/en.json";
 import spanishMessages from "./locales/es.json";
+import NotebookLab from "./features/notebook-lab/NotebookLab";
 import Playground from "./features/playground/Playground";
 import MetricTooltip from "./features/ui/MetricTooltip";
 
@@ -20,7 +21,7 @@ const QuestionExampleModal = lazy(() => import("./features/research/QuestionExam
 
 type IconName = "arrow" | "book" | "check" | "code" | "download" | "external" | "file" | "github" | "menu" | "close" | "moon" | "play" | "sun";
 type Theme = "light" | "dark";
-type AppView = "research" | "simulator";
+type AppView = "research" | "simulator" | "notebook-lab";
 
 const messages = { en: englishMessages, es: spanishMessages } satisfies Record<Locale, typeof englishMessages>;
 const NAVIGATION_SECTION_IDS = ["question", "model", "findings", "evidence", "document", "reproduce", "cite"] as const;
@@ -102,7 +103,10 @@ function initialTheme(): Theme {
 }
 
 function initialAppView(): AppView {
-  return typeof window !== "undefined" && window.location.hash === "#simulator" ? "simulator" : "research";
+  if (typeof window === "undefined") return "research";
+  if (window.location.hash === "#simulator") return "simulator";
+  if (window.location.hash === "#lab") return "notebook-lab";
+  return "research";
 }
 
 function App() {
@@ -133,12 +137,13 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem("thesis-language", locale);
     document.documentElement.lang = locale;
-    document.title = view === "simulator" ? `${copy.dashboard.title} · ${copy.seo.title}` : copy.seo.title;
+    const pageTitle = view === "simulator" ? copy.dashboard.title : view === "notebook-lab" ? copy.notebookLab.title : copy.seo.title;
+    document.title = `${pageTitle} · ${copy.seo.title}`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", copy.seo.description);
-  }, [copy.dashboard.title, copy.seo.description, copy.seo.title, locale, view]);
+  }, [copy.dashboard.title, copy.notebookLab.title, copy.seo.description, copy.seo.title, locale, view]);
 
   useEffect(() => {
-    const syncView = () => setView(window.location.hash === "#simulator" ? "simulator" : "research");
+    const syncView = () => setView(initialAppView());
     window.addEventListener("hashchange", syncView);
     window.addEventListener("popstate", syncView);
     return () => {
@@ -149,7 +154,7 @@ function App() {
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      if (view === "simulator") {
+      if (view !== "research") {
         const root = document.documentElement;
         const scrollBehavior = root.style.scrollBehavior;
         root.style.scrollBehavior = "auto";
@@ -276,7 +281,8 @@ function App() {
     { href: "#evidence", label: copy.header.evidence },
     { href: "#document", label: copy.header.thesis },
     { href: "#reproduce", label: copy.header.reproduce },
-    { href: "#cite", label: copy.header.cite }
+    { href: "#cite", label: copy.header.cite },
+    { href: "#lab", label: copy.header.notebookLab }
   ];
   const currentSectionName = currentSection === "top"
     ? copy.hero.overviewTitle
@@ -302,7 +308,20 @@ function App() {
     onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
   /></Suspense>;
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v29" data-current-section={currentSection}>
+  if (view === "notebook-lab") return <NotebookLab
+    locale={locale}
+    copy={copy.notebookLab}
+    projectName={content.thesis.shortTitle}
+    projectVersion={release.tag}
+    manuscriptRevision={content.thesis.manuscriptRevision}
+    theme={theme}
+    language={copy.language}
+    themeAction={theme === "light" ? copy.header.useDark : copy.header.useLight}
+    onLocaleChange={setLocale}
+    onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
+  />;
+
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v31" data-current-section={currentSection}>
     <a className="skip-link" href="#top">{copy.header.skipToContent}</a>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>
@@ -381,6 +400,7 @@ function App() {
           <div className="hero-actions">
             <a className="button button-primary" href="#model">{copy.hero.begin} <Icon name="arrow" size={15} /></a>
             <a className="button button-quiet" href="#document">{copy.hero.read} <Icon name="book" size={16} /></a>
+            <a className="button button-quiet" href="#lab">{copy.hero.openNotebookLab} <Icon name="code" size={15} /></a>
           </div>
         </div>
         <DeferredContent className="hero-model-wrap" label={copy.loadingInteractive}><MicroworldDisplay locale={locale} /></DeferredContent>

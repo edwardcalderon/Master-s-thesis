@@ -22,7 +22,7 @@
         "Monte Carlo"
       ]
     },
-    "version": "0.1.18",
+    "version": "0.1.20",
     "state": "Fundación",
     "location": "Colombia · proyecto de investigación distribuido",
     "license": "CC BY-NC 4.0 · fuentes disponibles",
@@ -55,6 +55,24 @@
       "runtime": "Por definir",
       "status": "Planificado",
       "href": "./notebooks/es/02-evidence-notebook.ipynb"
+    },
+    {
+      "id": "03",
+      "title": "Laboratorio principal de tesis",
+      "kind": "Análisis interactivo",
+      "description": "Reproduce los cálculos de estabilidad del AMM reducido y los relaciona con el inventario de evidencia de la tesis.",
+      "runtime": "JupyterLite · Python",
+      "status": "Interactivo",
+      "href": "#lab"
+    },
+    {
+      "id": "04",
+      "title": "Análisis base de estabilidad del AMM",
+      "kind": "Referencia analítica",
+      "description": "La derivación en español recibida, conservada como fuente base y sin salidas guardadas.",
+      "runtime": "Jupyter · Python",
+      "status": "Base",
+      "href": "./notebooks/04-amm-control-stability-baseline.ipynb"
     }
   ],
   "docs": [

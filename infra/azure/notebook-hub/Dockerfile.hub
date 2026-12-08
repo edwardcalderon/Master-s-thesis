@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /srv/jupyterhub
+COPY infra/azure/notebook-hub/requirements-hub.txt /tmp/requirements-hub.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements-hub.txt
+COPY infra/azure/notebook-hub/jupyterhub_config.py /etc/jupyterhub/jupyterhub_config.py
+
+EXPOSE 8000
+CMD ["jupyterhub", "-f", "/etc/jupyterhub/jupyterhub_config.py"]

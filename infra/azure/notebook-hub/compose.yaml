@@ -1,0 +1,46 @@
+services:
+  hub:
+    image: thesis-notebook-hub:local
+    build:
+      context: ../../..
+      dockerfile: infra/azure/notebook-hub/Dockerfile.hub
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/notebook-data/hub:/srv/jupyterhub
+    networks:
+      - notebook-hub
+    depends_on:
+      - singleuser-image
+
+  singleuser-image:
+    image: thesis-notebook-singleuser:local
+    build:
+      context: ../../..
+      dockerfile: infra/azure/notebook-hub/Dockerfile.singleuser
+    entrypoint: ["/bin/sh", "-c", "echo single-user image built"]
+    restart: "no"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      JUPYTERHUB_DOMAIN: ${JUPYTERHUB_DOMAIN:?Set JUPYTERHUB_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /mnt/notebook-data/caddy-data:/data
+      - /mnt/notebook-data/caddy-config:/config
+    networks:
+      - notebook-hub
+    depends_on:
+      - hub
+
+networks:
+  notebook-hub:
+    name: thesis-notebook-hub

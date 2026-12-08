@@ -1,6 +1,6 @@
 {
   "name": "master-thesis-lab",
-  "version": "0.1.18",
+  "version": "0.1.20",
   "private": true,
   "packageManager": "pnpm@9.15.5",
   "engines": {
@@ -15,6 +15,7 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "docs:build": "node scripts/build-docs.mjs",
+    "notebook:lite:build": "bash scripts/build-notebook-lab.sh",
     "language:check": "node scripts/check-language-pair.mjs && node scripts/check-citation-coherence.mjs && node scripts/sync-manuscript-ui.mjs --check && node scripts/check-thesis-questions.mjs",
     "thesis:ui:sync": "node scripts/sync-manuscript-ui.mjs",
     "thesis:ui:check": "node scripts/sync-manuscript-ui.mjs --check",

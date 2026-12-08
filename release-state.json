@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.18",
+  "workspaceVersion": "0.1.20",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v29",
+  "uiCheckpoint": "v31",
   "tags": [
-    "v0.1.18"
+    "v0.1.20"
   ],
   "summaries": {
-    "ui": "Add a localized skip link to the research landing page and a focusable main-content target."
+    "ui": "Add a bilingual browser notebook playground and thesis lab."
   }
 }
