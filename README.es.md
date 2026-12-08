@@ -4,13 +4,13 @@ Un espacio de investigación abierto y reproducible para una tesis de maestría.
 
 La experiencia pública toma como referencia algunos elementos útiles de [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): una presentación clara de la investigación, un explorador de cuadernos, una superficie de documentación y una publicación orientada a artefactos mediante GitHub Pages. La rama principal también incluye App, un tablero Expo independiente para telemetría CEX/DEX y escenarios acotados de la tesis. Su código está integrado; el despliegue en Azure y las comprobaciones operativas en vivo siguen pendientes en el [issue maestro #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-La última versión publicada de la interfaz es v0.1.18/checkpoint v29; el manuscrito bilingüe está en v0.8.14. El PR #30 se fusionó en `92e960c36a7c28c87c9455bb18b70519eb461de3`; pasaron la verificación activada por la etiqueta, CI de App y publicación de Pages. Las fuentes y los PDF del manuscrito no cambiaron. Una comprobación de teclado en producción confirmó el enlace localizado para saltar al contenido y su destino de foco; la revisión integral de accesibilidad sigue abierta. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
+La última versión publicada de la interfaz es v0.1.21/checkpoint v32; el manuscrito bilingüe está en v0.8.14. El PR #32 se fusionó en `d37bf4ddfc294e6f316e11c1a087bbce46fc1bc5`; pasaron la verificación de liberación y la publicación de Pages. La interfaz v0.1.22/checkpoint v33 está preparada como candidata para corregir la selección del kernel Pyodide de JupyterLite; pasó una comprobación local en navegador, pero aún no se ha publicado. El andamiaje de Azure JupyterHub existe, pero el servicio y el espacio de trabajo persistente todavía no se han desplegado ni verificado. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.21)
+## 📋 Últimos cambios (v0.1.22)
 
 ### Resumen
 
-- Corrige la apertura de cuadernos e incluye el proxy de JupyterHub.
+- Corregir la selección del kernel público de JupyterLite
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -80,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.21`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.22`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 

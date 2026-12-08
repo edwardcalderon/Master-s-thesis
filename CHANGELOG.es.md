@@ -1,3 +1,9 @@
+## [0.1.22] - 2026-12-08
+
+### Resumen
+
+- Corregir la selección del kernel público de JupyterLite
+
 ## [0.1.21] - 2026-12-08
 
 ### Resumen

@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.21",
+  "workspaceVersion": "0.1.22",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v32",
+  "uiCheckpoint": "v33",
   "tags": [
-    "v0.1.21"
+    "v0.1.22"
   ],
   "summaries": {
-    "ui": "Fix notebook opening and include the JupyterHub proxy."
+    "ui": "Fix public JupyterLite kernel selection"
   }
 }
