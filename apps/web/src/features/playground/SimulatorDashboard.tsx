@@ -53,7 +53,7 @@ export default function SimulatorDashboard({
     titleRef.current?.focus({ preventScroll: true });
   }, []);
 
-  return <div className="site-shell simulator-dashboard-shell" data-theme={theme} data-reading="off" data-ui-version="v29">
+  return <div className="site-shell simulator-dashboard-shell" data-theme={theme} data-reading="off" data-ui-version="v32">
     <a className="skip-link" href="#simulator">{copy.skipToContent}</a>
     <header className="simulator-dashboard-topbar page-pad">
       <a className="simulator-dashboard-brand" href="#top" aria-label={copy.returnToResearch}>

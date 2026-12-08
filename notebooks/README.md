@@ -2,7 +2,17 @@
 
 Notebooks are numbered by the order a new reader should encounter them, not by the order they were authored. Keep each one focused on a single question and include a short markdown cell describing inputs, outputs, and limitations.
 
-The public site links to these files directly. They can be opened locally, in GitHub, or wired to Colab/Binder once the repository has a stable remote URL.
+The public site builds these sources into an embedded JupyterLite playground. Python runs in the reader's browser; edits are stored in that browser profile. The Azure JupyterHub workspace is a separate, authenticated service for persistent private work and includes the full hash-pinned reproduction capsule.
+
+## Notebook order
+
+- `00-project-tour.ipynb` — project orientation.
+- `01-reproducibility-template.ipynb` — a starter template for local analyses.
+- `02-evidence-notebook.ipynb` — reserved evidence template.
+- `03-main-thesis-lab.ipynb` — v0.8.14 experiment inventory and headline findings, reduced-model equations, calculation checks, and an interactive response explorer. It distinguishes the manuscript revision from the v0.8.12 reproduction capsule and explains the two execution environments.
+- `04-amm-control-stability-baseline.ipynb` — the supplied Spanish stability notebook, stored once because the two attachments were byte-identical. Saved outputs were cleared; rerun cells to regenerate them.
+
+Build the static playground locally with `python -m pip install -r infra/jupyterlite/requirements.txt` followed by `pnpm notebook:lite:build`. The GitHub Pages workflow builds it under the repository's Pages base path. JupyterLite installs the pinned `ipywidgets` package in Pyodide when the interactive section is run; the frontend extension is bundled at build time.
 
 ---
 

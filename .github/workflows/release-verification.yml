@@ -30,8 +30,20 @@ jobs:
           node-version: 20
           cache: pnpm
 
+      - name: Set up Python for JupyterLite
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: infra/jupyterlite/requirements.txt
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Build the browser notebook playground
+        run: |
+          python -m pip install -r infra/jupyterlite/requirements.txt
+          pnpm notebook:lite:build
 
       - name: Validate pushed release tag
         if: startsWith(github.ref, 'refs/tags/')

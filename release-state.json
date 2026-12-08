@@ -4,13 +4,13 @@
   "scopes": [
     "ui"
   ],
-  "workspaceVersion": "0.1.18",
+  "workspaceVersion": "0.1.21",
   "manuscriptRevision": "v0.8.14",
-  "uiCheckpoint": "v29",
+  "uiCheckpoint": "v32",
   "tags": [
-    "v0.1.18"
+    "v0.1.21"
   ],
   "summaries": {
-    "ui": "Add a localized skip link to the research landing page and a focusable main-content target."
+    "ui": "Fix notebook opening and include the JupyterHub proxy."
   }
 }

@@ -54,4 +54,18 @@ jobs:
         uses: azure/cli@v2
         with:
           azcliversion: latest
-          inlineScript: az bicep build --file infra/azure/main.bicep --outfile /tmp/thesis-platform.json
+          inlineScript: |
+            az bicep build --file infra/azure/main.bicep --outfile /tmp/thesis-platform.json
+            az bicep build --file infra/azure/notebook-hub/main.bicep --outfile /tmp/thesis-notebook-hub.json
+
+  notebook-hub-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate and build the notebook server images
+        run: |
+          cp infra/azure/notebook-hub/.env.example infra/azure/notebook-hub/.env
+          docker compose --file infra/azure/notebook-hub/compose.yaml config --quiet
+          docker compose --file infra/azure/notebook-hub/compose.yaml build hub singleuser-image

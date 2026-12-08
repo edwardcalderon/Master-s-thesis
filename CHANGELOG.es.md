@@ -1,3 +1,21 @@
+## [0.1.21] - 2026-12-08
+
+### Resumen
+
+- Corrige la apertura de cuadernos e incluye el proxy de JupyterHub.
+
+## [0.1.20] - 2026-12-08
+
+### Resumen
+
+- Añade un laboratorio de tesis y cuadernos interactivos bilingües en el navegador.
+
+## [0.1.19] - 2026-12-08
+
+### Resumen
+
+- Añade un espacio bilingüe de cuadernos en el navegador y un laboratorio de tesis.
+
 ## [0.1.18] - 2026-12-03
 
 ### Resumen

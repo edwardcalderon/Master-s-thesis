@@ -6,11 +6,11 @@ La experiencia pública toma como referencia algunos elementos útiles de [GeoAu
 
 La última versión publicada de la interfaz es v0.1.18/checkpoint v29; el manuscrito bilingüe está en v0.8.14. El PR #30 se fusionó en `92e960c36a7c28c87c9455bb18b70519eb461de3`; pasaron la verificación activada por la etiqueta, CI de App y publicación de Pages. Las fuentes y los PDF del manuscrito no cambiaron. Una comprobación de teclado en producción confirmó el enlace localizado para saltar al contenido y su destino de foco; la revisión integral de accesibilidad sigue abierta. Consulta el [estado de la tesis](thesis/README.es.md) y el [proceso de liberación](docs/es/release-process.md).
 
-## 📋 Últimos cambios (v0.1.18)
+## 📋 Últimos cambios (v0.1.21)
 
 ### Resumen
 
-- Añade un enlace localizado para saltar al contenido y un destino principal enfocable en la página de investigación.
+- Corrige la apertura de cuadernos e incluye el proxy de JupyterHub.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 
@@ -80,7 +80,7 @@ alcances escribe entradas de changelog paralelas en inglés y español al selecc
 interfaz editorial. El sincronizador del repositorio proyecta la versión en `VERSION`, ambos historiales, los dos archivos de idioma de la aplicación, las dos macros LaTeX de versión y los bloques de versión de ambos README. `pnpm readme:update` copia las entradas completas en inglés y español del changelog a los resúmenes correspondientes del README. Una macro distinta identifica la revisión del manuscrito y mantiene vinculadas las dos ediciones.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.18`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.21`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 

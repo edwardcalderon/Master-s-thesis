@@ -1,0 +1,14 @@
+FROM quay.io/jupyter/base-notebook:python-3.12
+
+USER root
+COPY notebooks/ /opt/tesis/reference/
+COPY thesis/reproducibility/anonymous-v0.8.12/ /opt/tesis/reproducibility/anonymous-v0.8.12/
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y r-base \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip install --no-cache-dir "jupyterhub==6.2.0" "ipywidgets==8.1.9" \
+    && ln -s /opt/tesis/reference /home/jovyan/reference \
+    && chown -R root:root /opt/tesis/reference /opt/tesis/reproducibility \
+    && chmod -R a-w /opt/tesis/reference /opt/tesis/reproducibility \
+    && Rscript --version
+USER ${NB_UID}

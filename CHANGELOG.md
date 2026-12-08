@@ -1,3 +1,21 @@
+## [0.1.21](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.20...v0.1.21) (2026-12-08)
+
+### Summary
+
+- Fix notebook opening and include the JupyterHub proxy.
+
+## [0.1.20](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.19...v0.1.20) (2026-12-08)
+
+### Summary
+
+- Add a bilingual browser notebook playground and thesis lab.
+
+## [0.1.19](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.18...v0.1.19) (2026-12-08)
+
+### Summary
+
+- Add a bilingual browser notebook playground and thesis lab.
+
 ## [0.1.18](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.17...v0.1.18) (2026-12-03)
 
 ### Summary
