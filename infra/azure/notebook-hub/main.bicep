@@ -1,6 +1,9 @@
 targetScope = 'resourceGroup'
 
 @description('Azure region for the dedicated notebook server.')
+@allowed([
+  'chilecentral'
+])
 param location string
 
 @description('Linux VM resource name.')
@@ -8,8 +11,11 @@ param location string
 @maxLength(20)
 param vmName string = 'thesis-notebooks'
 
-@description('VM size. Standard_B2s_v2 (2 vCPUs, 8 GiB) is sized for one light active user; confirm current pricing and student credit before deployment.')
-param vmSize string = 'Standard_B2s_v2'
+@description('Azure for Students free-offer VM size: 2 vCPUs and 1 GiB RAM; suitable only for one lightweight active notebook user.')
+@allowed([
+  'Standard_B2ats_v2'
+])
+param vmSize string = 'Standard_B2ats_v2'
 
 @description('Linux administrator account name.')
 param adminUsername string = 'azureuser'
@@ -18,22 +24,16 @@ param adminUsername string = 'azureuser'
 @secure()
 param sshPublicKey string
 
-@description('Public IPv4 CIDR allowed to reach SSH, for example 203.0.113.42/32.')
-param adminSourceCidr string
-
-@description('Persistent managed data disk size in GiB.')
-@minValue(64)
-@maxValue(1024)
-param dataDiskSizeGB int = 128
-
 var networkSecurityGroupName = '${vmName}-notebook-nsg'
 var virtualNetworkName = '${vmName}-notebook-vnet'
 var publicIpName = '${vmName}-notebook-ip'
 var publicIpDnsLabel = 'thesis-notebooks-${uniqueString(resourceGroup().id)}'
 var networkInterfaceName = '${vmName}-notebook-nic'
 var dataDiskName = '${vmName}-workspace-data'
+var keyVaultName = 'thesis-hub-${uniqueString(resourceGroup().id)}'
 var subnetName = 'notebook-subnet'
-var cloudInit = loadTextContent('./cloud-init.sh')
+var cloudInitWithBootstrap = replace(loadTextContent('./cloud-init.sh'), '__START_HUB_SCRIPT__', loadTextContent('./start-hub.sh'))
+var cloudInit = replace(cloudInitWithBootstrap, '__KEY_VAULT_NAME__', keyVaultName)
 
 resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   name: networkSecurityGroupName
@@ -44,19 +44,6 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-11-0
   }
   properties: {
     securityRules: [
-      {
-        name: 'allow-ssh-admin-cidr'
-        properties: {
-          priority: 100
-          direction: 'Inbound'
-          access: 'Allow'
-          protocol: 'Tcp'
-          sourcePortRange: '*'
-          destinationPortRange: '22'
-          sourceAddressPrefix: adminSourceCidr
-          destinationAddressPrefix: '*'
-        }
-      }
       {
         name: 'allow-http-for-caddy'
         properties: {
@@ -99,6 +86,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-11-01' = {
         name: subnetName
         properties: {
           addressPrefix: '10.43.1.0/24'
+          defaultOutboundAccess: true
           networkSecurityGroup: {
             id: networkSecurityGroup.id
           }
@@ -160,13 +148,13 @@ resource workspaceDisk 'Microsoft.Compute/disks@2023-10-02' = {
   name: dataDiskName
   location: location
   sku: {
-    name: 'StandardSSD_LRS'
+    name: 'Premium_LRS'
   }
   properties: {
     creationData: {
       createOption: 'Empty'
     }
-    diskSizeGB: dataDiskSizeGB
+    diskSizeGB: 64
   }
   tags: {
     project: 'master-thesis-notebook-hub'
@@ -193,7 +181,7 @@ resource notebookVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
         createOption: 'FromImage'
         diskSizeGB: 64
         managedDisk: {
-          storageAccountType: 'StandardSSD_LRS'
+          storageAccountType: 'Premium_LRS'
         }
         deleteOption: 'Delete'
       }
@@ -243,9 +231,42 @@ resource notebookVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
       }
     }
   }
+  identity: {
+    type: 'SystemAssigned'
+  }
   tags: {
     project: 'master-thesis-notebook-hub'
     data: 'private-notebook-workspaces'
+  }
+}
+
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
+  name: keyVaultName
+  location: location
+  properties: {
+    tenantId: subscription().tenantId
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    enableRbacAuthorization: true
+    publicNetworkAccess: 'Enabled'
+  }
+  tags: {
+    project: 'master-thesis-notebook-hub'
+    data: 'authentication-secrets'
+  }
+}
+
+var keyVaultSecretsUserRoleId = '4633458b-17de-408a-b874-0445c86b69e6'
+
+resource notebookVmKeyVaultReadRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(keyVault.id, notebookVm.id, keyVaultSecretsUserRoleId)
+  scope: keyVault
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', keyVaultSecretsUserRoleId)
+    principalId: notebookVm.identity.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 
@@ -253,3 +274,4 @@ output vmName string = notebookVm.name
 output publicIp string = publicIp.properties.ipAddress
 output publicFqdn string = publicIp.properties.dnsSettings.fqdn
 output persistentDiskName string = workspaceDisk.name
+output keyVaultName string = keyVault.name

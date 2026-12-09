@@ -26,6 +26,8 @@ c.JupyterHub.hub_connect_url = "http://hub:8081"
 c.JupyterHub.db_url = "sqlite:////srv/jupyterhub/jupyterhub.sqlite"
 c.JupyterHub.cookie_secret_file = "/srv/jupyterhub/jupyterhub_cookie_secret"
 c.JupyterHub.authenticator_class = "oauthenticator.github.GitHubOAuthenticator"
+c.JupyterHub.active_server_limit = 1
+c.JupyterHub.concurrent_spawn_limit = 1
 c.CryptKeeper.keys = [bytes.fromhex(crypt_key_hex)]
 
 c.GitHubOAuthenticator.client_id = os.environ["GITHUB_CLIENT_ID"]
