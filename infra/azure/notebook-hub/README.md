@@ -31,11 +31,11 @@ dedicated, allowlisted service with trusted users, not a public multi-tenant ser
 ## Student credit and free-service limits
 
 The template is pinned to `chilecentral` and `Standard_B2ats_v2`. The Azure for Students
-offer currently lists up to 750 monthly Linux VM hours for eligible students during
-the 12-month offer period. This template uses one VM and the two 64-GiB P6 managed disks
-listed by the Microsoft Free Account VM offer. One VM running for a full 31-day month
-uses 744 hours, within the 750-hour allowance. Verify these benefits are active and
-available in this subscription before applying.
+offer currently lists up to 750 monthly Linux VM hours for `Standard_B2ats_v2` during
+the 12-month offer period. The Azure for Education student-benefits portal also lists
+two 64-GiB P6 managed disks. This template uses one VM and those two disks. One VM
+running for a full 31-day month uses 744 hours, within the 750-hour allowance. Verify
+that both benefits are active for this subscription before applying.
 
 `Standard_B2ats_v2` has 2 vCPUs and 1 GiB of RAM ([Azure VM size specs](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/basv2-series)).
 A 2-GiB swap file on the already included workspace disk helps with short memory spikes,
@@ -50,7 +50,7 @@ Azure disables the subscription and its services when the credit is exhausted or
 Do not upgrade to Pay-As-You-Go. Confirm the offer dates and remaining credit in the
 [Azure Sponsorships balance page](https://www.microsoftazuresponsorships.com/balance)
 before provisioning. See [Azure for Students](https://azure.microsoft.com/en-us/free/students),
-the [Microsoft Free Account VM offer](https://marketplace.microsoft.com/en-us/product/microsoft.freeaccountvirtualmachine?tab=overview),
+the [Azure for Education student-benefits portal](https://azureforeducation.microsoft.com/en-us/Student),
 [Azure IP pricing](https://azure.microsoft.com/en-us/pricing/details/ip-addresses/),
 [bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/), and
 [Azure spending limits](https://learn.microsoft.com/en-us/azure/billing/billing-spending-limit).
