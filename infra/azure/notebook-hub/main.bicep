@@ -8,8 +8,8 @@ param location string
 @maxLength(20)
 param vmName string = 'thesis-notebooks'
 
-@description('VM size. Standard_B2s is sized for one light active user; choose larger after checking current Azure pricing and available student credit.')
-param vmSize string = 'Standard_B2s'
+@description('VM size. Standard_B2s_v2 (2 vCPUs, 8 GiB) is sized for one light active user; confirm current pricing and student credit before deployment.')
+param vmSize string = 'Standard_B2s_v2'
 
 @description('Linux administrator account name.')
 param adminUsername string = 'azureuser'
@@ -29,6 +29,7 @@ param dataDiskSizeGB int = 128
 var networkSecurityGroupName = '${vmName}-notebook-nsg'
 var virtualNetworkName = '${vmName}-notebook-vnet'
 var publicIpName = '${vmName}-notebook-ip'
+var publicIpDnsLabel = 'thesis-notebooks-${uniqueString(resourceGroup().id)}'
 var networkInterfaceName = '${vmName}-notebook-nic'
 var dataDiskName = '${vmName}-workspace-data'
 var subnetName = 'notebook-subnet'
@@ -121,6 +122,9 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2023-11-01' = {
     publicIPAllocationMethod: 'Static'
     publicIPAddressVersion: 'IPv4'
     idleTimeoutInMinutes: 15
+    dnsSettings: {
+      domainNameLabel: publicIpDnsLabel
+    }
   }
   tags: {
     project: 'master-thesis-notebook-hub'
@@ -247,4 +251,5 @@ resource notebookVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
 
 output vmName string = notebookVm.name
 output publicIp string = publicIp.properties.ipAddress
+output publicFqdn string = publicIp.properties.dnsSettings.fqdn
 output persistentDiskName string = workspaceDisk.name
