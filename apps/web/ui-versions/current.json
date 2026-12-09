@@ -1,5 +1,5 @@
 {
-  "current": "v32",
+  "current": "v33",
   "checkpoints": [
     {
       "version": "v1",
@@ -159,9 +159,14 @@
     {
       "version": "v32",
       "path": "v32/src",
+      "status": "archived"
+    },
+    {
+      "version": "v33",
+      "path": "v33/src",
       "status": "current"
     }
   ],
-  "releaseVersion": "0.1.21",
+  "releaseVersion": "0.1.22",
   "manuscriptRevision": "v0.8.14"
 }

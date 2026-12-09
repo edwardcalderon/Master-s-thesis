@@ -8,3 +8,5 @@ jupyter lite build \
   --output-dir apps/web/public/notebook-lab \
   --base-url "$public_base_url" \
   --no-sourcemaps
+
+python3 scripts/prepare-jupyterlite-notebooks.py apps/web/public/notebook-lab

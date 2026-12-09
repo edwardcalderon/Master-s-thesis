@@ -9,6 +9,11 @@ dist-docs/
 .env
 .env.*
 !.env.example
+
+# JupyterLite build output and cache
+apps/web/public/notebook-lab/
+.jupyterlite.doit.db
+
 infra/.secrets/
 infra/pocketbase/pb_data/
 __pycache__/

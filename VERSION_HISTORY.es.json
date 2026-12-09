@@ -130,5 +130,11 @@
     "date": "2026-12-08",
     "status": "prepared",
     "summary": "Versión del espacio de trabajo/interfaz editorial v0.1.21 preparada; publicar tras la verificación de liberación."
+  },
+  {
+    "version": "0.1.22",
+    "date": "2026-12-08",
+    "status": "prepared",
+    "summary": "Versión del espacio de trabajo/interfaz editorial v0.1.22 preparada; publicar tras la verificación de liberación."
   }
 ]

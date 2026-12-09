@@ -51,12 +51,8 @@ jobs:
 
       - name: Build the public browser notebook service
         run: |
-          pages_base_path="$(python -c 'import os, urllib.parse; print(urllib.parse.urlparse(os.environ["PAGES_BASE_URL"]).path)')"
-          jupyter lite build \
-            --contents notebooks \
-            --output-dir apps/web/public/notebook-lab \
-            --base-url "${pages_base_path}notebook-lab/" \
-            --no-sourcemaps
+          pages_base_path="$(python3 -c 'import os, urllib.parse; print(urllib.parse.urlparse(os.environ["PAGES_BASE_URL"]).path)')"
+          JUPYTERLITE_PUBLIC_BASE="${pages_base_path}notebook-lab/" pnpm notebook:lite:build
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
 

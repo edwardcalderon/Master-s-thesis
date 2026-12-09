@@ -6,15 +6,15 @@ The public web app, project documentation, notebooks, changelog, and release his
 
 The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
 
-The latest published UI release is v0.1.18/checkpoint v29; the bilingual manuscript is v0.8.14. PR #30 merged at `92e960c36a7c28c87c9455bb18b70519eb461de3`; tag-triggered release verification, App CI, and Pages deployment passed. The manuscript sources and PDFs were unchanged. A deployed keyboard smoke check confirmed the localized skip link and focus target; broader accessibility review remains open. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
+The latest published UI release is v0.1.21/checkpoint v32; the bilingual manuscript is v0.8.14. PR #32 merged at `d37bf4ddfc294e6f316e11c1a087bbce46fc1bc5`; release verification and Pages deployment passed. UI v0.1.22/checkpoint v33 is a prepared candidate that fixes JupyterLite's Pyodide kernel selection; it has passed a local browser smoke check but is not published yet. The Azure JupyterHub scaffold is present, but the service and persistent workspace have not been deployed or verified. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
 
 The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
 
-## 📋 Latest Changes (v0.1.21)
+## 📋 Latest Changes (v0.1.22)
 
 ### Summary
 
-- Fix notebook opening and include the JupyterHub proxy.
+- Fix public JupyterLite kernel selection
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 
@@ -99,7 +99,7 @@ See [`docs/language-policy.md`](docs/language-policy.md) for the source and publ
 [`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps. The scoped release command writes matched English and Spanish changelog summaries when the UI scope is selected. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.21`
+**Workspace/editorial UI version:** `v0.1.22`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 

@@ -12,7 +12,7 @@ The public site builds these sources into an embedded JupyterLite playground. Py
 - `03-main-thesis-lab.ipynb` — v0.8.14 experiment inventory and headline findings, reduced-model equations, calculation checks, and an interactive response explorer. It distinguishes the manuscript revision from the v0.8.12 reproduction capsule and explains the two execution environments.
 - `04-amm-control-stability-baseline.ipynb` — the supplied Spanish stability notebook, stored once because the two attachments were byte-identical. Saved outputs were cleared; rerun cells to regenerate them.
 
-Build the static playground locally with `python -m pip install -r infra/jupyterlite/requirements.txt` followed by `pnpm notebook:lite:build`. The GitHub Pages workflow builds it under the repository's Pages base path. JupyterLite installs the pinned `ipywidgets` package in Pyodide when the interactive section is run; the frontend extension is bundled at build time.
+Build the static playground locally with `python -m pip install -r infra/jupyterlite/requirements.txt` followed by `pnpm notebook:lite:build`. The build adapts generated notebook copies from the portable `python3` kernelspec to JupyterLite's registered `python` (Pyodide) kernel and checks the packaged extension; checked-in sources remain unchanged. The GitHub Pages workflow builds under the repository's Pages base path. JupyterLite installs the pinned `ipywidgets` package in Pyodide when the interactive section is run; its frontend extension is bundled at build time.
 
 ---
 
