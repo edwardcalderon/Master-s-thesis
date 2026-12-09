@@ -9,13 +9,14 @@ not serve anonymous notebook execution.
 
 - Azure Linux VM dedicated to this service; it does not share the PocketBase or F1 API VM.
 - A separate managed SSD data disk stores Docker's data root, the JupyterHub database,
-  Caddy state, and Docker named volumes used as per-user workspaces.
+  Caddy's certificate state, and Docker named volumes used as per-user workspaces.
 - JupyterHub runs in Docker. GitHub OAuth is restricted to explicit usernames in
   `JUPYTERHUB_ALLOWED_USERS`; at least one allowed user is an admin.
 - DockerSpawner gives each user a separate container and persistent named work volume.
   Containers have a 2 GiB memory limit and one-CPU limit.
-- Caddy terminates HTTPS. The NSG exposes ports 80/443 and SSH only from the configured
-  administrator CIDR. Hub port 8000 and the Docker API are not exposed publicly.
+- Caddy terminates HTTPS. The NSG exposes ports 80/443; SSH is disabled and no SSH
+  ingress rule exists. Administrators use Azure Portal Run Command with their Azure
+  RBAC identity. Hub port 8000 and the Docker API are not exposed publicly.
 - Reference notebooks and the hash-pinned anonymous reproduction capsule are baked
   read-only into the single-user image under `/opt/tesis`; personal edits and run
   outputs belong under `~/work` on the managed data disk.
@@ -27,74 +28,85 @@ The JupyterHub container must access the Docker socket to create per-user contai
 That gives the Hub process host-level Docker control, so this scaffold is for a
 dedicated, allowlisted service with trusted users, not a public multi-tenant service.
 
-## Before deployment
+## Student credit and free-service limits
 
-1. Choose a resource group and Azure region. Check the VM and managed disk SKUs against
-   current subscription quota, student-credit balance, and the Azure pricing calculator.
-   The default `Standard_B2s_v2` (2 vCPUs, 8 GiB) is sized for one light active user;
-   concurrent users or heavier notebooks need a larger SKU. A running VM, disk, and
-   public IP can incur charges. The current subscription’s deployment policy and SKU
-   access were validated in Chile Central; recheck both if the subscription changes.
-2. Create an SSH key pair and find the administrator's public IPv4 CIDR. The private key
-   stays on the administrator's machine.
-3. Decide the exact allowed and admin GitHub usernames. Keep the OAuth secret off this
-   repository.
+The template is pinned to `chilecentral` and `Standard_B2ats_v2`. The Azure for Students
+offer currently lists up to 750 monthly Linux VM hours for eligible students during
+the 12-month offer period. This template uses one VM and the two 64-GiB P6 managed disks
+listed by the Microsoft Free Account VM offer. One VM running for a full 31-day month
+uses 744 hours, within the 750-hour allowance. Verify these benefits are active and
+available in this subscription before applying.
+
+`Standard_B2ats_v2` has 2 vCPUs and 1 GiB of RAM ([Azure VM size specs](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/basv2-series)).
+A 2-GiB swap file on the already included workspace disk helps with short memory spikes,
+but can be slow and cannot make large simulations fit reliably. JupyterHub limits the
+server to one active user. Treat this as a lightweight interactive lab; large runs may
+need a different compute environment.
+
+Azure's static public IPv4 address is billed even when the VM is deallocated. Key Vault
+secret operations and internet egress above the first 100 GB/month can also consume
+credit. These non-free items use the Azure for Students $100 credit, valid for 12 months.
+Azure disables the subscription and its services when the credit is exhausted or expires.
+Do not upgrade to Pay-As-You-Go. Confirm the offer dates and remaining credit in the
+[Azure Sponsorships balance page](https://www.microsoftazuresponsorships.com/balance)
+before provisioning. See [Azure for Students](https://azure.microsoft.com/en-us/free/students),
+the [Microsoft Free Account VM offer](https://marketplace.microsoft.com/en-us/product/microsoft.freeaccountvirtualmachine?tab=overview),
+[Azure IP pricing](https://azure.microsoft.com/en-us/pricing/details/ip-addresses/),
+[bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/), and
+[Azure spending limits](https://learn.microsoft.com/en-us/azure/billing/billing-spending-limit).
+
+The current signed-in student subscription allows `Standard_B2ats_v2` in Chile Central
+with sufficient regional vCPU quota. Recheck if the subscription changes.
 
 ## Provision the Azure VM
 
-First log in and select the intended subscription, then create/review an empty resource
-group. The deployment script performs validation and `what-if` by default; it creates
-the VM only when passed `--apply`.
+Create and review an empty resource group, then run the deployment script. It validates
+and displays a what-if by default; `--apply` is required to create resources.
 
 ```bash
 az login
-az account set --subscription '<subscription-id-or-name>'
+az account set --subscription '<Azure for Students subscription>'
 az group create --name rg-thesis-notebooks --location chilecentral
 
-export ADMIN_SOURCE_CIDR='<your-public-ip>/32'
 export SSH_PUBLIC_KEY_FILE="$HOME/.ssh/id_ed25519.pub"
-export VM_SIZE='Standard_B2s_v2'
 bash infra/azure/notebook-hub/deploy.sh rg-thesis-notebooks chilecentral
-# Review the exact what-if output and pricing, then explicitly create resources:
+# Review the what-if and remaining credit before applying. Only set this after
+# confirming the free benefits and credit in Azure Sponsorships:
+export AZURE_STUDENT_FREE_LIMITS_CONFIRMED=yes
 bash infra/azure/notebook-hub/deploy.sh rg-thesis-notebooks chilecentral --apply
 ```
 
-The deployment returns a static IP and an Azure-managed `publicFqdn`. Allow cloud-init
-to finish. Create a GitHub OAuth App with homepage `https://<publicFqdn>` and callback
-`https://<publicFqdn>/hub/oauth_callback`, then connect by SSH and clone the repository:
+The public key is required by the Linux VM resource, but SSH is disabled and port 22 is
+not open. Do not add an SSH ingress rule. The output includes an Azure public IP/FQDN and
+a Key Vault name. The VM's system-assigned identity can read only the Hub secrets in
+that vault.
 
-```bash
-ssh azureuser@<static-ip>
-sudo git clone https://github.com/edwardcalderon/Master-s-thesis.git /srv/thesis
-cd /srv/thesis/infra/azure/notebook-hub
-sudo cp .env.example .env
-sudo chmod 600 .env
-sudoedit .env
-```
+## Configure GitHub authentication and start the Hub
 
-Set the domain, OAuth credentials, GitHub allowlist/admin, and a random 32-byte hex
-`JUPYTERHUB_CRYPT_KEY` in `.env`. Generate the key on the VM with:
+1. Create a GitHub OAuth App with homepage `https://<publicFqdn>` and callback
+   `https://<publicFqdn>/hub/oauth_callback`.
+2. In Azure Key Vault, give the trusted administrator the **Key Vault Secrets Officer**
+   role for the output vault, then create these secrets in the portal:
 
-```bash
-openssl rand -hex 32
-```
+   - `hub-domain`: the deployment's `publicFqdn`, without `https://`
+   - `github-client-id` and `github-client-secret`: from the OAuth App
+   - `allowed-users` and `admin-users`: comma-separated GitHub usernames; each admin
+     must also be in the allowed list
+   - `crypt-key`: output of `openssl rand -hex 32`
 
-Set `JUPYTERHUB_DOMAIN` to the returned `publicFqdn` for the first deployment; Caddy
-uses it to obtain and renew HTTPS. A custom domain is optional. If you add one, point an
-A record at the static public IP and update `JUPYTERHUB_DOMAIN` and the OAuth callback
-before starting the service.
+   Keep the OAuth secret and crypt key in Key Vault; do not put them in the repository,
+   notebook outputs, or chat.
+3. From the Azure Portal, open the VM's **Run command** page and run
+   `sudo /usr/local/sbin/start-thesis-hub` with **RunShellScript**. This command fetches
+   the secrets using the VM's managed identity, creates a mode-600 `.env`, builds the
+   images, and starts Docker Compose. The same command is available through
+   `az vm run-command invoke`; it needs no inbound SSH port.
+4. Wait for Caddy to obtain the HTTPS certificate. Set
+   `VITE_JUPYTERHUB_URL=https://<publicFqdn>` in the web build environment to show the
+   authenticated-workspace link. Only the public URL belongs in the web build.
 
-Start the services:
-
-```bash
-sudo docker compose up --build -d
-sudo docker compose logs -f caddy hub
-```
-
-Wait for Caddy to obtain the HTTPS certificate, then set
-`VITE_JUPYTERHUB_URL=https://<hostname>` in the web build environment to expose the
-authenticated-workspace link on the notebook page. Do not add OAuth secrets to the web
-build; only the public URL belongs there.
+Azure Run Command uses the VM agent and Azure control-plane permissions; it can run
+scripts when SSH is closed. See [Run commands in a Linux VM](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/run-command).
 
 ## Run the archived thesis reproduction
 
@@ -117,8 +129,8 @@ model cells in the browser but cannot launch this full Python/R simulation runne
 
 ## Persistence and maintenance
 
-Hub account/database state, Caddy certificates, Docker images, and user notebook
-volumes are on the attached managed disk. VM replacement can preserve the data disk;
+Hub account/database state, Caddy certificates, Docker images, and user notebook volumes
+are on the attached managed disk. VM replacement can preserve the data disk;
 deleting the resource group deletes the disk too. Take an encrypted disk snapshot or
 export user work before upgrades, teardown, or format changes. The reference notebooks
 are rebuilt into the image from the repository; they do not overwrite user workspaces.
