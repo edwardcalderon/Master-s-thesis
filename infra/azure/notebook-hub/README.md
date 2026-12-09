@@ -31,15 +31,14 @@ dedicated, allowlisted service with trusted users, not a public multi-tenant ser
 
 1. Choose a resource group and Azure region. Check the VM and managed disk SKUs against
    current subscription quota, student-credit balance, and the Azure pricing calculator.
-   The default `Standard_B2s` is for one light active user; concurrent users or heavier
-   notebooks need a larger SKU. A running VM, disk, and public IP can incur charges.
+   The default `Standard_B2s_v2` (2 vCPUs, 8 GiB) is sized for one light active user;
+   concurrent users or heavier notebooks need a larger SKU. A running VM, disk, and
+   public IP can incur charges. The current subscription’s deployment policy and SKU
+   access were validated in Chile Central; recheck both if the subscription changes.
 2. Create an SSH key pair and find the administrator's public IPv4 CIDR. The private key
    stays on the administrator's machine.
-3. Create a DNS A record for the chosen notebook hostname pointing at the VM's static IP
-   after deployment. Caddy can provision HTTPS after DNS is live.
-4. Create a GitHub OAuth App with homepage `https://<hostname>` and callback
-   `https://<hostname>/hub/oauth_callback`. Decide the exact allowed and admin GitHub
-   usernames. Keep the OAuth secret off this repository.
+3. Decide the exact allowed and admin GitHub usernames. Keep the OAuth secret off this
+   repository.
 
 ## Provision the Azure VM
 
@@ -50,18 +49,19 @@ the VM only when passed `--apply`.
 ```bash
 az login
 az account set --subscription '<subscription-id-or-name>'
-az group create --name rg-thesis-notebooks --location '<azure-region>'
+az group create --name rg-thesis-notebooks --location chilecentral
 
 export ADMIN_SOURCE_CIDR='<your-public-ip>/32'
 export SSH_PUBLIC_KEY_FILE="$HOME/.ssh/id_ed25519.pub"
-export VM_SIZE='Standard_B2s'
-bash infra/azure/notebook-hub/deploy.sh rg-thesis-notebooks '<azure-region>'
+export VM_SIZE='Standard_B2s_v2'
+bash infra/azure/notebook-hub/deploy.sh rg-thesis-notebooks chilecentral
 # Review the exact what-if output and pricing, then explicitly create resources:
-bash infra/azure/notebook-hub/deploy.sh rg-thesis-notebooks '<azure-region>' --apply
+bash infra/azure/notebook-hub/deploy.sh rg-thesis-notebooks chilecentral --apply
 ```
 
-The deployment returns the static IP. Point DNS at it and allow cloud-init to finish.
-Then connect by SSH and clone the repository:
+The deployment returns a static IP and an Azure-managed `publicFqdn`. Allow cloud-init
+to finish. Create a GitHub OAuth App with homepage `https://<publicFqdn>` and callback
+`https://<publicFqdn>/hub/oauth_callback`, then connect by SSH and clone the repository:
 
 ```bash
 ssh azureuser@<static-ip>
@@ -78,6 +78,11 @@ Set the domain, OAuth credentials, GitHub allowlist/admin, and a random 32-byte 
 ```bash
 openssl rand -hex 32
 ```
+
+Set `JUPYTERHUB_DOMAIN` to the returned `publicFqdn` for the first deployment; Caddy
+uses it to obtain and renew HTTPS. A custom domain is optional. If you add one, point an
+A record at the static public IP and update `JUPYTERHUB_DOMAIN` and the OAuth callback
+before starting the service.
 
 Start the services:
 

@@ -11,7 +11,7 @@ resource_group="$1"
 location="$2"
 apply_flag="${3:-}"
 vm_name="${VM_NAME:-thesis-notebooks}"
-vm_size="${VM_SIZE:-Standard_B2s}"
+vm_size="${VM_SIZE:-Standard_B2s_v2}"
 admin_username="${ADMIN_USERNAME:-azureuser}"
 admin_source_cidr="${ADMIN_SOURCE_CIDR:?Set ADMIN_SOURCE_CIDR to your public IP CIDR, e.g. x.x.x.x/32}"
 ssh_public_key_file="${SSH_PUBLIC_KEY_FILE:?Set SSH_PUBLIC_KEY_FILE to a public .pub file}"
@@ -46,4 +46,5 @@ az deployment group create \
   --resource-group "$resource_group" \
   --template-file "$template" \
   --parameters location="$location" vmName="$vm_name" vmSize="$vm_size" adminUsername="$admin_username" sshPublicKey="$ssh_public_key" adminSourceCidr="$admin_source_cidr" \
+  --query '{vmName:properties.outputs.vmName.value, publicIp:properties.outputs.publicIp.value, publicFqdn:properties.outputs.publicFqdn.value, persistentDiskName:properties.outputs.persistentDiskName.value}' \
   --output table
