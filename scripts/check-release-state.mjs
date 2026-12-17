@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { manuscriptChangelogEntries, manuscriptChangelogPaths } from "./manuscript-changelog.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -69,6 +70,37 @@ export async function checkReleaseState({ required = false, requestedTag } = {})
   for (const scope of allowedScopes) {
     if (!state.scopes.includes(scope) && Object.hasOwn(state.summaries, scope)) {
       throw new Error(`release-state.json includes a ${scope} summary without selecting that scope.`);
+    }
+  }
+
+  // Spanish summaries are recorded alongside the English ones from the release that added
+  // the manuscript changelog; earlier records may omit them, but a present block must be exact.
+  if (state.summariesEs !== undefined) {
+    if (!state.summariesEs || typeof state.summariesEs !== "object") throw new Error("release-state.json summariesEs must be an object.");
+    for (const scope of allowedScopes) {
+      const selected = state.scopes.includes(scope);
+      if (selected && (typeof state.summariesEs[scope] !== "string" || !state.summariesEs[scope].trim())) {
+        throw new Error(`release-state.json is missing the Spanish ${scope} summary.`);
+      }
+      if (!selected && Object.hasOwn(state.summariesEs, scope)) {
+        throw new Error(`release-state.json includes a Spanish ${scope} summary without selecting that scope.`);
+      }
+    }
+  }
+
+  // A manuscript release must be recorded in both manuscript changelogs with the summaries
+  // from this record, so the READMEs that mirror those entries describe the prepared revision.
+  if (state.scopes.includes("manuscript")) {
+    const changelogs = [
+      { path: manuscriptChangelogPaths.en, summary: state.summaries.manuscript },
+      ...(state.summariesEs ? [{ path: manuscriptChangelogPaths.es, summary: state.summariesEs.manuscript }] : []),
+    ];
+    for (const { path: changelogPath, summary } of changelogs) {
+      const entry = manuscriptChangelogEntries(await read(changelogPath)).find((candidate) => candidate.revision === revisionEn);
+      if (!entry) throw new Error(`${changelogPath} has no entry for the prepared manuscript ${revisionEn}.`);
+      if (!entry.body.includes(`- ${summary.trim().replace(/\s+/g, " ")}`)) {
+        throw new Error(`${changelogPath} does not record the ${revisionEn} summary from release-state.json.`);
+      }
     }
   }
 

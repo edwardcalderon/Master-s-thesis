@@ -4,6 +4,12 @@ import { execFileSync } from "node:child_process";
 import { VersionManager } from "@edcalderon/versioning";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  addManuscriptChangelogEntry,
+  manuscriptChangelogEntry,
+  manuscriptChangelogPaths,
+  manuscriptRevisionFrom as revisionFrom,
+} from "./manuscript-changelog.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
@@ -19,7 +25,9 @@ changed surface: --ui is optional for a manuscript-only release, and --manuscrip
 optional for a UI-only release. At least one scope is required.
 --ui bumps the workspace/editorial UI version and saves the live src tree as the next
 design-history checkpoint. --manuscript bumps the bilingual revision, builds both PDFs,
-and archives its sources.`;
+archives its sources, and records the revision in thesis/CHANGELOG.md and
+thesis/CHANGELOG.es.md. Both root READMEs mirror the newest manuscript entry and the
+workspace release block, so every release leaves them on the current versions.`;
 
 function fail(message) {
   console.error(`${message}\n\n${usage}`);
@@ -98,12 +106,6 @@ async function exists(relativePath) {
 
 async function read(relativePath) {
   return readFile(path.join(root, relativePath), "utf8");
-}
-
-function revisionFrom(source, sourcePath) {
-  const matches = [...source.matchAll(/\\newcommand\{\\revisionManuscrito\}\{(v\d+\.\d+\.\d+)\}/g)];
-  if (matches.length !== 1) throw new Error(`${sourcePath} must declare exactly one semantic manuscript revision.`);
-  return matches[0][1];
 }
 
 function nextPatch(revision) {
@@ -288,19 +290,34 @@ async function writeBilingualChangelog(previousVersion) {
   console.log(`✓ wrote bilingual changelog entries for v${version}`);
 }
 
-async function archiveManuscript(revision, releaseSummary) {
+// The workspace changelog is only written for UI releases, so a manuscript release keeps
+// its own bilingual history. The root READMEs mirror the newest entry (scripts/version.mjs).
+async function writeManuscriptChangelog(revision) {
+  const date = new Date().toISOString().slice(0, 10);
+  const locales = [
+    { locale: "en", file: manuscriptChangelogPaths.en, summaries: [summary] },
+    { locale: "es", file: manuscriptChangelogPaths.es, summaries: [summaryEs] },
+  ];
+  for (const { locale, file, summaries } of locales) {
+    const entry = manuscriptChangelogEntry({ revision, date, locale, summaries });
+    await writeFile(path.join(root, file), addManuscriptChangelogEntry(await read(file), entry, revision));
+  }
+  console.log(`✓ wrote bilingual manuscript changelog entries for ${revision}`);
+}
+
+async function archiveManuscript(revision, releaseSummary, releaseSummaryEs) {
   const archiveDir = `thesis/versions/${revision}`;
   if (await exists(archiveDir)) throw new Error(`Refusing to overwrite existing manuscript snapshot ${archiveDir}.`);
   const target = path.join(root, archiveDir);
   await mkdir(target, { recursive: true });
 
-  const rootFiles = ["main.tex", "references.bib", "question-control.json", "Makefile", "README.md", "README.es.md", "main.pdf"];
+  const rootFiles = ["main.tex", "references.bib", "question-control.json", "research-control.json", "Makefile", "README.md", "README.es.md", "main.pdf"];
   for (const file of rootFiles) {
     const source = path.join(root, "thesis", file);
     await cp(source, path.join(target, file));
   }
 
-  const sourceDirs = ["chapters", "es", "figures", "data", "experiments", "engineering", "literature-audit", "reproducibility"];
+  const sourceDirs = ["chapters", "es", "figures", "data", "experiments", "engineering", "literature-audit", "reproducibility", "editorial-reviews"];
   for (const directory of sourceDirs) {
     const source = path.join(root, "thesis", directory);
     if (await exists(path.join("thesis", directory))) {
@@ -338,6 +355,7 @@ async function archiveManuscript(revision, releaseSummary) {
     `- Date prepared: ${new Date().toISOString().slice(0, 10)}.`,
     `- Workspace/editorial UI version at preparation: v${projectVersion}.`,
     `- Revision summary: ${releaseSummary.trim().replace(/\s+/g, " ")}`,
+    `- Resumen de la revisión: ${releaseSummaryEs.trim().replace(/\s+/g, " ")}`,
     "- English and Spanish sources, research artifacts, and matching named PDFs are preserved in this directory.",
     "- The bilingual PDFs were built from the sources archived here; the LaTeX sources remain the primary revision record.",
     "",
@@ -443,6 +461,10 @@ async function writeReleaseState() {
       ...(includeManuscript ? { manuscript: summary.trim().replace(/\s+/g, " ") } : {}),
       ...(includeUi ? { ui: uiSummary.trim().replace(/\s+/g, " ") } : {}),
     },
+    summariesEs: {
+      ...(includeManuscript ? { manuscript: summaryEs.trim().replace(/\s+/g, " ") } : {}),
+      ...(includeUi ? { ui: uiSummaryEs.trim().replace(/\s+/g, " ") } : {}),
+    },
   };
   await writeFile(path.join(root, "release-state.json"), `${JSON.stringify(state, null, 2)}\n`);
 }
@@ -463,6 +485,8 @@ if (includeUi) {
 
 let manuscriptRevision = null;
 if (includeManuscript) manuscriptRevision = await bumpManuscriptRevision();
+// version:sync mirrors the newest manuscript entry into both READMEs, so it must exist first.
+if (includeManuscript) await writeManuscriptChangelog(manuscriptRevision);
 
 runPnpm(["version:sync"]);
 // The manuscript revision is bumped above; always refresh derived bilingual site
@@ -474,7 +498,7 @@ else await syncUiCheckpointMetadata();
 if (includeManuscript) {
   run("make", ["-C", "thesis", "pdf"]);
   run("python3", ["scripts/check-thesis-layout.py"]);
-  await archiveManuscript(manuscriptRevision, summary);
+  await archiveManuscript(manuscriptRevision, summary, summaryEs);
 }
 
 runPnpm(["readme:update"]);

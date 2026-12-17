@@ -5,13 +5,13 @@
 
 \subsection{Capacity and the analytical benchmark (OE2)}
 
-Proposition 1 gives the exact correction available to an isolated pool with a fixed reference and no competing orders. In the agent-based simulation, recovery also depends on reserve depth, order size, agent rules and their order within each tick. The simulation therefore evaluates finite-horizon departures from the benchmark; it does not independently test the direction built into the arbitrage rule.
+\hyperref[sec:prop1-correction]{Proposition 1} gives the exact correction available to an isolated pool with a fixed reference and no competing orders. In the agent-based simulation, recovery also depends on reserve depth, order size, agent rules and their order within each tick. The simulation therefore evaluates finite-horizon departures from the benchmark; it does not independently test the direction built into the arbitrage rule.
 
 For the isolated zero-fee benchmark with a common active input reserve, the persistence condition can be read as a per-tick input-capacity requirement: $q^c\ge q_{\mathrm{adv}}$. This sizes the maximum corrective input for the assumed adverse flow; it does not determine an arbitrageur's total inventory or capital requirement, which also depends on asset balances, fees, gas and execution risk omitted from the simulation.
 
 \subsection{Withdrawal and post-return persistence (OE3)}
 
-Question A shows that a sustained first return to the tolerance band does not guarantee continued in-band tracking at shallow depth when absolute order sizes remain fixed. The post-return excess contrast is substantially smaller when the arbitrage cap is held at its initial-reserve amount. Because withdrawal changes both depth and a reserve-linked cap, this control does not isolate their effects. The fresh-seed factorial adds a broader within-model comparison: capacity has a large marginal association with lower integrated excess and fewer unconditional later departures, while predeclared interactions show that the departure contrast changes with withdrawal, depth, order scaling, capacity reference and panic. These results do not establish a universal threshold, and incomplete recovery coverage in many cells limits conditional comparisons. Proposition 2 explains the no-panic fixed-capacity outcome under its tick-wise capacity condition. The evidence-status table records which conclusions are deterministic, exploratory or limited to the synthetic simulator.
+\hyperref[sec:question-a]{Question A} shows that a sustained first return to the tolerance band does not guarantee continued in-band tracking at shallow depth when absolute order sizes remain fixed. The post-return excess contrast is substantially smaller when the arbitrage cap is held at its initial-reserve amount. Because withdrawal changes both depth and a reserve-linked cap, this control does not isolate their effects. The fresh-seed factorial adds a broader within-model comparison: capacity has a large marginal association with lower integrated excess and fewer unconditional later departures, while predeclared interactions show that the departure contrast changes with withdrawal, depth, order scaling, capacity reference and panic. These results do not establish a universal threshold, and incomplete recovery coverage in many cells limits conditional comparisons. \hyperref[sec:prop2-persistence]{Proposition 2} explains the no-panic fixed-capacity outcome under its tick-wise capacity condition. The evidence-status table records which conclusions are deterministic, exploratory or limited to the synthetic simulator.
 
 \subsection{Pressure ratio as a recovery-state predictor}
 
@@ -23,7 +23,7 @@ The fresh-seed 432-cell sweep shows that withdrawal and stochastic-flow effects 
 
 \subsection{Reduced maps and predictive scope (OE4)}
 
-For Question B, the two-state map improves on persistence in some evaluation conditions but does not outperform scalar AR(1). The band-aware map yields a small recursive-simulation gain concentrated in one condition. Because it receives the realized future CEX path, that gain is not evidence of a real-time forecast.
+For \hyperref[sec:question-b]{Question B}, the two-state map improves on persistence in some evaluation conditions but does not outperform scalar AR(1). The band-aware map yields a small recursive-simulation gain concentrated in one condition. Because it receives the realized future CEX path, that gain is not evidence of a real-time forecast.
 
 \section{Conclusions by objective}
 

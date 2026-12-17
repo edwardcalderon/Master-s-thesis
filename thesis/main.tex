@@ -29,14 +29,14 @@
 % Version macros are defined before \hypersetup so the PDF subject can print them.
 \newcommand{\languageCode}{en}
 \newcommand{\versionTesis}{v0.1.22}
-\newcommand{\revisionManuscrito}{v0.8.14}
+\newcommand{\revisionManuscrito}{v0.8.17}
 
 \ifdefined\blindreviewmode
   \def\pdfAuthorValue{}
   \def\pdfSubjectValue{Manuscript for anonymous review, revision \revisionManuscrito}
 \else
   \def\pdfAuthorValue{Edward Calderón}
-  \def\pdfSubjectValue{Master's thesis: analytical capacity benchmark and synthetic CEX/DEX simulation results, manuscript \revisionManuscrito, December 1, 2026}
+  \def\pdfSubjectValue{Master's thesis: analytical capacity benchmark and synthetic CEX/DEX simulation results, manuscript \revisionManuscrito, December 13, 2026}
 \fi
 
 \hypersetup{
@@ -72,6 +72,12 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repoartifact}[2]{%
+  \ifdefined\blindreviewmode #2\else
+  \href{https://github.com/edwardcalderon/Master-s-thesis/blob/9cfd64ea265537a812d00b3c0e6c373ff07f94a0/#1}{#2}\fi}
+\newcommand{\repodir}[2]{%
+  \ifdefined\blindreviewmode #2\else
+  \href{https://github.com/edwardcalderon/Master-s-thesis/tree/9cfd64ea265537a812d00b3c0e6c373ff07f94a0/#1}{#2}\fi}
 
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -91,13 +97,13 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small CEX/DEX: price tracking and liquidity}
-\fancyhead[R]{\small Manuscript \revisionManuscrito{} · 1 Dec 2026}
+\fancyhead[R]{\small Manuscript \revisionManuscrito{} · 13 Dec 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
   \fancyhead[L]{\small CEX/DEX: price tracking and liquidity}
-  \fancyhead[R]{\small Manuscript \revisionManuscrito{} · 1 Dec 2026}
+  \fancyhead[R]{\small Manuscript \revisionManuscrito{} · 13 Dec 2026}
   \fancyfoot[C]{\small\thepage}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -137,7 +143,7 @@
   {\large Co-director: Prof. John R. Ballesteros Parra\par}
   \vfill
   {\large Medellín, Colombia\\[2pt]
-  December 1, 2026\par}
+  December 13, 2026\par}
   \vspace{0.3cm}
   {\small Working manuscript --- revision \revisionManuscrito{} (edition \versionTesis{})\par}
   \fi

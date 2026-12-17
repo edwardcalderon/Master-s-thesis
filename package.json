@@ -63,6 +63,7 @@
     "experiment:mvp:formal": "cd experiments/cex_dex_mvp/formal && lake build",
     "experiment:mvp:test": "python3 -m unittest discover -s experiments/cex_dex_mvp -p \"test_*.py\"",
     "release:artifacts:check": "node scripts/check-release-artifacts.mjs",
+    "release:changelog:test": "node --test scripts/manuscript-changelog.test.mjs",
     "app:dev": "pnpm --filter @tesis/app web",
     "app:build": "pnpm --filter @tesis/app build"
   },

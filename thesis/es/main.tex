@@ -29,7 +29,7 @@
 % Las macros de versión se definen antes de \hypersetup para que el asunto del PDF las imprima.
 \newcommand{\languageCode}{es}
 \newcommand{\versionTesis}{v0.1.22}
-\newcommand{\revisionManuscrito}{v0.8.14}
+\newcommand{\revisionManuscrito}{v0.8.17}
 
 % La versión anónima se activa solo en el proceso de compilación dedicado.
 \ifdefined\blindreviewmode
@@ -37,7 +37,7 @@
   \def\pdfSubjectValue{Manuscrito para evaluación anónima, revisión \revisionManuscrito}
 \else
   \def\pdfAuthorValue{Edward Calderón}
-  \def\pdfSubjectValue{Tesis de maestría: referente analítico de capacidad y resultados de simulación CEX/DEX, manuscrito \revisionManuscrito, 1 de diciembre de 2026}
+  \def\pdfSubjectValue{Tesis de maestría: referente analítico de capacidad y resultados de simulación CEX/DEX, manuscrito \revisionManuscrito, 13 de diciembre de 2026}
 \fi
 
 \hypersetup{
@@ -85,6 +85,12 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repoartifact}[2]{%
+  \ifdefined\blindreviewmode #2\else
+  \href{https://github.com/edwardcalderon/Master-s-thesis/blob/9cfd64ea265537a812d00b3c0e6c373ff07f94a0/#1}{#2}\fi}
+\newcommand{\repodir}[2]{%
+  \ifdefined\blindreviewmode #2\else
+  \href{https://github.com/edwardcalderon/Master-s-thesis/tree/9cfd64ea265537a812d00b3c0e6c373ff07f94a0/#1}{#2}\fi}
 
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
@@ -104,13 +110,13 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small CEX/DEX: seguimiento de precios y liquidez}
-\fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 1 dic. 2026}
+\fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 13 dic. 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
   \fancyhead[L]{\small CEX/DEX: seguimiento de precios y liquidez}
-  \fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 1 dic. 2026}
+  \fancyhead[R]{\small Manuscrito \revisionManuscrito{} · 13 dic. 2026}
   \fancyfoot[C]{\small\thepage}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -150,7 +156,7 @@
   {\large Codirector: Prof. John R. Ballesteros Parra\par}
   \vfill
   {\large Medellín, Colombia\\[2pt]
-  1 de diciembre de 2026\par}
+  13 de diciembre de 2026\par}
   \vspace{0.3cm}
   {\small Manuscrito de trabajo --- revisión \revisionManuscrito{} (edición \versionTesis{})\par}
   \fi

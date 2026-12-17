@@ -1,0 +1,84 @@
+{
+  "protocol_version": "0.8.8-r2",
+  "model_version": "0.4.0",
+  "factorial_config": "thesis006_factorial_config.json",
+  "cell_holdout": {
+    "algorithm": "sha256(sorted compact JSON of the eight factorial factors); first 8 hex digits modulo 4 equals zero",
+    "confirmation_cells": 151,
+    "model_fitting_cells": 425
+  },
+  "seed_ranges": {
+    "model_fitting": {"start": 70000, "count": 100},
+    "confirmation": {"start": 70100, "count": 300},
+    "forbidden": [[0, 5400], [60000, 60400]]
+  },
+  "assigned_paths": {
+    "model_fitting": 42500,
+    "confirmation": 45300,
+    "recovery_horizon_ticks": 5,
+    "required_followup_ticks": 5
+  },
+  "raw_features": [
+    "error_over_band_signed",
+    "log_reserve_x",
+    "log_reserve_y",
+    "log_capacity_input_initial_fraction_x",
+    "log_capacity_input_initial_fraction_y",
+    "log_adverse_order_initial_fraction_x",
+    "log_adverse_order_initial_fraction_y",
+    "capacity_fraction",
+    "capacity_reference_initial",
+    "depth_scale",
+    "order_proportional",
+    "panic_enabled",
+    "adaptive_lp",
+    "lp_withdrawn_by_landmark",
+    "panic_fired_at_landmark",
+    "shock_magnitude",
+    "band_tolerance",
+    "observed_signed_net_buy_pressure",
+    "realized_adverse_flow_fraction"
+  ],
+  "continuous_features": [
+    "error_over_band_signed",
+    "log_reserve_x",
+    "log_reserve_y",
+    "log_capacity_input_initial_fraction_x",
+    "log_capacity_input_initial_fraction_y",
+    "log_adverse_order_initial_fraction_x",
+    "log_adverse_order_initial_fraction_y",
+    "capacity_fraction",
+    "depth_scale",
+    "shock_magnitude",
+    "band_tolerance",
+    "observed_signed_net_buy_pressure",
+    "realized_adverse_flow_fraction",
+    "log1p_R_rec"
+  ],
+  "categorical_features": [
+    "capacity_reference_initial",
+    "order_proportional",
+    "panic_enabled",
+    "adaptive_lp",
+    "lp_withdrawn_by_landmark",
+    "panic_fired_at_landmark",
+    "zero_capacity"
+  ],
+  "model": {
+    "family": "binomial logistic regression, base R stats::glm",
+    "raw_only": "intercept plus raw_features",
+    "augmented": "raw_features plus log1p_R_rec and zero_capacity",
+    "interactions": false,
+    "stepwise_selection": false,
+    "max_iterations": 100,
+    "primary_metric": "binary log loss",
+    "secondary_metric": "Brier score"
+  },
+  "bootstrap": {
+    "unit": "confirmation seed cluster; equal weight across seeds",
+    "resamples": 2000,
+    "rng_seed": 20611129,
+    "confidence_level": 0.95
+  },
+  "primary_decision": "ratio feature shows incremental predictive utility relative to the prespecified additive baseline only if the upper endpoint of the paired seed-cluster bootstrap interval for augmented-minus-raw confirmation log loss is below zero"
+}

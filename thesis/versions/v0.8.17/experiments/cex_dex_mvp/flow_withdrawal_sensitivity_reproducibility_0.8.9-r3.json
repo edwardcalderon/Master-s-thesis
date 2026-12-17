@@ -1,0 +1,40 @@
+{
+  "all_bytewise_equal": true,
+  "confirmation_seed_range_inclusive": [
+    84100,
+    84399
+  ],
+  "numeric_outputs": [
+    {
+      "bytes": 5425626,
+      "bytewise_equal": true,
+      "file": "confirmation_path_summaries.csv.gz",
+      "sha256_primary": "5d1b02bb9eaea61f96b6abb35cdca192c47961b6c82aa32e0cfc6258074d0c8b",
+      "sha256_repeat": "5d1b02bb9eaea61f96b6abb35cdca192c47961b6c82aa32e0cfc6258074d0c8b"
+    },
+    {
+      "bytes": 10998373,
+      "bytewise_equal": true,
+      "file": "confirmation_event_landmarks.csv.gz",
+      "sha256_primary": "fa1713a5e6d8914ff79854e4f45cc67ed3c01a9d3c2d0a0914795a67cc46c751",
+      "sha256_repeat": "fa1713a5e6d8914ff79854e4f45cc67ed3c01a9d3c2d0a0914795a67cc46c751"
+    },
+    {
+      "bytes": 86935,
+      "bytewise_equal": true,
+      "file": "confirmation_cell_summaries.csv",
+      "sha256_primary": "2259cc0547359acd90bb5bced51165dffd933e8d1dce5e396a496c3c259cd9df",
+      "sha256_repeat": "2259cc0547359acd90bb5bced51165dffd933e8d1dce5e396a496c3c259cd9df"
+    },
+    {
+      "bytes": 420582,
+      "bytewise_equal": true,
+      "file": "confirmation_paired_contrasts.csv",
+      "sha256_primary": "f25f9d393941cf2836938d76d6cb5129502e20b9bb7e1905c133ac4efb829808",
+      "sha256_repeat": "f25f9d393941cf2836938d76d6cb5129502e20b9bb7e1905c133ac4efb829808"
+    }
+  ],
+  "primary_run_id": "flow-withdrawal-primary-8bc8aaa44fd6",
+  "protocol_version": "0.8.9-r3",
+  "repeat_run_id": "flow-withdrawal-repeat-8bc8aaa44fd6"
+}

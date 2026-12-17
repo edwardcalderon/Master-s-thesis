@@ -1,0 +1,35 @@
+{
+  "protocol": "THESIS_006 factorial robustness 0.8.6-r1",
+  "confirmation_seed_range_inclusive": [
+    5100,
+    5399
+  ],
+  "paths": 172800,
+  "factorial_cells": 576,
+  "replicate_run_directories": [
+    "cex-dex-thesis006-factorial-bea95647b5b6-confirmation-20261129T224350Z",
+    "cex-dex-thesis006-factorial-bea95647b5b6-confirmation-20261129T224531Z"
+  ],
+  "bytewise_identical_numeric_exports": true,
+  "compared_files": [
+    "path_summary.csv.gz",
+    "cell_summary.csv",
+    "seed_contrasts.csv",
+    "contrast_estimates.csv"
+  ],
+  "sha256_by_run": {
+    "cex-dex-thesis006-factorial-bea95647b5b6-confirmation-20261129T224350Z": {
+      "path_summary.csv.gz": "b36a507b3d2c6c3b8a65440eac34e023d73f60439fb51c9f6691e737a011464a",
+      "cell_summary.csv": "1a6a8dc01454ec4f8b5892ddfc7105cb40089d1860696856e515a3f264924810",
+      "seed_contrasts.csv": "2fa3ee3b6dd5d42dc39368fdcdbbd58ffbff1eb0026929760d00746401028765",
+      "contrast_estimates.csv": "aba206f8ae908768708d5049dd38472e78bb9c290dc508f33d55b15cdd46ba09"
+    },
+    "cex-dex-thesis006-factorial-bea95647b5b6-confirmation-20261129T224531Z": {
+      "path_summary.csv.gz": "b36a507b3d2c6c3b8a65440eac34e023d73f60439fb51c9f6691e737a011464a",
+      "cell_summary.csv": "1a6a8dc01454ec4f8b5892ddfc7105cb40089d1860696856e515a3f264924810",
+      "seed_contrasts.csv": "2fa3ee3b6dd5d42dc39368fdcdbbd58ffbff1eb0026929760d00746401028765",
+      "contrast_estimates.csv": "aba206f8ae908768708d5049dd38472e78bb9c290dc508f33d55b15cdd46ba09"
+    }
+  },
+  "note": "Both confirmation runs use the same frozen inputs and source hashes. Numeric exports are byte-identical; timestamped manifests are retained in the original ignored run directories and differ by run metadata."
+}

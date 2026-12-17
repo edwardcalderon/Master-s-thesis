@@ -1,0 +1,14 @@
+{
+  "frozen_at_utc": "2026-11-29T23:48:10Z",
+  "protocol_version": "0.8.9-r1",
+  "seed_999999": "excluded implementation diagnostic; not part of development or confirmation analyses",
+  "sha256": {
+    "agent_model": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "config": "676aa98ad7b3001be7f1a0e136582c10577e89ba19badbccd5211abd3dd7d723",
+    "confirmation_helpers": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "mechanics": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2",
+    "model_config": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "protocol": "0fa0e164ac6cac66fe80412b31f552b57c0b6fc67f8c52df97fb4787f47d1743",
+    "runner": "2ea0b71d725a1d32ca6899e79c6195eb6f8882f80d49032376e99864c6ebfe46"
+  }
+}

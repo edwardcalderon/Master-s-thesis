@@ -37,13 +37,26 @@ Manuscript-derived website fields (approved question, abstract, and revision) ar
 synchronized from LaTeX and do not by themselves count as an editorial UI change.
 Changes under `packages/content/` are editorial UI changes.
 
+## READMEs stay in step with both versions
+
+Both root READMEs carry two generated sections: the workspace/UI release block
+(`versioning:release`) and the newest manuscript entry (`versioning:manuscript`, titled
+"Manuscript Changes (vA.B.C)"). `pnpm release:patch` regenerates them, and `pnpm
+version:check` — part of `release:verify` — fails if either README differs from its
+changelog or if the newest manuscript changelog entry is not the revision declared in
+both thesis editions. After a manual changelog edit, run `pnpm readme:update`. Prose in
+the READMEs outside those two sections is maintained by hand and must not claim a prepared
+revision as published.
+
 ## Prepare, review, then publish
 
 1. Finish the English manuscript change and its required Spanish translation.
    Keep active version macros unchanged while drafting. Pass concise English and Spanish
-   summaries for each selected scope. The UI scope writes paired changelog entries; a
-   manuscript-only release records both summaries in its snapshot and keeps workspace
-   SemVer unchanged.
+   summaries for each selected scope. The UI scope writes paired entries to the root
+   `CHANGELOG.md` / `CHANGELOG.es.md`; the manuscript scope writes paired entries to
+   `thesis/CHANGELOG.md` / `thesis/CHANGELOG.es.md` and records both summaries in its
+   snapshot and in `release-state.json`. A manuscript-only release keeps workspace SemVer
+   unchanged.
 2. Run `pnpm release:patch` with the exact scope or scopes being released. Manuscript
    scope synchronizes the site text, advances the paired manuscript revision, builds both
    PDFs, archives the thesis sources, the canonical `experiments/cex_dex_mvp` source
@@ -81,56 +94,35 @@ checks the manuscript/site text sync and the approved research-question wording.
 structural checks do not determine whether a source supports the sentence that cites it;
 that still requires academic review.
 
-## Enforcement status and current project state — checked 2026-12-02
+## Enforcement status and current project state — checked 2026-12-17
 
-PR #21 installed the scope-aware pre-commit, CI, and tag checks. PR #26 merged the
-bilingual simulator dashboard and published UI-only tag `v0.1.14`; its Pages deployment
-and tag-triggered release verification passed (runs `46764677818` and `46767268514`).
-The current published identifiers are manuscript v0.8.14 and UI v0.1.18/checkpoint v29.
-PR #30 merged at `92e960c36a7c28c87c9455bb18b70519eb461de3`, and tag `v0.1.18` points
-to that commit. Its tag-triggered release verification, app CI, and Pages deployment
-passed in runs `47034253176`, `47034253197`, and `47034005926`. The manuscript sources
-and PDFs remain v0.8.14. PR #29 / UI v0.1.17 / checkpoint v28 is the preceding release.
+PR #21 installed the scope-aware pre-commit, CI, and tag checks. The published
+identifiers verified on GitHub are manuscript v0.8.14 (`manuscript-v0.8.14`) and
+workspace/editorial UI v0.1.22 / checkpoint v33 (`v0.1.22`, PR #33 merged at
+`ca672f4358bab0ac6e6d38d40e062ae5d93807ae`). Their tag-triggered release verification and
+Pages deployment passed. Manuscript revisions v0.8.15 and v0.8.16 were never archived or
+tagged.
 
-The last recorded GitHub branch API check (2026-12-01) reports `main` as unprotected. A
+Manuscript v0.8.17 is a **prepared candidate, not a release**: its editorial notation
+revision, snapshot, PDF pair, and `release-state.json` exist in the working tree and in
+its release pull request, but it has no merge and no tag until `manuscript-v0.8.17` is
+created on the merged commit. Read any README or status statement about it accordingly.
+
+The GitHub API on 2026-12-17 reports `main` as unprotected with no rulesets. A
 repository administrator must enable branch protection or a ruleset and require
 “Verify thesis and editorial UI releases / release-verification” before relying on the
 workflow as a merge gate.
 
-PR #30's v0.1.18 release commit is
-`92e960c36a7c28c87c9455bb18b70519eb461de3`. The active manuscript remains v0.8.14;
-PR #30 changed only the editorial UI and its release checkpoint. Current `main` and
-`origin/main` are synchronized; commits after the release tag only synchronize status documentation.
-The v0.1.18 tag guard,
-all 19 local release-verification gates, bilingual PDF builds/layout checks, tag-triggered
-release verification, app CI, and Pages deployment passed.
-
-The deployed keyboard smoke check confirms that the first Tab focuses the localized skip
-link, Enter moves focus to `main#top`, and the page reports UI checkpoint v29. This is a
-targeted check; the broader assistive-technology review and physical-device performance
-evidence remain open under issues #14 and #23.
+`pnpm release:verify` runs 21 local gates, including the manuscript-changelog tests and
+the bilingual PDF builds and layout checks. Tag-triggered release verification, app CI,
+and Pages deployment run in CI.
 
 Issues #14 and #23 remain open; #15 remains closed after its v0.8.13 manuscript and
-clean-reproduction acceptance audit. DATA-001 remains paused; no market data were
-collected or analyzed. THESIS-006 still lacks advisor review of both forecast targets
-and representative-agent/ODD assumptions. Full assistive-technology review and
-physical-device performance evidence remain incomplete. #23 already serves as the
-canonical continuation checklist; do not create a duplicate issue. A UI-only release
-may proceed after its own sequential release artifacts and checks are complete, but it
-does not satisfy or close #14. Keep #14 open until its separate acceptance criteria are
-evidenced.
-
-Issue #14 remains open as the empirical-validation and robustness acceptance record;
-[#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical
-continuation checklist. Issues #16, #18, and #22 are closed duplicate trackers, with
-unfinished work retained in #23. On 2026-12-02, a read-only Azure recheck found the
-optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM in the
-subscription. This does not satisfy the App MVP VM deployment or its operational checks.
-For THESIS-006, the author selected both forecast targets for separate evaluation; this is
-not advisor approval. Review of the targets and representative-agent / ODD assumptions
-remains pending, the protocol is not frozen, and no new run is authorized.
-DATA-001 remains paused at the maintainer's direction; no market data were collected or
-analyzed.
+clean-reproduction acceptance audit. #23 is the canonical continuation checklist; do not
+create a duplicate issue. A UI-only release does not satisfy or close #14. DATA-001
+remains paused; no market data were collected or analyzed. THESIS-006 still lacks advisor
+review of both forecast targets and representative-agent/ODD assumptions, the protocol
+is not frozen, and no new run is authorized.
 
 ---
 

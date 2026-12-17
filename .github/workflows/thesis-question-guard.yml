@@ -1,4 +1,4 @@
-name: Thesis question guard
+name: Thesis research change control
 
 on:
   pull_request:
@@ -8,6 +8,11 @@ on:
       - "thesis/chapters/04-hypotheses.tex"
       - "thesis/es/chapters/04-hypotheses.tex"
       - "thesis/question-control.json"
+      - "thesis/research-control.json"
+      - "thesis/chapters/05-objectives.tex"
+      - "thesis/es/chapters/05-objectives.tex"
+      - "scripts/check-research-control.mjs"
+      - "scripts/check-research-control.test.mjs"
       - "scripts/check-thesis-questions.mjs"
       - ".github/workflows/thesis-question-guard.yml"
   push:
@@ -18,6 +23,11 @@ on:
       - "thesis/chapters/04-hypotheses.tex"
       - "thesis/es/chapters/04-hypotheses.tex"
       - "thesis/question-control.json"
+      - "thesis/research-control.json"
+      - "thesis/chapters/05-objectives.tex"
+      - "thesis/es/chapters/05-objectives.tex"
+      - "scripts/check-research-control.mjs"
+      - "scripts/check-research-control.test.mjs"
       - "scripts/check-thesis-questions.mjs"
       - ".github/workflows/thesis-question-guard.yml"
   workflow_dispatch:
@@ -39,8 +49,12 @@ jobs:
         with:
           node-version: 20
 
-      - name: Check approval record and locked question text
+      - name: Test research change control
+        run: node --test scripts/check-research-control.test.mjs
+
+      - name: Check approval records and protected wording
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           QUESTION_BASE_REF: ${{ github.base_ref }}
         run: |
           if [ -n "$QUESTION_BASE_REF" ] && git cat-file -e "origin/$QUESTION_BASE_REF:thesis/question-control.json" 2>/dev/null; then

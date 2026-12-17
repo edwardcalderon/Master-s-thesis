@@ -9,7 +9,7 @@ together.
 - English PDF: `main.pdf`
 - Spanish PDF: `es/main.pdf`
 
-## Research status — checked 2026-12-02
+## Research status — checked 2026-12-17
 
 ### Status at a glance
 
@@ -17,16 +17,17 @@ together.
 | --- | --- |
 | Thesis contribution | A bounded comparison inside a declared synthetic CEX/DEX model. It does not establish market behavior or provider decision-making. |
 | Evidence | 13,500 paired main paths and 172,800 fresh-seed confirmation paths across 576 cells. Four clean-archive runs of the anonymous package reproduce all 50 pinned artifacts, including a fresh run from the v0.8.13 archived bundle. |
-| Web laboratory | Bilingual aggregate H1-H3 evidence and selected 3D/2D paths are available; selected paths are illustrations, not independent estimates. The v29 Pages deployment and a targeted deployed skip-link check passed; full assistive-technology and physical-device performance reviews remain open. |
+| Web laboratory | Bilingual aggregate H1-H3 evidence and selected 3D/2D paths are available; selected paths are illustrations, not independent estimates. A targeted deployed skip-link check passed on the earlier v29 deployment; the current published UI is v0.1.22/checkpoint v33. Full assistive-technology and physical-device performance reviews remain open. |
 | App MVP | PR #20's Expo/PocketBase code is merged on `main`. A read-only Azure recheck on 2026-12-02 found the optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM. The target single-VM deployment and live OTP/feed, network-boundary, backup, and device checks remain open under #23. |
 | External validation | No synchronized market evaluation has been run. CEX data rights and a preregistered evaluation window remain unresolved; DATA-001 is paused and no market data were collected or analyzed. |
 | Remaining review | Browser model 0.3.0 matches Python across 72 tracking configurations (1,512 states) and five fixed-sale cases. A separate model 0.4.0 port matches Python across 144 seeded paths (3,024 tick states), including role actions and conservation. The author selected forecast targets A and B for separate evaluation, but advisor review of both targets and the representative-agent/ODD assumptions remains unrecorded; no new protocol or run is approved. Targeted deployed responsive, route, localization, and reduced-motion checks now pass; the full assistive-technology review and physical-device performance measurement remain open. H3 remains aggregate because the source artifacts do not support a faithful event-level trace. |
-| Release readiness | Published tags: manuscript v0.8.14 and UI v0.1.18/checkpoint v29. PR #30 is merged; tag release verification, App CI, and Pages deployment passed. |
+| Release readiness | Published tags: manuscript v0.8.14 (`manuscript-v0.8.14`) and UI v0.1.22/checkpoint v33 (`v0.1.22`, PR #33). Manuscript v0.8.17 is a prepared, unpublished candidate: it has no merge and no tag, and v0.8.15 and v0.8.16 never existed as snapshots or tags. |
+| Editorial review | The [2026-12-13 editorial review](editorial-reviews/2026-12-13.md) records first-use definitions, notation and result-graphic additions made without new simulations. It also lists five proposed objective rewordings that are pending author approval and not adopted; the approved wording stays locked in [research-control.json](research-control.json). |
 | Tracking | Issue [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) remains open as the acceptance record; [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical continuation checklist. Issue #15 is closed after its v0.8.13 manuscript/reproduction audit. Issues #16, #18, and #22 are closed duplicate trackers; #17 and PRs #20, #21, #24, and #26–#30 are complete. |
 
 This status distinguishes completed synthetic evidence from open external-validation and product-quality work. “Reproducible” here refers to the named artifacts and protocols; it does not imply market validation.
 
-The active English and Spanish sources declare v0.8.14. The v0.8.13 snapshot remains unchanged; the v0.8.14 bilingual sources and named PDFs are archived and indexed. Revision v0.8.14 clarifies in both abstracts that the fixed-capacity and reserve-linked persistence checks are distinct; it adds no new simulation evidence. Production serves UI v0.1.18/checkpoint v29 after PR #30 merged at `92e960c36a7c28c87c9455bb18b70519eb461de3`; tag release verification, App CI, and Pages publication passed. A targeted deployed keyboard check confirmed the skip link and focus target. The manuscript revision remains v0.8.14. The model is a synthetic, zero-fee CEX/DEX system: the CEX provides an exogenous reference price, and the DEX is a two-asset constant-product pool. Rule-based agents follow a fixed update order; arbitrage capacity is finite per tick, and the scenario prescribes a one-time liquidity withdrawal. The contribution is a narrow, model-specific comparison of how bounded arbitrage capacity and a prescribed withdrawal affect tracking error and persistence after a sustained return to the tolerance band. It does not claim to study CEX/DEX interaction for the first time: related AMM and agent-based work already studies arbitrage, liquidity provision, and liquidity changes. The current literature comparison names Angeris et al.'s agent-based AMM analysis and Aoyagi and Ito's coexisting limit-order-book/AMM model to delimit the thesis's exogenous CEX reference and lack of an order book or endogenous venue choice. The model does not estimate a provider's withdrawal decision or establish market performance.
+The active English and Spanish sources declare v0.8.17, a prepared candidate that has not been merged or tagged; the published manuscript remains v0.8.14. The v0.8.14 snapshot and PDFs are unchanged, and v0.8.17 is archived under [versions/v0.8.17/](versions/v0.8.17/) with its bilingual sources and named PDFs. The candidate carries the 2026-12-13 editorial review: explanatory definitions, result graphics regenerated from existing archived CSVs, compact D and C price superscripts, and spelled-out DEX and CEX in the notation summary. It adds no new simulation evidence, market data or forecast protocol. The manuscript revision history is in [CHANGELOG.md](CHANGELOG.md) (Spanish: [CHANGELOG.es.md](CHANGELOG.es.md)). The model is a synthetic, zero-fee CEX/DEX system: the CEX provides an exogenous reference price, and the DEX is a two-asset constant-product pool. Rule-based agents follow a fixed update order; arbitrage capacity is finite per tick, and the scenario prescribes a one-time liquidity withdrawal. The contribution is a narrow, model-specific comparison of how bounded arbitrage capacity and a prescribed withdrawal affect tracking error and persistence after a sustained return to the tolerance band. It does not claim to study CEX/DEX interaction for the first time: related AMM and agent-based work already studies arbitrage, liquidity provision, and liquidity changes. The current literature comparison names Angeris et al.'s agent-based AMM analysis and Aoyagi and Ito's coexisting limit-order-book/AMM model to delimit the thesis's exogenous CEX reference and lack of an order book or endogenous venue choice. The model does not estimate a provider's withdrawal decision or establish market performance.
 
 The main experiment comprises 13,500 paired paths over 20 ticks. Fresh-seed confirmation spans 576 cells and 172,800 paths; 206 cells have less than 95% recovery-with-follow-up coverage, so conditional departure rates are reported with coverage. These are paired simulation paths, not independent market observations.
 
@@ -40,16 +41,15 @@ The local production build was checked in headless Chromium on 2026-12-01: valid
 
 The archived Monte Carlo outputs retain their historical identifiers and seed records. The approved questions remain in question-control.json. Fresh held-out robustness and clean reruns for the named synthetic protocols are complete. Remaining research, App deployment, browser accessibility/performance, and repository-governance work is tracked in [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23), while #14 remains open as the acceptance record. Issues #16, #18, and #22 are closed duplicate trackers, with their remaining work preserved in #23. The v0.8.13 audit in #15 is complete and closed; issue #17 is complete.
 
-## Default branch and release status — checked 2026-12-02
+## Default branch and release status — checked 2026-12-17
 
-The `manuscript-v0.8.14` tag and paired PDF archive remain the current manuscript release.
-Production `main` and `origin/main` are synchronized; the current UI tag is
-v0.1.18/checkpoint v29. PR #30's release commit is
-`92e960c36a7c28c87c9455bb18b70519eb461de3`; tag-triggered release verification, App CI,
-and Pages deployment passed in runs 47034253176, 47034253197, and 47034005926. The
-documentation-only commits after the release tag updated the bilingual status records;
-the manuscript sources and PDFs remain v0.8.14. Record release dates in changelog
-metadata, not in version identifiers or PDF filenames.
+Published manuscript: `manuscript-v0.8.14` with its paired PDF archive. Published UI:
+`v0.1.22`/checkpoint v33, released from PR #33 at
+`ca672f4358bab0ac6e6d38d40e062ae5d93807ae`. Manuscript v0.8.17 is prepared in the working
+tree and is not published until its pull request is merged and `manuscript-v0.8.17` is
+tagged on the merged commit. The GitHub API reports `main` as unprotected with no
+rulesets, so the release-verification check is not yet enforced as a merge gate. Record
+release dates in changelog metadata, not in version identifiers or PDF filenames.
 
 Issue #14 remains open as the acceptance record, and [#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the canonical continuation checklist. The v0.8.13 manuscript audit in #15 is complete and the issue remains closed; v0.8.14 is a subsequent abstract clarification. Issues #16, #18, and #22 are closed duplicate trackers; issue #17 and PRs #20, #21, #24, and #26 are complete. DATA-001 remains paused with no market-data collection or analysis. The author selected both THESIS-006 forecast targets, but advisor review of the targets and representative-agent/ODD assumptions is not documented and the protocol remains unfrozen. The targeted deployed responsive, route, localization, reduced-motion, and control-name checks pass. The full assistive-technology review, physical-device mobile-performance measurement, and optional App operations remain open in #23.
 
