@@ -62,12 +62,12 @@ async function collectResearchSourceFiles(basePath) {
 }
 
 async function manuscriptSourceFiles(baseDir) {
-  const rootFiles = ["main.tex", "es/main.tex", "references.bib", "question-control.json", "Makefile"];
+  const rootFiles = ["main.tex", "es/main.tex", "references.bib", "question-control.json", "research-control.json", "Makefile"];
   // The executable experiment bundle is archived from the repository-level
   // experiments/cex_dex_mvp directory and compared separately below. Including
   // archiveDir/experiments here would incorrectly compare it to the usually
   // absent thesis/experiments directory.
-  const sourceDirs = ["chapters", "es/chapters", "figures", "data", "engineering", "literature-audit", "reproducibility"];
+  const sourceDirs = ["chapters", "es/chapters", "figures", "data", "engineering", "literature-audit", "reproducibility", "editorial-reviews"];
   const files = [...rootFiles.map((file) => path.posix.join(baseDir, file))];
   for (const directory of sourceDirs) {
     const relativePath = path.posix.join(baseDir, directory);

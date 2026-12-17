@@ -1,0 +1,4 @@
+depth_id,depth,assigned,recovered,eligible,departed
+1,0.5,900,831,826,821
+2,1.0,900,900,900,0
+3,2.0,900,900,900,0

@@ -11,6 +11,7 @@ const checks = [
   ["Bilingual sources and synchronized website content", "language:check"],
   ["Citation keys, metadata, language parity, and archived revision", "thesis:citations:check"],
   ["Archived bilingual PDF hashes and active revision", "thesis:pdf-archive:check"],
+  ["Manuscript changelog and README synchronization tests", "release:changelog:test"],
   ["Prepared release scope and tags", "release:state:check"],
   ["Prepared manuscript and UI artifacts", "release:artifacts:check"],
   ["Secret and credential scan", "secrets:check"],

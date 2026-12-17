@@ -1,14 +1,102 @@
 # Master Thesis Lab
 
-An open, reproducible research workspace for a master thesis. English is the primary language for the project, website, and documentation. Every thesis release includes a required Spanish translation of the manuscript PDF.
+**Price Tracking under Bounded Arbitrage: A Synthetic CEX/DEX Agent-Based Study.** An open, reproducible research workspace: the bilingual thesis manuscript, the simulator and evidence behind it, a public research site, notebooks, and the release tooling that keeps all of them in step.
 
-The public web app, project documentation, notebooks, changelog, and release history have English and Spanish editions. The app opens in English and lets readers switch languages at any time. [Read this project overview in Spanish](README.es.md).
+English is the primary language of the project, site, and documentation; every manuscript revision ships with a required Spanish edition. [Leer este resumen en español](README.es.md) · [Public site](https://edwardcalderon.github.io/Master-s-thesis/) · [Thesis status and evidence](thesis/README.md)
 
-The current research question, contribution, evidence, limitations, and release readiness are documented in the [thesis status](thesis/README.md).
+## The thesis in brief
 
-The latest published UI release is v0.1.22/checkpoint v33; the bilingual manuscript is v0.8.14. PR #33 merged at `ca672f4358bab0ac6e6d38d40e062ae5d93807ae`; release verification and Pages deployment passed. The UI release fixes JupyterLite's Pyodide kernel selection. The Azure JupyterHub scaffold is present, but the service and persistent workspace have not been deployed or verified. See the [thesis status](thesis/README.md) and [release process](docs/release-process.md).
+**Scope.** The thesis studies how closely a decentralized exchange (DEX) pool tracks a reference price from a centralized exchange (CEX) when arbitrage is bounded. The CEX is an exogenous reference price; the DEX is a two-asset constant-product automated market maker. *Tracking error* is the log difference between pool price and reference, and the study asks what happens to it after a negative shock to the reference.
 
-The public experience is inspired by the useful parts of [GeoAuPredict](https://github.com/edwardcalderon/GeoAuPredict): a clear research overview, a notebook explorer, a docs surface, and an artifact-oriented GitHub Pages deployment. The default branch also includes App, a standalone Expo dashboard for CEX/DEX telemetry and bounded thesis scenarios. Its code is merged; Azure deployment and live operational checks remain open in [master follow-up #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
+**Everything is simulated.** The evidence comes from a fee-free synthetic agent-based model, not from market data. The main experiment has 13,500 paired paths of 20 ticks (300 paired seeds across five model conditions, three pool depths and three negative shocks). A separate fresh-seed design adds 576 cells and 172,800 confirmation paths. These are paired simulation paths, not independent market observations.
+
+**Three questions** (the approved wording is locked in both editions; this is a paraphrase):
+
+1. *Main question* — after a negative shock, how do arbitrage-capacity limits and a prescribed one-time liquidity withdrawal affect tracking error, and what condition lets the next arbitrage correction keep the error inside the tolerance band?
+2. *Question A (withdrawal)* — within the tested capacity and depth levels, how does the withdrawal rule affect tracking and persistence, and how does that change when order sizes scale with reserves or panic behaviour is disabled?
+3. *Question B (prediction)* — how well do reduced two-state maps predict held-out tracking-error paths compared with persistence and a scalar AR(1)?
+
+**Findings so far, with their limits.**
+
+| Finding | Where it holds |
+| --- | --- |
+| An isolated, fee-free pool with arbitrage input capped at a fraction *c* of reserves corrects at most 2 log(1 + *c*) of log-price error per tick. Mean integrated error beyond the band is 2.363 ln·tick without arbitrage and 0.100 ln·tick with high-capacity arbitrage. | Analytical bound plus the main experiment. |
+| With capacity fixed as a fraction of initial reserves and panic selling disabled, 0 of 900 paths departed again after sustained return. With capacity linked to post-withdrawal reserves, 99.2–100% of recovered paths with follow-up departed later. | Targeted checks of the specified event order; the zero count is not a stochastic confidence bound. |
+| Capacity 0.03 versus 0.005 lowers integrated excess error by 0.450 ln·tick (95% paired-seed interval [−0.475, −0.424]); its effect on later departures varies by 11.5 percentage points across withdrawal rules. | Broad factorial; recovery-with-follow-up coverage is below 95% in 206 cells, so conditional rates are reported with denominators. |
+| The two-state map beats persistence in some conditions but not scalar AR(1). The band-aware map's small gain depends on the realized future CEX path. | Held-out simulator runs; not a real-time forecast. |
+| Neither the configured pressure ratio nor a realized event-level displacement ratio improved held-out log-loss. | Two fresh-seed checks (38,646 eligible paths in the corrected one); Brier score favoured the raw-input baseline. |
+
+**What the thesis does not claim.** It does not establish market behaviour, real-time predictability, or any liquidity provider's withdrawal decision. No synchronized CEX/DEX market evaluation has been run; CEX data rights and an evaluation window are unresolved, and that work (DATA-001) is paused.
+
+### Manuscript map
+
+| Chapter | Content |
+| --- | --- |
+| Abstract and notation | Bilingual abstract, keywords and the symbol/notation summary. |
+| 1 Introduction | Motivation, first-use definitions and the contribution at a glance. |
+| 2 Problem and state of the art | Blockchain price synchronization, aggregate representation, related work. |
+| 3 Justification and contribution | The focused comparison of mechanism, data, unit of analysis, frictions, intervention and validation. |
+| 4 Propositions and evaluation questions | The two analytical propositions and the locked questions. |
+| 5 Objectives | The general objective and OE1–OE4. |
+| 6 Methodology | Simulator, event order, seeds, factorial designs and protocols. |
+| 7 Results | Experiment outcomes with denominators, intervals and coverage. |
+| 8 Discussion and conclusions | Interpretation, limits and conclusions. |
+| 9 Future work · Annexes | Open extensions (for example [issue #39](https://github.com/edwardcalderon/Master-s-thesis/issues/39)) and technical annexes. |
+
+The full per-chapter status lives in [thesis/README.md](thesis/README.md); every revision is archived under [thesis/versions/](thesis/versions/) with its sources and bilingual PDFs ([PDF archive](thesis/versions/PDF_ARCHIVE.md)).
+
+## Reproduce the evidence
+
+- **Simulator and protocols:** [experiments/cex_dex_mvp/](experiments/cex_dex_mvp/README.md) holds the deterministic CEX/DEX model, frozen protocols and a Lean AMM verification project. `pnpm experiment:mvp:check` and `pnpm experiment:mvp:test` check its invariants.
+- **Anonymous reproduction package:** [thesis/reproducibility/anonymous-v0.8.12/](thesis/reproducibility/anonymous-v0.8.12/README.md) reruns the accepted synthetic evaluation from pinned code and protocols with Python 3.10+ and R 4+, and no network or market data (`python3 reproduce.py --output <empty-dir>`). Clean-archive reruns reproduce all 50 pinned deterministic artifacts.
+- **Browser laboratory:** the public site replays the findings and a live microworld in the browser; `pnpm playground:parity:check` checks the browser model against the Python simulator.
+- **Notebooks:** [notebooks/](notebooks/README.md) walks through the project, the evidence and the thesis lab (Spanish companions in `notebooks/es/`).
+
+## Repository map
+
+```text
+.
+├── thesis/               # THE MANUSCRIPT
+│   ├── chapters/ · es/   #   English sources · required Spanish edition
+│   ├── versions/         #   immutable per-revision snapshots, PDFs and the PDF archive
+│   ├── reproducibility/  #   anonymous reproduction package
+│   ├── editorial-reviews/#   dated editorial review records
+│   ├── CHANGELOG.md      #   manuscript revision history (Spanish: CHANGELOG.es.md)
+│   └── question-control.json · research-control.json  # locked questions/objectives
+├── experiments/          # EVIDENCE: cex_dex_mvp (simulator, protocols), empirical_data (paused), historical prototypes
+├── notebooks/ · data/    # narrative notebooks · raw/processed data boundary (large data stays out of Git)
+├── apps/web/             # PUBLIC SITE: Vite + React research site and artifact viewer
+├── apps/app/             # App: standalone Expo CEX/DEX dashboard (code merged; Azure deployment pending)
+├── packages/             # content (typed thesis metadata) and ui (shared tokens)
+├── infra/                # Azure VM and student notebook hub, microworld, JupyterLite, PocketBase
+├── docs/ · .agents/      # public research notes (+ docs/es) · task ledger and workflow notes
+├── scripts/              # RELEASE AND CHECK TOOLING: release-*, check-*, version.mjs
+├── CHANGELOG.md          # workspace / editorial UI changelog (Spanish: CHANGELOG.es.md)
+└── VERSION · VERSION_HISTORY*.json · release-state.json  # versions and the release record
+```
+
+The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprint/` draft document an earlier mechanism-first analysis from 29 October 2026. They are historical context, not the current manuscript or its evidence.
+
+## Project status
+
+- **Versions.** The workspace/editorial UI version and the manuscript revision are independent sequences. The release block below is generated from the repository, and the manuscript section mirrors the newest entry of [thesis/CHANGELOG.md](thesis/CHANGELOG.md). A revision counts as published only when its tag (`vX.Y.Z` for the UI, `manuscript-vX.Y.Z` for the manuscript) exists on [GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases); a version prepared in an open pull request is a candidate, not a release.
+- **Open work.** [Issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the consolidated checklist and [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) the empirical-validation acceptance record; both stay open. Remaining items: the App Azure deployment and live operational checks, the Azure student notebook hub deployment, full assistive-technology and mobile-performance review, and advisor review of the THESIS-006 forecast targets and representative-agent/ODD assumptions. No THESIS-006 forecast protocol is frozen and DATA-001 market-data work is paused.
+- **Governance.** As of 2026-12-17 the GitHub API reports `main` as unprotected with no rulesets. An administrator must require the release-verification check before relying on it as a merge gate. Release PRs are reviewed from a temporary branch; `main` is never tagged before merge.
+
+<!-- versioning:release:start -->
+**Workspace/editorial UI version:** `v0.1.22`
+**Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
+<!-- versioning:release:end -->
+
+<!-- versioning:manuscript:start -->
+## 📄 Manuscript Changes (v0.8.17)
+
+### Summary
+
+- Use compact D and C price superscripts in both editions and spell out decentralized exchange (DEX) and centralized exchange (CEX) in the notation summary.
+
+For the full manuscript history, see [thesis/CHANGELOG.md](./thesis/CHANGELOG.md) and the [bilingual PDF archive](thesis/versions/PDF_ARCHIVE.md).
+<!-- versioning:manuscript:end -->
 
 ## 📋 Latest Changes (v0.1.22)
 
@@ -18,44 +106,6 @@ The public experience is inspired by the useful parts of [GeoAuPredict](https://
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 
-# Changelog
-
-All notable changes to this research workspace are documented here. Releases follow semantic versioning and are prepared with `@edcalderon/versioning`.
-
-For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases)
-
-## Earlier preliminary analysis — 29 Oct 2026
-
-The material below documents an earlier mechanism-first analysis of CEX/DEX price tracking, bounded arbitrage, and liquidity fragility. It is historical context, not the current manuscript description. The current bilingual manuscript release is v0.8.14; see the [thesis status](thesis/README.md) for the research question, contribution, evidence, limitations, and release readiness.
-
-- The public site publishes the final English and required Spanish PDFs after the paired build.
-- [Current reproducible MVP](experiments/cex_dex_mvp/README.md)
-- [Compilation instructions](thesis/preprint/README.md)
-- [Preliminary CPMM simulation](experiments/cex_dex_preliminary/cex_dex_preliminary.py)
-- [Methods and limitations](experiments/cex_dex_preliminary/PRELIMINARY_ANALYSIS_2026-10-29.md)
-- [Summary metrics](experiments/cex_dex_preliminary/results/preliminary_summary.csv)
-
-The E0-E3 outputs are synthetic mechanism checks, not empirical market validation.
-
-## Monorepo map
-
-```text
-.
-├── apps/web/             # Vite + React public landing page and artifact viewer
-├── apps/app/             # Standalone Expo CEX/DEX dashboard (merged on main)
-├── packages/content/     # Typed thesis, notebook, and documentation metadata
-├── packages/ui/          # Shared visual tokens for future apps
-├── docs/                 # Public research notes and Spanish companions in docs/es/
-├── notebooks/            # Linkable Jupyter notebooks and Spanish companions in notebooks/es/
-├── thesis/               # Manuscript workspace; Pages publishes paired PDFs only
-│   └── es/                # Required Spanish edition
-├── data/                 # Raw/processed boundaries; large data stays out of git
-├── .github/workflows/    # GitHub Pages build and deploy
-├── VERSION               # Workspace/editorial UI SemVer; manuscript revision is separate
-├── VERSION_HISTORY.json  # English release ledger
-└── VERSION_HISTORY.es.json # Spanish release ledger
-```
-
 ## Local development
 
 ```bash
@@ -63,10 +113,11 @@ pnpm install
 pnpm dev
 ```
 
-The web app runs on `http://localhost:5173`. The App MVP has a separate setup and deployment guide in [apps/app/README.md](https://github.com/edwardcalderon/Master-s-thesis/blob/main/apps/app/README.md); its Azure deployment has not been performed. Production checks are:
+The web app runs on `http://localhost:5173`. The App MVP has a separate setup and deployment guide in [apps/app/README.md](apps/app/README.md). Production checks are:
 
 ```bash
 pnpm version:check
+pnpm language:check
 pnpm lint
 pnpm typecheck
 pnpm build
@@ -75,70 +126,49 @@ pnpm docs:build
 
 ## Thesis PDF
 
-The public site offers only the final English PDF and required Spanish PDF. Contributors can compile the paired manuscripts locally with:
+The public site offers only the final English PDF and the required Spanish PDF. Contributors can compile the paired manuscripts locally with:
 
 ```bash
 cd thesis
 make pdf
 ```
 
-`make pdf` builds both `thesis/main.pdf` (English) and `thesis/es/main.pdf` (Spanish). The Pages workflow publishes both beside the source; an English-only build is incomplete. PDF binaries are ignored by default so the two language sources remain canonical.
+`make pdf` builds `thesis/main.pdf` (English) and `thesis/es/main.pdf` (Spanish); an English-only build is incomplete. PDF binaries outside `thesis/versions/` are ignored by Git so the two language sources remain canonical.
 
 ## Language policy
 
-- English (`en`) is the primary language for the project overview, site, and documentation.
-- The web app, documentation, notebooks, changelog, and release ledger have Spanish companions; the app defaults to English and remembers the reader's choice.
-- The thesis is authored in English first and must ship with a Spanish (`es`) translation for every manuscript revision.
-- The English and Spanish PDFs use the same manuscript revision and are built and published together. The site displays that revision and synchronizes it, the approved question, and the abstract from the paired LaTeX sources. The site opens English by default and exposes both versions.
-- Run `pnpm language:check` to check app translation structure, paired documentation/notebooks, release history, manuscript revision parity, and citation-key validity and parity across both editions. CI runs this check and compiles both PDFs.
+- English (`en`) is the primary language for the overview, site, documentation and canonical thesis source; the app opens in English and remembers the reader's choice.
+- The app, documentation, notebooks, changelogs and release ledger have Spanish companions, and every manuscript revision must include a Spanish (`es`) translation.
+- Both PDFs share one manuscript revision and are built and published together. Run `pnpm language:check` to verify translation structure, paired documents, release history, revision parity and citation-key parity; CI runs it and compiles both PDFs.
 
-See [`docs/language-policy.md`](docs/language-policy.md) for the source and publishing rules.
+See the [language policy](docs/language-policy.md) for the source and publishing rules.
 
-## Version tracking
+## Release tracking
 
-[`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps. The scoped release command writes matched English and Spanish changelog summaries when the UI scope is selected. The repository synchronizer projects the version into `VERSION`, both release histories, both app locale files, both LaTeX workspace-version macros, and the release blocks in both READMEs. `pnpm readme:update` copies the populated English and Spanish changelog entries into their matching README summaries. A separate manuscript-revision macro keeps the thesis editions paired.
+[`@edcalderon/versioning`](https://www.npmjs.com/package/@edcalderon/versioning) handles workspace SemVer bumps, and `pnpm release:patch` is the single entry point for every release. It records matched English and Spanish entries: UI releases in [CHANGELOG.md](CHANGELOG.md), manuscript revisions in [thesis/CHANGELOG.md](thesis/CHANGELOG.md). The repository synchronizer then projects the versions into `VERSION`, both release ledgers, both app locale files, both LaTeX version macros, and the release block and manuscript section of both READMEs. `pnpm version:check` fails when a README is out of step with either changelog.
 
-<!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.22`
-**Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
-<!-- versioning:release:end -->
-
-The site header and footer display the workspace/editorial UI version. The footer links to the release list so an unpublished working version is never presented as an existing GitHub release. Configuration lives in [`versioning.config.json`](versioning.config.json).
+The site header and footer display the workspace/editorial UI version, and the footer links to the release list so an unpublished working version is never presented as an existing release. Configuration lives in [`versioning.config.json`](versioning.config.json).
 
 ```bash
 pnpm version:validate  # validates @edcalderon/versioning plus thesis artifacts
-pnpm thesis:citations:check  # resolves citation keys and checks bilingual parity
-pnpm readme:update     # syncs both README summaries from their changelogs
+pnpm readme:update     # syncs README summaries from both changelogs
 pnpm secrets:check     # scans staged changes through the versioning secrets extension
 pnpm release:preparation:check # checks staged versioned-surface changes against their scope
 pnpm release:state:check # validates the release-patch manifest required for version changes
 pnpm release:patch -- --manuscript --summary "English manuscript summary" --summary-es "Resumen del manuscrito"
-pnpm release:patch -- --ui --ui-summary "English UI summary" --ui-summary-es "Resumen de interfaz"   # optional
-pnpm release:patch -- --manuscript --summary "Manuscript summary" --summary-es "Resumen del manuscrito" --ui --ui-summary "UI summary" --ui-summary-es "Resumen de interfaz"
-pnpm release:verify
+pnpm release:patch -- --ui --ui-summary "English UI summary" --ui-summary-es "Resumen de interfaz"
+pnpm release:patch -- --manuscript --summary "..." --summary-es "..." --ui --ui-summary "..." --ui-summary-es "..."
+pnpm release:verify    # all local release gates, including bilingual PDF builds
 ```
-
-Use `pnpm release:patch` for every manuscript or editorial UI version release; do not bump versions or create release tags by hand. This applies to version releases, not ordinary commits that do not release a versioned surface. Select the scope from the files being released:
 
 | Changed surface | Required command | Version that advances |
 | --- | --- | --- |
 | Bilingual manuscript only | `pnpm release:patch -- --manuscript --summary "..." --summary-es "..."` | Manuscript revision only |
 | Editorial UI only | `pnpm release:patch -- --ui --ui-summary "..." --ui-summary-es "..."` | Workspace/UI version and UI checkpoint only |
-| Manuscript and editorial UI | Include both localized summary pairs with their scope flags | Both sequences |
+| Manuscript and editorial UI | Both localized summary pairs with their scope flags | Both sequences |
 
-For every version release, select exactly the scope or scopes that changed: the UI patch
-is optional only when no UI release is included, and the manuscript patch is optional only
-when no manuscript release is included. If both surfaces change, prepare both in one
-command. Every changed release surface must be selected. Do not update version macros,
-package versions, checkpoints, or tags manually.
-
-The scope-aware release guard was merged into `main` by PR #21. A repository administrator still needs to verify branch protection and require its release-verification status check; the connected GitHub account could not inspect that setting. The project's current remaining work is tracked in [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23).
-
-See the [release procedure](docs/release-process.md) for scope detection, paired archive
-requirements, local and CI enforcement, tag names, and the current release-readiness
-status. The [thesis status](thesis/README.md) records the current research evidence,
-limitations, and open work.
+Select exactly the scope or scopes that changed, and never edit version macros, package versions, checkpoints or tags by hand. See the [release procedure](docs/release-process.md) for scope detection, archive requirements, local and CI enforcement, tag names and the release-readiness record.
 
 ## GitHub Pages
 
-Pushes to `main` run [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow builds the web app, copies the public docs and notebooks into the static artifact, and publishes the result with GitHub Pages.
+Pushes to `main` run [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow builds the web app, copies the public docs, notebooks, both thesis PDFs and the READMEs into the static artifact, and publishes the result with GitHub Pages.

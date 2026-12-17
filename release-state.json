@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "preparedBy": "pnpm release:patch",
   "scopes": [
-    "ui"
+    "manuscript"
   ],
   "workspaceVersion": "0.1.22",
-  "manuscriptRevision": "v0.8.14",
+  "manuscriptRevision": "v0.8.17",
   "uiCheckpoint": "v33",
   "tags": [
-    "v0.1.22"
+    "manuscript-v0.8.17"
   ],
   "summaries": {
-    "ui": "Fix public JupyterLite kernel selection"
+    "manuscript": "Use compact D and C price superscripts in both editions and spell out decentralized exchange (DEX) and centralized exchange (CEX) in the notation summary."
   }
 }

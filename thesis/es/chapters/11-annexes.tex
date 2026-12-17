@@ -69,7 +69,7 @@ Cada ejecución del simulador queda descrita por los campos de la tabla~\ref{tab
 \toprule
 Campo & Contenido \\
 \midrule
-\code{run\_id} & Identificador derivado de los parámetros. \\
+\code{run\_\allowbreak{}id} & Identificador derivado de los parámetros. \\
 Commit & Versión del código y estado del árbol de trabajo. \\
 Escenario & Condición, capacidad y regla de liquidez. \\
 Semilla & Semilla del flujo de ruido. \\
@@ -89,14 +89,14 @@ Suma de verificación & SHA-256 de configuraciones, código y productos. \\
 \begin{itemize}
   \raggedright
   \item Identificador: \code{\RunID}, configuración archivada del análisis y del modelo.
-  \item Commit de código: \ifdefined\blindreviewmode\code{[omitido para revisión anónima]}\else\code{06778ccfb4db032d8ae143dcd4396d8786ee7814}\fi, con el árbol de trabajo limpio (\code{git\_working\_tree\_dirty} falso).
+  \item Commit de código: \ifdefined\blindreviewmode\code{[omitido para revisión anónima]}\else\code{06778ccfb4db032d8ae143dcd4396d8786ee7814}\fi, con el árbol de trabajo limpio (\code{git\_\allowbreak{}working\_\allowbreak{}tree\_\allowbreak{}dirty} falso).
   \item Recuento de trayectorias: 3\,000 de exploración y 13\,500 reservadas para evaluación.
   \ifdefined\blindreviewmode
   \item Las configuraciones, fuentes, ejecuciones y productos cuentan con sumas de verificación archivadas; sus valores se omiten en esta copia porque permiten localizar los artefactos públicos.
   \else
   \item SHA-256 de la configuración de confirmación archivada:\newline\code{dcf2ef01fdc7504834362f7cb38b93801b2effa861f6d0e3be8ed74796cef16f}; de la configuración del modelo:\newline\code{9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f}.
   \item SHA-256 del código fuente: \code{confirm.py} \code{9b2c7df09f49bd2f\ldots}, \code{abm.py} \code{f15c666856519b8\ldots}, \code{run.py} \code{1530471be964587e\ldots}, \code{h1c.py} \code{6c26ed25f8796d1c\ldots} (valores completos en el resumen de la ejecución).
-  \item SHA-256 de los productos: \code{run\_metrics.csv} \code{2a0fbd17bb3e5eb6\ldots}; \code{inference.csv} \code{d4828a48cd0f8f2a\ldots}; \code{cell\_breakdown.csv} \code{0a87125ca4a09068\ldots}; \code{h3\_by\_condition.csv} \code{28d31f52e5c4be41\ldots};\newline\code{condition\_summary.csv} \code{ee6c02c5ac37544b\ldots};\newline\code{exploration\_fits.csv} \code{1f5f7ffbe00a86c6\ldots}; \code{sample\_size\_guidance.csv} \code{86d4a3a45fedd0a2\ldots}.
+  \item SHA-256 de los productos: \code{run\_\allowbreak{}metrics.csv} \code{2a0fbd17bb3e5eb6\ldots}; \code{inference.csv} \code{d4828a48cd0f8f2a\ldots}; \code{cell\_\allowbreak{}breakdown.csv} \code{0a87125ca4a09068\ldots}; \code{h3\_\allowbreak{}by\_\allowbreak{}condition.csv} \code{28d31f52e5c4be41\ldots};\newline\code{condition\_\allowbreak{}summary.csv} \code{ee6c02c5ac37544b\ldots};\newline\code{exploration\_\allowbreak{}fits.csv} \code{1f5f7ffbe00a86c6\ldots}; \code{sample\_\allowbreak{}size\_\allowbreak{}guidance.csv} \code{86d4a3a45fedd0a2\ldots}.
   \fi
 \end{itemize}
 
@@ -108,7 +108,7 @@ Las configuraciones archivadas de simulación y los registros por trayectoria se
 Las configuraciones archivadas de simulación y los registros por trayectoria se mantienen sin cambios. Las tasas de salidas posteriores usan solo trayectorias recuperadas con al menos un tick posterior observado; los resúmenes se calcularon al reagrupar las trayectorias guardadas, sin repetir la simulación. El archivo registra la reproducción byte por byte de cinco flujos principales: mecánica determinista \code{cex-dex-mvp-f183520b90aa}, barrido \code{cex-dex-sweep-5e33d51c51a3}, selección estocástica \code{cex-dex-abm-a99f9be866b2}, mapa reservado \code{cex-dex-h1c-43e446f04adf} y la ejecución de evaluación principal \code{cex-dex-confirm-5b06486d695e}. El registro archivado indica que superaron las nueve comprobaciones automáticas de implementación y reglas.
 \fi
 
-La sensibilidad de ingeniería suplementaria usó 300 semillas nuevas (2000--2299) y generó 40\,500 trayectorias. El protocolo y la configuración documentan tres variantes del flujo de órdenes y las 15 celdas evaluadas. La unidad independiente es la semilla; los intervalos de recuperación por celda son Wilson y los intervalos pareados por profundidad son aproximaciones normales sin ajuste. La reproducción en una segunda carpeta generó artefactos numéricos y de configuración idénticos. Después, un reanálisis de las trayectorias guardadas corrigió el denominador de salidas posteriores, sin repetir la simulación; los recuentos y hashes corregidos están en \code{figures/data/engineering\_recovery\_departure\_diagnostic.csv} y \code{figures/data/revision\_findings\_manifest.json}.
+La sensibilidad de ingeniería suplementaria usó 300 semillas nuevas (2000--2299) y generó 40\,500 trayectorias. El protocolo y la configuración documentan tres variantes del flujo de órdenes y las 15 celdas evaluadas. La unidad independiente es la semilla; los intervalos de recuperación por celda son Wilson y los intervalos pareados por profundidad son aproximaciones normales sin ajuste. La reproducción en una segunda carpeta generó artefactos numéricos y de configuración idénticos. Después, un reanálisis de las trayectorias guardadas corrigió el denominador de salidas posteriores, sin repetir la simulación; los recuentos y hashes corregidos están en \repoartifact{thesis/figures/data/engineering\string_recovery\string_departure\string_diagnostic.csv}{\code{figures/\allowbreak{}data/\allowbreak{}engineering\_\allowbreak{}recovery\_\allowbreak{}departure\_\allowbreak{}diagnostic.csv}} y \repoartifact{thesis/figures/data/revision\string_findings\string_manifest.json}{\code{figures/\allowbreak{}data/\allowbreak{}revision\_\allowbreak{}findings\_\allowbreak{}manifest.json}}.
 
 \ifdefined\blindreviewmode
 Los comandos y rutas específicos para regenerar la ejecución se omiten en esta copia de evaluación anónima.
@@ -123,12 +123,12 @@ python3 experiments/cex_dex_mvp/check_invariants.py
 \end{verbatim}
 \fi
 
-La repetición de la ejecución produjo el mismo identificador y archivos de resultados idénticos byte a byte, salvo los campos \code{generated\_at\_utc} y \code{git\_working\_tree\_dirty} del resumen.
+La repetición de la ejecución produjo el mismo identificador y archivos de resultados idénticos byte a byte, salvo los campos \code{generated\_\allowbreak{}at\_\allowbreak{}utc} y \code{git\_\allowbreak{}working\_\allowbreak{}tree\_\allowbreak{}dirty} del resumen.
 
 \subsection*{Diagnósticos suplementarios de desplazamiento de precios}
 \label{sec:supplementary-diagnostics}
 
-Se conservan aquí dos cantidades descriptivas de la evaluación principal. El desplazamiento desde el precio previo al choque $M=\max_{1\le t\le H}|\log(p_t^D/p_0^D)|$ mide el cambio de precio del AMM respecto de su nivel previo al choque; no es el error de seguimiento poschoque ni el sobrepaso direccional. El pico de horizonte completo $P=\max_{0\le t\le20}|e_t|$ usa solo observaciones al final de cada tick e incluye el choque impuesto. Ninguno es un resultado principal.
+Se conservan aquí dos cantidades descriptivas de la evaluación principal. El desplazamiento desde el precio previo al choque $M=\max_{1\le t\le H}|\log(\pD_t/p_0^D)|$ mide el cambio de precio del AMM respecto de su nivel previo al choque; no es el error de seguimiento poschoque ni el sobrepaso direccional. El pico de horizonte completo $P=\max_{0\le t\le20}|e_t|$ usa solo observaciones al final de cada tick e incluye el choque impuesto. Ninguno es un resultado principal.
 
 \begin{table}[htbp]
 \centering
@@ -175,8 +175,8 @@ Las referencias de reproducibilidad son:
 \begin{itemize}
   \item Ejecución: \code{cex-dex-capacity-ratio-e269f980fd26}.
   \item Protocolo: archivado junto con la configuración y los resultados del experimento.
-  \item Script: \code{analyze\_capacity\_ratio\_check.py}.
-  \item Manifiesto: \code{figures/data/fixed\_capacity\_ratio\_manifest.json}.
+  \item Script: \code{analyze\_\allowbreak{}capacity\_\allowbreak{}ratio\_\allowbreak{}check.py}.
+  \item Manifiesto: \repoartifact{thesis/figures/data/fixed\string_capacity\string_ratio\string_manifest.json}{\code{figures/\allowbreak{}data/\allowbreak{}fixed\_\allowbreak{}capacity\_\allowbreak{}ratio\_\allowbreak{}manifest.json}}.
 \end{itemize}
 \fi
 
@@ -191,9 +191,9 @@ Las referencias de reproducibilidad son:
 \begin{itemize}
   \item Ejecución: \code{cex-dex-h2-pressure-confirmation-8dafbcadfd1e}.
   \item Protocolo: archivado junto con la configuración y los resultados del experimento.
-  \item Configuración: \code{experiments/cex\_dex\_mvp/capacity\_ratio\_confirmation\_config.json}.
-  \item Script: \code{experiments/cex\_dex\_mvp/analyze\_capacity\_ratio\_confirmation.py}.
-  \item Manifiesto y resultados: \code{figures/data/capacity\_ratio\_confirmation\_manifest.json}, \code{capacity\_ratio\_confirmation\_paths.csv} y \code{capacity\_ratio\_confirmation\_summary.csv}.
+  \item Configuración: \repoartifact{experiments/cex\string_dex\string_mvp/capacity\string_ratio\string_confirmation\string_config.json}{\code{experiments/\allowbreak{}cex\_\allowbreak{}dex\_\allowbreak{}mvp/\allowbreak{}capacity\_\allowbreak{}ratio\_\allowbreak{}confirmation\_\allowbreak{}config.json}}.
+  \item Script: \repoartifact{experiments/cex\string_dex\string_mvp/analyze\string_capacity\string_ratio\string_confirmation.py}{\code{experiments/\allowbreak{}cex\_\allowbreak{}dex\_\allowbreak{}mvp/\allowbreak{}analyze\_\allowbreak{}capacity\_\allowbreak{}ratio\_\allowbreak{}confirmation.py}}.
+  \item Manifiesto y resultados: \repoartifact{thesis/figures/data/capacity\string_ratio\string_confirmation\string_manifest.json}{\code{figures/\allowbreak{}data/\allowbreak{}capacity\_\allowbreak{}ratio\_\allowbreak{}confirmation\_\allowbreak{}manifest.json}}, \code{capacity\_\allowbreak{}ratio\_\allowbreak{}confirmation\_\allowbreak{}paths.csv} y \code{capacity\_\allowbreak{}ratio\_\allowbreak{}confirmation\_\allowbreak{}summary.csv}.
 \end{itemize}
 El manifiesto registra los hashes de entradas y productos; el archivo de trayectorias exportado contiene 1\,800 filas y el resumen, seis celdas de variante y choque.
 \fi
@@ -205,12 +205,12 @@ El protocolo 0.8.8-r2 comparó un modelo logístico aditivo fijo de variables en
 \ifdefined\blindreviewmode
 El paquete anónimo contiene el protocolo congelado, la configuración, el runner, el analizador, los registros completos por trayectoria, los resúmenes por celda y semilla, los coeficientes del modelo, los manifiestos y el registro de reproducibilidad en dos corridas. En esta copia se omiten la identidad del repositorio y los identificadores de ejecución.
 \else
-Los artefactos de reproducibilidad se conservan en \code{figures/data/pressure\_ratio\_prediction/}:
+Los artefactos de reproducibilidad se conservan en \repodir{thesis/figures/data/pressure\string_ratio\string_prediction/}{\code{figures/\allowbreak{}data/\allowbreak{}pressure\_\allowbreak{}ratio\_\allowbreak{}prediction/\allowbreak{}}}:
 \begin{itemize}
   \item Ejecución: \code{cex-dex-pressure-r-prediction-5ea32fe22cc4}.
-  \item Protocolo/configuración: \code{PRESSURE\_RATIO\_PREDICTION\_PROTOCOL\_0.8.8-r2.md} y \code{pressure\_ratio\_prediction\_config.json}.
-  \item Runner/analizador: \code{experiments/cex\_dex\_mvp/run\_pressure\_ratio\_prediction.py} y \code{analyze\_pressure\_ratio\_prediction.R}.
-  \item Datos por trayectoria, predicciones, resúmenes por celda, coeficientes, hashes y comprobación de reproducción: \code{prediction\_cases.csv.gz}, \code{confirmation\_predictions.csv}, \code{prediction\_by\_cell.csv}, \code{model\_coefficients.csv}, \code{run\_manifest.json} y \code{reproducibility\_check.json}.
+  \item Protocolo/configuración: \code{PRESSURE\_\allowbreak{}RATIO\_\allowbreak{}PREDICTION\_\allowbreak{}PROTOCOL\_\allowbreak{}0.8.8-r2.md} y \code{pressure\_\allowbreak{}ratio\_\allowbreak{}prediction\_\allowbreak{}config.json}.
+  \item Runner/analizador: \repoartifact{experiments/cex\string_dex\string_mvp/run\string_pressure\string_ratio\string_prediction.py}{\code{experiments/\allowbreak{}cex\_\allowbreak{}dex\_\allowbreak{}mvp/\allowbreak{}run\_\allowbreak{}pressure\_\allowbreak{}ratio\_\allowbreak{}prediction.py}} y \code{analyze\_\allowbreak{}pressure\_\allowbreak{}ratio\_\allowbreak{}prediction.R}.
+  \item Datos por trayectoria, predicciones, resúmenes por celda, coeficientes, hashes y comprobación de reproducción: \code{prediction\_\allowbreak{}cases.csv.gz}, \code{confirmation\_\allowbreak{}predictions.csv}, \code{prediction\_\allowbreak{}by\_\allowbreak{}cell.csv}, \code{model\_\allowbreak{}coefficients.csv}, \code{run\_\allowbreak{}manifest.json} y \code{reproducibility\_\allowbreak{}check.json}.
 \end{itemize}
 \fi
 
@@ -225,13 +225,13 @@ Se excluyen las ejecuciones anteriores r1 y r2. El runner r1 superó el límite 
 \ifdefined\blindreviewmode
 El paquete de artefactos contiene el protocolo y la configuración congelados, el modelo ejecutable y el runner, los resúmenes completos de trayectorias de desarrollo y confirmación, los hitos de eventos, todos los resultados por celda y contrastes pareados, los manifiestos principal y de repetición, y el registro de reproducibilidad byte a byte. También documenta las ejecuciones excluidas y el carácter sintético y condicionado al modelo de los resultados.
 \else
-El paquete reproducible está en \code{figures/data/flow\_withdrawal\_sensitivity/}. Incluye protocolo, configuración, manifiesto congelado, runner y fuentes del modelo, registros comprimidos de trayectorias y eventos, 432 resúmenes por celda, 2\,448 contrastes pareados, resúmenes descriptivos con igual ponderación por contexto, ambos manifiestos de ejecución y la comparación byte a byte. El manifiesto del paquete registra hashes SHA-256 y tamaños. El registro del intento fallido r2 y sus fuentes congeladas documentan los rangos de semillas excluidos.
+El paquete reproducible está en \repodir{thesis/figures/data/flow\string_withdrawal\string_sensitivity/}{\code{figures/\allowbreak{}data/\allowbreak{}flow\_\allowbreak{}withdrawal\_\allowbreak{}sensitivity/\allowbreak{}}}. Incluye protocolo, configuración, manifiesto congelado, runner y fuentes del modelo, registros comprimidos de trayectorias y eventos, 432 resúmenes por celda, 2\,448 contrastes pareados, resúmenes descriptivos con igual ponderación por contexto, ambos manifiestos de ejecución y la comparación byte a byte. El manifiesto del paquete registra hashes SHA-256 y tamaños. El registro del intento fallido r2 y sus fuentes congeladas documentan los rangos de semillas excluidos.
 \fi
 
 \section{Plan de verificación}
 \label{sec:verificacion}
 
-La tabla~\ref{tab:verificacion} lista las nueve comprobaciones automáticas de \code{check\_invariants.py}. Todas pasaron para los resultados archivados. La lista combina comprobaciones mecánicas de implementación y comprobaciones de que ciertos comportamientos esperados se siguen de las reglas configuradas; aprobarlas no constituye evidencia independiente de efectos de mercado.
+La tabla~\ref{tab:verificacion} lista las nueve comprobaciones automáticas de \code{check\_\allowbreak{}invariants.py}. Todas pasaron para los resultados archivados. La lista combina comprobaciones mecánicas de implementación y comprobaciones de que ciertos comportamientos esperados se siguen de las reglas configuradas; aprobarlas no constituye evidencia independiente de efectos de mercado.
 
 \begin{table}[htbp]
 \centering
@@ -269,9 +269,9 @@ La fuente BibTeX activa contiene 88 registros. La bibliografía compilada de est
   \item Schär (2021): las páginas se infirieron del registro y no se confirmaron en el sitio de la revista. Angeris et al. (2020): no se confirmaron volumen y número.
 \end{itemize}
 
-La lista detallada, con la evidencia por entrada, se conserva \ifdefined\blindreviewmode en los materiales del estudio.\else en el repositorio (\code{thesis/literature-audit/}).\fi\ Esta auditoría bibliográfica verifica los trabajos citados y organiza literatura relacionada; no es una búsqueda sistemática exhaustiva. No se afirma prioridad por ser el primer ABM que represente retiros de liquidez dependientes del error de seguimiento.
+La lista detallada, con la evidencia por entrada, se conserva \ifdefined\blindreviewmode en los materiales del estudio.\else en el repositorio (\repodir{thesis/literature-audit/}{\code{thesis/\allowbreak{}literature-audit/\allowbreak{}}}).\fi\ Esta auditoría bibliográfica verifica los trabajos citados y organiza literatura relacionada; no es una búsqueda sistemática exhaustiva. No se afirma prioridad por ser el primer ABM que represente retiros de liquidez dependientes del error de seguimiento.
 
 \section{Protocolo de sensibilidad}
 \label{sec:sensibilidad}
 
-El trabajo de sensibilidad posterior debe variar los factores candidatos de la tabla~\ref{tab:factores}. Los cambios de un factor a la vez pueden servir de cribado; los diseños factoriales o de cribado \cite{morris1991factorial,saltelli2010variance} son preferibles si el objetivo es estudiar interacciones entre varios factores. Antes de ejecutar un nuevo experimento, se deben especificar el estimando principal, el contraste, la unidad de remuestreo por semilla, el objetivo de precisión práctica y la regla de parada; luego se registra la justificación del tamaño de muestra con el protocolo y los resultados. El archivo \code{figures/data/sample\_size\_guidance.csv} es específico de su protocolo y no constituye una guía general de tamaño de muestra.
+El trabajo de sensibilidad posterior debe variar los factores candidatos de la tabla~\ref{tab:factores}. Los cambios de un factor a la vez pueden servir de cribado; los diseños factoriales o de cribado \cite{morris1991factorial,saltelli2010variance} son preferibles si el objetivo es estudiar interacciones entre varios factores. Antes de ejecutar un nuevo experimento, se deben especificar el estimando principal, el contraste, la unidad de remuestreo por semilla, el objetivo de precisión práctica y la regla de parada; luego se registra la justificación del tamaño de muestra con el protocolo y los resultados. El archivo \repoartifact{thesis/figures/data/sample\string_size\string_guidance.csv}{\code{figures/\allowbreak{}data/\allowbreak{}sample\_\allowbreak{}size\_\allowbreak{}guidance.csv}} es específico de su protocolo y no constituye una guía general de tamaño de muestra.

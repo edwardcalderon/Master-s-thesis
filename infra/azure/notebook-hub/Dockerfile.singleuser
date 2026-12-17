@@ -9,6 +9,6 @@ RUN apt-get update \
     && python -m pip install --no-cache-dir "jupyterhub==6.2.0" "ipywidgets==8.1.9" \
     && ln -s /opt/tesis/reference /home/jovyan/reference \
     && chown -R root:root /opt/tesis/reference /opt/tesis/reproducibility \
-    && chmod -R a-w /opt/tesis/reference /opt/tesis/reproducibility \
+    && chmod -R a+rX,a-w /opt/tesis/reference /opt/tesis/reproducibility \
     && Rscript --version
 USER ${NB_UID}

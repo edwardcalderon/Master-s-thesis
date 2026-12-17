@@ -37,13 +37,26 @@ La versión del espacio de trabajo/interfaz editorial solo avanza con `--ui`; un
 liberación solo del manuscrito la conserva. Una liberación solo de interfaz conserva la
 revisión del manuscrito.
 
+## Los README siguen ambas versiones
+
+Los dos README raíz contienen dos secciones generadas: el bloque de versión del espacio de
+trabajo/interfaz (`versioning:release`) y la entrada más reciente del manuscrito
+(`versioning:manuscript`, titulada «Cambios del manuscrito (vA.B.C)»). `pnpm release:patch`
+las regenera, y `pnpm version:check` —parte de `release:verify`— falla si algún README
+difiere de su changelog o si la entrada más reciente del changelog del manuscrito no es la
+revisión declarada en ambas ediciones de la tesis. Tras editar un changelog a mano, ejecuta
+`pnpm readme:update`. La prosa de los README fuera de esas dos secciones se mantiene a mano
+y no debe presentar como publicada una revisión solo preparada.
+
 ## Preparar, revisar y publicar
 
 1. Termina el cambio del manuscrito en inglés y su traducción obligatoria al español.
    Mantén intactas las macros de versión durante la redacción. Pasa resúmenes concisos
    en inglés y español para cada alcance seleccionado. La interfaz genera las dos entradas
-   del changelog; una liberación solo del manuscrito registra los dos resúmenes en la
-   instantánea y conserva SemVer del espacio de trabajo.
+   del changelog raíz (`CHANGELOG.md` / `CHANGELOG.es.md`); el alcance del manuscrito escribe
+   entradas paralelas en `thesis/CHANGELOG.md` / `thesis/CHANGELOG.es.md` y registra los
+   dos resúmenes en la instantánea y en `release-state.json`. Una liberación solo del
+   manuscrito conserva SemVer del espacio de trabajo.
 2. Ejecuta `pnpm release:patch` con el alcance o los alcances exactos. El alcance de
    manuscrito sincroniza el texto del sitio, incrementa la revisión en ambas ediciones,
    compila los dos PDF, archiva las fuentes de la tesis y el árbol fuente canónico de
@@ -83,62 +96,37 @@ redacción aprobada de las preguntas de investigación. Estas comprobaciones est
 no determinan si una fuente respalda la oración que la cita; eso requiere revisión
 académica.
 
-## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-02
+## Aplicación de reglas y estado actual del proyecto — verificado el 2026-12-17
 
-El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. El PR #26
-integró el simulador bilingüe y publicó la etiqueta solo de interfaz `v0.1.14`; su
-despliegue en Pages y la verificación activada por etiqueta finalizaron correctamente
-(ejecuciones `46764677818` y `46767268514`). Las versiones publicadas actuales son el
-manuscrito v0.8.14 y la interfaz v0.1.18/checkpoint v29. El PR #30 se fusionó en
-`92e960c36a7c28c87c9455bb18b70519eb461de3` y la etiqueta `v0.1.18` apunta a ese commit.
-La verificación activada por etiqueta, CI de App y publicación de Pages pasaron en las
-ejecuciones `47034253176`, `47034253197` y `47034005926`. Las fuentes y los PDF del
-manuscrito siguen en v0.8.14. El PR #29 / interfaz v0.1.17 / checkpoint v28 corresponde
-a la versión anterior.
+El PR #21 instaló las comprobaciones de alcance para precommit, CI y etiquetas. Los
+identificadores publicados y verificados en GitHub son el manuscrito v0.8.14
+(`manuscript-v0.8.14`) y la interfaz editorial/espacio de trabajo v0.1.22 / checkpoint v33
+(`v0.1.22`, PR #33 fusionado en `ca672f4358bab0ac6e6d38d40e062ae5d93807ae`). Pasaron su
+verificación activada por etiqueta y la publicación en Pages. Las revisiones v0.8.15 y
+v0.8.16 del manuscrito nunca se archivaron ni se etiquetaron.
 
-La última comprobación registrada de la API de ramas de GitHub (2026-12-01) informa que
-`main` no está protegida. Una persona administradora debe activar la protección de rama
-o un conjunto de reglas y exigir “Verify thesis and editorial UI releases /
-release-verification” antes de depender del flujo como condición de fusión.
+El manuscrito v0.8.17 es un **candidato preparado, no una versión publicada**: su revisión
+editorial de la notación, su instantánea, su par de PDF y `release-state.json` existen en
+el árbol de trabajo y en su pull request de liberación, pero no tiene fusión ni etiqueta
+hasta que se cree `manuscript-v0.8.17` sobre el commit fusionado. Lee cualquier
+afirmación de un README o de un estado sobre él en ese sentido.
 
-El commit de lanzamiento v0.1.18 del PR #30 es
-`92e960c36a7c28c87c9455bb18b70519eb461de3`. El manuscrito activo sigue en v0.8.14; el
-PR #30 cambió solo la interfaz editorial y su checkpoint. `main` y `origin/main` están
-sincronizadas; los commits posteriores a la etiqueta solo actualizan documentación de
-estado. Pasaron la
-validación de la etiqueta v0.1.18, las 19 comprobaciones locales de liberación, la
-compilación y el diseño de los PDF bilingües, la verificación activada por la etiqueta,
-CI de App y publicación de Pages.
+El 2026-12-17 la API de GitHub informa `main` sin protección y sin conjuntos de reglas.
+Una persona administradora debe habilitar la protección de rama o un conjunto de reglas y
+exigir «Verify thesis and editorial UI releases / release-verification» antes de
+considerar el flujo una barrera de fusión.
 
-La comprobación de teclado en producción confirma que la primera pulsación de Tab enfoca
-el enlace para saltar al contenido, Enter mueve el foco a `main#top` y la página informa
-el checkpoint de interfaz v29. Es una comprobación acotada; la revisión integral con
-tecnologías de asistencia y las mediciones en dispositivos físicos siguen abiertas en
-los issues #14 y #23.
+`pnpm release:verify` ejecuta 21 comprobaciones locales, incluidas las pruebas del
+changelog del manuscrito y la compilación y el diseño de los PDF bilingües. La
+verificación activada por etiqueta, CI de App y la publicación en Pages se ejecutan en CI.
 
 Los issues #14 y #23 siguen abiertos; el #15 sigue cerrado tras aprobar la auditoría del
-manuscrito v0.8.13 y su reproducción limpia. DATA-001 permanece pausada; no se recopilaron
-ni analizaron datos de mercado. THESIS-006 todavía requiere revisión de la dirección sobre
-ambos objetivos y los supuestos de agentes representativos/ODD. Siguen incompletas la
-revisión integral con tecnología de asistencia y la medición de rendimiento en dispositivo
-físico. El #23 ya es la lista canónica de continuación; no se debe crear un issue duplicado.
-Una versión solo de interfaz puede publicarse después de completar sus artefactos y
-comprobaciones secuenciales, pero no satisface ni cierra el #14. Mantén abierto el #14 hasta
-que se documente su aceptación independiente.
-
-El issue #14 sigue abierto como registro de aceptación de validación empírica y robustez;
-[#23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista canónica
-de continuación. Los issues #16, #18 y #22 están cerrados como trackers duplicados; sus
-tareas pendientes se conservan en el #23. Una comprobación de Azure de solo lectura del
-2026-12-02 encontró activo el App Service Linux F1 opcional con HTTPS obligatorio, pero
-ninguna máquina virtual Compute en la suscripción. Esto no satisface el despliegue de la
-VM de la App ni sus comprobaciones operativas. DATA-001 sigue pausada por instrucción de
-la persona responsable; no se recopilaron ni analizaron datos de mercado.
-
-En THESIS-006, la decisión del autor de evaluar ambos objetivos por separado no equivale a
-una aprobación de la dirección. La revisión de los objetivos y de los supuestos ODD/agentes
-representativos sigue pendiente; el protocolo está en borrador y no se han seleccionado
-semillas ni iniciado nuevas ejecuciones.
+manuscrito v0.8.13 y su reproducción limpia. El #23 es la lista canónica de continuación;
+no se debe crear un issue duplicado. Una versión solo de interfaz no satisface ni cierra el
+#14. DATA-001 permanece pausada; no se recopilaron ni analizaron datos de mercado.
+THESIS-006 todavía requiere la revisión de la dirección sobre ambos objetivos de
+pronóstico y los supuestos de agentes representativos/ODD; el protocolo no está congelado
+y no se autoriza ninguna ejecución nueva.
 
 ---
 

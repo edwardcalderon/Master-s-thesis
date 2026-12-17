@@ -1,0 +1,37 @@
+{
+  "accepted_export_hashes": {
+    "primary_event_landmarks": "fa1713a5e6d8914ff79854e4f45cc67ed3c01a9d3c2d0a0914795a67cc46c751",
+    "primary_path_summaries": "5d1b02bb9eaea61f96b6abb35cdca192c47961b6c82aa32e0cfc6258074d0c8b",
+    "repeat_event_landmarks": "fa1713a5e6d8914ff79854e4f45cc67ed3c01a9d3c2d0a0914795a67cc46c751",
+    "repeat_path_summaries": "5d1b02bb9eaea61f96b6abb35cdca192c47961b6c82aa32e0cfc6258074d0c8b"
+  },
+  "fixture": "representative_confirmation_path.json",
+  "fixture_sha256": "c5919973607f44a9ca0c8c3b9e988df1ec420e761edf02afdf59ea63800bf151",
+  "generation_command": "python3 experiments/cex_dex_mvp/export_representative_web_replay.py",
+  "input_hashes": {
+    "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r3.md": "0643d1df97d516a5b8b2cf4fe0395080bf6d45bd13e63b2a0cd909c6eb479227",
+    "abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "flow_withdrawal_sensitivity_config_0.8.9-r3.json": "680bcb214503dedb770866d751229d757357d651f18ff8d910f37077388e3600"
+  },
+  "primary_run_id": "flow-withdrawal-primary-8bc8aaa44fd6",
+  "repeat_run_id": "flow-withdrawal-repeat-8bc8aaa44fd6",
+  "schema_version": "1.0.0",
+  "selection_note": "Selected after inspecting the frozen confirmation exports for event coverage. It contains a withdrawal, sustained return, later departure, and realized noise, trend, panic, and arbitrage orders. This single selected path is illustrative and is not a representative estimate or an inferential sample.",
+  "source_commit": "025f8eec7a795ef284042c5602e1eec4acb73177",
+  "source_hashes": {
+    "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r3.md": "0643d1df97d516a5b8b2cf4fe0395080bf6d45bd13e63b2a0cd909c6eb479227",
+    "abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2",
+    "run_flow_withdrawal_sensitivity.py": "161b6ab215550f9ac284c6f765f0d2418bc64daa206724e972435b2bb6af711d"
+  },
+  "source_model": "0.4.0",
+  "source_protocol": "0.8.9-r3",
+  "verification": {
+    "full_tick_records": 21,
+    "primary_event_landmarks_match": true,
+    "primary_path_summary_match": true,
+    "repeat_event_landmarks_match": true,
+    "repeat_path_summary_match": true
+  }
+}

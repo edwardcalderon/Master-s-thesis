@@ -1,7 +1,8 @@
 \chapter*{Notación}
 \addcontentsline{toc}{chapter}{Notación}
+En los operadores matemáticos, $(a)_+=\max(a,0)$ conserva solo un exceso positivo; $\operatorname{sgn}(a)$ vale $-1$, $0$ o $1$ según el signo de $a$; $\lceil a\rceil$ es el menor entero no inferior a $a$. Un acento circunflejo, como en $\hat d_t$, indica una predicción. El superíndice $-$ en un estado indica la observación inmediatamente anterior al arbitraje, no una cantidad negativa.
 
-Los símbolos siguientes se usan en todo el documento. El superíndice $\mathrm{D}$ designa al intercambio descentralizado (AMM) y $\mathrm{C}$ a la referencia centralizada. Salvo que se indique lo contrario, $\log$ representa el logaritmo natural $\ln$. Los errores logarítmicos de precio, impactos, choques, semianchos de banda y correcciones se expresan en unidades $\ln$; una corrección aplicada en una actualización se expresa en $\ln/\mathrm{tick}$. Las áreas acumuladas $A_{\mathrm{ex}}$ y $A_{\mathrm{post}}$ usan $\ln\cdot\mathrm{tick}$, y el tiempo se mide en ticks del modelo. Las reservas y las órdenes se miden en unidades del activo de entrada especificado; las razones $R$ son adimensionales. El MAE hereda las unidades de su variable objetivo: $\ln$ para el error logarítmico de precio y adimensional para la presión de flujo normalizada. Un cambio logarítmico de precio $s$ corresponde a un cambio simple de $100(e^s-1)\,\%$; por ejemplo, $-0.05\,\ln$ equivale aproximadamente a $-4.9\,\%$ y $-0.20\,\ln$ a $-18.1\,\%$.
+Los símbolos siguientes se usan en todo el documento. El superíndice recto $\mathrm{D}$ designa la plataforma de intercambio descentralizada (DEX), representada aquí por el creador automático de mercado (AMM); $\mathrm{C}$ designa la plataforma de intercambio centralizada (CEX), representada por su precio de referencia exógeno. Estas etiquetas compactas de mercado no son potencias. La mayúscula separada $D_t$ indica una magnitud del exceso de error, nunca un mercado. En la Proposición 1, $D_t^{(f)}$ usa específicamente la banda por comisión $\gamma_f$; en el resto del texto $D_t$ usa la tolerancia configurada $\gamma$. Salvo que se indique lo contrario, $\log$ representa el logaritmo natural $\ln$. Los errores logarítmicos de precio, impactos, choques, semianchos de banda y correcciones se expresan en unidades $\ln$; una corrección aplicada en una actualización se expresa en $\ln/\mathrm{tick}$. Las áreas acumuladas $A_{\mathrm{ex}}$ y $A_{\mathrm{post}}$ usan $\ln\cdot\mathrm{tick}$, y el tiempo se mide en ticks del modelo. Las reservas y las órdenes se miden en unidades del activo de entrada especificado; las razones $R$ son adimensionales. El MAE hereda las unidades de su variable objetivo: $\ln$ para el error logarítmico de precio y adimensional para la presión de flujo normalizada. Un cambio logarítmico de precio $s$ corresponde a un cambio simple de $100(e^s-1)\,\%$; por ejemplo, $-0.05\,\ln$ equivale aproximadamente a $-4.9\,\%$ y $-0.20\,\ln$ a $-18.1\,\%$.
 
 \begin{center}
 \small
@@ -11,8 +12,8 @@ Símbolo & Significado \\
 \midrule
 $x_t,\ y_t$ & Reservas de los activos $X$ e $Y$ del AMM en el tick $t$ (precio cotizado en unidades de $Y$ por unidad de $X$). \\
 $k_t = x_t y_t$ & Producto de reservas; constante en un intercambio sin comisión. \\
-$\pD_t = y_t/x_t$ & Precio marginal del AMM. \\
-$\pC_t$ & Precio de referencia centralizado (exógeno). \\
+$\pD_t = y_t/x_t$ & Precio marginal del intercambio descentralizado (DEX), representado por el AMM. \\
+$\pC_t$ & Precio de referencia del intercambio centralizado (CEX), impuesto exógenamente. \\
 $q$ & Cantidad de entrada aportada al AMM en un intercambio, medida en unidades del activo de entrada (por ejemplo, $X$ si se vende $X$). \\
 $f$ & Comisión proporcional retenida por la piscina. \\
 $I(q,x)$ & Impacto del precio logarítmico al vender $q$ unidades de $X$ contra la reserva $x$: $2\log(1+q/x)$ sin comisión (unidades $\ln$). \\
@@ -32,10 +33,10 @@ $\delta_{t,f}^c$ & Corrección logarítmica máxima con comisión disponible par
 $R_{t,f}=\Delta_t/\delta_{t,f}^c$ & Razón adimensional por trayectoria entre desplazamiento no arbitral y corrección disponible; $R_{t,f}\le1$ basta para mantener el seguimiento dentro de banda, mientras que $R_{t,f}>1+2\gamma/\delta_{t,f}^c$ basta para salir de una banda en la que se estaba al inicio del tick. \\
 $A_{\mathrm{ex}} = \sum_{t=1}^{H} D_t$ & Área de exceso de error ($\ln\cdot\mathrm{tick}$); resultado simulado, no hallazgo empírico. \\
 $t_c$ & Tick de la segunda observación consecutiva dentro de banda que confirma el retorno sostenido; los resultados posrecuperación usan $t>t_c$. \\
-$A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$ & Área de exceso posrecuperación ($\ln\cdot\mathrm{tick}$); métrica exploratoria principal de la pregunta A. \\
-$P_{\mathrm{post}}=\max_{t>t_c}(|e_t|-\gamma)_+$ & Pico de exceso posrecuperación; métrica exploratoria secundaria de la pregunta A. \\
+$A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$ & Área de exceso posrecuperación ($\ln\cdot\mathrm{tick}$); métrica exploratoria principal de la \hyperref[sec:question-a]{pregunta A}. \\
+$P_{\mathrm{post}}=\max_{t>t_c}(|e_t|-\gamma)_+$ & Pico de exceso posrecuperación; métrica exploratoria secundaria de la \hyperref[sec:question-a]{pregunta A}. \\
 $R_{\mathrm{1tick}},R_{\mathrm{flow}},R_{\mathrm{panic}}$ & Razones configuradas de impacto/capacidad para la orden adversa máxima de un tick, una orden alineada de ruido más tendencia y la orden única de pánico; exploratorias, no son umbrales medidos. $R_{\mathrm{flow}}$ no mide flujo continuo ni realizado. \\
-$\mathrm{MAE}$ & Error absoluto medio de predicción a un tick (métrica de comparación de modelos de la pregunta B). \\
+$\mathrm{MAE}$ & Error absoluto medio de predicción a un tick (métrica de comparación de modelos de la \hyperref[sec:question-b]{pregunta B}). \\
 E0--E3 & Escenarios experimentales (tabla~\ref{tab:escenarios}). \\
 OE1--OE4 & Objetivos específicos. \\
 \bottomrule
@@ -79,7 +80,7 @@ simulador especificado, salvo que expresen explícitamente una propiedad matemá
   \item[Impacto de precios:] Cambio del precio marginal de la piscina causado por un intercambio. Está relacionado con el deslizamiento, pero no es lo mismo.
   \item[Precio de referencia:] Precio exógeno del CEX que sirve como objetivo de comparación. No responde a las operaciones del AMM simulado.
   \item[Choque exógeno:] Cambio prescrito que se aplica al precio de referencia desde fuera del modelo. El diseño ejecutado usa un choque único para comparar la respuesta del AMM en condiciones controladas.
-  \item[Error de seguimiento:] Diferencia logarítmica entre el precio marginal del AMM y el precio de referencia, $e_t=\log(p^{\mathrm D}_t/p^{\mathrm C}_t)$. El signo indica cuál de los dos precios es mayor.
+  \item[Error de seguimiento:] Diferencia logarítmica entre el precio marginal del AMM y el precio de referencia, $e_t=\log(\pD_t/\pC_t)$. El signo indica cuál de los dos precios es mayor.
   \item[Exceso de error:] Parte del error de seguimiento que queda fuera de la banda de no arbitraje, representada por $d_t$. Su valor absoluto es cero dentro de la banda y mide la discrepancia que puede corregirse fuera de ella.
 \end{description}
 

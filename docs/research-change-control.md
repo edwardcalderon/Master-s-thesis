@@ -1,0 +1,32 @@
+# Research change control
+
+The thesis author requested this control on 2026-12-13. Existing objective and research-question wording is preserved. The manuscript currently states analytical propositions and evaluation questions, rather than empirical market hypotheses; the propositions are protected too. The first research-control record establishes a preservation baseline after the authorized notation and explanatory review. It is not approval of proposed new objectives, an advisor decision, or a forecast protocol.
+
+`thesis/research-control.json` stores complete English/Spanish snapshots of the general objective, OE1–OE4, both propositions, and the three questions. Each subsequent record preserves the previous record and stores the complete replacement snapshot, date, reason, decision provenance and explicit approval evidence. The existing `thesis/question-control.json` question history remains intact and must also be updated when questions change. Both checks run through `pnpm thesis:questions:check`, `pnpm language:check`, PDF builds and release verification. The source archive retains both ledgers.
+
+## Propose and approve a change
+
+1. Keep a proposed revision outside the active locked manuscript text. Record the old text or its baseline record, exact proposed English and Spanish text, reason, impact on scope/methods/results, and whether further advisor review is needed. The initial proposals are in [the editorial review](../thesis/editorial-reviews/2026-12-13.md).
+2. Obtain the thesis author's explicit approval of the exact wording and reason. Do not interpret a general editorial request, silence, passing checks or an advisor's unrelated comment as approval.
+3. Append a record to `research-control.json` with `status: "approved"`, a unique ID, `previous` pointing to the last record, an ISO date, `approvedBy: "edwardcalderon"`, substantive `rationale` and `provenance`, the complete bilingual `claims`, and the author's `approvalUrl`. Update `activeRecord`. Preserve every historical record. Changes to questions also require the existing question-ledger approval record.
+4. Bind approval to the exact candidate with the SHA-256 returned by `approvalDigest(record)` in [the checker](../scripts/check-research-control.mjs). It hashes `JSON.stringify({ claims: record.claims, rationale: record.rationale })`. Store it as `approvalSha256` and request this exact line in a comment by the author in a repository issue:
+
+   ```text
+   APPROVE RESEARCH CHANGE <record-id> <approvalSha256>
+   ```
+
+   `approvalUrl` must be that comment's full `https://github.com/edwardcalderon/Master-s-thesis/issues/<number>#issuecomment-<id>` URL. The comment is a decision record, not permission to start experiments whose advisor prerequisites remain unmet. The assistant must not post a comment on the author's behalf.
+5. Update the protected source blocks to the approved wording. Run the question guard and `node --test scripts/check-research-control.test.mjs`. Run `node scripts/check-research-control.mjs --base-ref origin/main --verify-approvals` to validate the author comment. CI verifies the comment through GitHub's API, checking its author, URL, decision ID and wording/rationale digest. Offline checks validate text and append-only history but cannot authenticate a remote decision.
+6. Prepare a manuscript release with `pnpm release:patch -- --manuscript ...`, then complete the normal PR and release flow. The draft is not published by appending a decision.
+
+If the author approves in chat, preserve the exact instruction and rationale in the proposal's provenance, then have the author confirm the digest in the linked issue comment before changing protected text. Do not fabricate approval evidence. Rejections and superseded proposals stay in the proposal history; they do not become active approval records.
+
+## Enforcement limits
+
+The guard prevents accidental or silent wording changes and rejects deleted or rewritten decisions against the Git base. It is a repository check, not a cryptographic restriction on who can edit the checker itself. Repository administrators must require CI and human review through branch rules to enforce it at merge time. No repository-settings change is implied by this editorial review. Advisor approval for THESIS-006 forecast work and the pause on DATA-001 remain separate constraints.
+
+## Repository citations
+
+Use one bibliography citation for the research repository, then descriptive hyperlinks for the exact source, protocol, data or manifest. Use commit-pinned file/directory links for existing evidence; do not point evidence references at a moving branch or an unpublished candidate tag. Link a paper's finding to its specific run manifest and original summary, not only the repository homepage. GitHub documents [commit-pinned permanent links](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files). If a preservation archive is later deposited, cite its actual version-specific DOI; [Zenodo distinguishes version DOIs from a concept DOI](https://zenodo.org/help/versioning). No DOI is claimed or invented here. The manuscript macros suppress repository URLs in anonymous PDFs.
+
+[Español](es/research-change-control.md)

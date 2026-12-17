@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-umask 077
 
 key_vault_name="$(cat /etc/thesis-notebook-hub/keyvault-name)"
 [[ "$key_vault_name" =~ ^[a-z0-9-]{3,24}$ ]] || {
@@ -84,7 +83,9 @@ names = (
     "JUPYTERHUB_ADMIN_USERS",
     "JUPYTERHUB_CRYPT_KEY",
 )
-with open(sys.argv[1], "w", encoding="utf-8") as env_file:
+env_fd = os.open(sys.argv[1], os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+os.fchmod(env_fd, 0o600)
+with os.fdopen(env_fd, "w", encoding="utf-8") as env_file:
     for name in names:
         env_file.write(f"{name}={compose_env_value(os.environ[name])}\n")
 os.chmod(sys.argv[1], 0o600)

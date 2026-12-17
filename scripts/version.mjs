@@ -1,6 +1,14 @@
 import { access, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import {
+  manuscriptChangelogEntries,
+  manuscriptChangelogPaths,
+  manuscriptChangelogSummary,
+  manuscriptReadmeSection,
+  manuscriptRevisionFrom,
+  manuscriptSectionMarker,
+} from "./manuscript-changelog.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const command = process.argv[2] ?? "check";
@@ -64,8 +72,10 @@ function replaceLatestChanges(readme, summary, version, locale) {
   const start = lines.findIndex((line) => titlePattern.test(line));
   if (start === -1) throw new Error(`README${locale === "es" ? ".es" : ""}.md is missing its latest-changes section.`);
 
+  // The manuscript section opens with a marker comment that sits above its heading, so
+  // it must end this section too or the comment would be swallowed and rewritten away.
   let end = start + 1;
-  while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end += 1;
+  while (end < lines.length && !/^#{1,2}\s/.test(lines[end]) && !lines[end].includes("<!-- versioning:manuscript:start -->")) end += 1;
 
   const title = locale === "es"
     ? `## 📋 Últimos cambios (v${version})`
@@ -79,13 +89,39 @@ function replaceLatestChanges(readme, summary, version, locale) {
   return `${before}\n\n${section}${after ? `\n\n${after}` : ""}`.replace(/\n+$/, "\n");
 }
 
-async function syncReadmes(version) {
-  const readmes = [
-    { readmePath: "README.md", changelogPath: "CHANGELOG.md", locale: "en" },
-    { readmePath: "README.es.md", changelogPath: "CHANGELOG.es.md", locale: "es" }
-  ];
+const readmeLocales = [
+  { readmePath: "README.md", changelogPath: "CHANGELOG.md", manuscriptChangelogPath: manuscriptChangelogPaths.en, locale: "en" },
+  { readmePath: "README.es.md", changelogPath: "CHANGELOG.es.md", manuscriptChangelogPath: manuscriptChangelogPaths.es, locale: "es" }
+];
 
-  for (const { readmePath, changelogPath, locale } of readmes) {
+// The manuscript revision is independent of the workspace/UI version, so the README
+// mirrors the latest manuscript changelog entry for whatever revision main.tex declares.
+async function manuscriptRevision() {
+  const english = manuscriptRevisionFrom(await read("thesis/main.tex"), "thesis/main.tex");
+  const spanish = manuscriptRevisionFrom(await read("thesis/es/main.tex"), "thesis/es/main.tex");
+  if (english !== spanish) throw new Error(`Bilingual manuscript revisions differ: ${english} and ${spanish}.`);
+  return english;
+}
+
+function expectedManuscriptSection(changelog, revision, manuscriptChangelogPath, locale) {
+  const summary = manuscriptChangelogSummary(changelog, revision, manuscriptChangelogPath);
+  return manuscriptReadmeSection({ revision, summary, locale });
+}
+
+function replaceManuscriptSection(readme, section, locale) {
+  if (manuscriptSectionMarker.test(readme)) return readme.replace(manuscriptSectionMarker, () => section);
+
+  // First run on a README without the section: place it above the latest-changes section.
+  const titlePattern = locale === "es" ? /^##\s+(?:📋\s+)?Últimos cambios\b/m : /^##\s+(?:📋\s+)?Latest Changes\b/m;
+  const match = readme.match(titlePattern);
+  if (!match) throw new Error(`README${locale === "es" ? ".es" : ""}.md has no place to insert the manuscript changes section.`);
+  return `${readme.slice(0, match.index)}${section}\n\n${readme.slice(match.index)}`;
+}
+
+async function syncReadmes(version) {
+  const revision = await manuscriptRevision();
+
+  for (const { readmePath, changelogPath, manuscriptChangelogPath, locale } of readmeLocales) {
     if (!(await fileExists(readmePath))) continue;
 
     let readme = await read(readmePath);
@@ -94,7 +130,9 @@ async function syncReadmes(version) {
     }
 
     const summary = changelogSummary(await read(changelogPath), version, changelogPath);
+    const section = expectedManuscriptSection(await read(manuscriptChangelogPath), revision, manuscriptChangelogPath, locale);
     readme = readme.replace(releaseMarker, releaseBlock(version, locale));
+    readme = replaceManuscriptSection(readme, section, locale);
     const nextReadme = replaceLatestChanges(readme, summary, version, locale);
     if (nextReadme !== await read(readmePath)) await write(readmePath, nextReadme);
   }
@@ -249,8 +287,30 @@ async function check(version) {
     }
   }
 
+  const revision = await manuscriptRevision();
+  for (const { readmePath, manuscriptChangelogPath, locale } of readmeLocales) {
+    if (!(await fileExists(readmePath))) continue;
+    if (!(await fileExists(manuscriptChangelogPath))) {
+      errors.push(`${manuscriptChangelogPath} is missing; every manuscript revision needs a changelog entry.`);
+      continue;
+    }
+    const changelog = await read(manuscriptChangelogPath);
+    const newest = manuscriptChangelogEntries(changelog)[0];
+    if (newest?.revision !== revision) {
+      errors.push(`${manuscriptChangelogPath} starts at ${newest?.revision ?? "nothing"}; expected the active manuscript ${revision}.`);
+    }
+    try {
+      const expected = expectedManuscriptSection(changelog, revision, manuscriptChangelogPath, locale);
+      if (!(await read(readmePath)).includes(expected)) {
+        errors.push(`${readmePath} manuscript changes do not match ${manuscriptChangelogPath} for ${revision}. Run pnpm readme:update.`);
+      }
+    } catch (error) {
+      errors.push(error.message);
+    }
+  }
+
   if (errors.length) throw new Error(`Version integrity check failed:\n- ${errors.join("\n- ")}`);
-  console.log(`✓ thesis workspace version ${version} is synchronized`);
+  console.log(`✓ thesis workspace version ${version} and manuscript ${revision} are synchronized`);
 }
 
 const version = await repositoryVersion();

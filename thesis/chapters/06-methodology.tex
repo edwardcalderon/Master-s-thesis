@@ -53,6 +53,8 @@ The CEX price is exogenous and follows
 with drift $\mu$, volatility $\sigma$, Gaussian noise $\varepsilon$ and a deterministic shock $s$ applied only once at tick 1. The shock is a log-price change: a value $s$ multiplies the reference by $e^s$ (so $s=-0.05\,\ln$ is about a $-4.9\,\%$ price change, and $s=-0.20\,\ln$ about $-18.1\,\%$). In all executed scenarios $\mu=\sigma=0$, so that the only perturbation of the reference is the shock. This choice is deliberate: it isolates the AMM's response to a known perturbation and avoids confounding it with the noise of the reference. External volatility appears in table~\ref{tab:factores} as a design candidate, not executed.
 
 \section{Tracking error, band and arbitrage}
+\label{sec:tracking-band}
+The operating band is $[-\gamma,\gamma]$ in error space, or $[\pC_t e^{-\gamma},\pC_t e^{\gamma}]$ in price space. The parameter $\gamma$ is its half-width. In equation~\eqref{eq:exceso}, $\sgn$ supplies the error's sign and $(a)_+=\max(a,0)$ removes the in-band part. Thus $e_t=0.005$ and $\gamma=0.003$ give $d_t=0.002$ and $D_t=0.002$, whereas $e_t=-0.005$ gives $d_t=-0.002$ and the same magnitude $D_t=0.002$.
 
 The logarithmic error is $e_t=\log(\pD_t/\pC_t)$. The simulation uses a tolerance-band half-width $\gamma=0.003\,\ln$ (about $0.30\,\%$ in price terms); it is not a fee-derived no-arbitrage threshold. The signed excess error is defined as
 \begin{equation}
@@ -84,41 +86,58 @@ where $W_t$ gathers the agents' inventories. This vector is a compact accounting
 \paragraph{Liquidity provision.} Under the threshold-withdrawal rule, a provider withdraws once, proportionally, $45\,\%$ of the reserves (keeping $55\,\%$) if $|e_t|>0.02\,\ln$ (about a $2\,\%$ price difference). In the static scenario it does not withdraw. This rule is a modeling decision of this work: it does not reproduce the optimal-stopping policy of the literature \cite{bergault2025exit} and was not calibrated with data.
 
 \section{Schedule of a tick}
+\label{sec:tick-schedule}
 
 At each tick: (1) the reference shock is applied (only at tick 1); (2) the pre-generated noise order is executed; (3) the trend or panic agent evaluates the AMM return; (4) the provider applies the one-time withdrawal threshold; (5) the arbitrageur executes its bounded order; (6) the state and the metrics are recorded and the asset-conservation identities (tolerance $10^{-8}$ times the largest total of the system) and the positivity and finiteness of the reserves are checked. The horizon is 20 ticks, with initial reserves $x_0=10\,000$ units of $X$ and $y_0=10\,000$ units of $Y$, and initial price 1 unit of $Y$ per unit of $X$. Depth is changed with a factor $\kappa$ that multiplies the reserves and divides the order fractions, so that the absolute size of noise orders is maintained (40 input-asset units) and the impact of a noise sale is $0.016\,\ln$, $0.008\,\ln$ and $0.004\,\ln$ with $\kappa=0.5,1,2$.
 
 \section{Low-order dynamical map}
+\label{sec:reduced-map}
+A map is a discrete transition rule from the current variables to their next-tick values. ``Two-state'' means two retained numerical variables, not two market regimes. Let $\boldsymbol{\xi}_t=(d_t,z_t)^\top$; this vector is a predictive summary of the agent-level simulator, not its full accounting state $S_t$. The coefficients $A_{ij}$ weight the contribution of variable $j$ to the prediction of variable $i$. The symbol $\Delta\log\pC_t=\log\pC_t-\log\pC_{t-1}$ denotes a time difference and is distinct from the absolute within-tick displacement $\Delta_t$ in Proposition~\hyperref[sec:prop2-persistence]{2}. Hats in the equations below identify fitted predictions, so residual discrepancies remain measurable.
 
 The two variables of the map are the excess error $d_t$ and the net buying pressure $z_t$, defined as the signed sum of the noise and trend orders (arbitrage excluded) divided by the initial reserve of $Y$. With the exogenous input $u_t=-\Delta\log\pC_t$, the map is
 \begin{align}
-  d_{t+1} &= A_{11}\,d_t + A_{12}\,z_t + u_{t+1}, \label{eq:mapa-d}\\
-  z_{t+1} &= A_{21}\,d_t + A_{22}\,z_t. \label{eq:mapa-z}
+  \hat d_{t+1} &= A_{11}\,d_t + A_{12}\,z_t + u_{t+1}, \label{eq:mapa-d}\\
+  \hat z_{t+1} &= A_{21}\,d_t + A_{22}\,z_t. \label{eq:mapa-z}
 \end{align}
 The entries $A_{ij}$ are fitted by least squares without an intercept: the first row uses the target $d_{t+1}-u_{t+1}$ and the second the target $z_{t+1}$. This notation keeps the fitted coefficients distinct from the arbitrage-capacity parameter $c$. Since $d_t$ is zero inside the band and changes form at its boundary, a single affine map cannot represent that threshold exactly. If the predictor $d_t$ is numerically null (a case with no variation of the excess), only the second predictor is used and the equation is flagged as degenerate. The parameters are not assumed to be universal: they are estimated per condition.
 
 
 \subsection{Estimation and evaluation on separate runs}
+AR(1) means autoregression of order one: it uses only the immediately preceding error, with a fitted scalar coefficient $a_s$. Unlike the two-state map it has no $z_t$ predictor. ``Held out'' means that entire specified runs are excluded from coefficient fitting; seed IDs are identifiers of pseudorandom streams, not magnitudes of market shocks.
 
-Each condition has its own fit, estimated only with the exploration runs (seeds 0 to 299, depth 1, shocks $\pm0.1$). Evaluation uses mean absolute one-tick error over 20 ticks in the separate evaluation runs. Baselines are persistence, $\hat d_{t+1}=d_t+u_{t+1}$, and a scalar autoregression $d_{t+1}-u_{t+1}=a_s d_t$ fitted per condition using exploration data. Each trajectory also receives a descriptive label: \emph{in-band} if $|d_t|<10^{-9}$ at ticks 1--5 and 16--20; \emph{contractive} if it is not in-band and mean $|d_t|$ is lower at ticks 16--20 than at ticks 1--5; \emph{persistent} otherwise. These labels summarize simulator paths, not independently observed regimes. The map clause of the research question is therefore assessed as continuous-error prediction on evaluation conditions; this version does not estimate regime-classification accuracy.
+Each condition has its own fit, estimated only with the exploration runs (seeds 0 to 299, depth 1, shocks $\pm0.1$). Evaluation uses mean absolute one-tick error over 20 ticks in the separate evaluation runs. Baselines are persistence, $\hat d_{t+1}=d_t+u_{t+1}$, and a scalar autoregression $\hat d_{t+1}=a_s d_t+u_{t+1}$ fitted per condition using exploration data. Each trajectory also receives a descriptive label: \emph{in-band} if $|d_t|<10^{-9}$ at ticks 1--5 and 16--20; \emph{contractive} if it is not in-band and mean $|d_t|$ is lower at ticks 16--20 than at ticks 1--5; \emph{persistent} otherwise. These labels summarize simulator paths, not independently observed regimes. The map clause of the research question is therefore assessed as continuous-error prediction on evaluation conditions; this version does not estimate regime-classification accuracy.
 
 \subsection{Band-aware hybrid-map comparison}
 \label{sec:hybrid-method}
+L0 is the archived identifier for the linear baseline with no band-dependent features (read here as ``L'' for linear and ``0'' for the reference specification). Hyb abbreviates hybrid: it combines a linear response with terms activated by the band boundary. These are model labels, not parameters. Here the target is the full signed error $e_t$, whereas the preceding one-tick comparison targets excess error $d_t$; their MAEs must not be compared as if they had the same target. The function $\phi_\gamma$ removes the in-band component, and $\mathbf{1}(\mathcal A)$ equals one when condition $\mathcal A$ holds and zero otherwise. Coefficients $g_e,g_z$ weight the excess terms; $h_e,h_z$ weight the flow terms active only outside the band. Each model has its own fitted coefficients, despite shared symbols.
 
-A separate reduced-model comparison contrasts the affine map L0 with a band-aware candidate Hyb. This is an additional reduced-model evaluation, not a hypothesis test about market behavior. It uses signed tracking error $e_t=\log(p_t^D/p_t^C)$ and the same normalized flow variable $z_t$. The known external input is $u_{t+1}=-\Delta\log p^C_{t+1}$. Define the signed excess $\phi_\gamma(e)=\operatorname{sgn}(e)\max(|e|-\gamma,0)$ and indicator $I_t=\mathbf{1}(|e_t|>\gamma)$, with the configured band $\gamma=0.003$. The equations are
+A separate reduced-model comparison contrasts the affine map L0 with a band-aware candidate Hyb. This is an additional reduced-model evaluation, not a hypothesis test about market behavior. It uses signed tracking error $e_t=\log(\pD_t/\pC_t)$ and the same normalized flow variable $z_t$. The known external input is $u_{t+1}=-\Delta\log \pC_{t+1}$. Define the signed excess $\phi_\gamma(e)=\operatorname{sgn}(e)\max(|e|-\gamma,0)$ and indicator $I_t=\mathbf{1}(|e_t|>\gamma)$, with the configured band $\gamma=0.003$. The equations are
 \begin{align}
-  \text{L0:}\quad e_{t+1}&=e_t+u_{t+1}+A_{11} e_t+A_{12} z_t,& z_{t+1}&=A_{21} e_t+A_{22} z_t,\\
-  \text{Hyb:}\quad e_{t+1}&=e_t+u_{t+1}+A_{11} e_t+A_{12} z_t+g_e\phi_\gamma(e_t)+h_e z_t I_t,&
-  z_{t+1}&=A_{21} e_t+A_{22} z_t+g_z\phi_\gamma(e_t)+h_z z_t I_t.
+ \mathrm{L0}:\quad
+ \hat e_{t+1}&=e_t+u_{t+1}+A_{11}e_t+A_{12}z_t,\\
+ \hat z_{t+1}&=A_{21}e_t+A_{22}z_t,\\[2pt]
+ \mathrm{Hyb}:\quad
+ \hat e_{t+1}&=e_t+u_{t+1}+A_{11}e_t+A_{12}z_t
+                 +g_e\phi_\gamma(e_t)+h_e z_t I_t,\\
+ \hat z_{t+1}&=A_{21}e_t+A_{22}z_t
+                 +g_z\phi_\gamma(e_t)+h_z z_t I_t.
+ \label{eq:hybrid-predictors}
 \end{align}
 Coefficients are fitted without an intercept and separately for each of the four shared operating conditions. Hyb therefore adds two band-dependent terms per predicted variable; it does not add capacity or withdrawal state branches. The selection grid is seeds 3000--3299, depth 1 and shocks $\pm0.10$. The untouched evaluation uses seeds 4000--4299, depths 0.5 and 2, and shocks $\pm0.05$ and $\pm0.20$. Its primary metric is the seed-level mean rollout MAE in $e$, averaged over the 32 evaluation cells per seed and 20 transitions. Rollout prediction receives the known exogenous CEX path and recursively feeds back predicted $(e,z)$. The paired percentile-bootstrap interval uses 10,000 resamples of the 300 seed units; per-cell contrasts and other state metrics are descriptive secondary outcomes. The evaluation compares reduced-map errors on simulator-generated paths; it does not test real-time forecasting or stability of the complete hybrid system. \ifdefined\blindreviewmode
 The run-specific file names and output metadata are omitted from this anonymous copy.
 \else
-The exact config, source checksums and output contract are in \code{experiments/cex\_dex\_mvp/hybrid\_config.json}.
+The exact config, source checksums and output contract are in \repoartifact{experiments/cex\string_dex\string_mvp/hybrid\string_config.json}{\code{experiments/\allowbreak{}cex\_\allowbreak{}dex\_\allowbreak{}mvp/\allowbreak{}hybrid\_\allowbreak{}config.json}}.
 \fi
 
 The $z_{t+1}$ equation does not receive the next tick's realized stochastic order flow as an input. Its target includes future noise/trend draws that are unobserved by this state-only map; flow-pressure errors are therefore a diagnostic of an incomplete input model, not evidence that the simulator flow is deterministic.
 
 \section{Experimental design}
+\label{sec:experimental-design}
+A factor is a controlled model input; its levels are the selected values. A cell fixes one level of every factor. A grid is the finite set of such cells, and a full factorial includes every combination. Repeating each cell with a seed changes the programmed random orders while retaining those factor levels. Paired cells share a seed schedule. Seeds are replications, not an additional factorial dimension.
+
+The historical THESIS-006 robustness design crosses depth (3 levels), capacity fraction (2), capacity basis (2), order scaling (2), panic policy (2), provider policy (2), shock (3) and band half-width (2): $3\times2\times2\times2\times2\times2\times3\times2=576$ cells. The separate flow/withdrawal design crosses activity (3), provider policy (4), depth (3), capacity (2), shock (3) and panic (2): $3\times4\times3\times2\times3\times2=432$. These designs are distinct from the five-condition core grid in table~\ref{tab:escenarios}.
+
+THESIS-006 is a project work-item identifier, not a sixth theory or model parameter. Its archived factorial protocol \code{0.8.6-r1} identifies the protocol associated with manuscript revision 0.8.6, first protocol revision. Later identifiers such as \code{0.8.9-r3} similarly distinguish a protocol and its revision; they are not parameter values or the current manuscript version. A protocol records the factors, seeds, outcomes and analysis fixed for a particular experiment; a configuration encodes its executable parameter values; a manifest records sources and output checksums. Historical completed experiments below remain distinct from any new THESIS-006 forecast work, which awaits advisor review of targets and representative-agent/ODD assumptions and is not executed here. ODD means Overview, Design concepts and Details, the model-description protocol used in Annex~\ref{sec:odd}.
 
 \begin{table}[htbp]
 \centering
@@ -173,11 +192,11 @@ External volatility $\sigma$ & levels to be defined & candidate, not executed \\
 \toprule
 Set & Seed IDs & Paths & Purpose and evidence status \\
 \midrule
-Proposition 1 & --- & analytic & Exact isolated-pool capacity benchmark under stated assumptions. \\
+\hyperref[sec:prop1-correction]{Proposition 1} & --- & analytic & Exact isolated-pool capacity benchmark under stated assumptions. \\
 Core grid & 1000--1299 & 13\,500 & Paired agent-based simulation across five executed conditions, three depths and three negative shocks; evidence within the synthetic model. \\
 Map fitting & 0--299 & 3\,000 & Fit reduced maps at depth 1 and shocks $\pm0.10$; seeds are disjoint from the core grid. \\
 Engineering sensitivity & 2000--2299 & 40\,500 & Exploratory order-scale and recovery summaries over 15 condition/depth/shock cells. \\
-Question A re-execution & 2000--2299 & 9\,000 & Reuses a subset of the engineering seeds for post-return and mechanism comparisons; not a new Monte Carlo sample. \\
+\hyperref[sec:question-a]{Question A} re-execution & 2000--2299 & 9\,000 & Reuses a subset of the engineering seeds for post-return and mechanism comparisons; not a new Monte Carlo sample. \\
 Capacity follow-up & 3000--3299 & 1\,800 & Targeted no-panic check at one depth, fixed order scale and initial-reserve capacity; the prediction was formed after earlier results. \\
 Hybrid-map selection & 3000--3299 & 2\,400 & Select model features at depth 1 and shocks $\pm0.10$; these IDs also occur in the capacity follow-up at other settings. \\
 Hybrid-map evaluation & 4000--4299 & 9\,600 & Recursive map comparison on held-out cells and seeds; uses the realized future CEX path. \\
@@ -201,16 +220,16 @@ The inventory distinguishes analytic benchmarks, stochastic agent-based experime
 \toprule
 Claim & Evidence type & Limitation \\
 \midrule
-Proposition 1: correction per tick & Exact algebraic result & Requires an isolated, zero-fee pool, fixed reference and no binding inventory limit. \\
-Proposition 2: persistence condition & Sufficient path-wise condition & Requires realized non-arbitrage displacement not to exceed available correction on each tick. A configured ratio above one removes the guarantee but does not force an exit. \\
+\hyperref[sec:prop1-correction]{Proposition 1}: correction per tick & Exact algebraic result & Requires an isolated, zero-fee pool, fixed reference and no binding inventory limit. \\
+\hyperref[sec:prop2-persistence]{Proposition 2}: persistence condition & Sufficient path-wise condition & Requires realized non-arbitrage displacement not to exceed available correction on each tick. A configured ratio above one removes the guarantee but does not force an exit. \\
 Forced-exit corollary & Sufficient path-wise condition & Requires an initially in-band state and net displacement above available correction plus two band half-widths; it is not a probability claim. \\
 Core tracking results & Paired Monte Carlo paths & Describe the programmed zero-fee model and tested grid; they are not market estimates. \\
-Question A: withdrawal and return & Exploratory re-execution and sensitivity analysis & The re-execution reuses engineering seeds and conditions post-return outcomes on recovery; it does not identify a general causal effect. \\
-No-panic capacity check & Deterministic rule check in one configuration & Checks implementation against Proposition 2; it is not an independent sample or confidence interval. Seed IDs overlap with hybrid-map selection. \\
-Question B: reduced maps & Held-out simulator paths & Evaluation is internal to the simulator; recursive hybrid-map evaluation uses the realized future CEX path. \\
+\hyperref[sec:question-a]{Question A}: withdrawal and return & Exploratory re-execution and sensitivity analysis & The re-execution reuses engineering seeds and conditions post-return outcomes on recovery; it does not identify a general causal effect. \\
+No-panic capacity check & Deterministic rule check in one configuration & Checks implementation against \hyperref[sec:prop2-persistence]{Proposition 2}; it is not an independent sample or confidence interval. Seed IDs overlap with hybrid-map selection. \\
+\hyperref[sec:question-b]{Question B}: reduced maps & Held-out simulator paths & Evaluation is internal to the simulator; recursive hybrid-map evaluation uses the realized future CEX path. \\
 THESIS-006 factorial & Frozen fresh-seed factorial & Estimates interactions across 576 specified cells; it does not test market behavior or pressure-ratio prediction. \\
 Pressure-ratio prediction check & Held-out synthetic prediction & The fixed ratio did not improve log loss over the additive raw-input model and worsened Brier score. Scores condition on eligible recovery paths and do not establish market predictability. \\
-Realized-flow ratio check & Held-out synthetic prediction on a fresh seed and cell split & The event-level ratio did not improve the prespecified raw-input model; both score differences had intervals spanning zero. Coverage is conditional on sustained recovery and five follow-up ticks. \\
+Realized-flow ratio check & Held-out synthetic prediction on a fresh seed and cell split & The event-level ratio did not improve the prespecified raw-input model; the log-loss difference interval spans zero, while the Brier-score interval is positive, favoring raw inputs. Coverage is conditional on sustained recovery and five follow-up ticks. \\
 Stochastic-flow / withdrawal sweep & Frozen synthetic factorial, 432 cells and 300 fresh confirmation seeds & Withdrawal and activity contrasts vary in magnitude by context; recovery and five-tick coverage are incomplete. No market-calibrated or universal threshold is identified. \\
 \bottomrule
 \end{tabularx}
@@ -231,12 +250,12 @@ Exploration uses seeds 0 to 299, depth 1 and shocks $\pm0.10$. The separate eval
 \toprule
 Metric & Definition & Use \\
 \midrule
-Excess area $A$ & Sum of absolute excess error over 20 ticks & Descriptive Proposition 1; compare with ideal benchmark \\
-Post-recovery area $A_{\mathrm{post}}$ & $\sum_{t>t_c}(|e_t|-\gamma)_+$ & Primary exploratory Question A outcome \\
-Post-recovery peak $P_{\mathrm{post}}$ & $\max_{t>t_c}(|e_t|-\gamma)_+$ & Secondary exploratory Question A outcome \\
+Excess area $A$ & Sum of absolute excess error over 20 ticks & Descriptive \hyperref[sec:prop1-correction]{Proposition 1}; compare with ideal benchmark \\
+Post-recovery area $A_{\mathrm{post}}$ & $\sum_{t>t_c}(|e_t|-\gamma)_+$ & Primary exploratory \hyperref[sec:question-a]{Question A} outcome \\
+Post-recovery peak $P_{\mathrm{post}}$ & $\max_{t>t_c}(|e_t|-\gamma)_+$ & Secondary exploratory \hyperref[sec:question-a]{Question A} outcome \\
 Departure episodes & Contiguous out-of-band end-of-tick observations after $t_c$ & Descriptive mechanism diagnosis \\
-Prediction error & One-tick MAE over 20 ticks & Held-out Question B map comparison \\
-Sustained return & Two consecutive ticks with $|e_t|\le\gamma$ & Question A outcome \\
+Prediction error & One-tick MAE over 20 ticks & Held-out \hyperref[sec:question-b]{Question B} map comparison \\
+Sustained return & Two consecutive ticks with $|e_t|\le\gamma$ & \hyperref[sec:question-a]{Question A} outcome \\
 Five-tick eligibility & Sustained return with five subsequent ticks observed within the horizon & Denominator for post-return outcomes \\
 Five-tick departure & Any follow-up tick outside the band; report the assigned-path and eligible-path rates separately & Secondary persistence outcome \\
 Realized signed-flow index $z_t$ & Signed noise/trend/panic net-buy input divided by the initial $Y$ reserve; excludes arbitrage & Event-level mechanism diagnostic \\
@@ -256,7 +275,7 @@ For post-recovery metrics, $t_c$ is the second recorded end-of-tick state in the
 \subsection{Question A: paired post-return comparison}
 \label{sec:question-a-method}
 
-Question A's paired re-execution uses 9\,000 paths from seed IDs 2000--2299, as listed in table~\ref{tab:experiment-inventory}. It compares static high-capacity arbitrage with the one-time withdrawal rule across three depths and three shocks, then adds shallow-depth controls for disabling panic and fixing the arbitrage cap to its initial-reserve amount. The no-panic arm retains trend-following orders. Under the fixed-cap control, the maximum input is $\min(c x_{\mathrm{initial}},x_{\mathrm{active}})$ for the asset being traded.
+\hyperref[sec:question-a]{Question A}'s paired re-execution uses 9\,000 paths from seed IDs 2000--2299, as listed in table~\ref{tab:experiment-inventory}. It compares static high-capacity arbitrage with the one-time withdrawal rule across three depths and three shocks, then adds shallow-depth controls for disabling panic and fixing the arbitrage cap to its initial-reserve amount. The no-panic arm retains trend-following orders. Under the fixed-cap control, the maximum input is $\min(c x_{\mathrm{initial}},x_{\mathrm{active}})$ for the asset being traded.
 
 The primary exploratory outcome is the paired difference in accumulated error outside the band after sustained return, $A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$. A pair is included only if both paths return and each has at least one later tick. Percentile-bootstrap intervals resample eligible seeds; return coverage and the number of eligible pairs are reported alongside the conditional contrast. This outcome describes recovered paths and is not a whole-grid causal effect; the evidence status and seed reuse are summarized in table~\ref{tab:evidence-status}.
 
@@ -280,6 +299,7 @@ The post-hoc protocol 0.8.10-r2 uses the same 576-cell hash split as the earlier
 The seed is the Monte Carlo replication unit. Cells are averaged within each seed, and paired mean and median differences are reported with percentile-bootstrap intervals from 10\,000 resamples \cite{efron1979bootstrap}. These intervals characterize variability in the programmed random order process under fixed rules and levels; they do not represent uncertainty across real markets. The previous 20\,000-draw sign-flip tests returned the minimum resolvable value for all three reported contrasts; Holm adjustment therefore gave the same floor-level value for each. Those p-values and the earlier sample-size targets are omitted from interpretation because they add no information about effect size or model scope. The archived run products remain available for reproducibility.
 
 \section{Verification, validation and traceability}
+The repository is cited as a research artifact in the bibliography \cite{calderon2026repository}. Specific file and directory mentions use descriptive hyperlinks to a fixed Git commit, so a reader can inspect the same published artifact even when the main branch changes. Tables and figures point to their data and run manifests; commands are instructions for regeneration, not substitutes for citations. The linked source revision predates this editorial candidate; it identifies the existing experimental artifacts, not a new release. Anonymous copies suppress repository URLs.
 
 Verification comprises nine automatic checks (annex~\ref{sec:verificacion}), combining mechanical identities and bounds with configured-rule and paired-run consistency checks. Some checks restate expected behavior encoded in the rules; passing them is not independent support for causal claims.
 

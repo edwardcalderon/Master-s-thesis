@@ -1,0 +1,118 @@
+{
+  "protocol_version": "0.8.9-r2",
+  "analysis_version": "1.0.0",
+  "model_version": "0.4.0",
+  "noise_activity_probabilities": [
+    0.35,
+    0.7,
+    1.0
+  ],
+  "noise_order_fraction_at_depth_one": 0.004,
+  "withdrawal_policies": [
+    {
+      "name": "static",
+      "adaptive_lp": false,
+      "trigger": null
+    },
+    {
+      "name": "withdraw_0.01",
+      "adaptive_lp": true,
+      "trigger": 0.01
+    },
+    {
+      "name": "withdraw_0.02",
+      "adaptive_lp": true,
+      "trigger": 0.02
+    },
+    {
+      "name": "withdraw_0.04",
+      "adaptive_lp": true,
+      "trigger": 0.04
+    }
+  ],
+  "depth_scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "capacity_fractions": [
+    0.005,
+    0.03
+  ],
+  "capacity_reference": "current_reserves",
+  "shock_log_returns": [
+    -0.015,
+    -0.025,
+    -0.1
+  ],
+  "panic_enabled": [
+    true,
+    false
+  ],
+  "development_seed_start": 83000,
+  "development_seed_count": 100,
+  "confirmation_seed_start": 83100,
+  "confirmation_seed_count": 300,
+  "excluded_diagnostic_seeds": [
+    999999
+  ],
+  "forbidden_seed_ranges": [
+    [
+      0,
+      300
+    ],
+    [
+      1000,
+      1300
+    ],
+    [
+      2000,
+      2300
+    ],
+    [
+      3000,
+      3300
+    ],
+    [
+      4000,
+      4300
+    ],
+    [
+      5000,
+      5400
+    ],
+    [
+      60000,
+      60400
+    ],
+    [
+      70000,
+      70400
+    ],
+    [
+      80000,
+      80400
+    ]
+  ],
+  "expected_factorial_cells": 432,
+  "expected_development_paths": 43200,
+  "expected_confirmation_paths": 129600,
+  "horizon_ticks": 20,
+  "sustained_band_ticks": 2,
+  "five_tick_followup": 5,
+  "band_tolerance": 1e-12,
+  "confidence_level": 0.95,
+  "inference": "paired seed-cell mean differences with two-sided Student-t intervals; descriptive only",
+  "primary_outcomes": [
+    "maximum_absolute_log_error",
+    "integrated_absolute_excess_error"
+  ],
+  "secondary_outcomes": [
+    "sustained_return_rate",
+    "unconditional_five_tick_departure_rate",
+    "five_tick_followup_coverage",
+    "conditional_five_tick_departure_rate",
+    "realized_signed_flow_summaries",
+    "event_landmark_reserves_and_arbitrage_capacity"
+  ]
+}

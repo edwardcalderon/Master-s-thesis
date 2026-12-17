@@ -167,3 +167,7 @@ console.log(
   activeApproval.id +
   " in English and Spanish.",
 );
+
+// Objectives and analytical propositions share the mandatory approval gate.
+const { checkResearchControl } = await import("./check-research-control.mjs");
+await checkResearchControl();
