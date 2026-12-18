@@ -1,0 +1,59 @@
+\chapter{Objetivos}
+\label{cap:objetivos}
+El objetivo general delimita el alcance; OE1--OE4 especifican los productos necesarios para responder la \hyperref[sec:research-question]{pregunta principal}. «Caracterizar» significa aquí derivar un referente, estimar los contrastes indicados dentro del modelo y medir errores predictivos reservados. No significa validar el comportamiento de mercados reales. El texto de los objetivos se conserva bajo control de cambios; aclarar sus requisitos de evidencia no autoriza a modificar su alcance.
+
+\section{Objetivo general}
+
+% RESEARCH_LOCK:general:BEGIN
+Caracterizar cómo el arbitraje acotado y un retiro único de liquidez especificado afectan el seguimiento de precios en horizonte finito en un modelo CEX/DEX sintético y reproducible, y evaluar con qué precisión las aproximaciones de dos estados describen sus trayectorias del error de seguimiento.
+% RESEARCH_LOCK:general:END
+
+\section{Objetivos específicos}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
+  \item
+% RESEARCH_LOCK:oe1:BEGIN
+Especificar, implementar y verificar el simulador al nivel de agentes, incluidos su orden de eventos, comprobaciones de conservación y registro de procedencia, como base reproducible de las comparaciones analíticas y experimentales.
+% RESEARCH_LOCK:oe1:END
+
+  \item
+% RESEARCH_LOCK:oe2:BEGIN
+Derivar el referente de capacidad de la piscina aislada y cuantificar cómo el seguimiento en horizonte finito bajo las reglas interactivas especificadas difiere de ese referente.
+% RESEARCH_LOCK:oe2:END
+
+  \item
+% RESEARCH_LOCK:oe3:BEGIN
+Cuantificar, dentro del modelo, los contrastes de seguimiento y persistencia después del retorno entre piscinas estáticas y con retiro único en las condiciones preespecificadas de capacidad, profundidad y escala de órdenes, mediante controles pareados e interacciones factoriales, e informar la cobertura de recuperación y seguimiento.
+% RESEARCH_LOCK:oe3:END
+
+  \item
+% RESEARCH_LOCK:oe4:BEGIN
+Comparar las predicciones del exceso de error a un tick de un mapa de dos estados con persistencia y AR(1) escalar, y comparar las predicciones recursivas del error completo de mapas afines y sensibles a la banda en corridas separadas del simulador, explicitando la trayectoria del precio de referencia suministrada.
+% RESEARCH_LOCK:oe4:END
+\end{enumerate}
+El OE1 aporta el simulador verificado y el registro de procedencia para todos los objetivos posteriores; la verificación examina la fidelidad de implementación. El OE2 entrega un resultado algebraico (\hyperref[sec:prop1-correction]{Proposición 1}) y su comparación con trayectorias interactivas (sección~\ref{sec:res-h1}). El OE3 trata la intervención de retiro y la persistencia (\hyperref[sec:question-a]{pregunta A}); el control original de capacidad acoplada no permitía separar capacidad y profundidad, mientras que el factorial posterior de 576 celdas evalúa sus interacciones preespecificadas (sección~\ref{sec:thesis006-factorial}). El OE4 trata la precisión de predicción continua (\hyperref[sec:question-b]{pregunta B}), con objetivo, partición de evaluación y referente definidos por separado para las comparaciones a un tick y recursivas. Un resultado nulo o desfavorable también puede cumplir un objetivo; mejorar la predicción no es un requisito de aceptación.
+
+Una revisión sustantiva de cualquier objetivo, pregunta de investigación o afirmación analítica requiere aprobación explícita del autor y un registro acumulativo que conserve los textos anterior y propuesto, la justificación y la evidencia de aprobación. Las alternativas propuestas permanecen fuera de los objetivos aprobados hasta registrar esa decisión.
+
+\section{Correspondencia entre objetivos, afirmaciones y evidencia}
+
+La tabla~\ref{tab:oe-h} relaciona cada objetivo con su proposición analítica o pregunta de evaluación. El OE1 es instrumental.
+
+\begin{table}[H]
+\centering
+\caption{Correspondencia entre objetivos específicos, afirmaciones, método y evidencia.}
+\label{tab:oe-h}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Objetivo & Afirmación & Método & Evidencia \\
+\midrule
+OE1 & Instrumental & Especificación, invariantes y registro de ejecuciones & Nueve verificaciones de invariantes; ID y sumas de verificación (anexo~\ref{cap:anexos}) \\
+OE2 & \hyperref[sec:prop1-correction]{Proposición 1}, analítica & Paso de capacidad y ticks ideales hasta la banda en forma cerrada; comparación con la grilla simulada & $2\log(1+c)$ por tick aislado; resúmenes simulados de recuperación (sección~\ref{sec:res-h1}) \\
+OE3 & \hyperref[sec:prop2-persistence]{Proposición 2}; \hyperref[sec:question-a]{pregunta A}, exploratoria & Comparación pareada de la regla de retiro, escala de órdenes y control de pánico; interacciones factoriales con capacidad y profundidad & Contrastes por celda y persistencia de la recuperación (secciones~\ref{sec:res-h2}, \ref{sec:engineering-sensitivity} y~\ref{sec:thesis006-factorial}) \\
+OE4 & Pregunta B, comparación de modelos & Predicción de trayectorias de error en corridas no usadas para el ajuste, frente a referencias simples & Error frente a persistencia y AR(1) escalar; resultado del mapa sensible a la banda en simulación recursiva (sección~\ref{sec:res-h3}) \\
+\bottomrule
+\end{tabularx}
+\end{table}

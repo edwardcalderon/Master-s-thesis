@@ -4,6 +4,12 @@ The thesis author requested this control on 2026-12-13. Existing objective and r
 
 `thesis/research-control.json` stores complete English/Spanish snapshots of the general objective, OE1–OE4, both propositions, and the three questions. Each subsequent record preserves the previous record and stores the complete replacement snapshot, date, reason, decision provenance and explicit approval evidence. The existing `thesis/question-control.json` question history remains intact and must also be updated when questions change. Both checks run through `pnpm thesis:questions:check`, `pnpm language:check`, PDF builds and release verification. The source archive retains both ledgers.
 
+## Approved thesis title
+
+The title in the Faculty Council-approved proposal (July 2026; source document supplied as `propuesta_tesis_micromundo_cex_dex-1.pdf`) is **“Micromundo de simulación multi-agente para el análisis de dinámicas emergentes de liquidez, arbitraje y riesgo en mercados cripto híbridos CEX/DEX.”** This Spanish wording is the controlling title. The English title used in the bilingual manuscript is only its translation: **“Agent-Based Simulation Microworld for Analyzing Emergent Liquidity, Arbitrage, and Risk Dynamics in Hybrid CEX/DEX Crypto Markets.”** Keep this title in every manuscript revision unless the thesis advisory committee or Faculty Council gives explicit written authorization to change it. A change to the research question or objectives does not itself authorize a title change.
+
+Repository change-control approval and institutional academic approval are separate. A `research-control.json` record or GitHub approval token only records the repository workflow; it does not replace any approval required from the directors, advisory committee or Faculty. The objective and question wording carried forward from v0.8.18 is being submitted for that institutional review. The v0.8.19 local candidate is prepared to make the title correction and proposed wording reviewable; its preparation is not evidence that those academic changes were approved or published.
+
 ## Propose and approve a change
 
 1. Keep a proposed revision outside the active locked manuscript text. Record the old text or its baseline record, exact proposed English and Spanish text, reason, impact on scope/methods/results, and whether further advisor review is needed. The initial proposals are in [the editorial review](../thesis/editorial-reviews/2026-12-13.md).

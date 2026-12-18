@@ -1,6 +1,6 @@
 # Master Thesis Lab
 
-**Price Tracking under Bounded Arbitrage: A Synthetic CEX/DEX Agent-Based Study.** An open, reproducible research workspace: the bilingual thesis manuscript, the simulator and evidence behind it, a public research site, notebooks, and the release tooling that keeps all of them in step.
+**Agent-Based Simulation Microworld for Analyzing Emergent Liquidity, Arbitrage, and Risk Dynamics in Hybrid CEX/DEX Crypto Markets.** An open, reproducible research workspace: the bilingual thesis manuscript, the simulator and evidence behind it, a public research site, notebooks, and the release tooling that keeps all of them in step.
 
 English is the primary language of the project, site, and documentation; every manuscript revision ships with a required Spanish edition. [Leer este resumen en español](README.es.md) · [Public site](https://edwardcalderon.github.io/Master-s-thesis/) · [Thesis status and evidence](thesis/README.md)
 
@@ -84,25 +84,26 @@ The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprin
 - **Governance.** As of 2026-12-17 the GitHub API reports `main` as unprotected with no rulesets. An administrator must require the release-verification check before relying on it as a merge gate. Release PRs are reviewed from a temporary branch; `main` is never tagged before merge.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.23`
+**Workspace/editorial UI version:** `v0.1.24`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 
 <!-- versioning:manuscript:start -->
-## 📄 Manuscript Changes (v0.8.18)
+## 📄 Manuscript Changes (v0.8.19)
 
 ### Summary
 
-- Adopt the five approved objective rewordings (general objective and OE1-OE4) as research decision RC-2026-12-17-objective-wording, approved by the main maintainer. The general objective leads with the scientific outcome; OE1 states the simulator deliverable and its verification criteria; OE2 separates the derived isolated-pool benchmark from the simulated comparison; OE3 aligns with the completed 576-cell factorial; OE4 states the distinct prediction targets and horizons and the known-future-reference-path limitation. Dependent text is aligned. No research question, proposition, factor level, result or forecast-work authorization changes.
+- Restore the approved proposal title and prepare current objective and question wording for directors' review
 
 For the full manuscript history, see [thesis/CHANGELOG.md](./thesis/CHANGELOG.md) and the [bilingual PDF archive](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
 
-## 📋 Latest Changes (v0.1.23)
+## 📋 Latest Changes (v0.1.24)
 
 ### Summary
 
-- Bilingual evidence explorer with paired contrasts, recovery grids, eligibility counts and source-linked JSON downloads
+- Restore the approved proposal title and prepare current objective and question wording for directors' review
+- Synchronize bilingual site and citation metadata with the approved thesis title
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 

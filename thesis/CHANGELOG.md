@@ -4,6 +4,12 @@ Revision history of the bilingual thesis manuscript, newest first. Each revision
 
 Manuscript revisions are independent of the workspace/editorial UI version recorded in the root [CHANGELOG.md](../CHANGELOG.md). New entries are written by `pnpm release:patch -- --manuscript`, and the root READMEs mirror the newest one. [Español](CHANGELOG.es.md). An entry describes a revision that is published only once its `manuscript-vX.Y.Z` tag exists on GitHub. Entries before v0.8.17 were backfilled from their archived `SNAPSHOT.md` records; no snapshot or tag exists for v0.8.15 or v0.8.16.
 
+## [v0.8.19] - 2026-12-18
+
+### Summary
+
+- Restore the approved proposal title and prepare current objective and question wording for directors' review
+
 ## [v0.8.18] - 2026-12-18
 
 ### Summary

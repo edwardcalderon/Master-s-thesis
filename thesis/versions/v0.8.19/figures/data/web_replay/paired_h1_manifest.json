@@ -1,0 +1,39 @@
+{
+  "accepted_export_sha256": "b36a507b3d2c6c3b8a65440eac34e023d73f60439fb51c9f6691e737a011464a",
+  "accepted_repeat_match": true,
+  "complete_tick_records_per_case": 21,
+  "fixture": "paired_h1_capacity.json",
+  "fixture_sha256": "26609b980872adee37fe0ef2a527b52461c7d29033fb28baca0c127aee292662",
+  "generation_command": "python3 experiments/cex_dex_mvp/export_paired_h1_web_replay.py",
+  "input_hashes": {
+    "experiments/cex_dex_mvp/THESIS_006_FACTORIAL_PROTOCOL_0.8.6-r1.md": "e0b5e32ca70583114b25016558701a150822ae008c0678b759443ef0610ba2de",
+    "experiments/cex_dex_mvp/abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "experiments/cex_dex_mvp/thesis006_factorial_config.json": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72"
+  },
+  "matched_factor_values": {
+    "adaptive_lp": false,
+    "band_tolerance": 0.003,
+    "capacity_reference": "current_reserves",
+    "depth_scale": 0.5,
+    "order_scaling": "fixed_absolute",
+    "panic_enabled": true,
+    "shock_log_return": -0.015
+  },
+  "path_outcomes_match_accepted_summary": true,
+  "repeat_runs": [
+    "cex-dex-thesis006-factorial-bea95647b5b6-confirmation-20261129T224350Z",
+    "cex-dex-thesis006-factorial-bea95647b5b6-confirmation-20261129T224531Z"
+  ],
+  "run_id": "cex-dex-thesis006-factorial-bea95647b5b6",
+  "schema_version": "1.0.0",
+  "selected_seed": 5101,
+  "selection_rule": "first confirmation seed after the fixed data-preview seed, first factorial factor tuple, and the two frozen capacity levels",
+  "source_commit": "025f8eec7a795ef284042c5602e1eec4acb73177",
+  "source_hashes": {
+    "experiments/cex_dex_mvp/abm.py": "3ef15c40763911e92c72afa020f95739c54fca49db8a183e371a94365875531e",
+    "experiments/cex_dex_mvp/analyze_thesis006_factorial.py": "9a8e8fd71ac10cc47519e9c4c0c4fa5b8219bd7f7fff75529a454ca7f3249287",
+    "experiments/cex_dex_mvp/confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e"
+  },
+  "source_model": "0.4.0",
+  "source_protocol": "0.8.6-r1"
+}

@@ -1,6 +1,6 @@
 # Laboratorio de Tesis de Maestría
 
-**Seguimiento de precios con arbitraje acotado: estudio sintético CEX/DEX basado en agentes.** Un espacio de investigación abierto y reproducible: el manuscrito bilingüe de la tesis, el simulador y la evidencia que lo respaldan, un sitio público de investigación, cuadernos y las herramientas de liberación que mantienen todo sincronizado.
+**Micromundo de simulación multi-agente para el análisis de dinámicas emergentes de liquidez, arbitraje y riesgo en mercados cripto híbridos CEX/DEX.** Un espacio de investigación abierto y reproducible: el manuscrito bilingüe de la tesis, el simulador y la evidencia que lo respaldan, un sitio público de investigación, cuadernos y las herramientas de liberación que mantienen todo sincronizado.
 
 El inglés es el idioma principal del proyecto, el sitio y la documentación; cada revisión del manuscrito incluye una edición obligatoria en español. [Read this overview in English](README.md) · [Sitio público](https://edwardcalderon.github.io/Master-s-thesis/) · [Estado y evidencia de la tesis](thesis/README.es.md)
 
@@ -84,25 +84,26 @@ La carpeta `experiments/cex_dex_preliminary/` y el borrador `thesis/preprint/` d
 - **Gobernanza.** A 2026-12-17 la API de GitHub informa `main` sin protección y sin conjuntos de reglas. Una persona administradora debe exigir la comprobación de verificación de liberación antes de usarla como barrera de fusión. Los PR de liberación se revisan desde una rama temporal; `main` nunca se etiqueta antes de la fusión.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.23`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.24`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 
 <!-- versioning:manuscript:start -->
-## 📄 Cambios del manuscrito (v0.8.18)
+## 📄 Cambios del manuscrito (v0.8.19)
 
 ### Resumen
 
-- Adopta las cinco reformulaciones aprobadas de los objetivos (general y OE1-OE4) como decisión de investigación RC-2026-12-17-objective-wording, aprobada por el mantenedor principal. El objetivo general prioriza el resultado científico; el OE1 explicita el simulador y sus criterios de verificación; el OE2 separa el referente aislado derivado de la comparación simulada; el OE3 se alinea con el factorial completado de 576 celdas; el OE4 precisa los objetivos y horizontes predictivos y la limitación de la trayectoria futura de referencia. Se alinea el texto dependiente. No cambian preguntas, proposiciones, niveles de factores, resultados ni la autorización de trabajo de pronóstico.
+- Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores
 
 Consulta el [historial completo del manuscrito](./thesis/CHANGELOG.es.md) y el [archivo de PDF bilingües](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
 
-## 📋 Últimos cambios (v0.1.23)
+## 📋 Últimos cambios (v0.1.24)
 
 ### Resumen
 
-- Explorador bilingüe de evidencia con contrastes pareados, grillas de recuperación, recuentos de elegibilidad y descargas JSON enlazadas a las fuentes
+- Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores
+- Sincroniza el sitio bilingüe y los metadatos de citación con el título aprobado de la tesis
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 

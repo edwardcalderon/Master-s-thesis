@@ -1,0 +1,75 @@
+{
+  "analysis_note": "Freeze created after validation and diagnostic/synthetic accumulator checks. No r2 development or confirmation research seeds have been run.",
+  "config_file": "flow_withdrawal_sensitivity_config_0.8.9-r2.json",
+  "confirmation_paths": 129600,
+  "confirmation_seed_range_inclusive": [
+    83100,
+    83399
+  ],
+  "development_paths": 43200,
+  "development_seed_range_inclusive": [
+    83000,
+    83099
+  ],
+  "excluded_diagnostic_seeds": [
+    999999
+  ],
+  "factorial_cells": 432,
+  "forbidden_seed_ranges_half_open": [
+    [
+      0,
+      300
+    ],
+    [
+      1000,
+      1300
+    ],
+    [
+      2000,
+      2300
+    ],
+    [
+      3000,
+      3300
+    ],
+    [
+      4000,
+      4300
+    ],
+    [
+      5000,
+      5400
+    ],
+    [
+      60000,
+      60400
+    ],
+    [
+      70000,
+      70400
+    ],
+    [
+      80000,
+      80400
+    ]
+  ],
+  "frozen_at_utc": "2026-11-29T23:55:54.062324+00:00",
+  "model_file": "abm_config.json",
+  "protocol_file": "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r2.md",
+  "protocol_version": "0.8.9-r2",
+  "sha256": {
+    "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r2.md": "cf1676704df832dfc2ec79ff4fc4e109884399a1c8d7fca139c7269131ad58a0",
+    "abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "flow_withdrawal_sensitivity_config_0.8.9-r2.json": "dac579e70f6c1cf25b990016193e7e8c43a34bd8cd03dba5bc4674710fb4eeb6",
+    "run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2",
+    "run_flow_withdrawal_sensitivity.py": "79abbd0ad202895728b04a0c4fff0e5b66eedb5e12ecf7606028688d43c73f90"
+  },
+  "source_files": [
+    "run_flow_withdrawal_sensitivity.py",
+    "abm.py",
+    "confirm.py",
+    "run.py"
+  ]
+}

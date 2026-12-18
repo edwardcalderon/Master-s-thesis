@@ -1,3 +1,10 @@
+## [0.1.24](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.23...v0.1.24) (2026-12-18)
+
+### Summary
+
+- Restore the approved proposal title and prepare current objective and question wording for directors' review
+- Synchronize bilingual site and citation metadata with the approved thesis title
+
 ## [0.1.23](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.22...v0.1.23) (2026-12-18)
 
 ### Summary

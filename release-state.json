@@ -2,18 +2,22 @@
   "schemaVersion": 1,
   "preparedBy": "pnpm release:patch",
   "scopes": [
+    "manuscript",
     "ui"
   ],
-  "workspaceVersion": "0.1.23",
-  "manuscriptRevision": "v0.8.18",
-  "uiCheckpoint": "v34",
+  "workspaceVersion": "0.1.24",
+  "manuscriptRevision": "v0.8.19",
+  "uiCheckpoint": "v35",
   "tags": [
-    "v0.1.23"
+    "v0.1.24",
+    "manuscript-v0.8.19"
   ],
   "summaries": {
-    "ui": "Bilingual evidence explorer with paired contrasts, recovery grids, eligibility counts and source-linked JSON downloads"
+    "manuscript": "Restore the approved proposal title and prepare current objective and question wording for directors' review",
+    "ui": "Synchronize bilingual site and citation metadata with the approved thesis title"
   },
   "summariesEs": {
-    "ui": "Explorador bilingüe de evidencia con contrastes pareados, grillas de recuperación, recuentos de elegibilidad y descargas JSON enlazadas a las fuentes"
+    "manuscript": "Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores",
+    "ui": "Sincroniza el sitio bilingüe y los metadatos de citación con el título aprobado de la tesis"
   }
 }

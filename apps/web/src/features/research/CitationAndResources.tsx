@@ -3,7 +3,7 @@ import type { Locale } from "@tesis/content";
 
 const citation = `@mastersthesis{calderon2026tracking,
   author  = {Calder{\\'o}n Aristiz{\\'a}bal, Edward},
-  title   = {Price Tracking under Bounded Arbitrage: A Synthetic CEX/DEX Agent-Based Study},
+  title   = {Agent-Based Simulation Microworld for Analyzing Emergent Liquidity, Arbitrage, and Risk Dynamics in Hybrid CEX/DEX Crypto Markets},
   school  = {Universidad Nacional de Colombia},
   address = {Medell{\\'i}n, Colombia},
   year    = {2026},

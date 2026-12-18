@@ -1,3 +1,10 @@
+## [0.1.24] - 2026-12-18
+
+### Resumen
+
+- Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores
+- Sincroniza el sitio bilingüe y los metadatos de citación con el título aprobado de la tesis
+
 ## [0.1.23] - 2026-12-18
 
 ### Resumen

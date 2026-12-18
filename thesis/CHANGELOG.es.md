@@ -4,6 +4,12 @@ Historial de revisiones del manuscrito bilingüe de la tesis, de la más recient
 
 Las revisiones del manuscrito son independientes de la versión del espacio de trabajo e interfaz editorial registrada en el [CHANGELOG.es.md](../CHANGELOG.es.md) raíz. Las entradas nuevas las escribe `pnpm release:patch -- --manuscript`, y los README raíz reflejan la más reciente. [English](CHANGELOG.md). Una entrada describe una revisión que solo está publicada cuando existe en GitHub su etiqueta `manuscript-vX.Y.Z`. Las entradas anteriores a v0.8.17 se reconstruyeron a partir de sus registros `SNAPSHOT.md` archivados; no existe instantánea ni etiqueta para v0.8.15 ni v0.8.16.
 
+## [v0.8.19] - 2026-12-18
+
+### Resumen
+
+- Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores
+
 ## [v0.8.18] - 2026-12-18
 
 ### Resumen

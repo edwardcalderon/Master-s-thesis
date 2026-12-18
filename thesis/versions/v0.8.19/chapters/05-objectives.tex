@@ -1,0 +1,59 @@
+\chapter{Objectives}
+\label{cap:objetivos}
+The general objective states the scope; OE1--OE4 specify the deliverables needed to answer the \hyperref[sec:research-question]{main question}. ``Characterize'' here means derive a benchmark, estimate the stated within-model contrasts and measure held-out prediction errors. It does not mean validate real-market behavior. The objective wording below is retained under change control; clarification of its evidence requirements does not authorize changing its scope.
+
+\section{General objective}
+
+% RESEARCH_LOCK:general:BEGIN
+To characterize how bounded arbitrage and a specified one-time liquidity withdrawal affect finite-horizon price tracking in a reproducible synthetic CEX/DEX model, and to evaluate how accurately two-state approximations describe its tracking-error paths.
+% RESEARCH_LOCK:general:END
+
+\section{Specific objectives}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
+  \item
+% RESEARCH_LOCK:oe1:BEGIN
+To specify, implement and verify the agent-level simulator, including its event order, conservation checks and run-provenance record, as the reproducible basis for the analytical and experimental comparisons.
+% RESEARCH_LOCK:oe1:END
+
+  \item
+% RESEARCH_LOCK:oe2:BEGIN
+To derive the isolated-pool capacity benchmark and quantify how finite-horizon tracking under the specified interacting agent rules differs from that benchmark.
+% RESEARCH_LOCK:oe2:END
+
+  \item
+% RESEARCH_LOCK:oe3:BEGIN
+To quantify within-model tracking and post-return persistence contrasts between static and one-time-withdrawal pools across the prespecified capacity, depth and order-scaling conditions, using paired controls and factorial interactions while reporting recovery and follow-up coverage.
+% RESEARCH_LOCK:oe3:END
+
+  \item
+% RESEARCH_LOCK:oe4:BEGIN
+To compare one-tick excess-error predictions from a two-state map with persistence and scalar AR(1), and to compare recursive full-error predictions from affine and band-aware maps on separate simulator runs, with the supplied reference-price path stated explicitly.
+% RESEARCH_LOCK:oe4:END
+\end{enumerate}
+OE1 supplies the verified simulator and provenance record used by every later objective; verification concerns implementation fidelity. OE2 has an algebraic deliverable (\hyperref[sec:prop1-correction]{Proposition 1}) and a comparison with interacting paths (section~\ref{sec:res-h1}). OE3 concerns the withdrawal intervention and persistence (\hyperref[sec:question-a]{Question A}); the original coupled-capacity control could not separate capacity and depth, while the subsequent 576-cell factorial evaluates their prespecified interactions (section~\ref{sec:thesis006-factorial}). OE4 concerns continuous prediction accuracy (\hyperref[sec:question-b]{Question B}), with the target, evaluation split and baseline stated separately for one-tick and recursive comparisons. An objective can be fulfilled by a null or unfavorable comparison; improved prediction is not an acceptance requirement.
+
+A substantive revision of any objective, research question or analytical claim requires the author's explicit approval and an append-only decision record containing the previous and proposed wording, rationale and approval evidence. Proposed alternatives remain outside the approved objectives until that decision is recorded.
+
+\section{Correspondence between objectives, claims and evidence}
+
+Table~\ref{tab:oe-h} connects each objective with its analytical proposition or evaluation question. OE1 is instrumental.
+
+\begin{table}[H]
+\centering
+\caption{Correspondence between specific objectives, claims, method and evidence.}
+\label{tab:oe-h}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Objective & Claim & Method & Evidence \\
+\midrule
+OE1 & Instrumental & Specification, invariants and run record & Nine invariant checks; ID and checksums (annex~\ref{cap:anexos}) \\
+OE2 & \hyperref[sec:prop1-correction]{Proposition 1}, analytical & Closed-form capacity step and ideal ticks-to-band; comparison with the simulated grid & $2\log(1+c)$ per isolated tick; simulated recovery summaries (section~\ref{sec:res-h1}) \\
+OE3 & \hyperref[sec:prop2-persistence]{Proposition 2}; \hyperref[sec:question-a]{Question A}, exploratory & Paired comparison of the withdrawal rule, order scaling, and panic control; factorial interactions with capacity and depth & Cell-level contrasts and recovery persistence (sections~\ref{sec:res-h2}, \ref{sec:engineering-sensitivity} and~\ref{sec:thesis006-factorial}) \\
+OE4 & \hyperref[sec:question-b]{Question B}, model comparison & Prediction of tracking-error paths on runs excluded from fitting, against simple baselines & Error versus persistence and scalar AR(1); band-aware recursive-simulation result (section~\ref{sec:res-h3}) \\
+\bottomrule
+\end{tabularx}
+\end{table}

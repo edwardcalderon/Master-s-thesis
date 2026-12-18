@@ -1,0 +1,50 @@
+{
+  "run_id": "cex-dex-thesis006-factorial-bea95647b5b6",
+  "stage": "confirmation",
+  "protocol_version": "0.8.6-r1",
+  "analysis_version": "1.0.0",
+  "model_version": "0.4.0",
+  "factorial_cell_count": 576,
+  "seed_range_inclusive": [
+    5100,
+    5399
+  ],
+  "seed_count": 300,
+  "independent_unit": "paired seed; same pre-generated noise schedule across cells",
+  "path_count": 172800,
+  "development_stage_excluded_from_reported_estimates": true,
+  "reported_estimates_use_confirmation_stage_only": true,
+  "primary_outcomes": [
+    "integrated_excess_tracking_error",
+    "maximum_absolute_tracking_error",
+    "unconditional_later_departure",
+    "recovery_coverage",
+    "recovered_conditional_later_departure"
+  ],
+  "confidence_level": 0.95,
+  "interval_note": "descriptive paired-seed t intervals and cell-level Wilson intervals; no significance-only claims",
+  "generated_at_utc": "2026-11-29T22:45:25.478866+00:00",
+  "python_version": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "duration_seconds": 94.82753704300558,
+  "inputs_sha256": {
+    "experiments/cex_dex_mvp/thesis006_factorial_config.json": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72",
+    "experiments/cex_dex_mvp/abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "experiments/cex_dex_mvp/THESIS_006_FACTORIAL_PROTOCOL_0.8.6-r1.md": "e0b5e32ca70583114b25016558701a150822ae008c0678b759443ef0610ba2de"
+  },
+  "sources_sha256": {
+    "experiments/cex_dex_mvp/analyze_thesis006_factorial.py": "9a8e8fd71ac10cc47519e9c4c0c4fa5b8219bd7f7fff75529a454ca7f3249287",
+    "experiments/cex_dex_mvp/abm.py": "3ef15c40763911e92c72afa020f95739c54fca49db8a183e371a94365875531e",
+    "experiments/cex_dex_mvp/confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e"
+  },
+  "outputs_sha256": {
+    "THESIS_006_FACTORIAL_PROTOCOL_0.8.6-r1.md": "e0b5e32ca70583114b25016558701a150822ae008c0678b759443ef0610ba2de",
+    "abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "cell_summary.csv": "1a6a8dc01454ec4f8b5892ddfc7105cb40089d1860696856e515a3f264924810",
+    "contrast_estimates.csv": "aba206f8ae908768708d5049dd38472e78bb9c290dc508f33d55b15cdd46ba09",
+    "path_summary.csv.gz": "b36a507b3d2c6c3b8a65440eac34e023d73f60439fb51c9f6691e737a011464a",
+    "seed_contrasts.csv": "2fa3ee3b6dd5d42dc39368fdcdbbd58ffbff1eb0026929760d00746401028765",
+    "thesis006_factorial_config.json": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72"
+  },
+  "git_commit": "025f8eec7a795ef284042c5602e1eec4acb73177"
+}
