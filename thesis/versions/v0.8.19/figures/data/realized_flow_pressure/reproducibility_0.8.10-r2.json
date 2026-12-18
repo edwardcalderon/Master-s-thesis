@@ -1,0 +1,75 @@
+{
+  "protocol": "0.8.10-r2",
+  "all_numeric_outputs_bytewise_equal": true,
+  "primary_run_id": "cex-dex-pressure-r-prediction-79a450f6c85f",
+  "repeat_run_id": "cex-dex-pressure-r-prediction-79a450f6c85f",
+  "model_fitting_seed_range": [
+    70800,
+    70899
+  ],
+  "confirmation_seed_range": [
+    70900,
+    71199
+  ],
+  "model_fitting_assigned_paths": 42500,
+  "confirmation_assigned_paths": 45300,
+  "primary_and_repeat_files": [
+    {
+      "file": "prediction_cases.csv.gz",
+      "bytes": 6486799,
+      "sha256": "2cf873e2c226cd3a68596af2926eb0975c6d2267d3c2eb25e1a11017720d39d1",
+      "bytewise_equal": true
+    },
+    {
+      "file": "prediction_summary.csv",
+      "bytes": 1252,
+      "sha256": "a36866caa26ab63ab66a8f10c3559d177ef05b950b7f0437e48a7a429b42261f",
+      "bytewise_equal": true
+    },
+    {
+      "file": "prediction_by_cell.csv",
+      "bytes": 36350,
+      "sha256": "19fedd45ac20bae7c7524af4561b3b0cc05b28b62bb01153eff4598f33b8da5a",
+      "bytewise_equal": true
+    },
+    {
+      "file": "prediction_by_seed.csv",
+      "bytes": 38746,
+      "sha256": "88ac78d17903ad3ab072553f5288a052c9f920b521ab9dba62175d5754f6c410",
+      "bytewise_equal": true
+    },
+    {
+      "file": "confirmation_predictions.csv",
+      "bytes": 5187175,
+      "sha256": "edda1915e3e86fb92efb87cfe9051730fbc46f443075e21de2602dcbf2140e7f",
+      "bytewise_equal": true
+    },
+    {
+      "file": "model_coefficients.csv",
+      "bytes": 3666,
+      "sha256": "8a3491a9c70a3a26e161a175d5ee77e7392b2e902b9aa94befa3bcf8a9ce1aee",
+      "bytewise_equal": true
+    }
+  ],
+  "accepted_sources_sha256": {
+    "experiments/cex_dex_mvp/run_realized_flow_pressure_prediction_r2.py": "1c1632cb0544c448d3f2e30f740a448b99eec917fb31c0b100025de338e41df3",
+    "experiments/cex_dex_mvp/analyze_realized_flow_pressure_prediction.R": "5bc8a8e0b7e57e017d135f11ab31c588ee5625c1e341ace91826c383d12c5dc6",
+    "experiments/cex_dex_mvp/abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "experiments/cex_dex_mvp/confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "experiments/cex_dex_mvp/analyze_thesis006_factorial.py": "9a8e8fd71ac10cc47519e9c4c0c4fa5b8219bd7f7fff75529a454ca7f3249287",
+    "experiments/cex_dex_mvp/run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2"
+  },
+  "accepted_inputs_sha256": {
+    "experiments/cex_dex_mvp/REALIZED_FLOW_PRESSURE_PROTOCOL_0.8.10-r2.md": "1e3fcda31fe9e0370ee1053ac585968ff80480d08abd8379700af021743bb80f",
+    "experiments/cex_dex_mvp/realized_flow_pressure_config_0.8.10-r2.json": "d6ba052b02f02cc5ce0a9dbbcb33fca81e86faf19b1f14504caa1cfc1b91ee75",
+    "experiments/cex_dex_mvp/thesis006_factorial_config.json": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72",
+    "experiments/cex_dex_mvp/abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f"
+  },
+  "excluded_attempt": "0.8.10-r1 seeds 70400-70799, analysis-wrapper provenance failure; not used",
+  "corrected_zero_displacement_cases": {
+    "eligible_fitting_and_confirmation_paths": 74672,
+    "zero_displacement_with_positive_capacity": 33683,
+    "confirmation_paths_with_zero_capacity": 0,
+    "encoding": "R_realized = 0; zero_capacity_realized = 0"
+  }
+}

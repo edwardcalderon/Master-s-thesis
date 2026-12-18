@@ -2,8 +2,8 @@
   "thesis": {
     "shortTitle": "Master Thesis Lab",
     "eyebrow": "CEX/DEX agent-based study",
-    "title": "Price Tracking under Bounded Arbitrage: A Synthetic CEX/DEX Agent-Based Study",
-    "description": "An Agent-Based Experimental Framework and a Reduced-Order Dynamical Model.",
+    "title": "Agent-Based Simulation Microworld for Analyzing Emergent Liquidity, Arbitrage, and Risk Dynamics in Hybrid CEX/DEX Crypto Markets",
+    "description": "A reproducible agent-based microworld for studying hybrid CEX/DEX crypto markets.",
     "abstract": {
       "heading": "Abstract",
       "paragraphs": [
@@ -22,11 +22,11 @@
         "Monte Carlo"
       ]
     },
-    "version": "0.1.23",
+    "version": "0.1.24",
     "state": "Foundation",
     "location": "Colombia · distributed research project",
     "license": "CC BY-NC 4.0 · source available",
-    "manuscriptRevision": "v0.8.18"
+    "manuscriptRevision": "v0.8.19"
   },
   "notebooks": [
     {

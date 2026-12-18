@@ -1,0 +1,11 @@
+protocol=0.8.8-r2
+R=R version 4.3.3 (2024-02-29)
+cases_sha256=e39370b1fd16faceedc79a1c247584658d02e48af4fb06ee0cf37cdddec945a0
+analyzer_sha256=d66504627cc2601d83d64c63e1c286b2bf20f0fe8d34ace476d025376944cbbb
+eligible_training_paths=35065
+eligible_confirmation_paths=38502
+confirmation_seed_clusters=300
+zero_capacity_confirmation_paths=0
+primary_decision_met=FALSE
+bootstrap_seed=20611129
+bootstrap_resamples=2000

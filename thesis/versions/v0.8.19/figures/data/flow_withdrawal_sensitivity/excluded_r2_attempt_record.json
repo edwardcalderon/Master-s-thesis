@@ -1,0 +1,24 @@
+{
+  "accepted_analysis_outputs": false,
+  "failure": "The runner completed simulation paths but failed while writing confirmation_paired_contrasts.csv because rows from different contrast families had different factor columns and the writer used only the first row schema.",
+  "failure_log_sha256": "4192f7b14b987a368f367a84e604c559e1229ade33df00402adac1d4e5f0a9a5",
+  "protocol_version": "0.8.9-r2",
+  "r2_runner_sha256": "79abbd0ad202895728b04a0c4fff0e5b66eedb5e12ecf7606028688d43c73f90",
+  "run_id": "flow-withdrawal-primary-332e67b52c79",
+  "run_label": "primary",
+  "seeds_excluded": {
+    "confirmation": [
+      83100,
+      83399
+    ],
+    "development": [
+      83000,
+      83099
+    ]
+  },
+  "stages_completed_before_export_failure": {
+    "confirmation_paths": 129600,
+    "development_paths": 43200
+  },
+  "superseded_by": "0.8.9-r3"
+}

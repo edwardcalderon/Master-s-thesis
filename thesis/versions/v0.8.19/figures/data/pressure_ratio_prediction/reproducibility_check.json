@@ -1,0 +1,73 @@
+{
+  "protocol_version": "0.8.8-r2",
+  "primary_result": "The ratio feature did not meet the prespecified incremental-utility criterion.",
+  "model_fitting_seed_range": [
+    70000,
+    70099
+  ],
+  "confirmation_seed_range": [
+    70100,
+    70399
+  ],
+  "model_fitting_paths": 42500,
+  "confirmation_paths": 45300,
+  "model_fitting_eligible_paths": 35065,
+  "confirmation_eligible_paths": 38502,
+  "confirmation_recovery_coverage": 0.849933774834437,
+  "confirmation_outcome_rate_among_eligible": 0.379330943847073,
+  "raw_logloss": 0.145256193238691,
+  "augmented_logloss": 0.145425205298868,
+  "delta_logloss_augmented_minus_raw": 0.000169012060176549,
+  "delta_logloss_seed_cluster_bootstrap_95ci": [
+    -0.000321492078072126,
+    0.00061812899725241
+  ],
+  "raw_brier": 0.0431755873083742,
+  "augmented_brier": 0.0434370437856611,
+  "delta_brier_augmented_minus_raw": 0.000261456477286897,
+  "delta_brier_seed_cluster_bootstrap_95ci": [
+    0.000126918599957883,
+    0.000401410421479873
+  ],
+  "zero_capacity_eligible_confirmation_paths": 0,
+  "confirmation_seed_clusters": 300,
+  "first_run_id": "cex-dex-pressure-r-prediction-5ea32fe22cc4",
+  "repeat_run_id": "cex-dex-pressure-r-prediction-5ea32fe22cc4",
+  "numeric_outputs_bytewise_equal": {
+    "prediction_cases.csv.gz": {
+      "sha256": "e39370b1fd16faceedc79a1c247584658d02e48af4fb06ee0cf37cdddec945a0",
+      "bytes": 5545193,
+      "bytewise_equal": true
+    },
+    "prediction_summary.csv": {
+      "sha256": "61b47351c3a504692a2053c0065da018eda7e1a876e8e413cd7919864bf86cab",
+      "bytes": 1244,
+      "bytewise_equal": true
+    },
+    "prediction_by_cell.csv": {
+      "sha256": "42a016ad26d3b9fc71cac44d94ccb9234d96a44849bf9c66c8a46c68496a6720",
+      "bytes": 36590,
+      "bytewise_equal": true
+    },
+    "prediction_by_seed.csv": {
+      "sha256": "f325353d20deb13c9ec28429ba2652b032c14dcc40fd6f4f5221657fb850226b",
+      "bytes": 38738,
+      "bytewise_equal": true
+    },
+    "confirmation_predictions.csv": {
+      "sha256": "5adf0ce07c28a7b21c18c2cf265b907a0311e5a9598f6bd4ad32e770a3bead22",
+      "bytes": 5149584,
+      "bytewise_equal": true
+    },
+    "model_coefficients.csv": {
+      "sha256": "2c920c418dbdd0284a884b9dd7e572810e6d4a8da37a36270651c0b3d72617ca",
+      "bytes": 3653,
+      "bytewise_equal": true
+    },
+    "analysis_manifest.txt": {
+      "sha256": "d8870067395d590b49770b92be5b283831a6aaa62c25de376d02019201e057e6",
+      "bytes": 414,
+      "bytewise_equal": true
+    }
+  }
+}

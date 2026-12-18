@@ -2,8 +2,8 @@
   "thesis": {
     "shortTitle": "Laboratorio de tesis",
     "eyebrow": "Estudio CEX/DEX basado en agentes",
-    "title": "Seguimiento de precios con arbitraje acotado: estudio sintético CEX/DEX basado en agentes",
-    "description": "Un marco experimental basado en agentes y un modelo dinámico reducido.",
+    "title": "Micromundo de simulación multi-agente para el análisis de dinámicas emergentes de liquidez, arbitraje y riesgo en mercados cripto híbridos CEX/DEX",
+    "description": "Un micromundo reproducible basado en agentes para estudiar mercados cripto híbridos CEX/DEX.",
     "abstract": {
       "heading": "Resumen",
       "paragraphs": [
@@ -22,11 +22,11 @@
         "Monte Carlo"
       ]
     },
-    "version": "0.1.23",
+    "version": "0.1.24",
     "state": "Fundación",
     "location": "Colombia · proyecto de investigación distribuido",
     "license": "CC BY-NC 4.0 · fuentes disponibles",
-    "manuscriptRevision": "v0.8.18"
+    "manuscriptRevision": "v0.8.19"
   },
   "notebooks": [
     {

@@ -4,6 +4,12 @@ El autor solicitó este control el 2026-12-13. Se conserva el texto de los objet
 
 `thesis/research-control.json` conserva instantáneas completas en inglés y español del objetivo general, OE1–OE4, las dos proposiciones y las tres preguntas. Los registros posteriores deben conservar la historia y guardar el nuevo texto completo, fecha, razón, procedencia y evidencia de aprobación explícita. El historial anterior de `thesis/question-control.json` se mantiene; cambiar preguntas requiere actualizar ambos controles. Las comprobaciones se ejecutan con `pnpm thesis:questions:check`, `pnpm language:check`, la compilación de PDF y la verificación de publicación. El archivo del manuscrito conserva ambos registros.
 
+## Título aprobado de la tesis
+
+El título incluido en la propuesta aprobada por el Consejo de Facultad (julio de 2026; documento fuente suministrado como `propuesta_tesis_micromundo_cex_dex-1.pdf`) es **«Micromundo de simulación multi-agente para el análisis de dinámicas emergentes de liquidez, arbitraje y riesgo en mercados cripto híbridos CEX/DEX»**. Esta redacción en español es el título rector. El título en inglés usado en el manuscrito bilingüe es solo su traducción: **“Agent-Based Simulation Microworld for Analyzing Emergent Liquidity, Arbitrage, and Risk Dynamics in Hybrid CEX/DEX Crypto Markets.”** Se debe conservar este título en todas las revisiones, salvo autorización explícita y escrita del comité asesor de tesis o del Consejo de Facultad. Cambiar la pregunta de investigación o los objetivos no autoriza por sí solo cambiar el título.
+
+La aprobación del control de cambios del repositorio y la aprobación académica institucional son distintas. Un registro en `research-control.json` o un token de aprobación de GitHub solo deja constancia del flujo del repositorio; no reemplaza las aprobaciones que puedan exigir los directores, el comité asesor o la Facultad. La redacción de objetivos y preguntas que viene de la v0.8.18 se presenta para esa revisión institucional. La candidata local v0.8.19 permite revisar la corrección del título y la redacción propuesta; prepararla no demuestra que esos cambios académicos hayan sido aprobados o publicados.
+
 ## Procedimiento
 
 1. Mantener la propuesta fuera de los bloques activos protegidos. Registrar el texto anterior o su línea base, el texto propuesto exacto en ambos idiomas, razón, impacto sobre alcance/métodos/resultados y necesidad de revisión del director. Las primeras propuestas están en [la revisión editorial](../../thesis/editorial-reviews/2026-12-13.md).

@@ -36,6 +36,7 @@ These folders preserve source checkpoints for the web interface. They do not rep
 - `v32/` records Fix notebook opening and include the JupyterHub proxy. (workspace/editorial UI 0.1.21; manuscript v0.8.14).
 - `v33/` records Fix public JupyterLite kernel selection (workspace/editorial UI 0.1.22; manuscript v0.8.14).
 - `v34/` records Bilingual evidence explorer with paired contrasts, recovery grids, eligibility counts and source-linked JSON downloads (workspace/editorial UI 0.1.23; manuscript v0.8.18).
+- `v35/` records Synchronize bilingual site and citation metadata with the approved thesis title (workspace/editorial UI 0.1.24; manuscript v0.8.19).
 - `current.json` identifies the active UI checkpoint. It also records synchronized project/manuscript versions.
 
 Keep released checkpoint folders unchanged. Use `pnpm release:patch -- --ui --ui-summary "..."` to capture the live `src/` tree in the next checkpoint. Manuscript-only patches leave the UI checkpoint unchanged.
