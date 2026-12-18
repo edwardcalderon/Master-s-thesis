@@ -120,10 +120,11 @@ considerar el flujo una barrera de fusión.
 changelog del manuscrito y la compilación y el diseño de los PDF bilingües. La
 verificación activada por etiqueta, CI de App y la publicación en Pages se ejecutan en CI.
 
-Los issues #14 y #23 siguen abiertos; el #15 sigue cerrado tras aprobar la auditoría del
-manuscrito v0.8.13 y su reproducción limpia. El #23 es la lista canónica de continuación;
-no se debe crear un issue duplicado. Una versión solo de interfaz no satisface ni cierra el
-#14. DATA-001 permanece pausada; no se recopilaron ni analizaron datos de mercado.
+El issue [#44](https://github.com/edwardcalderon/Master-s-thesis/issues/44) es el seguimiento único abierto del trabajo pendiente; el #14, #23,
+#39 y #42 se cerraron como reemplazados y conservan su historial. El #15 sigue cerrado tras
+aprobar la auditoría del manuscrito v0.8.13 y su reproducción limpia. No se debe crear un
+tracker duplicado. Una versión solo de interfaz no satisface ni cierra ningún punto del
+#44. DATA-001 permanece pausada; no se recopilaron ni analizaron datos de mercado.
 THESIS-006 todavía requiere la revisión de la dirección sobre ambos objetivos de
 pronóstico y los supuestos de agentes representativos/ODD; el protocolo no está congelado
 y no se autoriza ninguna ejecución nueva.

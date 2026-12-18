@@ -6,7 +6,7 @@
 - **Updated:** 2026-12-02; active published manuscript v0.8.14.
 - **Focus:** CURRENT FOCUS
 - **Scope:** Follow up the completed first hybrid comparison in THESIS-005 and the exploratory H2 mechanism pilot reported in manuscript v0.8.4 and the subsequent v0.8.11 source audit.
-- **GitHub tracking:** canonical continuation tracker [#23 — thesis validation, App operations, and evidence UX](https://github.com/edwardcalderon/Master-s-thesis/issues/23). Issue #14 is open as the acceptance record for unresolved validation and robustness work. Issue #18 is closed as a duplicate tracker; its forecast/state/stability work remains in #23. Issue #15 is closed after the v0.8.13 manuscript and reproducibility acceptance audit. Issue #12 is historical tracking.
+- **GitHub tracking:** consolidated tracker [#44 — remaining work: thesis validation, App operations, evidence site and governance](https://github.com/edwardcalderon/Master-s-thesis/issues/44), which superseded #23 and #14 (both closed and kept as the audit record) on 2026-12-17. Issue #18 is closed as a duplicate tracker; its forecast/state/stability work remains in #44, section 2. Issue #15 is closed after the v0.8.13 manuscript and reproducibility acceptance audit. Issue #12 is historical tracking.
 
 ## Goal
 
@@ -80,7 +80,7 @@ pressure-to-capacity diagnostic.
 - SIM-001 remains responsible for browser evidence and accessibility handoff; SIM-002
   remains the separate 3D replay/sandbox task.
 - The shared persistent/evolutionary world is explicitly deferred from the current
-  thesis and #14 acceptance scope; it is outside this task. Reopening it requires a
+  thesis and the former #14 acceptance scope (now #44, section 6); it is outside this task. Reopening it requires a
   distinct model, hypotheses, data/state retention design, research scope, and advisor
   approval.
 

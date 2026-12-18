@@ -5,6 +5,7 @@
 - **Focus:** Secondary implementation track; THESIS-001 remains the current focus.
 - **Started:** 2026-11-13
 - **Updated:** 2026-12-03; production UI v0.1.18/checkpoint v29 and manuscript v0.8.14. PR #30 merged; tag verification, App CI, and Pages deployment passed. Current `main` release verification passes all 20 gates. Targeted deployed skip-link check passed; full assistive-technology and physical-device checks remain open.
+- **Tracking:** open acceptance items formerly in #14 and #23 are consolidated in [#44](https://github.com/edwardcalderon/Master-s-thesis/issues/44) (2026-12-17); dated entries below keep their original issue references as history.
 
 ## Goal
 

@@ -117,9 +117,10 @@ workflow as a merge gate.
 the bilingual PDF builds and layout checks. Tag-triggered release verification, app CI,
 and Pages deployment run in CI.
 
-Issues #14 and #23 remain open; #15 remains closed after its v0.8.13 manuscript and
-clean-reproduction acceptance audit. #23 is the canonical continuation checklist; do not
-create a duplicate issue. A UI-only release does not satisfy or close #14. DATA-001
+Issue [#44](https://github.com/edwardcalderon/Master-s-thesis/issues/44) is the single open tracker for remaining work; #14, #23, #39 and #42
+were closed as superseded and keep their history. #15 remains closed after its v0.8.13
+manuscript and clean-reproduction acceptance audit. Do not create a duplicate tracker. A
+UI-only release does not satisfy or close any item in #44. DATA-001
 remains paused; no market data were collected or analyzed. THESIS-006 still lacks advisor
 review of both forecast targets and representative-agent/ODD assumptions, the protocol
 is not frozen, and no new run is authorized.
