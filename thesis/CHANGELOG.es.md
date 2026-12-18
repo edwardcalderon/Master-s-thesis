@@ -4,6 +4,12 @@ Historial de revisiones del manuscrito bilingüe de la tesis, de la más recient
 
 Las revisiones del manuscrito son independientes de la versión del espacio de trabajo e interfaz editorial registrada en el [CHANGELOG.es.md](../CHANGELOG.es.md) raíz. Las entradas nuevas las escribe `pnpm release:patch -- --manuscript`, y los README raíz reflejan la más reciente. [English](CHANGELOG.md). Una entrada describe una revisión que solo está publicada cuando existe en GitHub su etiqueta `manuscript-vX.Y.Z`. Las entradas anteriores a v0.8.17 se reconstruyeron a partir de sus registros `SNAPSHOT.md` archivados; no existe instantánea ni etiqueta para v0.8.15 ni v0.8.16.
 
+## [v0.8.18] - 2026-12-18
+
+### Resumen
+
+- Adopta las cinco reformulaciones aprobadas de los objetivos (general y OE1-OE4) como decisión de investigación RC-2026-12-17-objective-wording, aprobada por el mantenedor principal. El objetivo general prioriza el resultado científico; el OE1 explicita el simulador y sus criterios de verificación; el OE2 separa el referente aislado derivado de la comparación simulada; el OE3 se alinea con el factorial completado de 576 celdas; el OE4 precisa los objetivos y horizontes predictivos y la limitación de la trayectoria futura de referencia. Se alinea el texto dependiente. No cambian preguntas, proposiciones, niveles de factores, resultados ni la autorización de trabajo de pronóstico.
+
 ## [v0.8.17] - 2026-12-13
 
 ### Resumen

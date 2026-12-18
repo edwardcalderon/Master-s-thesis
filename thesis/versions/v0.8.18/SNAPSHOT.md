@@ -1,0 +1,8 @@
+# Snapshot record: v0.8.18
+
+- Date prepared: 2026-12-18.
+- Workspace/editorial UI version at preparation: v0.1.22.
+- Revision summary: Adopt the five approved objective rewordings (general objective and OE1-OE4) as research decision RC-2026-12-17-objective-wording, approved by the main maintainer. The general objective leads with the scientific outcome; OE1 states the simulator deliverable and its verification criteria; OE2 separates the derived isolated-pool benchmark from the simulated comparison; OE3 aligns with the completed 576-cell factorial; OE4 states the distinct prediction targets and horizons and the known-future-reference-path limitation. Dependent text is aligned. No research question, proposition, factor level, result or forecast-work authorization changes.
+- Resumen de la revisión: Adopta las cinco reformulaciones aprobadas de los objetivos (general y OE1-OE4) como decisión de investigación RC-2026-12-17-objective-wording, aprobada por el mantenedor principal. El objetivo general prioriza el resultado científico; el OE1 explicita el simulador y sus criterios de verificación; el OE2 separa el referente aislado derivado de la comparación simulada; el OE3 se alinea con el factorial completado de 576 celdas; el OE4 precisa los objetivos y horizontes predictivos y la limitación de la trayectoria futura de referencia. Se alinea el texto dependiente. No cambian preguntas, proposiciones, niveles de factores, resultados ni la autorización de trabajo de pronóstico.
+- English and Spanish sources, research artifacts, and matching named PDFs are preserved in this directory.
+- The bilingual PDFs were built from the sources archived here; the LaTeX sources remain the primary revision record.

@@ -12,6 +12,7 @@ Este archivo conserva una pareja de PDF bilingües para cada una de las cinco in
 | v0.8.13 | [`v0.8.13/`](v0.8.13/) | [`main.pdf`](v0.8.13/main.pdf) | 74 | `6982a13a25741b7fd4e95dddeadfb953896fd7a4c8edede3e52678723542779b` | [`es/main.pdf`](v0.8.13/es/main.pdf) | 79 | `18267c6d2d24f5f3fa36ee7391400f5866bcef7bc27a41b6db47afa732e85c56` |
 | v0.8.14 | [`v0.8.14/`](v0.8.14/) | [`main.pdf`](v0.8.14/main.pdf) | 74 | `b807696dfe2baf0c21bf3cdeba6bc795d393e773e6f776a17ccf95698e098820` | [`es/main.pdf`](v0.8.14/es/main.pdf) | 79 | `1ddb81d2d1a03467adfda29a90864da9a7cefbb765000e8d0975ee176ca04e93` |
 | v0.8.17 | [`v0.8.17/`](v0.8.17/) | [`main.pdf`](v0.8.17/main.pdf) | 77 | `67c57c68f7ad760fe7ee9c9e398664442fe9d7bea4449ba99529c13f0c9eb686` | [`es/main.pdf`](v0.8.17/es/main.pdf) | 82 | `f126939003777bd6128fa6dfcd5b62c930001dd680dc02f9491009686f8d3f63` |
+| v0.8.18 | [`v0.8.18/`](v0.8.18/) | [`main.pdf`](v0.8.18/main.pdf) | 77 | `8e72fbe689096209ba4426692c241d333949b357936ee05dc9a16e25424548be` | [`es/main.pdf`](v0.8.18/es/main.pdf) | 82 | `546d19e193a84616eb1eb87f9f9794c4937e94722b6536c5c5458a479f9bfb1f` |
 
 El número de páginas es el que informa `pdfinfo`; las sumas SHA-256 identifican los bytes PDF guardados en este archivo. Compilar de nuevo con otra versión de TeX puede producir bytes distintos, aunque se usen las mismas fuentes.
 

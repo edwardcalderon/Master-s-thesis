@@ -89,11 +89,11 @@ La carpeta `experiments/cex_dex_preliminary/` y el borrador `thesis/preprint/` d
 <!-- versioning:release:end -->
 
 <!-- versioning:manuscript:start -->
-## 📄 Cambios del manuscrito (v0.8.17)
+## 📄 Cambios del manuscrito (v0.8.18)
 
 ### Resumen
 
-- Usar superíndices compactos D y C en los precios en ambas ediciones y desarrollar las siglas de intercambio descentralizado (DEX) y centralizado (CEX) en el resumen de la notación.
+- Adopta las cinco reformulaciones aprobadas de los objetivos (general y OE1-OE4) como decisión de investigación RC-2026-12-17-objective-wording, aprobada por el mantenedor principal. El objetivo general prioriza el resultado científico; el OE1 explicita el simulador y sus criterios de verificación; el OE2 separa el referente aislado derivado de la comparación simulada; el OE3 se alinea con el factorial completado de 576 celdas; el OE4 precisa los objetivos y horizontes predictivos y la limitación de la trayectoria futura de referencia. Se alinea el texto dependiente. No cambian preguntas, proposiciones, niveles de factores, resultados ni la autorización de trabajo de pronóstico.
 
 Consulta el [historial completo del manuscrito](./thesis/CHANGELOG.es.md) y el [archivo de PDF bilingües](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
