@@ -52,6 +52,9 @@ test('GitHub evidence must be an exact approval by the author', async () => {
     body: `APPROVE RESEARCH CHANGE ${record.id} ${record.approvalSha256}` };
   const mock = value => async () => ({ ok: true, json: async () => value });
   await verifyApproval(record, authorizedApprovers, mock(comment));
+  await assert.rejects(verifyApproval(record, authorizedApprovers, async () => ({
+    ok: false, status: 403, statusText: 'Forbidden', json: async () => ({}),
+  })), /HTTP 403 Forbidden/);
   await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, user: { login: 'someone-else' } })));
   await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, body: 'Looks good' })));
   await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, body: comment.body.replace(record.approvalSha256, 'different-digest') })));

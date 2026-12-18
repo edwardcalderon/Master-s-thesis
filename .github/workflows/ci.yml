@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -33,6 +34,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check English and Spanish project parity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm language:check
 
       - name: Type-check Expo app
