@@ -7,9 +7,9 @@ The thesis author requested this control on 2026-12-13. Existing objective and r
 ## Propose and approve a change
 
 1. Keep a proposed revision outside the active locked manuscript text. Record the old text or its baseline record, exact proposed English and Spanish text, reason, impact on scope/methods/results, and whether further advisor review is needed. The initial proposals are in [the editorial review](../thesis/editorial-reviews/2026-12-13.md).
-2. Obtain the thesis author's explicit approval of the exact wording and reason. Do not interpret a general editorial request, silence, passing checks or an advisor's unrelated comment as approval.
-3. Append a record to `research-control.json` with `status: "approved"`, a unique ID, `previous` pointing to the last record, an ISO date, `approvedBy: "edwardcalderon"`, substantive `rationale` and `provenance`, the complete bilingual `claims`, and the author's `approvalUrl`. Update `activeRecord`. Preserve every historical record. Changes to questions also require the existing question-ledger approval record.
-4. Bind approval to the exact candidate with the SHA-256 returned by `approvalDigest(record)` in [the checker](../scripts/check-research-control.mjs). It hashes `JSON.stringify({ claims: record.claims, rationale: record.rationale })`. Store it as `approvalSha256` and request this exact line in a comment by the author in a repository issue:
+2. Obtain explicit approval of the exact wording and reason from an authorized approver (see below). Do not interpret a general editorial request, silence, passing checks or an advisor's unrelated comment as approval.
+3. Append a record to `research-control.json` with `status: "approved"`, a unique ID, `previous` pointing to the last record, an ISO date, `approvedBy` set to the authorized approver who commented (`"edwardcalderon"` or `"edcalderon"`), substantive `rationale` and `provenance`, the complete bilingual `claims`, and the approver's `approvalUrl`. Update `activeRecord`. Preserve every historical record. Changes to questions also require the existing question-ledger approval record.
+4. Bind approval to the exact candidate with the SHA-256 returned by `approvalDigest(record)` in [the checker](../scripts/check-research-control.mjs). It hashes `JSON.stringify({ claims: record.claims, rationale: record.rationale })`. Store it as `approvalSha256` and request this exact line in a comment by an authorized approver in a repository issue:
 
    ```text
    APPROVE RESEARCH CHANGE <record-id> <approvalSha256>
@@ -20,6 +20,10 @@ The thesis author requested this control on 2026-12-13. Existing objective and r
 6. Prepare a manuscript release with `pnpm release:patch -- --manuscript ...`, then complete the normal PR and release flow. The draft is not published by appending a decision.
 
 If the author approves in chat, preserve the exact instruction and rationale in the proposal's provenance, then have the author confirm the digest in the linked issue comment before changing protected text. Do not fabricate approval evidence. Rejections and superseded proposals stay in the proposal history; they do not become active approval records.
+
+## Authorized approvers
+
+Two GitHub accounts may approve research changes: `edwardcalderon`, the thesis author and repository owner, and `edcalderon`, the main maintainer. The maintainer was added on 2026-12-17 on explicit repository-maintainer instruction. The list is `authorizedApprovers` in [the checker](../scripts/check-research-control.mjs), and the ledger's `approver` remains `edwardcalderon`. CI requires the commenting account to be on the list and to match the record's `approvedBy`, so a comment cannot be recorded under the other account's name. No other account, including a collaborator or the assistant, can approve. Changing the list is a reviewed change to the checker, its tests and this page; it is never a ledger edit. The maintainer's approval does not replace the advisor prerequisites for THESIS-006 or the DATA-001 pause.
 
 ## Enforcement limits
 

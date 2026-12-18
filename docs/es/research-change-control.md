@@ -7,9 +7,9 @@ El autor solicitó este control el 2026-12-13. Se conserva el texto de los objet
 ## Procedimiento
 
 1. Mantener la propuesta fuera de los bloques activos protegidos. Registrar el texto anterior o su línea base, el texto propuesto exacto en ambos idiomas, razón, impacto sobre alcance/métodos/resultados y necesidad de revisión del director. Las primeras propuestas están en [la revisión editorial](../../thesis/editorial-reviews/2026-12-13.md).
-2. Obtener aprobación explícita del autor sobre el texto y su razón. Una solicitud editorial general, el silencio o el resultado de las comprobaciones no equivalen a aprobación.
-3. Añadir un registro a `research-control.json` con `status: "approved"`, ID único, `previous` igual al ID anterior, fecha ISO, `approvedBy: "edwardcalderon"`, `rationale`, `provenance`, todos los textos bilingües `claims` y el enlace `approvalUrl` al comentario del autor. Actualizar `activeRecord` sin modificar registros anteriores. Cambiar preguntas también requiere el registro del control anterior.
-4. Calcular `approvalDigest(record)` con [el verificador](../../scripts/check-research-control.mjs), guardar el resultado en `approvalSha256` y obtener del autor un comentario en una incidencia del repositorio con la línea exacta:
+2. Obtener aprobación explícita de una cuenta aprobadora autorizada (véase abajo) sobre el texto y su razón. Una solicitud editorial general, el silencio o el resultado de las comprobaciones no equivalen a aprobación.
+3. Añadir un registro a `research-control.json` con `status: "approved"`, ID único, `previous` igual al ID anterior, fecha ISO, `approvedBy` igual a la cuenta aprobadora autorizada que comentó (`"edwardcalderon"` o `"edcalderon"`), `rationale`, `provenance`, todos los textos bilingües `claims` y el enlace `approvalUrl` al comentario de la cuenta aprobadora. Actualizar `activeRecord` sin modificar registros anteriores. Cambiar preguntas también requiere el registro del control anterior.
+4. Calcular `approvalDigest(record)` con [el verificador](../../scripts/check-research-control.mjs), guardar el resultado en `approvalSha256` y obtener de una cuenta aprobadora autorizada un comentario en una incidencia del repositorio con la línea exacta:
 
    ```text
    APPROVE RESEARCH CHANGE <record-id> <approvalSha256>
@@ -20,6 +20,10 @@ El autor solicitó este control el 2026-12-13. Se conserva el texto de los objet
 6. Preparar una revisión del manuscrito mediante `pnpm release:patch -- --manuscript ...` y completar el flujo normal de PR y publicación. Añadir una decisión no publica el borrador.
 
 Si el autor aprueba en el chat, conservar la instrucción y su razón en la procedencia de la propuesta y obtener su confirmación del hash en el comentario enlazado antes de modificar texto protegido. No inventar evidencia. Conservar propuestas rechazadas o reemplazadas fuera de los registros activos.
+
+## Cuentas aprobadoras autorizadas
+
+Dos cuentas de GitHub pueden aprobar cambios de investigación: `edwardcalderon`, autor de la tesis y propietario del repositorio, y `edcalderon`, mantenedor principal. El mantenedor fue añadido el 2026-12-17 por instrucción explícita del mantenedor del repositorio. La lista es `authorizedApprovers` en [el verificador](../../scripts/check-research-control.mjs), y el `approver` del registro sigue siendo `edwardcalderon`. CI exige que la cuenta que comenta esté en la lista y coincida con `approvedBy` del registro, de modo que un comentario no puede registrarse a nombre de la otra cuenta. Ninguna otra cuenta, ni un colaborador ni el asistente, puede aprobar. Cambiar la lista es una modificación revisada del verificador, de sus pruebas y de esta página, nunca una edición del registro. La aprobación del mantenedor no sustituye los requisitos del director para THESIS-006 ni la pausa de DATA-001.
 
 ## Límites y referencias al repositorio
 
