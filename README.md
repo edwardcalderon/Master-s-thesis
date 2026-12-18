@@ -41,7 +41,7 @@ English is the primary language of the project, site, and documentation; every m
 | 6 Methodology | Simulator, event order, seeds, factorial designs and protocols. |
 | 7 Results | Experiment outcomes with denominators, intervals and coverage. |
 | 8 Discussion and conclusions | Interpretation, limits and conclusions. |
-| 9 Future work · Annexes | Open extensions (for example [issue #39](https://github.com/edwardcalderon/Master-s-thesis/issues/39)) and technical annexes. |
+| 9 Future work · Annexes | Open extensions (for example the nonlinear-stability plan in section 7 of [issue #44](https://github.com/edwardcalderon/Master-s-thesis/issues/44)) and technical annexes. |
 
 The full per-chapter status lives in [thesis/README.md](thesis/README.md); every revision is archived under [thesis/versions/](thesis/versions/) with its sources and bilingual PDFs ([PDF archive](thesis/versions/PDF_ARCHIVE.md)).
 
@@ -80,7 +80,7 @@ The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprin
 ## Project status
 
 - **Versions.** The workspace/editorial UI version and the manuscript revision are independent sequences. The release block below is generated from the repository, and the manuscript section mirrors the newest entry of [thesis/CHANGELOG.md](thesis/CHANGELOG.md). A revision counts as published only when its tag (`vX.Y.Z` for the UI, `manuscript-vX.Y.Z` for the manuscript) exists on [GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases); a version prepared in an open pull request is a candidate, not a release.
-- **Open work.** [Issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) is the consolidated checklist and [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) the empirical-validation acceptance record; both stay open. Remaining items: the App Azure deployment and live operational checks, the Azure student notebook hub deployment, full assistive-technology and mobile-performance review, and advisor review of the THESIS-006 forecast targets and representative-agent/ODD assumptions. No THESIS-006 forecast protocol is frozen and DATA-001 market-data work is paused.
+- **Open work.** [Issue #44](https://github.com/edwardcalderon/Master-s-thesis/issues/44) is the single consolidated tracker for all remaining work; it supersedes #14, #23, #39 and #42, which are closed and kept as the audit record. Remaining items: the App Azure deployment and live operational checks, the Azure student notebook hub deployment, full assistive-technology and mobile-performance review, and advisor review of the THESIS-006 forecast targets and representative-agent/ODD assumptions. No THESIS-006 forecast protocol is frozen and DATA-001 market-data work is paused.
 - **Governance.** As of 2026-12-17 the GitHub API reports `main` as unprotected with no rulesets. An administrator must require the release-verification check before relying on it as a merge gate. Release PRs are reviewed from a temporary branch; `main` is never tagged before merge.
 
 <!-- versioning:release:start -->

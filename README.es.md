@@ -41,7 +41,7 @@ El inglés es el idioma principal del proyecto, el sitio y la documentación; ca
 | 6 Metodología | Simulador, orden de eventos, semillas, diseños factoriales y protocolos. |
 | 7 Resultados | Resultados de los experimentos con denominadores, intervalos y cobertura. |
 | 8 Discusión y conclusiones | Interpretación, límites y conclusiones. |
-| 9 Trabajo futuro · Anexos | Extensiones abiertas (por ejemplo el [issue #39](https://github.com/edwardcalderon/Master-s-thesis/issues/39)) y anexos técnicos. |
+| 9 Trabajo futuro · Anexos | Extensiones abiertas (por ejemplo el plan de estabilidad no lineal en la sección 7 del [issue #44](https://github.com/edwardcalderon/Master-s-thesis/issues/44)) y anexos técnicos. |
 
 El estado detallado por capítulo está en [thesis/README.es.md](thesis/README.es.md); cada revisión se archiva en [thesis/versions/](thesis/versions/) con sus fuentes y PDF bilingües ([archivo de PDF](thesis/versions/PDF_ARCHIVE.md)).
 
@@ -80,7 +80,7 @@ La carpeta `experiments/cex_dex_preliminary/` y el borrador `thesis/preprint/` d
 ## Estado del proyecto
 
 - **Versiones.** La versión del espacio de trabajo e interfaz editorial y la revisión del manuscrito son secuencias independientes. El bloque de versión de abajo se genera desde el repositorio, y la sección del manuscrito refleja la entrada más reciente de [thesis/CHANGELOG.es.md](thesis/CHANGELOG.es.md). Una revisión cuenta como publicada solo cuando su etiqueta (`vX.Y.Z` para la interfaz, `manuscript-vX.Y.Z` para el manuscrito) existe en [GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases); una versión preparada en un pull request abierto es un candidato, no una versión publicada.
-- **Trabajo pendiente.** El [issue #23](https://github.com/edwardcalderon/Master-s-thesis/issues/23) es la lista consolidada y el [#14](https://github.com/edwardcalderon/Master-s-thesis/issues/14) el registro de aceptación de validación empírica; ambos siguen abiertos. Quedan pendientes: el despliegue de App en Azure y sus comprobaciones operativas, el despliegue del hub de cuadernos para estudiantes en Azure, la revisión completa de accesibilidad con tecnologías de apoyo y de rendimiento móvil, y la revisión del asesor sobre los objetivos de pronóstico y los supuestos de agente representativo/ODD de THESIS-006. No hay protocolo de pronóstico de THESIS-006 congelado y el trabajo de datos de mercado DATA-001 está pausado.
+- **Trabajo pendiente.** El [issue #44](https://github.com/edwardcalderon/Master-s-thesis/issues/44) es el seguimiento único y consolidado de todo el trabajo pendiente; reemplaza a #14, #23, #39 y #42, que están cerrados y se conservan como registro. Quedan pendientes: el despliegue de App en Azure y sus comprobaciones operativas, el despliegue del hub de cuadernos para estudiantes en Azure, la revisión completa de accesibilidad con tecnologías de apoyo y de rendimiento móvil, y la revisión del asesor sobre los objetivos de pronóstico y los supuestos de agente representativo/ODD de THESIS-006. No hay protocolo de pronóstico de THESIS-006 congelado y el trabajo de datos de mercado DATA-001 está pausado.
 - **Gobernanza.** A 2026-12-17 la API de GitHub informa `main` sin protección y sin conjuntos de reglas. Una persona administradora debe exigir la comprobación de verificación de liberación antes de usarla como barrera de fusión. Los PR de liberación se revisan desde una rama temporal; `main` nunca se etiqueta antes de la fusión.
 
 <!-- versioning:release:start -->

@@ -6,11 +6,11 @@ and no manuscript text is changed by this memo.
 
 **Prepared:** 2026-12-01
 **Purpose:** Record what the current code implements and the target decision for the
-issue #18 work now continued under #23, before any new fitting or evaluation.
+issue #18 work now continued under #44, before any new fitting or evaluation.
 
 **Tracking update — 2026-12-02:** Issue #18 is closed as a duplicate tracker. The
 forecast-target, state-completeness, and stability decisions remain open under the
-canonical continuation tracker, issue #23. The author has directed that both A and B be
+canonical continuation tracker, issue #23 (superseded on 2026-12-17 by the consolidated tracker, issue #44). The author has directed that both A and B be
 evaluated as separate targets. This is not advisor approval: neither target protocol is
 frozen, and representative-agent/ODD review remains pending. See
 [`FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md`](FORECAST_PROTOCOL_DUAL_TARGET_DRAFT.md).

@@ -172,7 +172,7 @@ that route is not defined. A subscription-wide resource-type count found zero
 
 The existing optional App Service is separate from the App MVP's requested single-VM
 deployment. It does not satisfy the VM, DNS, certificate-renewal, backup/restore, OTP
-SMTP, or end-to-end mobile-app deployment checks in issue #23. Do not describe Azure as
+SMTP, or end-to-end mobile-app deployment checks in issue #44. Do not describe Azure as
 wholly unprovisioned; record precisely which deployment target is still outstanding.
 
 ## Remaining work
