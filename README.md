@@ -89,11 +89,11 @@ The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprin
 <!-- versioning:release:end -->
 
 <!-- versioning:manuscript:start -->
-## 📄 Manuscript Changes (v0.8.17)
+## 📄 Manuscript Changes (v0.8.18)
 
 ### Summary
 
-- Use compact D and C price superscripts in both editions and spell out decentralized exchange (DEX) and centralized exchange (CEX) in the notation summary.
+- Adopt the five approved objective rewordings (general objective and OE1-OE4) as research decision RC-2026-12-17-objective-wording, approved by the main maintainer. The general objective leads with the scientific outcome; OE1 states the simulator deliverable and its verification criteria; OE2 separates the derived isolated-pool benchmark from the simulated comparison; OE3 aligns with the completed 576-cell factorial; OE4 states the distinct prediction targets and horizons and the known-future-reference-path limitation. Dependent text is aligned. No research question, proposition, factor level, result or forecast-work authorization changes.
 
 For the full manuscript history, see [thesis/CHANGELOG.md](./thesis/CHANGELOG.md) and the [bilingual PDF archive](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->

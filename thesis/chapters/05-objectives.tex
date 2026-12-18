@@ -5,7 +5,7 @@ The general objective states the scope; OE1--OE4 specify the deliverables needed
 \section{General objective}
 
 % RESEARCH_LOCK:general:BEGIN
-To distinguish the mechanical consequences of a zero-fee constant-product AMM from the effects of specified agent rules, and to characterize bounded-arbitrage tracking, liquidity-withdrawal sensitivity and reduced-model performance within a reproducible synthetic CEX/DEX micro-world.
+To characterize how bounded arbitrage and a specified one-time liquidity withdrawal affect finite-horizon price tracking in a reproducible synthetic CEX/DEX model, and to evaluate how accurately two-state approximations describe its tracking-error paths.
 % RESEARCH_LOCK:general:END
 
 \section{Specific objectives}
@@ -13,25 +13,25 @@ To distinguish the mechanical consequences of a zero-fee constant-product AMM fr
 \begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
   \item
 % RESEARCH_LOCK:oe1:BEGIN
-To specify and verify a discrete simulator of a constant-product AMM with an exogenous CEX reference, noise, trend, arbitrage and liquidity-provision rules, and to record its runs reproducibly.
+To specify, implement and verify the agent-level simulator, including its event order, conservation checks and run-provenance record, as the reproducible basis for the analytical and experimental comparisons.
 % RESEARCH_LOCK:oe1:END
 
   \item
 % RESEARCH_LOCK:oe2:BEGIN
-To derive the ideal correction rate implied by the arbitrage capacity and compare it with finite-horizon simulator trajectories under the configured order flows.
+To derive the isolated-pool capacity benchmark and quantify how finite-horizon tracking under the specified interacting agent rules differs from that benchmark.
 % RESEARCH_LOCK:oe2:END
 
   \item
 % RESEARCH_LOCK:oe3:BEGIN
-To compare the one-time withdrawal rule with a static pool under fixed-size and reserve-linked orders, and examine controls that disable panic selling or hold arbitrage capacity at its initial-reserve value. Treat this as a model intervention: the design cannot identify the separate effects of capacity and depth.
+To quantify within-model tracking and post-return persistence contrasts between static and one-time-withdrawal pools across the prespecified capacity, depth and order-scaling conditions, using paired controls and factorial interactions while reporting recovery and follow-up coverage.
 % RESEARCH_LOCK:oe3:END
 
   \item
 % RESEARCH_LOCK:oe4:BEGIN
-To assess whether reduced maps predict next-tick tracking error on simulator runs excluded from fitting, compare a band-aware map with an affine map in recursive simulation, and distinguish prediction results from regime classification.
+To compare one-tick excess-error predictions from a two-state map with persistence and scalar AR(1), and to compare recursive full-error predictions from affine and band-aware maps on separate simulator runs, with the supplied reference-price path stated explicitly.
 % RESEARCH_LOCK:oe4:END
 \end{enumerate}
-OE1 supplies the verified simulator and provenance record used by every later objective; verification concerns implementation fidelity. OE2 has an algebraic deliverable (\hyperref[sec:prop1-correction]{Proposition 1}) and a comparison with interacting paths (section~\ref{sec:res-h1}). OE3 concerns the withdrawal intervention and persistence (\hyperref[sec:question-a]{Question A}); the inability to separate capacity and depth refers to the original coupled-capacity control, while the subsequent 576-cell factorial evaluates their prespecified interactions (section~\ref{sec:thesis006-factorial}). OE4 concerns continuous prediction accuracy (\hyperref[sec:question-b]{Question B}), with the target, evaluation split and baseline stated separately for one-tick and recursive comparisons. An objective can be fulfilled by a null or unfavorable comparison; improved prediction is not an acceptance requirement.
+OE1 supplies the verified simulator and provenance record used by every later objective; verification concerns implementation fidelity. OE2 has an algebraic deliverable (\hyperref[sec:prop1-correction]{Proposition 1}) and a comparison with interacting paths (section~\ref{sec:res-h1}). OE3 concerns the withdrawal intervention and persistence (\hyperref[sec:question-a]{Question A}); the original coupled-capacity control could not separate capacity and depth, while the subsequent 576-cell factorial evaluates their prespecified interactions (section~\ref{sec:thesis006-factorial}). OE4 concerns continuous prediction accuracy (\hyperref[sec:question-b]{Question B}), with the target, evaluation split and baseline stated separately for one-tick and recursive comparisons. An objective can be fulfilled by a null or unfavorable comparison; improved prediction is not an acceptance requirement.
 
 A substantive revision of any objective, research question or analytical claim requires the author's explicit approval and an append-only decision record containing the previous and proposed wording, rationale and approval evidence. Proposed alternatives remain outside the approved objectives until that decision is recorded.
 
@@ -52,7 +52,7 @@ Objective & Claim & Method & Evidence \\
 \midrule
 OE1 & Instrumental & Specification, invariants and run record & Nine invariant checks; ID and checksums (annex~\ref{cap:anexos}) \\
 OE2 & \hyperref[sec:prop1-correction]{Proposition 1}, analytical & Closed-form capacity step and ideal ticks-to-band; comparison with the simulated grid & $2\log(1+c)$ per isolated tick; simulated recovery summaries (section~\ref{sec:res-h1}) \\
-OE3 & \hyperref[sec:prop2-persistence]{Proposition 2}; \hyperref[sec:question-a]{Question A}, exploratory & Paired comparison of the withdrawal rule, order scaling, and panic control & Cell-level contrasts and recovery persistence (sections~\ref{sec:res-h2} and~\ref{sec:engineering-sensitivity}) \\
+OE3 & \hyperref[sec:prop2-persistence]{Proposition 2}; \hyperref[sec:question-a]{Question A}, exploratory & Paired comparison of the withdrawal rule, order scaling, and panic control; factorial interactions with capacity and depth & Cell-level contrasts and recovery persistence (sections~\ref{sec:res-h2}, \ref{sec:engineering-sensitivity} and~\ref{sec:thesis006-factorial}) \\
 OE4 & \hyperref[sec:question-b]{Question B}, model comparison & Prediction of tracking-error paths on runs excluded from fitting, against simple baselines & Error versus persistence and scalar AR(1); band-aware recursive-simulation result (section~\ref{sec:res-h3}) \\
 \bottomrule
 \end{tabularx}

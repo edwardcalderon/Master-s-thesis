@@ -1,0 +1,79 @@
+{
+  "analysis_note": "Frozen after all validation and mixed-schema CSV writer checks; r3 research seeds have not been run.",
+  "config_file": "flow_withdrawal_sensitivity_config_0.8.9-r3.json",
+  "confirmation_paths": 129600,
+  "confirmation_seed_range_inclusive": [
+    84100,
+    84399
+  ],
+  "development_paths": 43200,
+  "development_seed_range_inclusive": [
+    84000,
+    84099
+  ],
+  "excluded_diagnostic_seeds": [
+    999999
+  ],
+  "factorial_cells": 432,
+  "forbidden_seed_ranges_half_open": [
+    [
+      0,
+      300
+    ],
+    [
+      1000,
+      1300
+    ],
+    [
+      2000,
+      2300
+    ],
+    [
+      3000,
+      3300
+    ],
+    [
+      4000,
+      4300
+    ],
+    [
+      5000,
+      5400
+    ],
+    [
+      60000,
+      60400
+    ],
+    [
+      70000,
+      70400
+    ],
+    [
+      80000,
+      80400
+    ],
+    [
+      83000,
+      83400
+    ]
+  ],
+  "frozen_at_utc": "2026-11-29T23:59:23.025722+00:00",
+  "model_file": "abm_config.json",
+  "protocol_file": "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r3.md",
+  "protocol_version": "0.8.9-r3",
+  "sha256": {
+    "FLOW_WITHDRAWAL_SENSITIVITY_PROTOCOL_0.8.9-r3.md": "0643d1df97d516a5b8b2cf4fe0395080bf6d45bd13e63b2a0cd909c6eb479227",
+    "abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f",
+    "confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "flow_withdrawal_sensitivity_config_0.8.9-r3.json": "680bcb214503dedb770866d751229d757357d651f18ff8d910f37077388e3600",
+    "run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2",
+    "run_flow_withdrawal_sensitivity.py": "161b6ab215550f9ac284c6f765f0d2418bc64daa206724e972435b2bb6af711d"
+  },
+  "source_files": [
+    "run_flow_withdrawal_sensitivity.py",
+    "abm.py",
+    "confirm.py",
+    "run.py"
+  ]
+}

@@ -4,6 +4,12 @@ Revision history of the bilingual thesis manuscript, newest first. Each revision
 
 Manuscript revisions are independent of the workspace/editorial UI version recorded in the root [CHANGELOG.md](../CHANGELOG.md). New entries are written by `pnpm release:patch -- --manuscript`, and the root READMEs mirror the newest one. [Español](CHANGELOG.es.md). An entry describes a revision that is published only once its `manuscript-vX.Y.Z` tag exists on GitHub. Entries before v0.8.17 were backfilled from their archived `SNAPSHOT.md` records; no snapshot or tag exists for v0.8.15 or v0.8.16.
 
+## [v0.8.18] - 2026-12-18
+
+### Summary
+
+- Adopt the five approved objective rewordings (general objective and OE1-OE4) as research decision RC-2026-12-17-objective-wording, approved by the main maintainer. The general objective leads with the scientific outcome; OE1 states the simulator deliverable and its verification criteria; OE2 separates the derived isolated-pool benchmark from the simulated comparison; OE3 aligns with the completed 576-cell factorial; OE4 states the distinct prediction targets and horizons and the known-future-reference-path limitation. Dependent text is aligned. No research question, proposition, factor level, result or forecast-work authorization changes.
+
 ## [v0.8.17] - 2026-12-13
 
 ### Summary
