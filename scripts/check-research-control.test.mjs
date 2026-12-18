@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { extractBlock, validateControl, approvalDigest, verifyApproval, validateProtectedStructure } from './check-research-control.mjs';
+import { extractBlock, validateControl, approvalDigest, verifyApproval, validateProtectedStructure, authorizedApprovers } from './check-research-control.mjs';
 const baseline = JSON.parse(await readFile(new URL('../thesis/research-control.json', import.meta.url)));
 const clone = value => structuredClone(value);
 const actual = baseline.records.at(-1).claims;
@@ -51,10 +51,33 @@ test('GitHub evidence must be an exact approval by the author', async () => {
   const comment = { user: { login: 'edwardcalderon' }, html_url: record.approvalUrl,
     body: `APPROVE RESEARCH CHANGE ${record.id} ${record.approvalSha256}` };
   const mock = value => async () => ({ ok: true, json: async () => value });
-  await verifyApproval(record, 'edwardcalderon', mock(comment));
-  await assert.rejects(verifyApproval(record, 'edwardcalderon', mock({ ...comment, user: { login: 'someone-else' } })));
-  await assert.rejects(verifyApproval(record, 'edwardcalderon', mock({ ...comment, body: 'Looks good' })));
-  await assert.rejects(verifyApproval(record, 'edwardcalderon', mock({ ...comment, body: comment.body.replace(record.approvalSha256, 'different-digest') })));
+  await verifyApproval(record, authorizedApprovers, mock(comment));
+  await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, user: { login: 'someone-else' } })));
+  await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, body: 'Looks good' })));
+  await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, body: comment.body.replace(record.approvalSha256, 'different-digest') })));
+  await assert.rejects(verifyApproval(record, authorizedApprovers, mock({ ...comment, html_url: record.approvalUrl.replace('#issuecomment-123', '#issuecomment-999') })));
+});
+
+test('the main maintainer may approve, but the record must name the account that commented', async () => {
+  assert.deepEqual(authorizedApprovers, ['edwardcalderon', 'edcalderon']);
+  const { control, claims, record } = candidate();
+  const mock = value => async () => ({ ok: true, json: async () => value });
+  const byMaintainer = { ...record, approvedBy: 'edcalderon' };
+  const comment = { user: { login: 'edcalderon' }, html_url: record.approvalUrl,
+    body: `APPROVE RESEARCH CHANGE ${record.id} ${record.approvalSha256}` };
+  control.records.at(-1).approvedBy = 'edcalderon';
+  validateControl(control, claims, baseline);
+  await verifyApproval(byMaintainer, authorizedApprovers, mock(comment));
+  // A comment by one authorized account cannot be recorded as another account's approval.
+  await assert.rejects(verifyApproval({ ...record, approvedBy: 'edwardcalderon' }, authorizedApprovers, mock(comment)));
+  // The account must be on the allowlist, in both the ledger record and the live comment.
+  control.records.at(-1).approvedBy = 'someone-else';
+  assert.throws(() => validateControl(control, claims, baseline), /authorized approver/);
+  await assert.rejects(verifyApproval({ ...record, approvedBy: 'someone-else' }, authorizedApprovers,
+    mock({ ...comment, user: { login: 'someone-else' } })));
+  // The ledger-level authority is still the thesis author and cannot be swapped silently.
+  const swapped = clone(baseline); swapped.approver = 'edcalderon';
+  assert.throws(() => validateControl(swapped, actual, baseline), /ledger approval authority/);
 });
 
 test('unapproved new objectives and hypotheses cannot bypass the existing blocks', async () => {

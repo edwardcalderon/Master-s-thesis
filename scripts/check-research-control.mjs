@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ledgerPath = 'thesis/research-control.json';
 const ids = ['general', 'oe1', 'oe2', 'oe3', 'oe4', 'prop1', 'prop2', 'main', 'h2', 'h3'];
+// GitHub accounts whose comments count as explicit approval. The ledger's own `approver` stays the thesis
+// author and repository owner; `edcalderon` was added as main maintainer on explicit repository-maintainer instruction (2026-12-17).
+// Widening this list is a reviewed change to this file, never a ledger edit.
+export const authorizedApprovers = ['edwardcalderon', 'edcalderon'];
 const fail = (condition, message) => assert.ok(condition, message);
 function git(args, options = {}) {
   try { return execFileSync('git', args, { cwd: root, ...options }); }
@@ -53,7 +57,7 @@ export function approvalDigest(record) {
 
 export function validateControl(control, actual, baseline) {
   fail(control.schemaVersion === 1 && control.records?.length > 0, 'Research control needs a baseline.');
-  fail(control.approver === 'edwardcalderon', 'The thesis author is the explicit approval authority.');
+  fail(control.approver === 'edwardcalderon', 'The thesis author is the ledger approval authority.');
   const seen = new Set();
   for (const [index, record] of control.records.entries()) {
     fail(record.id && !seen.has(record.id), 'Research decision IDs must be unique.');
@@ -70,7 +74,7 @@ export function validateControl(control, actual, baseline) {
     }
     if (index > 0) {
       fail(record.previous === control.records[index - 1].id, 'Decisions must form an append-only chain.');
-      fail(record.approvedBy === control.approver, 'Explicit author approval is required.');
+      fail(authorizedApprovers.includes(record.approvedBy), 'Explicit approval by an authorized approver is required.');
       fail(/^https:\/\/github\.com\/edwardcalderon\/Master-s-thesis\/issues\/\d+#issuecomment-\d+$/.test(record.approvalUrl ?? ''),
         'Approval must link to an explicit author comment in this repository.');
       fail(record.approvalSha256 === approvalDigest(record), 'Approval digest does not bind this wording and rationale.');
@@ -88,7 +92,7 @@ export function validateControl(control, actual, baseline) {
     'Protected wording changed without a matching approved decision. Keep proposals separate until explicitly approved.');
 }
 
-export async function verifyApproval(record, approver, fetcher = fetch) {
+export async function verifyApproval(record, approvers = authorizedApprovers, fetcher = fetch) {
   const commentId = record.approvalUrl.match(/issuecomment-(\d+)$/)[1];
   const response = await fetcher(`https://api.github.com/repos/edwardcalderon/Master-s-thesis/issues/comments/${commentId}`, {
     headers: { Accept: 'application/vnd.github+json',
@@ -96,8 +100,9 @@ export async function verifyApproval(record, approver, fetcher = fetch) {
   });
   fail(response.ok, 'Cannot verify explicit author approval with GitHub.');
   const comment = await response.json();
-  fail(comment.user?.login === approver && comment.html_url === record.approvalUrl,
-    'Approval comment must be authored by the thesis author at the recorded URL.');
+  const login = comment.user?.login;
+  fail(approvers.includes(login) && login === record.approvedBy && comment.html_url === record.approvalUrl,
+    'Approval comment must be authored, at the recorded URL, by the authorized approver named in the record.');
   fail(comment.body?.split(/\r?\n/).some(line => line.trim() ===
     `APPROVE RESEARCH CHANGE ${record.id} ${record.approvalSha256}`),
     'Author comment must explicitly approve this decision ID and exact wording/rationale digest.');
@@ -131,7 +136,7 @@ export async function checkResearchControl() {
   validateControl(control, actual, baseline);
   // Network evidence is required in CI; offline local checks still validate all content and history.
   if (process.argv.includes('--verify-approvals') || process.env.CI === 'true') {
-    for (const record of control.records.slice(1)) await verifyApproval(record, control.approver);
+    for (const record of control.records.slice(1)) await verifyApproval(record, authorizedApprovers);
   }
   console.log(`Research control passed: 10 bilingual objectives, propositions and questions match ${control.activeRecord}.`);
 }
