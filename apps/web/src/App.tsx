@@ -11,6 +11,7 @@ const MicroworldDisplay = lazy(() => import("./features/microworld/MicroworldDis
 const PrimaryFindings = lazy(() => import("./features/findings/PrimaryFindings"));
 const QuestionEvidence = lazy(() => import("./features/findings/QuestionEvidence"));
 const FlowWithdrawalSensitivity = lazy(() => import("./features/findings/FlowWithdrawalSensitivity"));
+const EvidenceExplorer = lazy(() => import("./features/research/EvidenceExplorer"));
 const EvidenceLedger = lazy(() => import("./features/findings/EvidenceLedger"));
 const RevisionFindings = lazy(() => import("./features/playground/RevisionFindings"));
 const EvidenceReplay = lazy(() => import("./features/research/EvidenceReplay"));
@@ -172,6 +173,34 @@ function App() {
     return () => window.cancelAnimationFrame(frame);
   }, [view]);
 
+  // Earlier lazy sections can expand by several screens after anchor navigation.
+  useEffect(() => {
+    if (view !== "research" || typeof ResizeObserver === "undefined") return;
+    const evidence = document.getElementById("evidence");
+    if (!evidence) return;
+    const observer = new ResizeObserver(() => {
+      if (window.location.hash === "#evidence") evidence.scrollIntoView({ behavior: "instant" });
+    });
+    const stop = () => observer.disconnect();
+    const followAnchor = () => {
+      stop();
+      if (window.location.hash === "#evidence") {
+        document.querySelectorAll("main > section, .hero-model-wrap").forEach(section => {
+          if (section.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING) observer.observe(section);
+        });
+      }
+    };
+    followAnchor();
+    window.addEventListener("hashchange", followAnchor);
+    const events = ["pointerdown", "wheel", "touchstart", "keydown"];
+    events.forEach(event => window.addEventListener(event, stop, { passive: true }));
+    return () => {
+      stop();
+      window.removeEventListener("hashchange", followAnchor);
+      events.forEach(event => window.removeEventListener(event, stop));
+    };
+  }, [view]);
+
   useEffect(() => {
     window.localStorage.setItem("thesis-theme", theme);
     document.documentElement.style.colorScheme = theme;
@@ -321,7 +350,7 @@ function App() {
     onThemeToggle={() => setTheme((current) => current === "light" ? "dark" : "light")}
   />;
 
-  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v33" data-current-section={currentSection}>
+  return <div className="site-shell" data-theme={theme} data-reading={readingMode ? "on" : "off"} data-ui-version="v34" data-current-section={currentSection}>
     <a className="skip-link" href="#top">{copy.header.skipToContent}</a>
     <header ref={topbarRef} className="topbar page-pad">
       <a className="brand" href="#top" aria-label={copy.header.home} aria-current={currentSection === "top" ? "location" : undefined}>
@@ -463,6 +492,7 @@ function App() {
       <section id="evidence" className="evidence-section page-pad">
         <SectionHeading index="04" title={copy.evidence.title}>{copy.evidence.intro}</SectionHeading>
         <DeferredContent label={copy.loadingInteractive}>
+          <EvidenceExplorer locale={locale} />
           <EvidenceLedger locale={locale} />
           <EvidenceReplay locale={locale} dashboardCopy={copy.dashboard} onOpenDashboard={openSimulatorDashboard} />
         </DeferredContent>

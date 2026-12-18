@@ -275,8 +275,8 @@
     "intro": "El análisis distingue entre álgebra exacta, simulación de confirmación, condiciones suficientes por trayectoria, repetición exploratoria y comparación de mapas en datos reservados."
   },
   "evidence": {
-    "title": "Base de evidencia y límites de interpretación.",
-    "intro": "Cada afirmación se vincula con su fuente, muestra de evaluación y límites interpretativos."
+    "title": "Explorador de evidencia",
+    "intro": "Compare resultados publicados por política, profundidad y choque. El laboratorio interactivo genera trayectorias ilustrativas por separado."
   },
   "reproduce": {
     "title": "Registros y procedimientos de reproducibilidad.",

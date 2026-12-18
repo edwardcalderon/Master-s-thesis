@@ -84,7 +84,7 @@ La carpeta `experiments/cex_dex_preliminary/` y el borrador `thesis/preprint/` d
 - **Gobernanza.** A 2026-12-17 la API de GitHub informa `main` sin protección y sin conjuntos de reglas. Una persona administradora debe exigir la comprobación de verificación de liberación antes de usarla como barrera de fusión. Los PR de liberación se revisan desde una rama temporal; `main` nunca se etiqueta antes de la fusión.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.22`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.23`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 
@@ -98,11 +98,11 @@ La carpeta `experiments/cex_dex_preliminary/` y el borrador `thesis/preprint/` d
 Consulta el [historial completo del manuscrito](./thesis/CHANGELOG.es.md) y el [archivo de PDF bilingües](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
 
-## 📋 Últimos cambios (v0.1.22)
+## 📋 Últimos cambios (v0.1.23)
 
 ### Resumen
 
-- Corregir la selección del kernel público de JupyterLite
+- Explorador bilingüe de evidencia con contrastes pareados, grillas de recuperación, recuentos de elegibilidad y descargas JSON enlazadas a las fuentes
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 

@@ -1,3 +1,9 @@
+## [0.1.23] - 2026-12-18
+
+### Resumen
+
+- Explorador bilingüe de evidencia con contrastes pareados, grillas de recuperación, recuentos de elegibilidad y descargas JSON enlazadas a las fuentes
+
 ## [0.1.22] - 2026-12-08
 
 ### Resumen

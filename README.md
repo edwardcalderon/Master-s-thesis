@@ -84,7 +84,7 @@ The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprin
 - **Governance.** As of 2026-12-17 the GitHub API reports `main` as unprotected with no rulesets. An administrator must require the release-verification check before relying on it as a merge gate. Release PRs are reviewed from a temporary branch; `main` is never tagged before merge.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.22`
+**Workspace/editorial UI version:** `v0.1.23`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 
@@ -98,11 +98,11 @@ The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprin
 For the full manuscript history, see [thesis/CHANGELOG.md](./thesis/CHANGELOG.md) and the [bilingual PDF archive](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
 
-## 📋 Latest Changes (v0.1.22)
+## 📋 Latest Changes (v0.1.23)
 
 ### Summary
 
-- Fix public JupyterLite kernel selection
+- Bilingual evidence explorer with paired contrasts, recovery grids, eligibility counts and source-linked JSON downloads
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 

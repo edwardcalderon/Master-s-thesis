@@ -1,3 +1,5 @@
+import { researchDataFiles as files } from "../research/researchDataFiles";
+import { parseCsv } from "../research/parseCsv";
 import { useMemo, useState, type CSSProperties } from "react";
 import type { Locale } from "@tesis/content";
 import idealCsv from "../../../../../thesis/figures/data/h1_ideal_vs_simulated.csv?raw";
@@ -23,25 +25,6 @@ type RecoveryRow = Row & {
   recovery_rate: string;
   runs: string;
 };
-
-function parseCsv(text: string): Row[] {
-  const rows = text.trim().split(/\r?\n/).map((line) => {
-    const fields: string[] = [];
-    let field = "";
-    let quoted = false;
-    for (let index = 0; index < line.length; index += 1) {
-      const char = line[index];
-      if (char === '"' && line[index + 1] === '"' && quoted) { field += '"'; index += 1; }
-      else if (char === '"') quoted = !quoted;
-      else if (char === "," && !quoted) { fields.push(field); field = ""; }
-      else field += char;
-    }
-    fields.push(field);
-    return fields;
-  });
-  const [header, ...values] = rows;
-  return values.filter((row) => row.length === header.length).map((row) => Object.fromEntries(header.map((key, index) => [key, row[index]])));
-}
 
 const idealRows = parseCsv(idealCsv) as IdealRow[];
 const recoveryRows = parseCsv(recoveryCsv) as RecoveryRow[];
@@ -130,7 +113,7 @@ export default function PrimaryFindings({ locale }: { locale: Locale }) {
 
   return <div className="primary-findings">
     <article className="finding-panel" aria-labelledby="finding-f1-title">
-      <div className="finding-heading"><div><p className="eyebrow">{words.f1}</p><h3 id="finding-f1-title">{words.f1Title}</h3><p>{words.f1Intro}</p></div><span className="finding-evidence-tag">n = 300 / cell</span></div>
+      <div className="finding-heading"><div><p className="eyebrow">{words.f1}</p><h3 id="finding-f1-title">{words.f1Title}</h3><p>{words.f1Intro}</p></div><span className="finding-evidence-tag">n = 300 / {locale === "es" ? "celda" : "cell"}</span></div>
       {ideal.length ? <div className="finding-deadline-rows" role="list" aria-label={words.f1}>
         {ideal.map((row) => {
           const rate = Number(row.simulated_sustained_return_by_ideal_tick);
@@ -147,11 +130,11 @@ export default function PrimaryFindings({ locale }: { locale: Locale }) {
           </div>;
         })}
       </div> : <p>{words.noData}</p>}
-      <div className="finding-foot"><span>{words.deadline}: {ideal[0]?.ideal_first_entry_ticks ?? "—"} ticks</span><a href="#reproduce-data-title">{words.source} ↗</a></div>
+      <div className="finding-foot"><span>{words.deadline}: {ideal[0]?.ideal_first_entry_ticks ?? "—"} ticks</span><a href={files.idealBenchmark.url}>{words.source} ↗</a><a href={files.revisionManifest.url}>{locale === "es" ? "Manifiesto" : "Manifest"} ↗</a></div>
     </article>
 
     <article className="finding-panel" aria-labelledby="finding-f2-title">
-      <div className="finding-heading"><div><p className="eyebrow">{words.f2}</p><h3 id="finding-f2-title">{words.f2Title}</h3><p>{words.f2Intro}</p></div><span className="finding-evidence-tag">−0.20 ln shock</span></div>
+      <div className="finding-heading"><div><p className="eyebrow">{words.f2}</p><h3 id="finding-f2-title">{words.f2Title}</h3><p>{words.f2Intro}</p></div><span className="finding-evidence-tag">{locale === "es" ? "Choque de −0,20 ln" : "−0.20 ln shock"}</span></div>
       <div className="finding-heatmap-wrap">
         <table className="finding-heatmap">
           <thead><tr><th scope="col">{words.rowDepth}</th>{capacities.map((condition) => <th scope="col" key={condition}>{conditionLabels[locale][condition]}</th>)}</tr></thead>
@@ -167,7 +150,7 @@ export default function PrimaryFindings({ locale }: { locale: Locale }) {
           </tr>)}</tbody>
         </table>
       </div>
-      <div className="finding-foot"><span>{words.f2Note}</span><a href="#reproduce-data-title">{words.source} ↗</a></div>
+      <div className="finding-foot"><span>{words.f2Note}</span><a href={files.recoveryGrid.url}>{words.source} ↗</a><a href={files.mainRunManifest.url}>{locale === "es" ? "Manifiesto" : "Manifest"} ↗</a></div>
     </article>
 
     <article className="finding-panel" aria-labelledby="finding-f3-title">
