@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
 
 jobs:
   release-verification:
@@ -68,6 +69,7 @@ jobs:
 
       - name: Verify release versions, archive, languages, and workspace
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           # A tag is immutable history: compare its UI checkpoint against the
           # release commit's first parent, not a later main that may contain
           # checkpoints introduced by subsequent UI releases.

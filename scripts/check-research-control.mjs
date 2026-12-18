@@ -98,7 +98,8 @@ export async function verifyApproval(record, approvers = authorizedApprovers, fe
     headers: { Accept: 'application/vnd.github+json',
       ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) },
   });
-  fail(response.ok, 'Cannot verify explicit author approval with GitHub.');
+  fail(response.ok,
+    `Cannot verify explicit author approval with GitHub (HTTP ${response.status} ${response.statusText}).`);
   const comment = await response.json();
   const login = comment.user?.login;
   fail(approvers.includes(login) && login === record.approvedBy && comment.html_url === record.approvalUrl,
