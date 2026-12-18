@@ -5,6 +5,18 @@ function file(path: string, filename: string, format: "CSV" | "CSV.GZ" | "JSON")
 }
 
 export const researchDataFiles = {
+  revisionManifest: file("thesis/figures/data/revision_findings_manifest.json", "revision_findings_manifest.json", "JSON"),
+  configuredManifest: file("thesis/figures/data/pressure_ratio_prediction/run_manifest.json", "run_manifest.json", "JSON"),
+  flowManifest: file("thesis/figures/data/realized_flow_pressure/primary/run_manifest.json", "run_manifest.json", "JSON"),
+  hybridResults: file("apps/web/src/data/hybrid-findings.json", "hybrid-findings.json", "JSON"),
+  hybridManifest: file("thesis/figures/data/hybrid_export_manifest.json", "hybrid_export_manifest.json", "JSON"),
+  cellBreakdown: file("thesis/figures/data/cell_breakdown.csv", "cell_breakdown.csv", "CSV"),
+  conditionSummary: file("thesis/figures/data/condition_summary.csv", "condition_summary.csv", "CSV"),
+  postRecovery: file("thesis/figures/data/h2_post_recovery.csv", "h2_post_recovery.csv", "CSV"),
+  reviewManifest: file("thesis/figures/data/h2_review_manifest.json", "h2_review_manifest.json", "JSON"),
+  confirmConfig: file("experiments/cex_dex_mvp/confirm_config.json", "confirm_config.json", "JSON"),
+  engineeringConfig: file("experiments/cex_dex_mvp/engineering_config.json", "engineering_config.json", "JSON"),
+  modelConfig: file("experiments/cex_dex_mvp/abm_config.json", "abm_config.json", "JSON"),
   recoveryGrid: file("thesis/figures/data/recovery_by_cell.csv", "recovery_by_cell.csv", "CSV"),
   idealBenchmark: file("thesis/figures/data/h1_ideal_vs_simulated.csv", "h1_ideal_vs_simulated.csv", "CSV"),
   confirmatoryInference: file("thesis/figures/data/inference.csv", "inference.csv", "CSV"),

@@ -1,25 +1,8 @@
 import { useState } from "react";
 import type { Locale } from "@tesis/content";
-import inferenceCsv from "../../../../../thesis/figures/data/inference.csv?raw";
-import h3Csv from "../../../../../thesis/figures/data/h3_by_condition.csv?raw";
-import runManifestJson from "../../../../../thesis/figures/data/manifest.json";
+import { inference, h3Conditions, mainRun, policies } from "../research/evidenceData";
+import { evidenceCopy } from "../research/evidenceCopy";
 import { researchDataFiles } from "../research/researchDataFiles";
-
-type InferenceRow = {
-  contrast: string;
-  seed_count: number;
-  mean_delta: number;
-  ci95_low: number;
-  ci95_high: number;
-};
-
-type H3ConditionRow = {
-  condition: string;
-  region: "primary" | "extrapolation";
-  mae_map: number;
-  mae_persistence: number;
-  mae_scalar_ar: number;
-};
 
 type H3Comparison = "persistence" | "scalar_ar";
 
@@ -80,41 +63,9 @@ const copy = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
-function parseCsv<T>(csv: string): T[] {
-  const [headerLine, ...lines] = csv.trim().split(/\r?\n/);
-  const headers = headerLine.split(",");
-  return lines.map((line) => {
-    const values = line.split(",");
-    return Object.fromEntries(headers.map((header, index) => [header, values[index]])) as unknown as T;
-  });
-}
-
-const inference = parseCsv<InferenceRow>(inferenceCsv).map((row) => ({
-  ...row,
-  seed_count: Number(row.seed_count),
-  mean_delta: Number(row.mean_delta),
-  ci95_low: Number(row.ci95_low),
-  ci95_high: Number(row.ci95_high),
-}));
-
-const h3Conditions = parseCsv<H3ConditionRow>(h3Csv).map((row) => ({
-  ...row,
-  mae_map: Number(row.mae_map),
-  mae_persistence: Number(row.mae_persistence),
-  mae_scalar_ar: Number(row.mae_scalar_ar),
-}));
-
-const manifest = runManifestJson as { source_run_id: string };
 const h1Result = inference.find((row) => row.contrast === "H1_primary");
 const h3Persistence = inference.find((row) => row.contrast === "H3_map_vs_persistence");
 const h3Ar = inference.find((row) => row.contrast === "H3_map_vs_scalar_ar");
-const conditionOrder = [
-  "E0-arb-off-static",
-  "E1-arb-low-static",
-  "E1-arb-high-static",
-  "E3-adaptive-lp-high-arb",
-  "E1-arb-max-static",
-];
 
 function number(value: number, locale: Locale, digits = 6) {
   return new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US", {
@@ -127,25 +78,13 @@ export default function QuestionEvidence({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const [comparison, setComparison] = useState<H3Comparison>("persistence");
   const selected = comparison === "persistence" ? h3Persistence : h3Ar;
-  const conditionLabels: Record<string, string> = locale === "es" ? {
-    "E0-arb-off-static": "E0 · sin arbitraje",
-    "E1-arb-low-static": "E1 · capacidad baja",
-    "E1-arb-high-static": "E1 · capacidad alta",
-    "E3-adaptive-lp-high-arb": "E3 · retiro único",
-    "E1-arb-max-static": "E1 · capacidad máxima",
-  } : {
-    "E0-arb-off-static": "E0 · no arbitrage",
-    "E1-arb-low-static": "E1 · low capacity",
-    "E1-arb-high-static": "E1 · high capacity",
-    "E3-adaptive-lp-high-arb": "E3 · one-time withdrawal",
-    "E1-arb-max-static": "E1 · maximum capacity",
-  };
+  const conditionLabels = evidenceCopy[locale].labels;
 
   if (!h1Result || !selected) return <p className="question-evidence-unavailable">{t.unavailable}</p>;
 
   const comparisonLabel = comparison === "persistence" ? t.mapPersistence : t.mapAr;
   const comparisonDescription = comparison === "persistence" ? t.mapWinsPersistence : t.mapLosesAr;
-  const displayedConditions = conditionOrder.flatMap((condition) => {
+  const displayedConditions = policies.flatMap((condition) => {
     const row = h3Conditions.find((item) => item.condition === condition);
     return row ? [{ condition, row }] : [];
   });
@@ -156,7 +95,7 @@ export default function QuestionEvidence({ locale }: { locale: Locale }) {
       <article className="finding-panel question-evidence-card" aria-labelledby="question-evidence-h1">
         <div className="finding-heading">
           <div><p className="eyebrow">{t.h1}</p><h4 id="question-evidence-h1">{t.h1Description}</h4></div>
-          <span className="finding-evidence-tag">n = {h1Result.seed_count} · {manifest.source_run_id}</span>
+          <span className="finding-evidence-tag">n = {h1Result.seed_count} · {mainRun.run_id}</span>
         </div>
         <div className="question-evidence-estimate">
           <div><span>{t.h1Metric}</span><strong>{number(h1Result.mean_delta, locale, 4)}</strong></div>
@@ -164,6 +103,7 @@ export default function QuestionEvidence({ locale }: { locale: Locale }) {
         </div>
         <p className="question-evidence-note">{t.negativeFavors}</p>
         <a className="finding-foot-link" href={researchDataFiles.confirmatoryInference.url}>{t.sourceH1} ↗</a>
+        <a className="finding-foot-link" href={researchDataFiles.mainRunManifest.url}>{locale === "es" ? "Manifiesto" : "Manifest"} ↗</a>
       </article>
 
       <article className="finding-panel question-evidence-card" aria-labelledby="question-evidence-h3">
@@ -206,6 +146,7 @@ export default function QuestionEvidence({ locale }: { locale: Locale }) {
         </div>
         <p className="question-evidence-note">{t.h3Limit}</p>
         <a className="finding-foot-link" href={researchDataFiles.h3ByCondition.url}>{t.sourceH3} ↗</a>
+        <a className="finding-foot-link" href={researchDataFiles.mainRunManifest.url}>{locale === "es" ? "Manifiesto" : "Manifest"} ↗</a>
       </article>
     </div>
   </div>;

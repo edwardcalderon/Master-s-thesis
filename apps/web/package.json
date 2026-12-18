@@ -1,6 +1,6 @@
 {
   "name": "@tesis/web",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "pnpm run sync:manuscript-copy && tsc --noEmit",
     "typecheck": "pnpm run sync:manuscript-copy && tsc --noEmit",
-    "test": "node -e \"console.log('✓ web smoke check')\""
+    "test": "node --test tests/evidence.test.mjs"
   },
   "dependencies": {
     "@tesis/content": "workspace:*",

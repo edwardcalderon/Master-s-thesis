@@ -275,8 +275,8 @@
     "intro": "The analysis distinguishes exact algebra, confirmatory simulation, path-wise sufficient conditions, exploratory replay, and held-out model comparison."
   },
   "evidence": {
-    "title": "Evidence basis and interpretation limits.",
-    "intro": "Each claim is linked to its source, evaluation sample, and interpretive limits."
+    "title": "Evidence explorer",
+    "intro": "Compare published results across policies, depths and shocks. The interactive lab generates separate, illustrative paths."
   },
   "reproduce": {
     "title": "Reproducibility records and procedures.",

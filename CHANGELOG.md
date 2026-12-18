@@ -1,3 +1,9 @@
+## [0.1.23](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.22...v0.1.23) (2026-12-18)
+
+### Summary
+
+- Bilingual evidence explorer with paired contrasts, recovery grids, eligibility counts and source-linked JSON downloads
+
 ## [0.1.22](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.21...v0.1.22) (2026-12-08)
 
 ### Summary

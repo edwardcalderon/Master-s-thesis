@@ -12,6 +12,8 @@ const content = {
       {
         title: "Core thesis results",
         items: [
+          { key: "confirmatoryInference", title: "Paired contrasts", detail: "Five comparisons · 95% intervals" },
+          { key: "cellBreakdown", title: "Contrasts by depth and shock", detail: "Cell means and standard deviations" },
           { key: "recoveryGrid", title: "Main recovery grid", detail: "Cell summaries · 13,500 paths" },
           { key: "idealBenchmark", title: "Ideal correction benchmark", detail: "Proposition 1 · bound and simulation" },
           { key: "pressureDiagnostics", title: "Persistence diagnostics", detail: "Proposition 2 · event-level inputs" },
@@ -23,6 +25,8 @@ const content = {
         items: [
           { key: "pressurePredictions", title: "Configured-pressure confirmation", detail: "Question B · held-out predictions" },
           { key: "realizedFlowPredictions", title: "Realized-flow confirmation", detail: "Question B · held-out predictions" },
+          { key: "postRecovery", title: "Exploratory replay after recovery", detail: "Eligible pairs and 95% intervals" },
+          { key: "reviewManifest", title: "Replay manifest", detail: "Archived seeds and eligibility protocol" },
           { key: "mainRunManifest", title: "Main run manifest", detail: "Inputs and SHA-256 checks" },
         ],
       },
@@ -42,6 +46,8 @@ const content = {
       {
         title: "Resultados centrales de la tesis",
         items: [
+          { key: "confirmatoryInference", title: "Contrastes pareados", detail: "Cinco comparaciones · intervalos del 95 %" },
+          { key: "cellBreakdown", title: "Contrastes por profundidad y choque", detail: "Medias y desviaciones estándar por celda" },
           { key: "recoveryGrid", title: "Grilla principal de recuperación", detail: "Resúmenes por celda · 13 500 trayectorias" },
           { key: "idealBenchmark", title: "Referente de corrección ideal", detail: "Proposición 1 · cota y simulación" },
           { key: "pressureDiagnostics", title: "Diagnósticos de persistencia", detail: "Proposición 2 · entradas por evento" },
@@ -53,6 +59,8 @@ const content = {
         items: [
           { key: "pressurePredictions", title: "Confirmación de presión configurada", detail: "Pregunta B · predicciones reservadas" },
           { key: "realizedFlowPredictions", title: "Confirmación de flujo realizado", detail: "Pregunta B · predicciones reservadas" },
+          { key: "postRecovery", title: "Repetición exploratoria tras la recuperación", detail: "Pares elegibles e intervalos del 95 %" },
+          { key: "reviewManifest", title: "Manifiesto de la repetición", detail: "Semillas archivadas y protocolo de elegibilidad" },
           { key: "mainRunManifest", title: "Manifiesto de la corrida principal", detail: "Entradas y verificaciones SHA-256" },
         ],
       },
