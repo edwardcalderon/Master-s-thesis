@@ -11,8 +11,8 @@ const manuscriptSources = [
   "thesis/es/main.tex",
   "thesis/chapters/00-abstract.tex",
   "thesis/es/chapters/00-abstract.tex",
-  "thesis/chapters/02-problem-and-state-of-the-art.tex",
-  "thesis/es/chapters/02-problem-and-state-of-the-art.tex",
+  "thesis/chapters/01-introduction.tex",
+  "thesis/es/chapters/01-introduction.tex",
 ].map((source) => resolve(workspaceRoot, source));
 
 function bilingualManuscriptSync() {

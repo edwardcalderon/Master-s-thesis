@@ -9,13 +9,17 @@ together.
 - English PDF: `main.pdf`
 - Spanish PDF: `es/main.pdf`
 
+## Approved research framework
+
+The title, research question, general objective and six specific objectives are those of the thesis proposal presented on 22 July 2026. They are the only approved wording, they cannot be changed by a manuscript edit, and the manuscript carries them unchanged in both editions. See [the approved research framework](../docs/approved-research-framework.md). The manuscript has eight chapters: introduction, complex systems and microworlds, state of the art, ODD specification, experimental design with verification and validation, results, discussion, and conclusions with limitations and future work. Technical annexes follow.
+
 ## Research status — checked 2026-12-17
 
 ### Status at a glance
 
 | Area | Current state |
 | --- | --- |
-| Thesis contribution | A bounded comparison inside a declared synthetic CEX/DEX model. It does not establish market behavior or provider decision-making. |
+| Thesis contribution | A documented, reproducible agent-based microworld of a simplified hybrid CEX/DEX market, with a controlled analysis of how finite arbitrage capacity and liquidity withdrawal shape tracking and persistence. It does not establish market behavior or provider decision-making. |
 | Evidence | 13,500 paired main paths and 172,800 fresh-seed confirmation paths across 576 cells. Four clean-archive runs of the anonymous package reproduce all 50 pinned artifacts, including a fresh run from the v0.8.13 archived bundle. |
 | Web laboratory | Bilingual aggregate H1-H3 evidence and selected 3D/2D paths are available; selected paths are illustrations, not independent estimates. A targeted deployed skip-link check passed on the earlier v29 deployment; the current published UI is v0.1.22/checkpoint v33. Full assistive-technology and physical-device performance reviews remain open. |
 | App MVP | PR #20's Expo/PocketBase code is merged on `main`. A read-only Azure recheck on 2026-12-02 found the optional Linux F1 App Service running with HTTPS-only enabled, but no Compute VM. The target single-VM deployment and live OTP/feed, network-boundary, backup, and device checks remain open under #44. |
@@ -33,7 +37,7 @@ The main experiment comprises 13,500 paired paths over 20 ticks. Fresh-seed conf
 
 Revision v0.8.8 added the held-out configured recovery-state pressure-ratio check; v0.8.9 added the 432-cell stochastic-flow / withdrawal-threshold sweep; v0.8.10 added a held-out check using realized event-level DEX displacement divided by remaining opposite-direction correction capacity. Revision v0.8.11 narrows the novelty framing through a focused comparison of mechanism, data, unit of analysis, frictions, intervention, and validation. Revision v0.8.12 applies the frozen zero-displacement rule and regenerates the event-level analysis: log-loss Δ +0.000585 (95% seed-cluster interval [-0.000241,+0.001347]); Brier Δ +0.000243 [+0.000072,+0.000417]. It finds no prespecified log-loss improvement; the ratio remains a model-conditional descriptor, not a validated predictor. Both editions use tick consistently and align terminology and reported values.
 
-All results remain conditional on the synthetic model. The exploratory Question A re-execution reuses engineering seeds; the targeted 1,800-path check uses seeds 3000--3299 and tests one depth, fixed order sizes, one capacity rule and three shocks. Its prediction was formed after exploratory results, and those seed IDs also occur in hybrid-map selection at other settings. The observed 0/900 no-panic departures match Proposition 2 for that configuration; they are not a confidence-bound estimate or general validation. The frozen THESIS-006 factorial completed on fresh confirmation seeds (5100--5399; 172,800 paths). The configured-ratio prediction check uses 425 fitting cells/seeds and 151 held-out cells/300 new seeds. The v0.8.9 flow/withdrawal sweep uses 432 cells, 129,600 fresh confirmation paths and a bytewise rerun. The accepted v0.8.10 event-level ratio check uses 100 fitting seeds and 300 fresh confirmation seeds in the same disjoint 425/151 cell split; 38,646/45,300 confirmation paths were eligible; 33,683 of 74,672 eligible fitting and confirmation paths with zero displacement and positive capacity are encoded as R_realized = 0 and are not labeled as zero capacity, and the independent rerun reproduces all six numeric exports byte-for-byte. The first v0.8.10-r1 attempt is excluded after its final analysis provenance step failed; its 70400--70799 seeds are not used. The corrected anonymous reproduction bundle has four end-to-end runs from clean source archives; all 50 deterministic artifacts matched the accepted hashes and each other. The fourth audit run started from the v0.8.13 archived bundle on 2026-12-01 and matched all 50 pinned hashes. Deployable-input H3, synchronized market-event evaluation and rights, and remaining accessibility/provenance and infrastructure gates are still open.
+All results remain conditional on the synthetic model. The exploratory withdrawal re-execution reuses engineering seeds; the targeted 1,800-path check uses seeds 3000--3299 and tests one depth, fixed order sizes, one capacity rule and three shocks. Its prediction was formed after exploratory results, and those seed IDs also occur in hybrid-map selection at other settings. The observed 0/900 no-panic departures match Proposition 2 for that configuration; they are not a confidence-bound estimate or general validation. The frozen THESIS-006 factorial completed on fresh confirmation seeds (5100--5399; 172,800 paths). The configured-ratio prediction check uses 425 fitting cells/seeds and 151 held-out cells/300 new seeds. The v0.8.9 flow/withdrawal sweep uses 432 cells, 129,600 fresh confirmation paths and a bytewise rerun. The accepted v0.8.10 event-level ratio check uses 100 fitting seeds and 300 fresh confirmation seeds in the same disjoint 425/151 cell split; 38,646/45,300 confirmation paths were eligible; 33,683 of 74,672 eligible fitting and confirmation paths with zero displacement and positive capacity are encoded as R_realized = 0 and are not labeled as zero capacity, and the independent rerun reproduces all six numeric exports byte-for-byte. The first v0.8.10-r1 attempt is excluded after its final analysis provenance step failed; its 70400--70799 seeds are not used. The corrected anonymous reproduction bundle has four end-to-end runs from clean source archives; all 50 deterministic artifacts matched the accepted hashes and each other. The fourth audit run started from the v0.8.13 archived bundle on 2026-12-01 and matched all 50 pinned hashes. Deployable-input H3, synchronized market-event evaluation and rights, and remaining accessibility/provenance and infrastructure gates are still open.
 
 The v0.8.1 pilot of three public DEX swaps is no longer presented as thesis evidence and its dataset citation has been removed from the active bibliography. The BibTeX source contains 87 records; the compiled bibliography contains 56 cited items (55 scholarly works and one repository record).
 
@@ -55,15 +59,18 @@ Issue [#44](https://github.com/edwardcalderon/Master-s-thesis/issues/44) is the 
 
 ## Research-question change control
 
-The main research question and the H2/H3 evaluation subquestions are locked in both
-language editions. Every manuscript render runs the guard, and a pull-request workflow
-checks edits to the question sections. An unapproved wording change fails the check.
+The research question is locked in both language editions, and the title, general
+objective and OE1–OE6 are locked in `research-control.json`. Every manuscript render
+runs the guard, and a pull-request workflow checks edits to the protected sections. An
+unapproved wording change fails the check.
 
-A question change requires explicit thesis-author or supervisor approval. Append a new
-approved record to thesis/question-control.json with the approver, date, rationale and
-provenance (for example, an approved feedback document, meeting record, or issue); then
-update the marked question text in English and Spanish and the record's approved wording.
-Do not overwrite prior approval records. Run the guard with:
+A change requires written authorization from the directors, the advisory committee or
+the Faculty, then the repository approval procedure in
+[research change control](../docs/research-change-control.md). Append a new approved
+record to thesis/question-control.json and thesis/research-control.json with the
+approver, date, rationale and provenance; then update the marked text in English and
+Spanish and the record's approved wording. Do not overwrite prior approval records. Run
+the guard with:
 
 ```bash
 pnpm thesis:questions:check

@@ -4,6 +4,11 @@ Owner convention: **Ed Calderón (`edcalderon`)** unless an entry names another 
 Exactly one IN PROGRESS task is marked CURRENT FOCUS. Internal task notes are
 maintained in English.
 
+Research framework: the title, question, general objective and OE1–OE6 are fixed by the
+approved proposal (`docs/approved-research-framework.md`). Task entries below that use the
+H1a/H1b/H1c, Question A/B or OE1–OE4 labels are historical engineering records; they do not
+restate the approved framework.
+
 | ID | Owner | Focus | Status | Task folder | Task | Acceptance criteria | Dependencies |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | THESIS-001 | edcalderon | — | **IN PROGRESS** | [`tasks/in-progress/THESIS-001/`](tasks/in-progress/THESIS-001/TASK.md) | Build the reproducible CEX/DEX hypothesis MVP for the mechanical H1a/H1b contrasts. | Versioned mechanics and current synthetic findings are documented; close after advisor review of representative-role assumptions and the ODD/model contract. | THESIS-006 model-credibility follow-up; DATA-001 empirical validation remains separate. |

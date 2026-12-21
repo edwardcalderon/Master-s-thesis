@@ -1,20 +1,111 @@
-\chapter{Introduction}
+\chapter{Introduction and problem formulation}
 \label{cap:introduccion}
 
-Suppose an asset's price changes on one exchange while a decentralized pool still quotes its old price. A centralized exchange (CEX) matches buyers and sellers through an order book. A decentralized exchange (DEX) can instead let traders swap directly with a pool of assets. In an automated market maker (AMM), the pool's reserves determine the quoted price, so the price changes only when someone trades. An arbitrageur buys where the asset is cheaper and sells where it is more expensive, moving the AMM price toward the CEX reference. The difference between those two prices is the tracking error. The reserves are the pool's depth: a smaller reserve means the same trade moves the price more.
+\section{Context and problem}
+\label{sec:contexto}
 
-This thesis studies that response in a deliberately small synthetic model. The AMM follows a zero-fee constant-product rule: during a swap, the product of its two reserves stays fixed. The CEX supplies an external reference price but does not interact with the pool. A shock means a prescribed, one-time change in that external reference price, imposed to compare the pool's response under controlled conditions. A trajectory (or path) is the sequence of recorded states from one simulation run; here each path spans 20 updates. A tick is one discrete model update with a specified order of actions; it has no fixed duration in real time. The model omits the CEX order book, market feedback, fees, gas, execution delays, and competition among arbitrageurs.
+Crypto-asset trading is split across two kinds of venue. On a centralized exchange (CEX), orders are matched in a book and the quoted price comes from the orders resting there. On a decentralized exchange (DEX), traders swap directly against a pool of assets whose reserves fix the price. That pool is an automated market maker (AMM); in the constant-product case its two reserves $x$ and $y$ keep the product $xy=k$ fixed during a swap \cite{buterin2014ethereum,schar2021defi,xu2023sok}. The two venues can trade the same pair of assets, but they follow different rules and need not agree. A pool's price changes only when someone trades against it, so a price change on the CEX reaches the DEX only through trades. Arbitrageurs who close the gap share the pool with noise traders, trend followers and liquidity providers, and every one of them changes the reserves that the next trader finds.
 
-The tracking error is $e_t=\log(\pD_t/\pC_t)$, where $\log$ is the natural logarithm and the venue superscripts identify the DEX price and CEX reference. A tolerance band is the interval $[-\gamma,\gamma]$ of errors for which the model does not activate arbitrage. Its half-width $\gamma$ is the distance from zero to either boundary; its full width is $2\gamma$. The operating threshold $\gamma=0.003$ is chosen as a model control, not estimated from market costs. It permits price ratios from $e^{-0.003}$ to $e^{0.003}$, approximately $-0.2996\,\%$ to $+0.3005\,\%$ relative to the reference. The notation ``$0.003\,\ln$'' used in tables denotes a dimensionless log-price difference, not multiplication by a logarithm. Section~\ref{sec:tracking-band} gives the trading rule.
+A hybrid CEX/DEX market is therefore a system of heterogeneous agents who interact through shared prices and shared reserves. How tightly the two prices stay coupled, how deep the pool remains, and how large and how persistent a disturbance becomes are properties of the whole system; none of them can be read off from the rule of any single agent. Complex adaptive systems are studied for exactly this reason \cite{holland1995hidden,millerpage2007complex}, and agent-based computational economics provides executable tools for it \cite{tesfatsion2003agent}.
 
-Outside that band, arbitrage capacity limits each input order to a fraction $c$ of the active input-asset reserve. For example, $c=0.03$ permits at most 3\,\% of that reserve per tick. In an isolated pool with a fixed reference and no other orders, the maximum correction is $2\log(1+c)$ log-price units per tick (\hyperref[sec:prop1-correction]{Proposition 1}). A shock of $-0.20$ multiplies the reference by $e^{-0.20}$, a decrease of about 18.1\,\%. At $c=0.03$, the ideal correction is about $0.05912$ per tick, so the initial excess $0.20-0.003=0.197$ requires $\lceil0.197/0.05912\rceil=4$ ticks; the ceiling rounds up to a whole update. This is a mechanical benchmark. Simulation measures how other agents and the within-tick action order change it.
+Simulators of AMMs and of DEX markets exist \cite{angeris2020uniswap,bayraktar2024}. The gap this thesis addresses is not the absence of simulators. It is the absence of a \emph{minimal, interpretable and reproducible microworld} that brings together a simplified centralized reference price, a constant-product AMM, heterogeneous agents with transparent rules, scenarios of price shock, liquidity withdrawal and arbitrage, and a structured validation, in a form that others can run and that can be used for teaching. Here a microworld is a deliberately small computational world with explicit entities, states and rules, which a reader can inspect, intervene on and re-run. Its purpose is to generate and explain patterns, not to predict prices or profits. Chapter~\ref{cap:estado} positions this gap against the closest studies.
 
-The primary contribution is a controlled, paired assessment of how finite arbitrage capacity and a one-time liquidity withdrawal interact to shape finite-horizon tracking and persistence after a first sustained return. A factorial design crosses every chosen level of several factors; a cell is one parameter combination, and a grid is the finite collection of tested combinations. A seed initializes the pseudorandom orders; paired cells reuse the same order schedule to compare rules under common inputs. Thus 576 cells with 300 confirmation seeds yield $576\times300=172\,800$ paths, not $576!$ or 576 seeds. The factor-count decomposition is in section~\ref{sec:experimental-design}. This factorial and a separate 432-cell flow/withdrawal sweep show that the effects vary with depth, withdrawal, order scale and flow activity within the specified simulator. \hyperref[sec:prop2-persistence]{Proposition 2} gives a sufficient condition for persistence under the stated event order; it is not a general theory of AMMs. Secondary evaluations find that the tested pressure-ratio features do not improve on the stated raw-input baseline and that the two-state reduced map, an estimated rule that retains only excess error and net buying pressure, does not outperform a scalar first-order autoregression (AR(1)). The latter predicts the next error from the current error alone, after the known reference input is accounted for (section~\ref{sec:reduced-map}). These are model-conditional findings, not evidence about observed markets or an operational forecast.
+\FloatBarrier
+\begin{samepage}
+\section{Research question}
+\label{sec:research-question}
 
-Under the core-grid withdrawal rule, the provider removes 45\,\% of each reserve once the absolute log-price gap exceeds $0.02$, about 2\,\% in price terms. All shocks in that core grid exceed this trigger; the later near-threshold factorial also includes smaller shocks and reports activation separately (section~\ref{sec:thesis006-factorial}). In the supplementary fixed-order analysis, 2\,631 of 2\,700 paths returned to the band for two consecutive ticks. Of the 2,626 returned paths with at least one later tick observed, 821 (31.3\,\%) later left the band. At depth 0.5, 821 of 826 returned paths with follow-up (99.4\,\%) departed later; at each of depths 1 and 2, none of the 900 returned paths with follow-up departed. These are conditional rates from the simulator, not market frequencies. A control that holds the maximum arbitrage trade at its initial-reserve size substantially reduces the shallow-level difference in error accumulated after return. Because this comparison conditions on returns with post-return follow-up, it does not separate capacity from depth across a broader design.
+\begin{quote}\emph{%
+% QUESTION_LOCK:main:BEGIN
+What emergent patterns of liquidity, arbitrage, volatility and risk can be generated in a computational microworld of a hybrid CEX/DEX crypto market when heterogeneous agents interact through simple decision rules?
+% QUESTION_LOCK:main:END
+}\end{quote}
+\end{samepage}
 
-The reduced map uses excess tracking error (the signed part outside the band) and net buying pressure (non-arbitrage net buying normalized by the initial reserve) to predict the next error. Section~\ref{sec:reduced-map} defines both variables and their fitted transition equations. It improves on a simple persistence baseline in some conditions; persistence carries the current error forward after accounting for the known reference-price change. The map does not outperform a one-variable first-order autoregression (AR(1)), which estimates a linear relation between the current and next error. A band-aware version adds terms that activate outside the tolerance band (section~\ref{sec:hybrid-method}). In recursive simulation, each predicted state becomes the next input; this version lowers recursive-simulation error by about 1.7\,\%. Nearly all of this gain comes from the low-capacity condition at depth 2. Because the recursive simulation uses the realized future CEX path, it is not a real-time forecast. The study therefore supports a bounded account of simulated tracking and finds no added predictive value for the two-variable map over AR(1). It does not validate a real-market effect or a monitoring rule.
+The question concerns a specified computational model; it does not estimate effects or performance in observed markets. ``Emergent'' refers to patterns of the whole system that no single agent rule prescribes. ``Simple decision rules'' refers to rules that can be stated in a few lines with few parameters (chapter~\ref{cap:odd}). Answering the question requires the microworld to be specified, implemented, run in controlled scenarios and checked for robustness; the six specific objectives below divide that work. The extent to which the executed study answers the question, and what it leaves open, is stated in section~\ref{sec:estado-objetivos} and in chapter~\ref{cap:conclusiones}.
 
-The \hyperref[sec:research-question]{main research question}, \hyperref[sec:question-a]{Question A} on withdrawal and persistence, and \hyperref[sec:question-b]{Question B} on predictive accuracy provide the reading route for the study.
+\section{Objectives}
+\label{sec:objetivos}
 
-The rest of the document is organized as follows. Chapter~\ref{cap:problema} defines the research question and reviews related work; chapter~\ref{cap:justificacion} states the contribution and its scope. Chapters~\ref{cap:hipotesis} and~\ref{cap:objetivos} present the analytical benchmark, evaluation questions, and objectives. Chapter~\ref{cap:metodologia} specifies the model and experiments; chapter~\ref{cap:resultados} reports the findings; and chapter~\ref{cap:discusion} interprets their limits. Chapter~\ref{cap:futuro} identifies the work needed for broader experiments and reproduction of synchronized historical market events.
+The research question, the general objective and the six specific objectives are those of the thesis proposal and are stated here exactly as formulated there. The Spanish wording is the original text and the English wording is its translation.
+
+\subsection{General objective}
+
+% RESEARCH_LOCK:general:BEGIN
+To design, implement and analyze a multi-agent simulation microworld that makes it possible to study emergent dynamics of liquidity, arbitrage, volatility and risk in a simplified hybrid CEX/DEX crypto market.
+% RESEARCH_LOCK:general:END
+
+\subsection{Specific objectives}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
+  \item
+% RESEARCH_LOCK:oe1:BEGIN
+To characterize, from the state of the art, the minimal mechanisms of a hybrid market composed of a centralized reference price, a constant-product AMM and heterogeneous agents.
+% RESEARCH_LOCK:oe1:END
+
+  \item
+% RESEARCH_LOCK:oe2:BEGIN
+To formalize the microworld through states, parameters, decision rules and interaction mechanisms documented with the ODD protocol.
+% RESEARCH_LOCK:oe2:END
+
+  \item
+% RESEARCH_LOCK:oe3:BEGIN
+To implement four minimal agent types: a noise trader, a trend follower, a CEX/DEX arbitrageur and a liquidity provider with a simple adaptive rule.
+% RESEARCH_LOCK:oe3:END
+
+  \item
+% RESEARCH_LOCK:oe4:BEGIN
+To design and run controlled scenarios: a baseline, a price shock, a liquidity withdrawal and a sales cascade.
+% RESEARCH_LOCK:oe4:END
+
+  \item
+% RESEARCH_LOCK:oe5:BEGIN
+To evaluate the robustness of the model through Monte Carlo repetitions, sensitivity analysis and comparison with selected stylized facts.
+% RESEARCH_LOCK:oe5:END
+
+  \item
+% RESEARCH_LOCK:oe6:BEGIN
+To produce reproducible notebooks and guides that make it possible to use the microworld for academic and pedagogical purposes.
+% RESEARCH_LOCK:oe6:END
+\end{enumerate}
+
+The scenarios of OE4 are named E0 (baseline), E1 (price shock on the CEX reference), E2 (liquidity withdrawal) and E3 (simple sales cascade), as in the proposal; chapter~\ref{cap:diseno} defines them. Their experimental questions are: does arbitrage keep the prices coupled (E0); how fast and how far does a reference shock propagate to the DEX (E1); when does slippage amplification appear (E2); and which population compositions dampen or amplify a cascade (E3).
+
+\section{Scope and exclusions}
+\label{sec:alcance}
+
+The minimum viable scope fixed by the proposal is: a simplified CEX with a reference signal; a constant-product AMM ($xy=k$); the four agent types of OE3; scenarios E0--E3; at least 30 repetitions per main configuration; sensitivity analysis on at least five parameters; validation against stylized facts or expected patterns; ODD documentation; and a reproducible repository.
+
+The study excludes: predicting the price of Bitcoin or any asset and assessing trading profitability; real money or any connection to a live exchange; a high-fidelity order book, consensus or mempool; advanced MEV, multilayer lending, bridges and exhaustive regulation; and deep learning, reinforcement learning or Big Data as central requirements. A tick is a discrete model update with no calibrated wall-clock duration.
+
+\section{Coverage of the objectives and limitations}
+\label{sec:estado-objetivos}
+
+The executed study analyzes how bounded arbitrage and a one-time liquidity withdrawal affect price tracking in a synthetic pool with one representative agent per role. Table~\ref{tab:oe-estado} states, objective by objective, what the study covers and what it does not. What the table lists as not covered is a limitation of the study and is not presented as a result anywhere in this document.
+
+\begin{table}[htbp]
+\centering
+\caption{Coverage of the specific objectives by the executed study.}
+\label{tab:oe-estado}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{1.9cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Objective & Chapters & Coverage & Covered and not covered \\
+\midrule
+OE1 & \ref{cap:marco}, \ref{cap:estado} & full & Focused review and a table of the minimal mechanisms (table~\ref{tab:mecanismos}); the review is bibliographic and not an exhaustive systematic search. \\
+OE2 & \ref{cap:odd} & partial & ODD description, states, parameters, rules and interactions of the executed model, plus two analytical propositions. The description covers one representative agent per role. \\
+OE3 & \ref{cap:odd} & partial & Noise, trend (with a one-time panic sale), arbitrage and a provider with a fixed one-time withdrawal trigger are implemented. Populations of several agents per type and the adaptive provider rule are not implemented. \\
+OE4 & \ref{cap:diseno}, \ref{cap:resultados} & partial & Shock (E1) and withdrawal (E2) are executed through the capacity-sweep conditions. The baseline without a shock (E0) and the sales cascade (E3) are not executed. \\
+OE5 & \ref{cap:diseno}, \ref{cap:resultados} & partial & Paired Monte Carlo with 300 seeds per configuration and factorial sensitivity over several factors, with bootstrap intervals. Comparison with stylized facts, sensitivity to fees and to population composition, and standardized effect sizes are not included. \\
+OE6 & \ref{cap:diseno}, annex~\ref{cap:anexos} & partial & Notebooks and a hosted playground exist and reproduction is documented. Guides organized around E0--E3 and an evaluation of pedagogical use are not included. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Extensions that change the representative-agent and ODD assumptions of the executed model, such as populations of heterogeneous agents, are limitations of the study and are set out as future work in chapter~\ref{cap:conclusiones}.
+
+\section{Structure of the document}
+
+The document has eight chapters. This chapter formulates the problem. Chapter~\ref{cap:marco} presents complex systems, microworlds and agent-based computational economics. Chapter~\ref{cap:estado} reviews artificial markets, crypto-asset markets and AMMs and positions the contribution. Chapter~\ref{cap:odd} specifies the microworld with the ODD protocol and states the analytical propositions. Chapter~\ref{cap:diseno} presents the experimental design, verification and validation. Chapter~\ref{cap:resultados} reports the results by scenario. Chapter~\ref{cap:discusion} discusses emergence, stability and fragility, and chapter~\ref{cap:conclusiones} gives the conclusions, limitations and future work. The annexes hold the execution contract, supplementary diagnostics, the verification table and the literature protocol.

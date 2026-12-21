@@ -1,0 +1,203 @@
+\chapter{Especificación ODD del micromundo}
+\label{cap:odd}
+
+Este capítulo formaliza el micromundo mediante sus estados, parámetros, reglas de decisión y mecanismos de interacción (OE2) y especifica los cuatro tipos de agente que lo implementan (OE3). La descripción sigue el protocolo ODD \cite{grimm2020odd} en sus tres partes: visión general, conceptos de diseño y detalles. Termina con dos proposiciones analíticas que se siguen de la regla de intercambio y se usan como referentes de las simulaciones. Todos los números que se dan aquí son los valores usados en los experimentos ejecutados; las secciones siguientes describen cómo se ejecutaron.
+
+\section{Visión general}
+\label{sec:odd}
+
+\subsection{Propósito y patrones}
+
+El micromundo existe para generar y explicar patrones emergentes de liquidez, arbitraje, volatilidad y riesgo en un mercado cripto híbrido CEX/DEX simplificado, que es el contenido de la pregunta de investigación. No se construye para predecir precios ni para evaluar ganancias de negociación. Los patrones que se espera que la especificación produzca, y frente a los que se la juzga (capítulo~\ref{cap:diseno}), son:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{acoplamiento}: el arbitraje devuelve el precio del DEX a una banda alrededor de la referencia del CEX, con una velocidad que depende de la capacidad de arbitraje;
+  \item \emph{impacto}: el impacto en el precio de una orden dada crece a medida que caen las reservas de la piscina, de modo que el deslizamiento aumenta cuando se retira liquidez;
+  \item \emph{volatilidad}: el precio del DEX muestra fluctuaciones mayores y más persistentes cuando la población sigue tendencias y el arbitraje está limitado;
+  \item \emph{riesgo}: la caída máxima del precio y la persistencia del error de seguimiento aumentan con el tamaño del choque, con reservas menos profundas y con las ventas forzadas o de pánico.
+\end{itemize}
+
+\subsection{Entidades y variables de estado}
+
+El modelo tiene un creador automático de mercado, un precio de referencia exógeno y cuatro agentes. El AMM es una piscina de producto constante con reservas $x_t$ del activo $X$ e $y_t$ del activo $Y$. La referencia CEX $\pC_t$ es una serie exógena de precios en unidades de $Y$ por unidad de $X$. Los cuatro agentes son un operador de ruido, un seguidor de tendencia, un arbitrajista CEX/DEX y un proveedor de liquidez. En el modelo ejecutado cada tipo se instancia una sola vez, como agente representativo con una billetera de tenencias de $X$ e $Y$. Las variables derivadas son el error de seguimiento $e_t$, su exceso $d_t$ fuera de la banda y la presión neta de compra normalizada $z_t$ (secciones~\ref{sec:tracking-band} y~\ref{sec:reduced-map}).
+
+\subsection{Escalas}
+
+Un tick es una actualización discreta del modelo sin equivalencia calendario. Una ejecución tiene 20 ticks. Las reservas iniciales son $10\,000$ unidades de cada activo y el precio inicial es una unidad de $Y$ por unidad de $X$.
+
+\subsection{Resumen del proceso y calendario}
+
+En cada tick el modelo ejecuta seis etapas en un orden fijo (sección~\ref{sec:tick-schedule}): choque de la referencia (solo en el tick 1); orden del operador de ruido; decisión de tendencia o pánico; regla de retiro del proveedor de liquidez; orden acotada del arbitrajista; y registro con comprobaciones de consistencia. El estado se actualiza inmediatamente después de cada etapa, de modo que cada agente actúa sobre la piscina tal como la dejó el agente anterior.
+
+\section{Conceptos de diseño}
+\label{sec:odd-conceptos}
+
+\textbf{Principios básicos.} La piscina sigue la regla de producto constante \cite{adams2020uniswap,xu2023sok}; los agentes siguen reglas heurísticas transparentes, en la tradición de los agentes de inteligencia cero y chartistas \cite{gode1993allocative,farmer2005predictive,brock1998heterogeneous}. \textbf{Emergencia.} La trayectoria del error de seguimiento, la profundidad de la piscina y el tamaño de las oscilaciones de precio no los prescribe ninguna regla de agente. Resultan de la interacción del arbitraje acotado con los flujos de ruido, de tendencia y de retiro a través del precio y las reservas compartidos. \textbf{Adaptación.} El seguidor de tendencia adapta la dirección de sus órdenes al último cambio de precio de la piscina; la regla de pánico y la regla de umbral del proveedor son respuestas que dependen del estado y se activan una sola vez por ejecución. \textbf{Objetivos.} Ninguno de los agentes optimiza un objetivo; las reglas son heurísticas. \textbf{Aprendizaje y predicción.} Ningún agente aprende ni pronostica. \textbf{Observación.} Todos los agentes observan el precio de la piscina; el arbitrajista observa también el precio de referencia. \textbf{Interacción.} La interacción es indirecta, a través del precio y las reservas de la piscina. \textbf{Estocasticidad.} Solo el flujo de ruido es aleatorio (actividad y lado), y se genera a partir de la semilla antes de la ejecución para que los diseños pareados compartan el mismo calendario de órdenes; la mecánica de la piscina y las demás reglas son deterministas. \textbf{Colectivos.} No hay. \textbf{Registro.} En cada tick el modelo registra reservas, precios, error de seguimiento, órdenes ejecutadas, deslizamiento y las comprobaciones de consistencia de la sección~\ref{sec:tick-schedule}.
+
+\section{Detalles}
+\label{sec:odd-detalles}
+
+\subsection{Inicialización y entrada}
+
+Las reservas parten de $10\,000/10\,000$ y la referencia de 1. Las billeteras de ruido y de tendencia tienen dos veces las reservas iniciales de cada activo, el arbitrajista cinco veces y el proveedor de liquidez ninguna. Las entradas son el choque de la referencia y el calendario de ruido pregenerado a partir de la semilla. La profundidad se varía con un factor $\kappa\in\{0.5,1,2\}$ que multiplica las reservas y divide las fracciones de las órdenes, de modo que el tamaño absoluto de las órdenes de ruido se mantiene en 40 unidades del activo de entrada. El impacto de una venta de ruido es entonces $0.016\,\ln$, $0.008\,\ln$ y $0.004\,\ln$ con $\kappa=0.5,1,2$. La tabla~\ref{tab:parametros} da todos los parámetros.
+
+\subsection{Submodelo: AMM de producto constante}
+\label{sec:amm}
+
+El AMM tiene reservas $(x_t,y_t)$ de los activos $X$ e $Y$, con precio marginal
+\begin{equation}
+  \pD_t = \frac{y_t}{x_t},
+  \label{eq:precio}
+\end{equation}
+y producto $k_t=x_ty_t$. En un intercambio sin comisión, la venta de una cantidad $q>0$ de $X$ al AMM conserva el producto y deja las reservas
+\begin{equation}
+  x' = x+q,\qquad y' = \frac{xy}{x+q}.
+  \label{eq:reservas}
+\end{equation}
+El precio marginal posterior y el impacto logarítmico son
+\begin{equation}
+  p' = p\left(1+\frac{q}{x}\right)^{-2},\qquad I(q,x)=\left|\log\frac{p'}{p}\right| = 2\log\left(1+\frac{q}{x}\right).
+  \label{eq:impacto}
+\end{equation}
+El deslizamiento, definido como la diferencia relativa entre el precio medio de ejecución y el precio marginal inicial, es $q/(x+q)$. Con una comisión proporcional $f$ retenida por la piscina, la cantidad efectiva que entra al invariante es $(1-f)q$, de modo que
+\begin{equation}
+  x'=x+q,\qquad y'=\frac{xy}{x+(1-f)q},\qquad k'\ge k.
+  \label{eq:comision}
+\end{equation}
+La ecuación~\eqref{eq:comision} enuncia con precisión el caso con comisión. \textbf{El simulador ejecutado implementa únicamente intercambios sin comisión} ($f=0$); los niveles de comisión no forman parte de los experimentos ejecutados (tabla~\ref{tab:factores}). La banda de no arbitraje se mantiene como parámetro de tolerancia y no como consecuencia de una comisión.
+
+Un retiro proporcional de liquidez, que multiplica ambas reservas por la misma fracción, mantiene el precio marginal y reduce $k$ en el cuadrado de esa fracción. Eso hace la piscina más sensible a una orden posterior de un tamaño dado; la identidad
+\begin{equation}
+  \frac{\partial I}{\partial x} = -\frac{2q}{x(x+q)} <0
+  \label{eq:dI}
+\end{equation}
+muestra que el impacto decrece con la reserva. Es una propiedad mecánica y no una hipótesis.
+
+\subsection{Submodelo: precio de referencia centralizado}
+
+El precio CEX es exógeno y sigue
+\begin{equation}
+  \log \pC_{t+1} = \log \pC_t + \mu + \sigma\,\varepsilon_{t+1} + s_{t+1},
+  \label{eq:cex}
+\end{equation}
+con deriva $\mu$, volatilidad $\sigma$, ruido gaussiano $\varepsilon$ y un choque determinista $s$ aplicado una sola vez en el tick 1. El choque es un cambio logarítmico de precio: un valor $s$ multiplica la referencia por $e^s$, así que $s=-0.05\,\ln$ equivale aproximadamente a un cambio de precio de $-4.9\,\%$ y $s=-0.20\,\ln$ a $-18.1\,\%$. En todos los escenarios ejecutados $\mu=\sigma=0$, de modo que la única perturbación de la referencia es el choque. Esto aísla la respuesta de la piscina a una perturbación conocida y evita confundirla con el ruido de la referencia; la volatilidad externa es un factor del espacio de diseño que los experimentos ejecutados no varían (tabla~\ref{tab:factores}).
+
+\subsection{Submodelo: error de seguimiento, banda y arbitraje}
+\label{sec:tracking-band}
+
+El error de seguimiento es $e_t=\log(\pD_t/\pC_t)$. La banda operativa es $[-\gamma,\gamma]$ en el espacio del error, o $[\pC_t e^{-\gamma},\pC_t e^{\gamma}]$ en precios, con semiancho $\gamma=0.003\,\ln$ (cerca del $0.30\,\%$ en términos de precio); es un parámetro de tolerancia y no un umbral de no arbitraje derivado de una comisión. El exceso de error con signo es
+\begin{equation}
+  d_t = \sgn(e_t)\,\bigl(|e_t|-\gamma\bigr)_+ ,\qquad D_t=|d_t|,
+  \label{eq:exceso}
+\end{equation}
+donde $\sgn$ aporta el signo del error y $(a)_+=\max(a,0)$ elimina la parte dentro de banda. Así, $e_t=0.005$ y $\gamma=0.003$ dan $d_t=0.002$ y $D_t=0.002$, mientras que $e_t=-0.005$ da $d_t=-0.002$ y la misma magnitud $D_t=0.002$. La notación $0.003\,\ln$ designa una diferencia logarítmica de precios adimensional.
+
+Si $e_t>\gamma$, el arbitrajista vende $X$ al AMM hasta llevar el precio al borde de la banda. El tamaño que lo logra es
+\begin{equation}
+  q^{\ast} = x\left(\sqrt{\frac{\pD}{\pC e^{\gamma}}}-1\right),
+  \label{eq:qstar}
+\end{equation}
+y la orden ejecutada es $\min\{q^{\ast},\,c\,x\}$, además limitada por el inventario del arbitrajista, donde $c$ es la capacidad de arbitraje, expresada como fracción máxima de la reserva negociable por tick. El caso $e_t<-\gamma$ es simétrico, con compra de $X$ pagada en $Y$. Con $c=0$ no se ejecuta ninguna orden. La capacidad es el único parámetro que gradúa el arbitraje en el diseño: $c=0.005$ es capacidad baja, $0.03$ alta y $0.10$ máxima.
+
+\subsection{Submodelo: agentes}
+\label{sec:agentes}
+
+El estado contable compacto registrado en el tick $t$ es
+\begin{equation}
+  S_t = \bigl(x_t,\,y_t,\,\pC_t,\,W_t\bigr),
+  \label{eq:estado}
+\end{equation}
+donde $W_t$ reúne los inventarios de los agentes. Este vector es un estado contable compacto; no se afirma que sea un estado completo de Markov. La regla de tendencia depende del cambio de precio del AMM respecto del tick anterior, por lo que el estado de transición debe conservar ese precio o una memoria equivalente del agente, y también deben conservarse las banderas de reglas de una sola activación que no puedan inferirse de los inventarios. En una formulación estocástica, la siguiente orden aleatoria puede representarse como entrada explícita; la reejecución determinista requiere además el estado del generador o el índice de la orden pregenerada. Cada agente opera con inventario finito. En las corridas Monte Carlo archivadas ninguna orden estuvo limitada por capital (0 de 13\,500).
+
+\paragraph{Operador de ruido.} Con probabilidad $0.7$ por tick, emite una orden de lado aleatorio por el $0.4\,\%$ de la reserva inicial del activo de entrada. El calendario de órdenes se genera antes de la simulación a partir de la semilla, de modo que los diseños pareados comparten el mismo flujo.
+
+\paragraph{Seguidor de tendencia.} Tras la orden de ruido, calcula el retorno logarítmico del precio del AMM respecto del final del tick anterior. Si el retorno es menor o igual a $-0.015\,\ln$ (aproximadamente $-1.49\,\%$ como retorno simple), vende una vez por ejecución el $2\,\%$ de la reserva inicial de $X$ (venta de pánico). En otro caso, si su magnitud alcanza $0.001\,\ln$ (aproximadamente $0.10\,\%$), sigue la tendencia con una orden del $0.6\,\%$ de la reserva inicial del activo de entrada.
+
+\paragraph{Arbitrajista CEX/DEX.} Ejecuta la regla de la subsección anterior con capacidad $c$.
+
+\paragraph{Proveedor de liquidez.} Con la regla de retiro por umbral, el proveedor retira una sola vez, de forma proporcional, el $45\,\%$ de las reservas (conserva el $55\,\%$) si $|e_t|>0.02\,\ln$ (cerca de una diferencia de precio del $2\,\%$). En la condición estática no retira. La regla responde al error de seguimiento y solo retira liquidez; no vuelve a aportarla. Es una decisión de modelado propia: no reproduce la política de parada óptima de la literatura \cite{bergault2025exit} ni se calibró con datos.
+
+\subsection{Calendario de un tick}
+\label{sec:tick-schedule}
+
+En cada tick: (1) se aplica el choque de la referencia (solo en el tick 1); (2) se ejecuta la orden de ruido pregenerada; (3) el agente de tendencia o pánico evalúa el retorno del AMM; (4) el proveedor aplica el umbral de retiro único; (5) el arbitrajista ejecuta su orden acotada; (6) se registran el estado y las métricas y se comprueban las identidades de conservación de activos (tolerancia $10^{-8}$ veces el mayor total del sistema) y la positividad y finitud de las reservas. El horizonte es de 20 ticks.
+
+\subsection{Parámetros}
+
+\begin{table}[htbp]
+\centering
+\caption{Parámetros del modelo ejecutado.}
+\label{tab:parametros}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Parámetro & Valor \\
+\midrule
+Reservas iniciales $x_0$ (activo $X$), $y_0$ (activo $Y$) & 10\,000 cada una \\
+Factor de profundidad $\kappa$ & 0.5; 1; 2 \\
+Precio inicial de la referencia & 1 unidad $Y/X$ \\
+Horizonte & 20 ticks \\
+Tick del choque & 1 \\
+Semiancho de la banda $\gamma$ & $0.003\,\ln$ \\
+Ticks dentro de la banda para el retorno sostenido & 2 \\
+Capacidades de arbitraje $c$ & 0; 0.005; 0.03; 0.10 \\
+Inventario de ruido y tendencia (múltiplo de las reservas) & 2 \\
+Inventario del arbitrajista (múltiplo) & 5 \\
+Probabilidad de actividad del ruido & 0.7 \\
+Tamaño de la orden de ruido (fracción de la reserva inicial) & 0.004 \\
+Umbral de tendencia (retorno logarítmico) & $0.001\,\ln$ (retorno simple $\approx0.10\,\%$) \\
+Tamaño de la orden de tendencia (fracción de la reserva inicial de entrada) & 0.006 \\
+Umbral de pánico (retorno logarítmico) & $-0.015\,\ln$ \\
+Tamaño de la venta de pánico & 0.02 \\
+Ventas de pánico máximas por ejecución & 1 \\
+Disparador del retiro por umbral (error logarítmico) & $0.02\,\ln$ \\
+Fracción de reservas que se conserva & 0.55 \\
+Comisión de intercambio $f$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Alcance de la especificación}
+
+La especificación es deliberadamente mínima. Tiene un agente representativo por tipo, una piscina sin comisión, una referencia exógena sin ruido y una regla de umbral para el proveedor. No tiene libro de órdenes, gas ni latencia, competencia entre arbitrajistas, liquidez concentrada ni retroalimentación de la piscina a la referencia. La descripción ODD está escrita de modo que cada tipo de agente pueda sustituirse por una población de agentes con billeteras y parámetros individuales sin cambiar las entidades, el calendario ni la mecánica de la piscina; los experimentos ejecutados no instancian tales poblaciones, y el capítulo~\ref{cap:conclusiones} lo trata como una limitación del estudio.
+
+\section{Proposición 1: corrección ideal con arbitraje acotado}
+\label{sec:prop1-correction}
+% RESEARCH_LOCK:prop1:BEGIN
+Aquí $t$ cuenta intercambios correctivos ideales, $x_{\mathrm{in}}$ es la reserva del activo aportado a la piscina (sea $X$ o $Y$) y $c$ es la entrada máxima dividida por esa reserva activa. El operador positivo $(a)_+=\max(a,0)$ mide solo el error fuera de banda. El subíndice $\gamma_f$ de $N_{\gamma_f}$ identifica la banda objetivo inducida por comisión (y $D_t^{(f)}$, su magnitud de exceso): $N$ cuenta ticks enteros hasta la primera entrada, no una probabilidad ni un coeficiente ajustado. El techo $\lceil\cdot\rceil$ redondea hacia arriba porque una corrección parcial también consume una actualización. La banda por comisión y la tolerancia independiente de la simulación deben distinguirse.
+
+Sean $e_t=\log(\pD_t/\pC_t)$ y $D_t^{(f)}=(|e_t|-\gamma_f)_+$, donde $f\in[0,1)$ es una comisión proporcional de entrada retenida por la piscina y $\gamma_f=-\log(1-f)$ es el semiancho de la banda de no arbitraje inducida por la comisión. En una piscina aislada, con referencia fija, sin otras órdenes y sin límite vinculante de inventario, una entrada máxima $q=cx_{\mathrm{in}}$ cambia el precio logarítmico en
+\[
+  \delta_{c,f}=\log\!\bigl[(1+c)(1+(1-f)c)\bigr].
+\]
+Cuando el arbitraje se detiene en el borde de esta banda, el error excedente evoluciona según
+\[
+  D_{t+1}^{(f)}=\max(0,D_t^{(f)}-\delta_{c,f}),\qquad
+  N_{\gamma_f}=\left\lceil\frac{D_0^{(f)}}{\delta_{c,f}}\right\rceil \quad(c>0).
+\]
+Si $D_0^{(f)}=0$, $N_{\gamma_f}=0$ porque el error inicial ya está en banda. Si $c=0$ y $D_0^{(f)}>0$, no hay corrección finita. Para $f=0$, se recupera $\delta_c=2\log(1+c)$ y el resultado sin comisión. Las simulaciones ejecutadas usan $f=0$ y un parámetro de tolerancia separado $\gamma=0.003$; la expresión con comisión es una extensión analítica, no un resultado simulado ni validado con datos de mercado. Para la comisión ilustrativa de Uniswap v2, $f=0.003$, se obtiene $\gamma_f\approx0.0030045\,\ln$ y $\delta_{0.03,0.003}\approx0.05903\,\ln/\mathrm{tick}$, según la convención de comisión del documento técnico de v2 \cite{adams2020uniswap}.
+% RESEARCH_LOCK:prop1:END
+
+\section{Proposición 2: condición suficiente para mantener el seguimiento dentro de banda}
+\label{sec:prop2-persistence}
+% RESEARCH_LOCK:prop2:BEGIN
+El superíndice $c$ identifica la capacidad de arbitraje disponible; no es una potencia. El subíndice $f$ indica dependencia de la comisión. El superíndice $-$ identifica el estado inmediatamente anterior al arbitraje, mientras que $e_t$ se registra después. Así, $\Delta_t$ mide el desplazamiento neto de todas las acciones previas, no la suma de sus impactos absolutos. Un retiro proporcional no cambia el precio instantáneo, pero modifica las reservas usadas en el intercambio siguiente.
+
+Sea $e_t$ el error de seguimiento registrado después del arbitraje al final del tick $t$. Sea $f\in[0,1)$ la comisión proporcional de entrada retenida por la piscina, $\gamma_f=-\log(1-f)$ el semiancho de no arbitraje inducido por ella y $\gamma\ge\gamma_f$ el semiancho de tolerancia en cuyo borde se detiene el arbitraje. Supongamos que, después del tick $t_c$, la referencia CEX permanece fija; que todas las acciones distintas del arbitraje ocurren antes de este; que el arbitraje actúa al final, apunta al borde más cercano de la banda cuando el error está fuera de ella y no tiene demora ni límite vinculante de inventario; y que el modelo registra el estado después de esa acción. Sea $\Delta_t$ el cambio absoluto del error logarítmico causado por el conjunto de acciones no arbitrales en el tick $t$, medido desde el estado posterior al arbitraje del tick previo hasta el estado inmediatamente anterior al arbitraje. Sea $q_t^c$ la entrada correctiva máxima disponible para el arbitrajista y $x_{t,\mathrm{in}}^-$ la reserva activa del activo de entrada inmediatamente antes de la operación correctiva. El movimiento máximo del precio logarítmico con esa entrada es
+\[
+  \delta_{t,f}^c=\log\!\left[\left(1+\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)
+  \left(1+(1-f)\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)\right].
+\]
+Si $|e_{t_c}|\le\gamma$ y $\Delta_t\le\delta_{t,f}^c$ en cada tick posterior, entonces $|e_t|\le\gamma$ en todos los ticks registrados siguientes.
+
+\textit{Demostración.} Supongamos que el error al final del tick $t-1$ está dentro de la banda. Antes del arbitraje del tick $t$, las acciones no arbitrales combinadas pueden cambiar el error como máximo en $\Delta_t$; por tanto, el exceso fuera de banda no supera $\Delta_t$. La operación correctiva limitada por capacidad puede mover el precio logarítmico hacia la referencia hasta en $\delta_{t,f}^c$; bajo la condición indicada, puede eliminar ese exceso. Como el arbitraje actúa al final y se detiene en el borde de la banda, el error registrado al final del tick vuelve a quedar dentro de ella. La inducción demuestra el resultado. Si la desigualdad no se cumple, esta proposición no ofrece garantía; incumplir la condición suficiente no implica por sí solo una salida de banda.
+
+\textit{Corolario de salida forzada.} Si $|e_{t-1}|\le\gamma$ y el desplazamiento no arbitral realizado en el tick $t$ satisface
+\[
+  \Delta_t>\delta_{t,f}^c+2\gamma,
+\]
+entonces el error registrado después del arbitraje queda fuera de la banda, sin importar la ubicación previa dentro de ella ni la dirección del desplazamiento neto.
+
+\textit{Demostración.} Escribamos el error previo al arbitraje como $e_t^-=e_{t-1}+v_t$, donde $|v_t|=\Delta_t$. La desigualdad triangular inversa da $|e_t^-|\ge\Delta_t-|e_{t-1}|\ge\Delta_t-\gamma$. Por tanto, $|e_t^-|-\gamma>\delta_{t,f}^c$. El arbitraje puede reducir la magnitud del error como máximo en $\delta_{t,f}^c$, por lo que queda $|e_t|>\gamma$.
+
+La condición de persistencia es un criterio por trayectoria, no una estimación estocástica. Requiere el desplazamiento neto realizado y las reservas activas de cada tick; una razón calculada con tamaños de orden configurados y reservas nominales es solo un diagnóstico. Para $\delta_{t,f}^c>0$, definamos $R_{t,f}=\Delta_t/\delta_{t,f}^c$. Si no hay corrección disponible, deben usarse las desigualdades sin normalizar: dividir por cero no está definido. Entonces, $R_{t,f}\le1$ basta para la persistencia. Una salida forzada requiere la condición más fuerte $R_{t,f}>1+2\gamma/\delta_{t,f}^c$ por trayectoria y que el estado al final del tick anterior estuviera en banda. Por tanto, $R_{t,f}>1$ por sí sola elimina la garantía, pero no obliga a salir.
+% RESEARCH_LOCK:prop2:END

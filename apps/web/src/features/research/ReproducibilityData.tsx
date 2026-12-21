@@ -23,8 +23,8 @@ const content = {
       {
         title: "Prediction and provenance",
         items: [
-          { key: "pressurePredictions", title: "Configured-pressure confirmation", detail: "Question B · held-out predictions" },
-          { key: "realizedFlowPredictions", title: "Realized-flow confirmation", detail: "Question B · held-out predictions" },
+          { key: "pressurePredictions", title: "Configured-pressure confirmation", detail: "Supporting analysis B · held-out predictions" },
+          { key: "realizedFlowPredictions", title: "Realized-flow confirmation", detail: "Supporting analysis B · held-out predictions" },
           { key: "postRecovery", title: "Exploratory replay after recovery", detail: "Eligible pairs and 95% intervals" },
           { key: "reviewManifest", title: "Replay manifest", detail: "Archived seeds and eligibility protocol" },
           { key: "mainRunManifest", title: "Main run manifest", detail: "Inputs and SHA-256 checks" },
@@ -57,8 +57,8 @@ const content = {
       {
         title: "Predicción y procedencia",
         items: [
-          { key: "pressurePredictions", title: "Confirmación de presión configurada", detail: "Pregunta B · predicciones reservadas" },
-          { key: "realizedFlowPredictions", title: "Confirmación de flujo realizado", detail: "Pregunta B · predicciones reservadas" },
+          { key: "pressurePredictions", title: "Confirmación de presión configurada", detail: "Análisis de apoyo B · predicciones reservadas" },
+          { key: "realizedFlowPredictions", title: "Confirmación de flujo realizado", detail: "Análisis de apoyo B · predicciones reservadas" },
           { key: "postRecovery", title: "Repetición exploratoria tras la recuperación", detail: "Pares elegibles e intervalos del 95 %" },
           { key: "reviewManifest", title: "Manifiesto de la repetición", detail: "Semillas archivadas y protocolo de elegibilidad" },
           { key: "mainRunManifest", title: "Manifiesto de la corrida principal", detail: "Entradas y verificaciones SHA-256" },

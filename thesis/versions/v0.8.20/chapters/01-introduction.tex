@@ -1,0 +1,111 @@
+\chapter{Introduction and problem formulation}
+\label{cap:introduccion}
+
+\section{Context and problem}
+\label{sec:contexto}
+
+Crypto-asset trading is split across two kinds of venue. On a centralized exchange (CEX), orders are matched in a book and the quoted price comes from the orders resting there. On a decentralized exchange (DEX), traders swap directly against a pool of assets whose reserves fix the price. That pool is an automated market maker (AMM); in the constant-product case its two reserves $x$ and $y$ keep the product $xy=k$ fixed during a swap \cite{buterin2014ethereum,schar2021defi,xu2023sok}. The two venues can trade the same pair of assets, but they follow different rules and need not agree. A pool's price changes only when someone trades against it, so a price change on the CEX reaches the DEX only through trades. Arbitrageurs who close the gap share the pool with noise traders, trend followers and liquidity providers, and every one of them changes the reserves that the next trader finds.
+
+A hybrid CEX/DEX market is therefore a system of heterogeneous agents who interact through shared prices and shared reserves. How tightly the two prices stay coupled, how deep the pool remains, and how large and how persistent a disturbance becomes are properties of the whole system; none of them can be read off from the rule of any single agent. Complex adaptive systems are studied for exactly this reason \cite{holland1995hidden,millerpage2007complex}, and agent-based computational economics provides executable tools for it \cite{tesfatsion2003agent}.
+
+Simulators of AMMs and of DEX markets exist \cite{angeris2020uniswap,bayraktar2024}. The gap this thesis addresses is not the absence of simulators. It is the absence of a \emph{minimal, interpretable and reproducible microworld} that brings together a simplified centralized reference price, a constant-product AMM, heterogeneous agents with transparent rules, scenarios of price shock, liquidity withdrawal and arbitrage, and a structured validation, in a form that others can run and that can be used for teaching. Here a microworld is a deliberately small computational world with explicit entities, states and rules, which a reader can inspect, intervene on and re-run. Its purpose is to generate and explain patterns, not to predict prices or profits. Chapter~\ref{cap:estado} positions this gap against the closest studies.
+
+\FloatBarrier
+\begin{samepage}
+\section{Research question}
+\label{sec:research-question}
+
+\begin{quote}\emph{%
+% QUESTION_LOCK:main:BEGIN
+What emergent patterns of liquidity, arbitrage, volatility and risk can be generated in a computational microworld of a hybrid CEX/DEX crypto market when heterogeneous agents interact through simple decision rules?
+% QUESTION_LOCK:main:END
+}\end{quote}
+\end{samepage}
+
+The question concerns a specified computational model; it does not estimate effects or performance in observed markets. ``Emergent'' refers to patterns of the whole system that no single agent rule prescribes. ``Simple decision rules'' refers to rules that can be stated in a few lines with few parameters (chapter~\ref{cap:odd}). Answering the question requires the microworld to be specified, implemented, run in controlled scenarios and checked for robustness; the six specific objectives below divide that work. The extent to which the executed study answers the question, and what it leaves open, is stated in section~\ref{sec:estado-objetivos} and in chapter~\ref{cap:conclusiones}.
+
+\section{Objectives}
+\label{sec:objetivos}
+
+The research question, the general objective and the six specific objectives are those of the thesis proposal and are stated here exactly as formulated there. The Spanish wording is the original text and the English wording is its translation.
+
+\subsection{General objective}
+
+% RESEARCH_LOCK:general:BEGIN
+To design, implement and analyze a multi-agent simulation microworld that makes it possible to study emergent dynamics of liquidity, arbitrage, volatility and risk in a simplified hybrid CEX/DEX crypto market.
+% RESEARCH_LOCK:general:END
+
+\subsection{Specific objectives}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
+  \item
+% RESEARCH_LOCK:oe1:BEGIN
+To characterize, from the state of the art, the minimal mechanisms of a hybrid market composed of a centralized reference price, a constant-product AMM and heterogeneous agents.
+% RESEARCH_LOCK:oe1:END
+
+  \item
+% RESEARCH_LOCK:oe2:BEGIN
+To formalize the microworld through states, parameters, decision rules and interaction mechanisms documented with the ODD protocol.
+% RESEARCH_LOCK:oe2:END
+
+  \item
+% RESEARCH_LOCK:oe3:BEGIN
+To implement four minimal agent types: a noise trader, a trend follower, a CEX/DEX arbitrageur and a liquidity provider with a simple adaptive rule.
+% RESEARCH_LOCK:oe3:END
+
+  \item
+% RESEARCH_LOCK:oe4:BEGIN
+To design and run controlled scenarios: a baseline, a price shock, a liquidity withdrawal and a sales cascade.
+% RESEARCH_LOCK:oe4:END
+
+  \item
+% RESEARCH_LOCK:oe5:BEGIN
+To evaluate the robustness of the model through Monte Carlo repetitions, sensitivity analysis and comparison with selected stylized facts.
+% RESEARCH_LOCK:oe5:END
+
+  \item
+% RESEARCH_LOCK:oe6:BEGIN
+To produce reproducible notebooks and guides that make it possible to use the microworld for academic and pedagogical purposes.
+% RESEARCH_LOCK:oe6:END
+\end{enumerate}
+
+The scenarios of OE4 are named E0 (baseline), E1 (price shock on the CEX reference), E2 (liquidity withdrawal) and E3 (simple sales cascade), as in the proposal; chapter~\ref{cap:diseno} defines them. Their experimental questions are: does arbitrage keep the prices coupled (E0); how fast and how far does a reference shock propagate to the DEX (E1); when does slippage amplification appear (E2); and which population compositions dampen or amplify a cascade (E3).
+
+\section{Scope and exclusions}
+\label{sec:alcance}
+
+The minimum viable scope fixed by the proposal is: a simplified CEX with a reference signal; a constant-product AMM ($xy=k$); the four agent types of OE3; scenarios E0--E3; at least 30 repetitions per main configuration; sensitivity analysis on at least five parameters; validation against stylized facts or expected patterns; ODD documentation; and a reproducible repository.
+
+The study excludes: predicting the price of Bitcoin or any asset and assessing trading profitability; real money or any connection to a live exchange; a high-fidelity order book, consensus or mempool; advanced MEV, multilayer lending, bridges and exhaustive regulation; and deep learning, reinforcement learning or Big Data as central requirements. A tick is a discrete model update with no calibrated wall-clock duration.
+
+\section{Coverage of the objectives and limitations}
+\label{sec:estado-objetivos}
+
+The executed study analyzes how bounded arbitrage and a one-time liquidity withdrawal affect price tracking in a synthetic pool with one representative agent per role. Table~\ref{tab:oe-estado} states, objective by objective, what the study covers and what it does not. What the table lists as not covered is a limitation of the study and is not presented as a result anywhere in this document.
+
+\begin{table}[htbp]
+\centering
+\caption{Coverage of the specific objectives by the executed study.}
+\label{tab:oe-estado}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{1.9cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Objective & Chapters & Coverage & Covered and not covered \\
+\midrule
+OE1 & \ref{cap:marco}, \ref{cap:estado} & full & Focused review and a table of the minimal mechanisms (table~\ref{tab:mecanismos}); the review is bibliographic and not an exhaustive systematic search. \\
+OE2 & \ref{cap:odd} & partial & ODD description, states, parameters, rules and interactions of the executed model, plus two analytical propositions. The description covers one representative agent per role. \\
+OE3 & \ref{cap:odd} & partial & Noise, trend (with a one-time panic sale), arbitrage and a provider with a fixed one-time withdrawal trigger are implemented. Populations of several agents per type and the adaptive provider rule are not implemented. \\
+OE4 & \ref{cap:diseno}, \ref{cap:resultados} & partial & Shock (E1) and withdrawal (E2) are executed through the capacity-sweep conditions. The baseline without a shock (E0) and the sales cascade (E3) are not executed. \\
+OE5 & \ref{cap:diseno}, \ref{cap:resultados} & partial & Paired Monte Carlo with 300 seeds per configuration and factorial sensitivity over several factors, with bootstrap intervals. Comparison with stylized facts, sensitivity to fees and to population composition, and standardized effect sizes are not included. \\
+OE6 & \ref{cap:diseno}, annex~\ref{cap:anexos} & partial & Notebooks and a hosted playground exist and reproduction is documented. Guides organized around E0--E3 and an evaluation of pedagogical use are not included. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Extensions that change the representative-agent and ODD assumptions of the executed model, such as populations of heterogeneous agents, are limitations of the study and are set out as future work in chapter~\ref{cap:conclusiones}.
+
+\section{Structure of the document}
+
+The document has eight chapters. This chapter formulates the problem. Chapter~\ref{cap:marco} presents complex systems, microworlds and agent-based computational economics. Chapter~\ref{cap:estado} reviews artificial markets, crypto-asset markets and AMMs and positions the contribution. Chapter~\ref{cap:odd} specifies the microworld with the ODD protocol and states the analytical propositions. Chapter~\ref{cap:diseno} presents the experimental design, verification and validation. Chapter~\ref{cap:resultados} reports the results by scenario. Chapter~\ref{cap:discusion} discusses emergence, stability and fragility, and chapter~\ref{cap:conclusiones} gives the conclusions, limitations and future work. The annexes hold the execution contract, supplementary diagnostics, the verification table and the literature protocol.

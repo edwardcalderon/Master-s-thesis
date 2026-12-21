@@ -1,0 +1,65 @@
+\chapter{Discussion: emergence, stability and fragility}
+\label{cap:discusion}
+
+This chapter reads the results of chapter~\ref{cap:resultados} against the research question of chapter~\ref{cap:introduccion}. It asks which patterns of the whole system the executed experiments show (emergence), under which conditions price tracking between the reference and the pool holds (stability), and where it breaks (fragility). It then discusses the secondary analyses and the scope of inference. The discussion is limited to what was executed: scenarios E0 and E3 and the volatility, slippage-statistic and cascade metrics are not executed (section~\ref{sec:estado-objetivos}), so no claim is made about them.
+
+\section{Emergent patterns in the executed microworld}
+\label{sec:disc-emergencia}
+
+In this document a pattern is emergent when it belongs to the system as a whole and no single agent rule prescribes it (chapter~\ref{cap:introduccion}). The executed microworld contains one representative agent per role, so it does not show the emergence that arises from the heterogeneity inside a population; it shows patterns that arise from the interaction between roles, the pool mechanism and the order of action within a tick. Three patterns qualify, with different strengths of support.
+
+\paragraph{Coupling with a finite return time.} The arbitrage rule prescribes a trade toward the reference, bounded by the capacity $c$; it does not prescribe how long the return takes. The return time results from the capacity, the depth of the pool, the size of the shock and the orders of the other agents. At low capacity the sustained-return rate varies between 20 and 100\,\% across cells and falls as the shock grows, whereas at high capacity every cell returns (table~\ref{tab:recuperacion}). The direction of the correction is a consequence of the rule and is not an emergent finding; the finite and context-dependent return time is.
+
+\paragraph{Departure after a first return.} No rule instructs the pool to leave the tolerance band after it has returned. At shallow depth with fixed order sizes, the conditions CS-high and CS-wd differ in a way that none of the agent rules states directly: after the provider's withdrawal, the pool is shallower and the reserve-linked capacity is lower, and the same orders of the noise and trend agents produce a larger displacement than the available correction. A sustained first return therefore does not guarantee continued tracking (section~\ref{sec:res-retiro}). \hyperref[sec:prop2-persistence]{Proposition 2} states the sufficient condition under which departure cannot occur and the corollary under which it is forced; in the simulation, at shallow depth with withdrawal and reserve-linked capacity, that condition fails and 99.2--100\,\% of the recovered paths depart later even without panic.
+
+\paragraph{Context-dependent effects of withdrawal.} In the 432-cell sweep, each tested withdrawal trigger raised both mean peak error and integrated excess error and reduced sustained-return and follow-up coverage relative to the static policy, but the size of these effects depends on the surrounding depth, capacity, shock and panic settings (section~\ref{sec:flow-withdrawal-sensitivity}). The effect of the provider's rule is thus a property of the interaction and not of the rule alone.
+
+These three patterns are patterns of the specified model. They describe how the microworld behaves under fixed rules; they do not show that observed markets display them, and the study does not estimate their frequency in any market.
+
+\section{Stability of price tracking}
+\label{sec:disc-estabilidad}
+
+Stability is understood here operationally: the tracking error $e_t$ remains inside the tolerance band after it has returned to it. Three results delimit it.
+
+First, the isolated-pool benchmark is a contraction of the excess error. With a fixed reference and no competing orders, a capacity-limited swap reduces the log price by $2\log(1+c)$ per tick, and the excess follows $D_{t+1}=\max(0,D_t-\delta_c)$ (\hyperref[sec:prop1-correction]{Proposition 1}). The simulation measures how noise, trend, withdrawal and action order depart from this benchmark over a finite horizon; it does not test the direction built into the arbitrage rule.
+
+Second, persistence is a per-tick capacity requirement. For the isolated zero-fee benchmark with a common active input reserve, \hyperref[sec:prop2-persistence]{Proposition 2} can be read as the requirement $q^c\ge q_{\mathrm{adv}}$: the maximum corrective input must cover the largest adverse input. This sizes the corrective input for the assumed adverse flow; it does not determine an arbitrageur's total inventory or capital requirement, which also depends on asset balances, fees, gas and execution risk omitted from the simulation.
+
+Third, the reduced maps add little to a scalar autoregression. The two-state map improves on persistence in some conditions and does not outperform scalar AR(1) in any principal condition (section~\ref{sec:res-mapas}), so a one-parameter model describes one-tick tracking on these paths as well as the second state does. None of the maps establishes a Lyapunov function, local stability of the piecewise map or stochastic stability of the complete simulator.
+
+\section{Fragility of price tracking}
+\label{sec:disc-fragilidad}
+
+\subsection{Depth and capacity}
+
+The impact of a fixed sale grows as the reserve falls: with a reserve reduced to one quarter, the impact is multiplied by 3.7 and the slippage by 3.5 (table~\ref{tab:impacto}). This is an algebraic consequence of the constant-product rule and also an implementation check. It is the mechanical ingredient that makes a liquidity withdrawal dangerous for price tracking, because the same adverse order moves the price further after the withdrawal.
+
+The experiments show that depth alone does not determine the outcome. A sustained first return to the band does not guarantee continued in-band tracking at shallow depth when absolute order sizes remain fixed. The post-return excess contrast is substantially smaller when the arbitrage cap is held at its initial-reserve amount. Because withdrawal changes both depth and a reserve-linked cap, this control does not isolate their separate effects. The fresh-seed factorial adds a broader within-model comparison: capacity has a large marginal association with lower integrated excess and fewer unconditional later departures, while predeclared interactions show that the departure contrast changes with withdrawal, depth, order scaling, capacity reference and panic (section~\ref{sec:robustness-factorial}). These results do not establish a universal threshold, and incomplete recovery coverage in many cells limits conditional comparisons. The evidence-status table (table~\ref{tab:evidence-status}) records which conclusions are deterministic, exploratory or limited to the synthetic simulator.
+
+\subsection{Pressure ratio as a recovery-state predictor}
+
+The first held-out five-tick prediction check did not show incremental utility for the configured recovery-state ratio relative to the additive model of raw reserves, capacity, order inputs, observed flow and policy state. A second check, using the realized within-tick DEX displacement divided by the remaining opposing correction, also found no improvement over the additive baseline. The log-loss difference was $+0.000585$ with a 95\,\% seed-cluster interval $[-0.000241,+0.001347]$; the Brier difference was $+0.000243$ $[+0.000072,+0.000417]$. Zero-displacement cases with positive correction capacity are encoded as a zero ratio, as the protocol requires. The five-tick eligibility coverage of the second check was 85.3\,\%. These comparisons concern two fixed features and one model class; neither establishes that the inputs lack predictive information under other models. The ratios may summarize mechanisms of the tested zero-fee rules, but they are not validated predictors, market thresholds or operational rules.
+
+\subsection{Stochastic flow and withdrawal thresholds}
+
+The 432-cell sweep shows that withdrawal and stochastic-flow effects depend on the surrounding depth, capacity, shock and panic settings. Across equally weighted matched contexts, each tested withdrawal trigger increased both mean peak error and integrated excess error and reduced sustained-return and follow-up coverage relative to the static policy. The event-level records also retain the realized signed noise and trend flow and the pre-arbitrage reserves and capacity, so the interpretation is tied to the flow and resources present at the event and not only to the nominal trigger values. At activity probability 1.00, fewer paths returned and qualified for the five-tick endpoint than at 0.70; its lower assigned-path departure rate therefore cannot stand alone as evidence of safer persistence. These findings describe this fee-free rule grid and do not select an operating threshold.
+
+\section{Reduced maps and predictive scope}
+\label{sec:disc-mapas}
+
+The two-state map improves on persistence in some evaluation conditions but does not outperform scalar AR(1). The band-aware hybrid map yields a small recursive-simulation gain concentrated in one condition. Because the evaluation supplies the realized future CEX path, that gain is not evidence of a real-time forecast. The reduced maps serve as descriptive summaries of the simulator and as a check that a richer description of the tracking excess is not needed on these paths; they are not regime models.
+
+\section{Scope of inference}
+\label{sec:disc-alcance}
+
+Four limits govern how the results may be read.
+
+\paragraph{Model-conditional evidence.} Every estimate describes the specified model. The 300 seeds per configuration are a computational replication choice that satisfies the minimum of 30 repetitions of the study design; the intervals quantify the variability of the programmed random-order process under fixed rules and levels and are not uncertainty across real markets.
+
+\paragraph{Exogenous reference.} The CEX price is imposed and has no volatility ($\mu=\sigma=0$), so the executed model contains no feedback from the pool to the reference and no volatility to cluster. The patterns of table~\ref{tab:patrones} that depend on a noisy reference price are not evaluated.
+
+\paragraph{Representative agents and fixed rules.} One agent per role follows fixed rules. The withdrawal and panic rules are heuristics, and the tested settings belong to one synthetic rule family. Differences between populations of heterogeneous agents, and the response of an adaptive provider, are outside the executed experiments.
+
+\paragraph{Abstract time and zero fees.} A tick has no calibrated wall-clock duration, so recovery is measured in ticks and cannot be read as seconds, blocks or operational latency. Swaps are fee-free, so the executed model says nothing about fee-induced no-arbitrage bands or about the cost of arbitrage.
+
+The extent to which the executed study answers the research question, and the extensions that would complete it, are stated in chapter~\ref{cap:conclusiones}.

@@ -7,13 +7,17 @@ La edición en inglés es la principal. Cada revisión del manuscrito debe inclu
 - PDF en inglés: `main.pdf`
 - PDF en español: `es/main.pdf`
 
+## Marco de investigación aprobado
+
+El título, la pregunta de investigación, el objetivo general y los seis objetivos específicos son los de la propuesta de tesis presentada el 22 de julio de 2026. Son la única redacción aprobada, no pueden modificarse con una edición del manuscrito, y el manuscrito los lleva sin cambios en ambas ediciones. Véase [el marco de investigación aprobado](../docs/es/approved-research-framework.md). El manuscrito tiene ocho capítulos: introducción, sistemas complejos y micromundos, estado del arte, especificación ODD, diseño experimental con verificación y validación, resultados, discusión, y conclusiones con limitaciones y trabajo futuro. Los anexos técnicos siguen a los capítulos.
+
 ## Estado de la investigación — verificado el 2026-12-17
 
 ### Estado resumido
 
 | Área | Estado actual |
 | --- | --- |
-| Aporte de la tesis | Comparación acotada dentro de un modelo CEX/DEX sintético declarado. No establece comportamiento de mercado ni decisiones de proveedores. |
+| Aporte de la tesis | Un micromundo multi-agente documentado y reproducible de un mercado híbrido CEX/DEX simplificado, con un análisis controlado de cómo la capacidad finita de arbitraje y el retiro de liquidez determinan el seguimiento y la persistencia. No establece comportamiento de mercado ni decisiones de proveedores. |
 | Evidencia | 13.500 trayectorias principales pareadas y 172.800 trayectorias de confirmación con semillas nuevas en 576 celdas. Cuatro ejecuciones desde archivos limpios reproducen los 50 artefactos fijados, incluida una ejecución reciente desde el paquete archivado en v0.8.13. |
 | Laboratorio web | Hay evidencia agregada H1-H3 y trayectorias 3D/2D seleccionadas; son ilustrativas, no estimaciones independientes. Una comprobación dirigida del enlace para saltar al contenido pasó en la publicación anterior v29; la interfaz publicada actual es v0.1.22/checkpoint v33. Siguen pendientes la revisión integral con tecnología de asistencia y la medición en dispositivo físico. |
 | App MVP | El código Expo/PocketBase está integrado. La comprobación de Azure del 2026-12-02 encontró un App Service Linux F1 opcional activo, pero ninguna máquina virtual Compute; por tanto, el despliegue del MVP y las verificaciones de OTP/feed, límites de red, copias y dispositivos siguen pendientes en el #44. |
@@ -59,17 +63,18 @@ el protocolo THESIS-006 sigue en borrador y no autoriza nuevas ejecuciones.
 
 ## Control de cambios de las preguntas
 
-La pregunta principal y las subpreguntas de evaluación H2/H3 están bloqueadas en ambas
-ediciones. Cada compilación del manuscrito ejecuta la verificación y un flujo de pull
-request revisa los cambios en esas secciones. Una modificación sin registro aprobado hace
-fallar la comprobación.
+La pregunta de investigación está bloqueada en ambas ediciones, y el título, el objetivo
+general y OE1–OE6 están bloqueados en `research-control.json`. Cada compilación del
+manuscrito ejecuta la verificación y un flujo de pull request revisa los cambios en las
+secciones protegidas. Una modificación sin registro aprobado hace fallar la comprobación.
 
-Para cambiar una pregunta se requiere aprobación explícita del autor de la tesis o de la
-dirección. Añade un nuevo registro aprobado a thesis/question-control.json con la persona
-que aprueba, la fecha, la motivación y la procedencia (por ejemplo, un documento de
-retroalimentación aprobado, un acta o un issue); luego actualiza el texto marcado en inglés
-y español y la redacción aprobada del registro. No sobrescribas los registros anteriores.
-Ejecuta la verificación con:
+Un cambio exige autorización escrita de los directores, del comité asesor o de la
+Facultad, y luego el procedimiento de aprobación del repositorio en
+[control de cambios de investigación](../docs/es/research-change-control.md). Añade un
+nuevo registro aprobado a thesis/question-control.json y a thesis/research-control.json
+con la persona que aprueba, la fecha, la motivación y la procedencia; luego actualiza el
+texto marcado en inglés y español y la redacción aprobada del registro. No sobrescribas
+los registros anteriores. Ejecuta la verificación con:
 
 ```bash
 pnpm thesis:questions:check

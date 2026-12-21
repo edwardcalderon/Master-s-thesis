@@ -3,14 +3,12 @@ name: Thesis research change control
 on:
   pull_request:
     paths:
-      - "thesis/chapters/02-problem-and-state-of-the-art.tex"
-      - "thesis/es/chapters/02-problem-and-state-of-the-art.tex"
-      - "thesis/chapters/04-hypotheses.tex"
-      - "thesis/es/chapters/04-hypotheses.tex"
+      - "thesis/chapters/01-introduction.tex"
+      - "thesis/es/chapters/01-introduction.tex"
+      - "thesis/chapters/04-odd-specification.tex"
+      - "thesis/es/chapters/04-odd-specification.tex"
       - "thesis/question-control.json"
       - "thesis/research-control.json"
-      - "thesis/chapters/05-objectives.tex"
-      - "thesis/es/chapters/05-objectives.tex"
       - "scripts/check-research-control.mjs"
       - "scripts/check-research-control.test.mjs"
       - "scripts/check-thesis-questions.mjs"
@@ -18,14 +16,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "thesis/chapters/02-problem-and-state-of-the-art.tex"
-      - "thesis/es/chapters/02-problem-and-state-of-the-art.tex"
-      - "thesis/chapters/04-hypotheses.tex"
-      - "thesis/es/chapters/04-hypotheses.tex"
+      - "thesis/chapters/01-introduction.tex"
+      - "thesis/es/chapters/01-introduction.tex"
+      - "thesis/chapters/04-odd-specification.tex"
+      - "thesis/es/chapters/04-odd-specification.tex"
       - "thesis/question-control.json"
       - "thesis/research-control.json"
-      - "thesis/chapters/05-objectives.tex"
-      - "thesis/es/chapters/05-objectives.tex"
       - "scripts/check-research-control.mjs"
       - "scripts/check-research-control.test.mjs"
       - "scripts/check-thesis-questions.mjs"

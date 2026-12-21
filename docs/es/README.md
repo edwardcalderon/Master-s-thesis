@@ -3,6 +3,7 @@
 La documentación pública del proyecto está disponible en inglés y español. El inglés es el idioma principal; esta carpeta contiene las versiones en español.
 
 - [Resumen de investigación](index.md)
+- [Marco de investigación aprobado](approved-research-framework.md)
 - [Método y supuestos](methodology.md)
 - [Protocolo de reproducibilidad](reproducibility.md)
 - [Nota de arquitectura](architecture.md)

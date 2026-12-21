@@ -1,0 +1,7 @@
+arm,shock_log_return,runs,recovered_with_followup,recovery_coverage,departure_paths,departure_rate_all_runs,departure_rate_given_recovery,simultaneous_wilson_lower,simultaneous_wilson_upper,total_departure_episodes,mean_episodes_per_recovered_path,recovered_paths_with_multiple_episodes,panic_associated_departure_episodes,panic_orders_total,capital_limited_orders_total,cell_supports_narrow_prediction
+panic_active,-0.2,300,300,1.0,42,0.14,0.14,0.09876384592698922,0.19473304644939,42,0.14,0,42,299,0,
+panic_active,-0.1,300,300,1.0,88,0.29333333333333333,0.29333333333333333,0.23475121113052838,0.35966367152998563,88,0.29333333333333333,0,88,299,0,
+panic_active,-0.05,300,300,1.0,110,0.36666666666666664,0.36666666666666664,0.3031402516553906,0.4351919307062313,110,0.36666666666666664,0,110,299,0,
+panic_disabled,-0.2,300,300,1.0,0,0.0,0.0,0.0,0.018745683856082235,0,0.0,0,0,0,0,True
+panic_disabled,-0.1,300,300,1.0,0,0.0,0.0,0.0,0.018745683856082235,0,0.0,0,0,0,0,True
+panic_disabled,-0.05,300,300,1.0,0,0.0,0.0,0.0,0.018745683856082235,0,0.0,0,0,0,0,True

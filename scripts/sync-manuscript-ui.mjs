@@ -8,7 +8,7 @@ const checkOnly = process.argv.includes("--check");
 const locales = {
   en: {
     mainSource: "thesis/main.tex",
-    questionSource: "thesis/chapters/02-problem-and-state-of-the-art.tex",
+    questionSource: "thesis/chapters/01-introduction.tex",
     abstractSource: "thesis/chapters/00-abstract.tex",
     questionTarget: "apps/web/src/locales/en.json",
     contentTarget: "packages/content/src/locales/en.json",
@@ -17,7 +17,7 @@ const locales = {
   },
   es: {
     mainSource: "thesis/es/main.tex",
-    questionSource: "thesis/es/chapters/02-problem-and-state-of-the-art.tex",
+    questionSource: "thesis/es/chapters/01-introduction.tex",
     abstractSource: "thesis/es/chapters/00-abstract.tex",
     questionTarget: "apps/web/src/locales/es.json",
     contentTarget: "packages/content/src/locales/es.json",
@@ -46,9 +46,10 @@ function extractMainQuestion(source, sourcePath) {
   }
 
   const lockedText = source.slice(begin + beginMarker.length, end).trim();
-  const emphasis = lockedText.match(/^\\emph\{([\s\S]*)\}$/);
-  if (!emphasis) throw new Error(sourcePath + " must wrap the locked main question in \\emph{...}.");
-  return emphasis[1].replace(/\s+/g, " ").trim();
+  const wrapped = lockedText.match(/^\\emph\{([\s\S]*)\}$/);
+  const question = (wrapped ? wrapped[1] : lockedText).replace(/\s+/g, " ").trim();
+  if (!question) throw new Error(sourcePath + " must contain the locked main question text.");
+  return question;
 }
 
 function extractAbstract(source, sourcePath, heading, keywordMarker) {

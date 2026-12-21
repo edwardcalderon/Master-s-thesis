@@ -7,7 +7,20 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ledgerPath = 'thesis/research-control.json';
-const ids = ['general', 'oe1', 'oe2', 'oe3', 'oe4', 'prop1', 'prop2', 'main', 'h2', 'h3'];
+const oeIds = ['oe1', 'oe2', 'oe3', 'oe4', 'oe5', 'oe6'];
+// Records written before the approved proposal (2026-12-21) carry the earlier ten-claim snapshot.
+export const legacyIds = ['general', 'oe1', 'oe2', 'oe3', 'oe4', 'prop1', 'prop2', 'main', 'h2', 'h3'];
+// The approved proposal adds the title and OE5-OE6 and retires Questions A and B (h2, h3).
+export const approvedIds = ['title', 'main', 'general', ...oeIds, 'prop1', 'prop2'];
+// Wording taken from the approved proposal. It is frozen: later records must repeat it verbatim unless
+// they cite written authorization from the directors, advisory committee or Faculty.
+export const frozenIds = ['title', 'main', 'general', ...oeIds];
+// Where each protected claim lives in the manuscript, relative to the locale's thesis directory.
+export const frameworkSources = {
+  manuscript: 'main.tex',
+  framework: 'chapters/01-introduction.tex',
+  supporting: 'chapters/04-odd-specification.tex',
+};
 // GitHub accounts whose comments count as explicit approval. The ledger's own `approver` stays the thesis
 // author and repository owner; `edcalderon` was added as main maintainer on explicit repository-maintainer instruction (2026-12-17).
 // Widening this list is a reviewed change to this file, never a ledger edit.
@@ -22,6 +35,8 @@ function git(args, options = {}) {
   }
 }
 
+export const idsFor = claims => (Object.keys(claims ?? {}).includes('oe6') ? approvedIds : legacyIds);
+
 export function extractBlock(source, id, prefix = 'RESEARCH_LOCK') {
   const begin = `% ${prefix}:${id}:BEGIN`;
   const end = `% ${prefix}:${id}:END`;
@@ -32,19 +47,37 @@ export function extractBlock(source, id, prefix = 'RESEARCH_LOCK') {
   return source.slice(start, source.indexOf(end)).trim().replace(/\s+/g, ' ');
 }
 
-export function validateProtectedStructure(objectives, propositions) {
-  const blocks = [...objectives.matchAll(/% RESEARCH_LOCK:([^:]+):BEGIN/g)].map(match => match[1]);
-  assert.deepEqual(blocks, ['general', 'oe1', 'oe2', 'oe3', 'oe4'],
-    'The approved objective inventory cannot change without updating research control.');
-  fail((objectives.match(/\\section\{/g) ?? []).length === 3,
-    'Objective sections cannot be added or removed silently.');
-  fail((propositions.match(/\\section\{/g) ?? []).length === 4,
-    'New hypotheses, propositions or questions require an explicit approved control update.');
-  const list = objectives.match(/\\begin\{enumerate\}(?:\[[^\n]*\])?([\s\S]*?)\\end\{enumerate\}/);
+const normalizeTitle = text => text.replace(/\\\\(\[[^\]]*\])?/g, ' ').replace(/\s+/g, ' ').trim();
+
+// The title is locked wherever the manuscript prints it: PDF metadata and every title-page block.
+export function extractTitles(source) {
+  const metadata = [...source.matchAll(/pdftitle=\{([^}]*)\}/g)].map(match => normalizeTitle(match[1]));
+  const pages = [...source.matchAll(/\{\\LARGE\\bfseries\s+([\s\S]*?)\\par\}/g)].map(match => normalizeTitle(match[1]));
+  fail(metadata.length === 1, 'Exactly one pdftitle is required.');
+  fail(pages.length === 2, 'The title page and the double-blind title page must both print the title.');
+  fail(new Set([...metadata, ...pages]).size === 1, 'The title must be identical in PDF metadata and on every title page.');
+  return metadata[0];
+}
+
+const lockIds = (source, prefix) =>
+  [...source.matchAll(new RegExp(`% ${prefix}:([^:\\s]+):BEGIN`, 'g'))].map(match => match[1]);
+
+// The research question, general objective and OE1-OE6 sit together in the framework chapter; the two
+// supporting propositions sit in the specification chapter. Nothing else may carry a lock marker.
+export function validateProtectedStructure(framework, supporting) {
+  assert.deepEqual(lockIds(framework, 'RESEARCH_LOCK'), ['general', ...oeIds],
+    'The approved general objective and six specific objectives cannot change without updating research control.');
+  assert.deepEqual(lockIds(framework, 'QUESTION_LOCK'), ['main'],
+    'The approved proposal has a single research question; further questions need an approved control update.');
+  assert.deepEqual(lockIds(supporting, 'RESEARCH_LOCK'), ['prop1', 'prop2'],
+    'New propositions require an explicit approved control update.');
+  assert.deepEqual(lockIds(supporting, 'QUESTION_LOCK'), [],
+    'The specification chapter cannot carry research questions.');
+  const list = framework.match(/\\begin\{enumerate\}(?:\[[^\n]*\])?([\s\S]*?)\\end\{enumerate\}/);
   fail(list, 'The specific-objective list is missing.');
-  let outside = list[1].replace(/% RESEARCH_LOCK:oe[1-4]:BEGIN[\s\S]*?% RESEARCH_LOCK:oe[1-4]:END/g, '');
-  fail((outside.match(/\\item\b/g) ?? []).length === 4,
-    'The approved four-objective inventory cannot change silently.');
+  let outside = list[1].replace(/% RESEARCH_LOCK:oe[1-6]:BEGIN[\s\S]*?% RESEARCH_LOCK:oe[1-6]:END/g, '');
+  fail((outside.match(/\\item\b/g) ?? []).length === 6,
+    'The approved six-objective inventory cannot change silently.');
   outside = outside.replace(/\\item\b/g, '').trim();
   fail(outside === '', 'Every specific-objective statement must be inside its protected block.');
 }
@@ -59,6 +92,7 @@ export function validateControl(control, actual, baseline) {
   fail(control.schemaVersion === 1 && control.records?.length > 0, 'Research control needs a baseline.');
   fail(control.approver === 'edwardcalderon', 'The thesis author is the ledger approval authority.');
   const seen = new Set();
+  let proposal;
   for (const [index, record] of control.records.entries()) {
     fail(record.id && !seen.has(record.id), 'Research decision IDs must be unique.');
     seen.add(record.id);
@@ -67,11 +101,21 @@ export function validateControl(control, actual, baseline) {
       'Every research decision needs a substantive reason and provenance.');
     fail(record.status === (index === 0 ? 'preserved-baseline' : 'approved'),
       'Only the initial record may preserve a baseline; later changes require approval.');
+    const ids = idsFor(record.claims);
     fail(Object.keys(record.claims ?? {}).sort().join() === [...ids].sort().join(),
       'Every decision must preserve the complete objective, proposition and question snapshot.');
+    fail(!proposal || ids === approvedIds, 'The approved proposal framework cannot be replaced by the earlier claim set.');
     for (const id of ids) for (const locale of ['en', 'es']) {
       fail(record.claims[id]?.[locale]?.length > 20, `Missing ${locale}.${id}.`);
     }
+    if (proposal) {
+      const authorized = record.institutionalAuthorization?.trim().length >= 30;
+      for (const id of frozenIds) for (const locale of ['en', 'es']) {
+        fail(authorized || record.claims[id][locale] === proposal.claims[id][locale],
+          `The approved proposal wording (${id}) is frozen; changing it needs written authorization from the directors, advisory committee or Faculty recorded in institutionalAuthorization.`);
+      }
+    }
+    if (!proposal && ids === approvedIds) proposal = record;
     if (index > 0) {
       fail(record.previous === control.records[index - 1].id, 'Decisions must form an append-only chain.');
       fail(authorizedApprovers.includes(record.approvedBy), 'Explicit approval by an authorized approver is required.');
@@ -109,21 +153,26 @@ export async function verifyApproval(record, approvers = authorizedApprovers, fe
     'Author comment must explicitly approve this decision ID and exact wording/rationale digest.');
 }
 
-export async function checkResearchControl() {
-  const control = JSON.parse(await readFile(path.join(root, ledgerPath), 'utf8'));
-  const actual = Object.fromEntries(ids.map(id => [id, {}]));
+export async function readFramework() {
+  const actual = Object.fromEntries(approvedIds.map(id => [id, {}]));
   for (const locale of ['en', 'es']) {
-    const directory = locale === 'en' ? 'thesis/chapters' : 'thesis/es/chapters';
-    const objectives = await readFile(path.join(root, directory, '05-objectives.tex'), 'utf8');
-    const propositions = await readFile(path.join(root, directory, '04-hypotheses.tex'), 'utf8');
-    const problem = await readFile(path.join(root, directory, '02-problem-and-state-of-the-art.tex'), 'utf8');
-    validateProtectedStructure(objectives, propositions);
-    for (const id of ids) {
-      actual[id][locale] = ['main', 'h2', 'h3'].includes(id)
-        ? extractBlock(id === 'main' ? problem : propositions, id, 'QUESTION_LOCK')
-        : extractBlock(id.startsWith('prop') ? propositions : objectives, id);
+    const directory = path.join(root, 'thesis', locale === 'en' ? '' : 'es');
+    const read = file => readFile(path.join(directory, file), 'utf8');
+    const framework = await read(frameworkSources.framework);
+    const supporting = await read(frameworkSources.supporting);
+    validateProtectedStructure(framework, supporting);
+    for (const id of approvedIds) {
+      actual[id][locale] = id === 'title' ? extractTitles(await read(frameworkSources.manuscript))
+        : id === 'main' ? extractBlock(framework, id, 'QUESTION_LOCK')
+        : extractBlock(id.startsWith('prop') ? supporting : framework, id);
     }
   }
+  return actual;
+}
+
+export async function checkResearchControl() {
+  const control = JSON.parse(await readFile(path.join(root, ledgerPath), 'utf8'));
+  const actual = await readFramework();
   const baseIndex = process.argv.indexOf('--base-ref');
   const baseRef = baseIndex >= 0 ? process.argv[baseIndex + 1] : 'HEAD';
   fail(baseRef && !baseRef.startsWith('--'), '--base-ref requires a Git ref.');
@@ -139,7 +188,7 @@ export async function checkResearchControl() {
   if (process.argv.includes('--verify-approvals') || process.env.CI === 'true') {
     for (const record of control.records.slice(1)) await verifyApproval(record, authorizedApprovers);
   }
-  console.log(`Research control passed: 10 bilingual objectives, propositions and questions match ${control.activeRecord}.`);
+  console.log(`Research control passed: the approved title, question, objectives and propositions match ${control.activeRecord} in English and Spanish.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await checkResearchControl();

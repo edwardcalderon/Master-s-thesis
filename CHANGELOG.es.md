@@ -1,3 +1,10 @@
+## [0.1.25] - 2026-12-21
+
+### Resumen
+
+- Reescribe el manuscrito en torno a la propuesta aprobada: el título, la pregunta de investigación, el objetivo general y OE1-OE6 aprobados son la redacción rectora, y la especificación ODD, el diseño experimental, los resultados, la discusión y las conclusiones se reorganizan en ocho capítulos; los resultados previos se conservan como análisis de apoyo.
+- Muestra la pregunta de investigación y el título aprobados, y rotula las dos preguntas de evaluación anteriores como análisis de apoyo en el registro de evidencia y la lista de reproducibilidad.
+
 ## [0.1.24] - 2026-12-18
 
 ### Resumen

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "activeApproval": "RQ-2026-11-29-v0.8.6",
+  "activeApproval": "RQ-2026-12-21-approved-proposal",
   "approvals": [
     {
       "id": "RQ-2026-11-26",
@@ -137,6 +137,22 @@
         "h3": {
           "en": "How accurately does the two-state map predict held-out tracking-error paths relative to persistence and a scalar AR(1), and how does a band-aware map perform against the affine map in recursive simulation?",
           "es": "¿Con qué precisión predice el mapa de dos estados las trayectorias reservadas del error de seguimiento frente a la persistencia y un AR(1) escalar, y cómo se desempeña un mapa sensible a la banda frente al mapa afín en la simulación recursiva?"
+        }
+      }
+    },
+    {
+      "id": "RQ-2026-12-21-approved-proposal",
+      "status": "approved",
+      "framework": "approved-proposal",
+      "manuscriptRevision": "v0.8.20",
+      "approvedBy": "Thesis author, by explicit instruction",
+      "approvedOn": "2026-12-21",
+      "rationale": "Adopt the single research question of the thesis proposal presented on 22 July 2026 as the only approved question. Question A, Question B and the earlier two-part main question are retired to history; the approved question is frozen and cannot be reworded without written authorization from the directors, advisory committee or Faculty.",
+      "provenance": "The thesis author attached the proposal on 2026-12-21 and instructed that its title, research question and objectives be the only approved wording and that the whole manuscript be brought into agreement with them. The Spanish text is copied verbatim from the proposal; the English text is a translation prepared in that session. The matching research-control record is RC-2026-12-21-approved-proposal.",
+      "questions": {
+        "main": {
+          "en": "What emergent patterns of liquidity, arbitrage, volatility and risk can be generated in a computational microworld of a hybrid CEX/DEX crypto market when heterogeneous agents interact through simple decision rules?",
+          "es": "¿Qué patrones emergentes de liquidez, arbitraje, volatilidad y riesgo pueden generarse en un micromundo computacional de mercado cripto híbrido CEX/DEX cuando agentes heterogéneos interactúan mediante reglas simples de decisión?"
         }
       }
     }

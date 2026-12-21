@@ -1,12 +1,16 @@
 # Resumen de investigación
 
-Este repositorio documenta un estudio acotado CEX/DEX en un modelo sintético sin
-comisiones. El CEX aporta un precio de referencia exógeno; el DEX es una piscina de dos
-activos con producto constante. El análisis compara la capacidad finita de arbitraje por
-tick y un retiro de liquidez prescrito, y sus efectos sobre el error de seguimiento y su
-persistencia después de volver a una banda de tolerancia. No estima el comportamiento de
-mercados activos, no modela un libro de órdenes CEX ni estima la decisión de retirar
-liquidez de un proveedor.
+Este repositorio documenta un micromundo de simulación multi-agente de un mercado cripto
+híbrido CEX/DEX simplificado. El CEX aporta un precio de referencia exógeno; el DEX es una
+piscina de dos activos con producto constante; agentes heterogéneos siguen reglas simples
+de decisión. El estudio pregunta qué patrones emergentes de liquidez, arbitraje,
+volatilidad y riesgo pueden generarse. El título, la pregunta, el objetivo general y los
+seis objetivos específicos están fijados en el
+[marco de investigación aprobado](approved-research-framework.md). Los experimentos
+ejecutados analizan la capacidad finita de arbitraje por tick y un retiro de liquidez
+prescrito en un modelo sintético sin comisiones. No estiman el comportamiento de mercados
+activos, no modelan un libro de órdenes CEX ni estiman la decisión de retirar liquidez de
+un proveedor.
 
 El estado vigente del manuscrito registra 13.500 trayectorias principales pareadas y
 172.800 trayectorias de confirmación con semillas nuevas en 576 celdas. Son trayectorias

@@ -31,6 +31,13 @@
 
 ## Preserve research and task boundaries
 
+- The title, research question, general objective and OE1–OE6 of the thesis proposal presented
+  on 22 July 2026 are the only approved research framework (see
+  `docs/approved-research-framework.md`). Do not reword, shorten, reorder or replace them in
+  the manuscript, web copy, ledgers or documentation. Manuscript chapters are complete,
+  final prose: no process, approval-status or release wording inside them. A change needs
+  prior written authorization from the directors, the advisory committee or the Faculty and
+  then the procedure in `docs/research-change-control.md`.
 - Keep issue and task status aligned with verified repository and deployment state.
   Leave acceptance work open when external review or deployment checks remain.
 - Do not freeze or execute THESIS-006 forecast work until the advisor's response on the
