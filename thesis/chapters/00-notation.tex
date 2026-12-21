@@ -33,12 +33,13 @@ $\delta_{t,f}^c$ & Maximum fee-adjusted log-price correction available to arbitr
 $R_{t,f}=\Delta_t/\delta_{t,f}^c$ & Dimensionless path-wise ratio of non-arbitrage displacement to available correction; $R_{t,f}\le1$ is sufficient for persistent in-band tracking, while $R_{t,f}>1+2\gamma/\delta_{t,f}^c$ is sufficient for forced exit from a prior in-band state. \\
 $A_{\mathrm{ex}} = \sum_{t=1}^{H} D_t$ & Excess-error area ($\ln\cdot\mathrm{tick}$); a simulated outcome, not an empirical finding. \\
 $t_c$ & Tick of the second consecutive in-band observation confirming sustained return; post-recovery outcomes use $t>t_c$. \\
-$A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$ & Post-recovery excess-area outcome ($\ln\cdot\mathrm{tick}$); exploratory \hyperref[sec:question-a]{Question A} primary metric. \\
-$P_{\mathrm{post}}=\max_{t>t_c}(|e_t|-\gamma)_+$ & Post-recovery peak excess; exploratory \hyperref[sec:question-a]{Question A} secondary metric. \\
+$A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$ & Post-recovery excess-area outcome ($\ln\cdot\mathrm{tick}$); primary post-recovery risk metric (section~\ref{sec:metricas}). \\
+$P_{\mathrm{post}}=\max_{t>t_c}(|e_t|-\gamma)_+$ & Post-recovery peak excess; secondary post-recovery risk metric (section~\ref{sec:metricas}). \\
 $R_{\mathrm{1tick}},R_{\mathrm{flow}},R_{\mathrm{panic}}$ & Configured impact/capacity ratios for the maximum adverse one-tick order, an aligned noise-plus-trend order, and the one-off panic order; exploratory, not measured thresholds. $R_{\mathrm{flow}}$ is not a continuous or realized-flow measurement. \\
-$\mathrm{MAE}$ & Mean absolute one-tick prediction error (model-comparison metric of \hyperref[sec:question-b]{Question B}). \\
-E0--E3 & Experimental scenarios (table~\ref{tab:escenarios}). \\
-OE1--OE4 & Specific objectives. \\
+$\mathrm{MAE}$ & Mean absolute one-tick prediction error (model-comparison metric of the reduced maps, section~\ref{sec:map-evaluation}). \\
+E0--E3 & Experimental scenarios of the microworld: baseline, CEX shock, liquidity withdrawal and simple cascade (table~\ref{tab:escenarios}). \\
+CS0, CS-low, CS-high, CS-wd, CS-max & Capacity-sweep conditions of the main grid, through which E1 and E2 are executed (table~\ref{tab:condiciones}). \\
+OE1--OE6 & Specific objectives (section~\ref{sec:objetivos}). \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -87,7 +88,10 @@ the specified simulator unless they explicitly state a general mathematical prop
 \subsection*{Dynamical description and experiments}
 \begin{description}[style=unboxed,leftmargin=0pt,labelwidth=0pt,labelsep=0.5em,itemsep=0.1em]
   \item[State:] The quantities used to summarize a system at a given tick. The simulator's full state includes reserves, prices, and agent inventories; the reduced map retains only excess error and net buying pressure.
-  \item[Micro-world:] A deliberately bounded computational environment with explicit agents, rules, and interaction mechanisms. Its findings concern the specified model configurations, not a complete representation of a real market.
+  \item[Microworld:] A deliberately bounded computational environment with explicit agents, rules, and interaction mechanisms. Its findings concern the specified model configurations, not a complete representation of a real market.
+  \item[Emergence:] A pattern at the level of the whole system, such as a return time of the pool price or the persistence of tracking after a first return, that is not stated as a rule of any single agent and arises from the interaction of the agents' rules with the pool mechanism.
+  \item[ODD protocol:] The Overview, Design concepts and Details protocol for describing agent-based models, used in chapter~\ref{cap:odd} to specify the microworld.
+  \item[Stylized fact:] A statistical regularity of financial returns observed across many markets and periods, such as the absence of linear autocorrelation, volatility clustering and heavy tails. Table~\ref{tab:patrones} lists those selected for comparison.
   \item[Affine map:] A rule of the form $x_{t+1}=Ax_t+b$, with a linear transformation and a constant offset. The fitted reduced map has this form for each stated condition.
   \item[Reduced map:] The estimated two-state affine discrete-time rule used to describe next-tick excess error and buying pressure. It is a reduced description of the simulator, not an exact replacement for its full nonlinear, rule-based dynamics.
   \item[Local model / linearization:] A simplified dynamical description intended to apply near a stated operating condition or within a stated regime. Results from a local model do not establish behavior outside that domain.
@@ -98,9 +102,9 @@ the specified simulator unless they explicitly state a general mathematical prop
   \item[Paired design:] A comparison in which two conditions share the same seed and exogenous inputs, so their within-seed difference isolates the changed model rule under common simulated conditions.
   \item[Separate fitting and evaluation sets:] Disjoint simulation runs. The fitting set estimates the reduced maps; the evaluation set uses seeds and configurations not used for fitting to compare performance against specified baselines.
   \item[Held-out configuration:] A parameter combination withheld from fitting and used to assess whether the reduced map describes outcomes beyond the configurations used to estimate it.
-  \item[Propositions and questions:] Proposition 1 is the isolated-pool capacity result; Proposition 2 gives a sufficient condition for persistent tracking and a corollary gives a separate sufficient condition for forced exit. Question A evaluates withdrawal and post-return persistence; Question B compares reduced-map prediction.
-  \item[Scenario labels:] E0, E1 and E3 identify the executed reference, arbitrage and threshold-withdrawal conditions; E1-max is an extrapolation. These labels are not general market categories.
-  \item[OE1--OE4:] Labels for the four specific objectives stated in the objectives chapter.
+  \item[Propositions:] Proposition 1 is the isolated-pool capacity result; Proposition 2 gives a sufficient condition for persistent tracking and a corollary gives a separate sufficient condition for forced exit.
+  \item[Scenario and condition labels:] E0 to E3 name the four controlled scenarios of the microworld. CS0, CS-low, CS-high, CS-wd and CS-max name the five executed conditions of the capacity sweep: no arbitrage, low capacity, high capacity, high capacity with threshold withdrawal, and maximum capacity (an extrapolation). These labels are not general market categories.
+  \item[OE1--OE6:] Labels for the six specific objectives stated in the introduction.
 \end{description}
 
 \subsection*{Inference and scope}

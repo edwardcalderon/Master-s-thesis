@@ -56,7 +56,7 @@ broader stochastic evidence.
   trader, and LP. Adaptation is a fixed withdrawal rule, with no learning or evolution.
 
 Source references: `experiments/cex_dex_mvp/confirm_config.json`, the experiment README,
-`thesis/chapters/07-results.tex`, `thesis/chapters/08-discussion-and-conclusions.tex`,
+`thesis/chapters/06-results.tex`, `thesis/chapters/07-discussion.tex`,
 and the immutable `thesis/versions/v0.5.0/` snapshot. Older H1c selection/holdout results
 remain historical diagnostics and must not replace the current H1-H3 evidence.
 

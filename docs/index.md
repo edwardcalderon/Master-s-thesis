@@ -1,11 +1,14 @@
 # Research brief
 
-This repository documents a bounded CEX/DEX study in a synthetic, zero-fee model. The
-CEX is an exogenous reference price; the DEX is a two-asset constant-product pool. The
-analysis compares finite per-tick arbitrage capacity and a prescribed liquidity withdrawal
-for their effects on tracking error and persistence after return to a tolerance band.
-It does not estimate behavior in active markets, model a CEX order book, or estimate a
-provider's withdrawal decision.
+This repository documents an agent-based simulation microworld of a simplified hybrid
+CEX/DEX crypto market. The CEX is an exogenous reference price; the DEX is a two-asset
+constant-product pool; heterogeneous agents follow simple decision rules. The study asks
+which emergent patterns of liquidity, arbitrage, volatility and risk can be generated.
+The title, question, general objective and six specific objectives are fixed in the
+[approved research framework](approved-research-framework.md). The executed experiments
+analyze finite per-tick arbitrage capacity and a prescribed liquidity withdrawal in a
+synthetic, zero-fee model. They do not estimate behavior in active markets, model a CEX
+order book, or estimate a provider's withdrawal decision.
 
 The current manuscript status records 13,500 paired main paths and 172,800 fresh-seed
 confirmation paths across 576 cells. These are simulation paths, not independent market

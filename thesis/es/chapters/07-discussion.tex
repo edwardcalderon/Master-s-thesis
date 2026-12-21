@@ -1,0 +1,65 @@
+\chapter{Discusión: emergencia, estabilidad y fragilidad}
+\label{cap:discusion}
+
+Este capítulo lee los resultados del capítulo~\ref{cap:resultados} frente a la pregunta de investigación del capítulo~\ref{cap:introduccion}. Se pregunta qué patrones del sistema completo muestran los experimentos ejecutados (emergencia), en qué condiciones se sostiene el seguimiento de precios entre la referencia y la piscina (estabilidad) y dónde se rompe (fragilidad). Después se discuten los análisis secundarios y el alcance de la inferencia. La discusión se limita a lo ejecutado: los escenarios E0 y E3 y las métricas de volatilidad, estadísticos de deslizamiento y cascadas no se ejecutan (sección~\ref{sec:estado-objetivos}), por lo que no se hace ninguna afirmación sobre ellos.
+
+\section{Patrones emergentes en el micromundo ejecutado}
+\label{sec:disc-emergencia}
+
+En este documento un patrón es emergente cuando pertenece al sistema completo y ninguna regla de un agente lo prescribe (capítulo~\ref{cap:introduccion}). El micromundo ejecutado contiene un agente representativo por rol, de modo que no muestra la emergencia que surge de la heterogeneidad dentro de una población; muestra patrones que surgen de la interacción entre roles, el mecanismo de la piscina y el orden de acción dentro de un tick. Tres patrones cumplen la condición, con distinta solidez de respaldo.
+
+\paragraph{Acoplamiento con tiempo de retorno finito.} La regla de arbitraje prescribe una operación hacia la referencia, acotada por la capacidad $c$; no prescribe cuánto tarda el retorno. El tiempo de retorno resulta de la capacidad, la profundidad de la piscina, la magnitud del choque y las órdenes de los demás agentes. Con capacidad baja, la tasa de retorno sostenido varía entre 20 y 100\,\% según la celda y cae al crecer el choque, mientras que con capacidad alta todas las celdas vuelven (tabla~\ref{tab:recuperacion}). La dirección de la corrección es consecuencia de la regla y no es un hallazgo emergente; el tiempo de retorno finito y dependiente del contexto sí lo es.
+
+\paragraph{Salida tras un primer retorno.} Ninguna regla indica a la piscina que abandone la banda de tolerancia después de haber vuelto a ella. Con poca profundidad y tamaños de orden fijos, las condiciones CS-alta y CS-ret difieren de una manera que ninguna regla de los agentes enuncia directamente: tras el retiro del proveedor, la piscina es menos profunda y la capacidad ligada a las reservas es menor, y las mismas órdenes de los agentes de ruido y de tendencia producen un desplazamiento mayor que la corrección disponible. Por tanto, un primer retorno sostenido no garantiza un seguimiento posterior continuo (sección~\ref{sec:res-retiro}). La \hyperref[sec:prop2-persistence]{Proposición 2} enuncia la condición suficiente bajo la cual la salida no puede ocurrir y el corolario bajo el cual es forzada; en la simulación, con poca profundidad, retiro y capacidad ligada a las reservas, esa condición falla y entre el 99.2 y el 100\,\% de las trayectorias recuperadas sale después incluso sin pánico.
+
+\paragraph{Efectos del retiro dependientes del contexto.} En el barrido de 432 celdas, cada disparador de retiro ensayado aumentó tanto el error máximo medio como el error de exceso integrado y redujo la cobertura de retorno sostenido y de seguimiento respecto de la política estática, pero la magnitud de estos efectos depende de la profundidad, la capacidad, el choque y el pánico del entorno (sección~\ref{sec:flow-withdrawal-sensitivity}). El efecto de la regla del proveedor es, por tanto, una propiedad de la interacción y no de la regla por sí sola.
+
+Estos tres patrones son patrones del modelo especificado. Describen cómo se comporta el micromundo con reglas fijas; no muestran que los mercados observados los presenten, y el estudio no estima su frecuencia en ningún mercado.
+
+\section{Estabilidad del seguimiento de precios}
+\label{sec:disc-estabilidad}
+
+La estabilidad se entiende aquí de forma operativa: el error de seguimiento $e_t$ permanece dentro de la banda de tolerancia después de haber vuelto a ella. Tres resultados la delimitan.
+
+Primero, el referente de piscina aislada es una contracción del error de exceso. Con una referencia fija y sin órdenes competidoras, un intercambio limitado por la capacidad reduce el precio logarítmico en $2\log(1+c)$ por tick, y el exceso sigue $D_{t+1}=\max(0,D_t-\delta_c)$ (\hyperref[sec:prop1-correction]{Proposición 1}). La simulación mide cómo el ruido, la tendencia, el retiro y el orden de acción se apartan de este referente en un horizonte finito; no contrasta la dirección incorporada en la regla de arbitraje.
+
+Segundo, la persistencia es un requisito de capacidad por tick. Para el referente aislado sin comisiones con una reserva activa de entrada común, la \hyperref[sec:prop2-persistence]{Proposición 2} puede leerse como el requisito $q^c\ge q_{\mathrm{adv}}$: la entrada correctiva máxima debe cubrir la mayor entrada adversa. Esto dimensiona la entrada correctiva para el flujo adverso supuesto; no determina el inventario ni el capital total de un arbitrajista, que además depende de saldos, comisiones, gas y riesgo de ejecución omitidos en la simulación.
+
+Tercero, los mapas reducidos añaden poco a una autorregresión escalar. El mapa de dos estados mejora la persistencia en algunas condiciones y no supera al AR(1) escalar en ninguna condición principal (sección~\ref{sec:res-mapas}), de modo que un modelo de un parámetro describe el seguimiento a un tick en estas trayectorias tan bien como el segundo estado. Ninguno de los mapas establece una función de Lyapunov, estabilidad local del mapa por tramos ni estabilidad estocástica del simulador completo.
+
+\section{Fragilidad del seguimiento de precios}
+\label{sec:disc-fragilidad}
+
+\subsection{Profundidad y capacidad}
+
+El impacto de una venta fija crece al caer la reserva: con una reserva reducida a una cuarta parte, el impacto se multiplica por 3.7 y el deslizamiento por 3.5 (tabla~\ref{tab:impacto}). Es una consecuencia algebraica de la regla de producto constante y también una comprobación de implementación. Es el ingrediente mecánico que hace peligroso un retiro de liquidez para el seguimiento de precios, porque la misma orden adversa mueve más el precio después del retiro.
+
+Los experimentos muestran que la profundidad por sí sola no determina el resultado. Un primer retorno sostenido a la banda no garantiza un seguimiento posterior dentro de ella con poca profundidad cuando los tamaños absolutos de las órdenes permanecen fijos. El contraste del exceso posretorno es sustancialmente menor cuando el límite de arbitraje se mantiene en su valor basado en las reservas iniciales. Como el retiro cambia a la vez la profundidad y un límite ligado a las reservas, este control no aísla sus efectos por separado. El factorial con semillas nuevas añade una comparación más amplia dentro del modelo: la capacidad tiene una asociación marginal grande con un menor exceso integrado y menos salidas posteriores incondicionales, mientras que las interacciones predeclaradas muestran que el contraste de salidas cambia con el retiro, la profundidad, la escala de órdenes, la referencia de capacidad y el pánico (sección~\ref{sec:robustness-factorial}). Estos resultados no establecen un umbral universal, y la cobertura incompleta de recuperación en muchas celdas limita las comparaciones condicionales. La tabla de estado de la evidencia (tabla~\ref{tab:evidence-status}) registra qué conclusiones son deterministas, exploratorias o limitadas al simulador sintético.
+
+\subsection{Razón de presión como predictor del estado de recuperación}
+
+La primera comprobación predictiva reservada a cinco ticks no mostró utilidad incremental de la razón configurada del estado de recuperación respecto del modelo aditivo de reservas, capacidad, entradas de órdenes, flujo observado y estado de la política. Una segunda comprobación, con el desplazamiento realizado del DEX dentro del tick dividido por la corrección opuesta restante, tampoco mejoró el modelo aditivo de referencia. La diferencia del log loss fue $+0.000585$ con un intervalo del 95\,\% agrupado por semilla de $[-0.000241,+0.001347]$; la diferencia del Brier fue $+0.000243$ $[+0.000072,+0.000417]$. Los casos de desplazamiento cero con capacidad de corrección positiva se codifican como razón cero, como exige el protocolo. La cobertura de elegibilidad a cinco ticks de la segunda comprobación fue del 85.3\,\%. Estas comparaciones conciernen a dos características fijas y a una clase de modelos; ninguna establece que las entradas carezcan de información predictiva con otros modelos. Las razones pueden resumir mecanismos de las reglas ensayadas sin comisiones, pero no son predictores validados, umbrales de mercado ni reglas operativas.
+
+\subsection{Flujo estocástico y umbrales de retiro}
+
+El barrido de 432 celdas muestra que los efectos del retiro y del flujo estocástico dependen de la profundidad, la capacidad, el choque y el pánico del entorno. Entre contextos pareados con igual ponderación, cada disparador de retiro ensayado aumentó tanto el error máximo medio como el error de exceso integrado y redujo la cobertura de retorno sostenido y de seguimiento respecto de la política estática. Los registros por evento conservan además el flujo realizado con signo de ruido y tendencia y las reservas y la capacidad previas al arbitraje, de modo que la interpretación se vincula con el flujo y los recursos presentes en el evento y no solo con los valores nominales del disparador. Con probabilidad de actividad 1.00, menos trayectorias volvieron y cumplieron el criterio de cinco ticks que con 0.70; su menor tasa de salida sobre trayectorias asignadas no puede, por tanto, ser por sí sola evidencia de una persistencia más segura. Estos hallazgos describen esta grilla de reglas sin comisiones y no seleccionan un umbral operativo.
+
+\section{Mapas reducidos y alcance predictivo}
+\label{sec:disc-mapas}
+
+El mapa de dos estados mejora la persistencia en algunas condiciones de evaluación, pero no supera al AR(1) escalar. El mapa híbrido sensible a la banda produce una pequeña ganancia en la simulación recursiva, concentrada en una condición. Como la evaluación recibe la trayectoria futura realizada del CEX, esa ganancia no es evidencia de un pronóstico en tiempo real. Los mapas reducidos sirven como resúmenes descriptivos del simulador y como comprobación de que no hace falta una descripción más rica del exceso de seguimiento en estas trayectorias; no son modelos de regímenes.
+
+\section{Alcance de la inferencia}
+\label{sec:disc-alcance}
+
+Cuatro límites rigen cómo se leen los resultados.
+
+\paragraph{Evidencia condicionada al modelo.} Toda estimación describe el modelo especificado. Las 300 semillas por configuración son una decisión de réplica computacional que cumple el mínimo de 30 repeticiones del diseño del estudio; los intervalos cuantifican la variabilidad del proceso de órdenes aleatorio programado bajo reglas y niveles fijos y no la incertidumbre entre mercados reales.
+
+\paragraph{Referencia exógena.} El precio del CEX se impone y no tiene volatilidad ($\mu=\sigma=0$), de modo que el modelo ejecutado no contiene retroalimentación de la piscina hacia la referencia ni volatilidad que pueda agruparse. Los patrones de la tabla~\ref{tab:patrones} que dependen de una referencia con ruido no se evalúan.
+
+\paragraph{Agentes representativos y reglas fijas.} Un agente por rol sigue reglas fijas. Las reglas de retiro y de pánico son heurísticas, y los ajustes ensayados pertenecen a una sola familia sintética de reglas. Las diferencias entre poblaciones de agentes heterogéneos y la respuesta de un proveedor adaptativo quedan fuera de los experimentos ejecutados.
+
+\paragraph{Tiempo abstracto y comisión cero.} Un tick no tiene duración calibrada en tiempo real, por lo que la recuperación se mide en ticks y no puede leerse como segundos, bloques ni latencia operativa. Los intercambios no tienen comisión, de modo que el modelo ejecutado no dice nada sobre bandas de no arbitraje inducidas por comisiones ni sobre el costo del arbitraje.
+
+El grado en que el estudio ejecutado responde la pregunta de investigación, y las extensiones que lo completarían, se exponen en el capítulo~\ref{cap:conclusiones}.

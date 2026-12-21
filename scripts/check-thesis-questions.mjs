@@ -22,7 +22,10 @@ if (control.schemaVersion !== 1 || !Array.isArray(control.approvals) || control.
   throw new Error("Question control file must contain schema version 1 and an approval record.");
 }
 
+// Marks records written for the proposal approved on 22 July 2026 (single research question).
+const approvedFramework = "approved-proposal";
 const approvalIds = new Set();
+let proposalApproval;
 for (const approval of control.approvals) {
   if (!approval?.id || approvalIds.has(approval.id)) {
     throw new Error("Question approval records must have unique, non-empty IDs.");
@@ -47,11 +50,34 @@ for (const approval of control.approvals) {
   if (typeof approval.provenance !== "string" || approval.provenance.trim().length < 30) {
     throw new Error("Question record " + approval.id + " needs decision provenance.");
   }
+  // The approved proposal has one research question; earlier records also carry evaluation questions A and B.
+  const questionIds = approval.framework === approvedFramework ? ["main"] : ["main", "h2", "h3"];
+  if (JSON.stringify(Object.keys(approval.questions ?? {}).sort()) !== JSON.stringify([...questionIds].sort())) {
+    throw new Error("Question record " + approval.id + " must contain exactly: " + questionIds.join(", ") + ".");
+  }
   for (const language of ["en", "es"]) {
-    for (const questionId of ["main", "h2", "h3"]) {
+    for (const questionId of questionIds) {
       const text = approval.questions?.[questionId]?.[language];
       if (typeof text !== "string" || text.trim().length < 20) {
         throw new Error("Question record " + approval.id + " is missing " + language + "." + questionId + ".");
+      }
+    }
+  }
+}
+
+// Once the proposal is approved, its question is frozen: a later record cannot reword it, and the earlier
+// two-part question and evaluation questions cannot be reinstated.
+for (const approval of control.approvals) {
+  if (proposalApproval && approval.framework !== approvedFramework) {
+    throw new Error("Question record " + approval.id + " cannot reinstate the question set that preceded the approved proposal.");
+  }
+  if (approval.framework === approvedFramework && !proposalApproval) proposalApproval = approval;
+  else if (proposalApproval && approval !== proposalApproval) {
+    for (const language of ["en", "es"]) {
+      if (approval.questions.main[language] !== proposalApproval.questions.main[language] &&
+          !(typeof approval.institutionalAuthorization === "string" && approval.institutionalAuthorization.trim().length >= 30)) {
+        throw new Error("The approved proposal question is frozen; record " + approval.id +
+          " needs written institutionalAuthorization from the directors, advisory committee or Faculty.");
       }
     }
   }
@@ -112,14 +138,10 @@ if (baseRef) {
 
 const sourceFiles = {
   en: {
-    main: "thesis/chapters/02-problem-and-state-of-the-art.tex",
-    h2: "thesis/chapters/04-hypotheses.tex",
-    h3: "thesis/chapters/04-hypotheses.tex",
+    main: "thesis/chapters/01-introduction.tex",
   },
   es: {
-    main: "thesis/es/chapters/02-problem-and-state-of-the-art.tex",
-    h2: "thesis/es/chapters/04-hypotheses.tex",
-    h3: "thesis/es/chapters/04-hypotheses.tex",
+    main: "thesis/es/chapters/01-introduction.tex",
   },
 };
 
@@ -146,7 +168,7 @@ function extractLockedQuestion(source, questionId, filePath) {
 }
 
 for (const language of ["en", "es"]) {
-  for (const questionId of ["main", "h2", "h3"]) {
+  for (const questionId of Object.keys(activeApproval.questions)) {
     const relativePath = sourceFiles[language][questionId];
     const source = await readFile(path.join(repositoryRoot, relativePath), "utf8");
     const actual = extractLockedQuestion(source, questionId, relativePath);
@@ -163,7 +185,7 @@ for (const language of ["en", "es"]) {
 }
 
 console.log(
-  "Research-question guard passed: main, H2 and H3 match " +
+  "Research-question guard passed: " + Object.keys(activeApproval.questions).join(", ") + " match " +
   activeApproval.id +
   " in English and Spanish.",
 );

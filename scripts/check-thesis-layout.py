@@ -14,7 +14,7 @@ import unicodedata
 
 
 THESIS = Path(__file__).resolve().parent.parent / "thesis"
-CHAPTER = Path("chapters/02-problem-and-state-of-the-art.tex")
+CHAPTER = Path("chapters/01-introduction.tex")
 ABSTRACT = Path("chapters/00-abstract.tex")
 
 

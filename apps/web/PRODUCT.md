@@ -31,7 +31,7 @@ Readers follow the reference page's sequence: research question, micro-world and
 - Preserve the existing bilingual content, parameter controls, result charts, live-feed status, manuscript links, theme toggle, and reading mode.
 - Use a full, orbitable 3D microworld display in the hero, with a price/error HUD, reserve tanks, agent markers, error history, Proposition 2 status, and capacity/depth/scenario controls.
 - Identify the repeating browser run as synthetic and display-only. It is not a thesis result or a live-market feed.
-- Present the results as five evidence items: analytical benchmark, main-grid recovery, Proposition 2 conditions, exploratory Question A reanalysis, and held-out Question B comparison.
+- Present the results as five evidence items: analytical benchmark, main-grid recovery, Proposition 2 conditions, exploratory withdrawal reanalysis (supporting analysis A), and held-out reduced-map comparison (supporting analysis B).
 - Keep the evidence ledger explicit about evidence type, sample basis, provenance, and interpretive limits.
 - Offer direct English and Spanish PDF downloads plus the corresponding LaTeX source directories; do not embed an in-page PDF reader.
 - End with a copyable BibTeX citation and direct links to the data, notebooks, simulator, and literature audit.
@@ -48,7 +48,7 @@ Use the existing “Master Thesis Lab” name and evidence-first scholarly voice
 
 - Supplied landing-page references, archived verbatim as non-executable text at `apps/web/design-references/landing-reference.html.txt` and `apps/web/design-references/full-redesign-reference.html.txt`.
 - Bilingual thesis copy: `packages/content/src/locales/en.json` and `packages/content/src/locales/es.json`.
-- Analytical claims and scope: `thesis/chapters/01-introduction.tex`, `thesis/chapters/07-results.tex`, and their Spanish counterparts.
+- Analytical claims and scope: `thesis/chapters/01-introduction.tex`, `thesis/chapters/06-results.tex`, and their Spanish counterparts.
 - Interactive model and results: `apps/web/src/features/playground/`.
 - Figures and supporting data: `thesis/figures/data/`.
 - Manuscript PDFs and documentation linked by the app.

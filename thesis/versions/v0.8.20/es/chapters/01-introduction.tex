@@ -1,0 +1,111 @@
+\chapter{Introducción y formulación del problema}
+\label{cap:introduccion}
+
+\section{Contexto y problema}
+\label{sec:contexto}
+
+La negociación de criptoactivos se reparte entre dos tipos de plaza. En un intercambio centralizado (CEX), las órdenes se emparejan en un libro y el precio cotizado proviene de las órdenes que descansan en él. En un intercambio descentralizado (DEX), los operadores intercambian directamente con una piscina de activos cuyas reservas fijan el precio. Esa piscina es un creador automático de mercado (AMM); en el caso de producto constante, sus dos reservas $x$ e $y$ mantienen fijo el producto $xy=k$ durante un intercambio \cite{buterin2014ethereum,schar2021defi,xu2023sok}. Las dos plazas pueden negociar el mismo par de activos, pero siguen reglas distintas y no tienen por qué coincidir. El precio de una piscina cambia solo cuando alguien opera contra ella, de modo que un cambio de precio en el CEX llega al DEX únicamente mediante operaciones. Los arbitrajistas que cierran la brecha comparten la piscina con operadores de ruido, seguidores de tendencia y proveedores de liquidez, y cada uno modifica las reservas que encontrará el siguiente operador.
+
+Un mercado híbrido CEX/DEX es, por tanto, un sistema de agentes heterogéneos que interactúan mediante precios y reservas compartidos. Qué tan acoplados permanecen los dos precios, qué tan profunda se mantiene la piscina, y qué tan grande y persistente resulta una perturbación son propiedades del sistema completo; ninguna se deduce de la regla de un solo agente. Los sistemas complejos adaptativos se estudian precisamente por esta razón \cite{holland1995hidden,millerpage2007complex}, y la economía computacional basada en agentes ofrece herramientas ejecutables para ello \cite{tesfatsion2003agent}.
+
+Existen simuladores de AMM y de mercados DEX \cite{angeris2020uniswap,bayraktar2024}. La brecha que aborda esta tesis no es la ausencia de simuladores, sino la ausencia de un \emph{micromundo mínimo, interpretable y reproducible} que reúna un precio de referencia centralizado simplificado, un AMM de producto constante, agentes heterogéneos con reglas transparentes, escenarios de choque de precio, retiro de liquidez y arbitraje, y una validación estructurada, en una forma que otras personas puedan ejecutar y que sirva para la enseñanza. Aquí, un micromundo es un mundo computacional deliberadamente pequeño, con entidades, estados y reglas explícitos, que un lector puede inspeccionar, intervenir y volver a ejecutar. Su propósito es generar y explicar patrones, no predecir precios ni rentabilidades. El capítulo~\ref{cap:estado} sitúa esta brecha frente a los estudios más cercanos.
+
+\FloatBarrier
+\begin{samepage}
+\section{Pregunta de investigación}
+\label{sec:research-question}
+
+\begin{quote}\emph{%
+% QUESTION_LOCK:main:BEGIN
+¿Qué patrones emergentes de liquidez, arbitraje, volatilidad y riesgo pueden generarse en un micromundo computacional de mercado cripto híbrido CEX/DEX cuando agentes heterogéneos interactúan mediante reglas simples de decisión?
+% QUESTION_LOCK:main:END
+}\end{quote}
+\end{samepage}
+
+La pregunta se refiere a un modelo computacional especificado; no estima efectos ni desempeño en mercados observados. «Emergente» designa patrones del sistema completo que ninguna regla individual prescribe. «Reglas simples de decisión» designa reglas que pueden enunciarse en pocas líneas y con pocos parámetros (capítulo~\ref{cap:odd}). Responder la pregunta exige especificar el micromundo, implementarlo, ejecutarlo en escenarios controlados y comprobar su robustez; los seis objetivos específicos siguientes reparten ese trabajo. El alcance con que el estudio ejecutado responde la pregunta, y lo que deja abierto, se declaran en la sección~\ref{sec:estado-objetivos} y en el capítulo~\ref{cap:conclusiones}.
+
+\section{Objetivos}
+\label{sec:objetivos}
+
+La pregunta de investigación, el objetivo general y los seis objetivos específicos son los de la propuesta de trabajo final y se enuncian aquí exactamente como se formularon en ella. La redacción en español es el texto original y la redacción en inglés es su traducción.
+
+\subsection{Objetivo general}
+
+% RESEARCH_LOCK:general:BEGIN
+Diseñar, implementar y analizar un micromundo de simulación multi-agente que permita estudiar dinámicas emergentes de liquidez, arbitraje, volatilidad y riesgo en un mercado cripto híbrido CEX/DEX simplificado.
+% RESEARCH_LOCK:general:END
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=3em]
+  \item
+% RESEARCH_LOCK:oe1:BEGIN
+Caracterizar, a partir del estado del arte, los mecanismos mínimos de un mercado híbrido compuesto por un precio de referencia centralizado, un AMM de producto constante y agentes heterogéneos.
+% RESEARCH_LOCK:oe1:END
+
+  \item
+% RESEARCH_LOCK:oe2:BEGIN
+Formalizar el micromundo mediante estados, parámetros, reglas de decisión y mecanismos de interacción documentados con el protocolo ODD.
+% RESEARCH_LOCK:oe2:END
+
+  \item
+% RESEARCH_LOCK:oe3:BEGIN
+Implementar cuatro tipos mínimos de agentes: trader de ruido, seguidor de tendencia, arbitrajista CEX/DEX y proveedor de liquidez con regla adaptativa simple.
+% RESEARCH_LOCK:oe3:END
+
+  \item
+% RESEARCH_LOCK:oe4:BEGIN
+Diseñar y ejecutar escenarios controlados de línea base, shock de precio, retiro de liquidez y cascada de ventas.
+% RESEARCH_LOCK:oe4:END
+
+  \item
+% RESEARCH_LOCK:oe5:BEGIN
+Evaluar la robustez del modelo mediante repeticiones Monte Carlo, análisis de sensibilidad y contraste con hechos estilizados seleccionados.
+% RESEARCH_LOCK:oe5:END
+
+  \item
+% RESEARCH_LOCK:oe6:BEGIN
+Producir notebooks y guías reproducibles que permitan utilizar el micromundo con fines académicos y pedagógicos.
+% RESEARCH_LOCK:oe6:END
+\end{enumerate}
+
+Los escenarios del OE4 se denominan E0 (línea base), E1 (choque de precio en la referencia del CEX), E2 (retiro de liquidez) y E3 (cascada simple de ventas), como en la propuesta; el capítulo~\ref{cap:diseno} los define. Sus preguntas experimentales son: ¿el arbitraje mantiene acoplados los precios? (E0); ¿con qué velocidad y amplitud se propaga al DEX un choque de la referencia? (E1); ¿cuándo aparece amplificación por deslizamiento? (E2); y ¿qué composiciones de población amortiguan o amplifican una cascada? (E3).
+
+\section{Alcance y exclusiones}
+\label{sec:alcance}
+
+El alcance mínimo viable fijado por la propuesta es: un CEX simplificado con señal de referencia; un AMM de producto constante ($xy=k$); los cuatro tipos de agente del OE3; los escenarios E0--E3; al menos 30 repeticiones por configuración principal; análisis de sensibilidad sobre al menos cinco parámetros; validación con hechos estilizados o patrones esperados; documentación ODD; y un repositorio reproducible.
+
+El estudio excluye: predecir el precio de Bitcoin o de cualquier activo y evaluar la rentabilidad de estrategias; dinero real o cualquier conexión con un intercambio en vivo; un libro de órdenes de alta fidelidad, el consenso o el mempool; MEV avanzado, préstamos multicapa, puentes y regulación exhaustiva; y aprendizaje profundo, aprendizaje por refuerzo o Big Data como requisitos centrales. Un tick es una actualización discreta del modelo, sin duración calibrada en tiempo real.
+
+\section{Cobertura de los objetivos y limitaciones}
+\label{sec:estado-objetivos}
+
+El estudio ejecutado analiza cómo afectan el arbitraje acotado y un retiro único de liquidez al seguimiento de precios en una piscina sintética con un agente representativo por rol. La tabla~\ref{tab:oe-estado} indica, objetivo por objetivo, qué cubre el estudio y qué no. Lo que la tabla señala como no cubierto es una limitación del estudio y no se presenta como resultado en ningún punto de este documento.
+
+\begin{table}[htbp]
+\centering
+\caption{Cobertura de los objetivos específicos por el estudio ejecutado.}
+\label{tab:oe-estado}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{1.9cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Objetivo & Capítulos & Cobertura & Cubierto y no cubierto \\
+\midrule
+OE1 & \ref{cap:marco}, \ref{cap:estado} & total & Revisión focalizada y tabla de mecanismos mínimos (tabla~\ref{tab:mecanismos}); la revisión es bibliográfica y no una búsqueda sistemática exhaustiva. \\
+OE2 & \ref{cap:odd} & parcial & Descripción ODD, estados, parámetros, reglas e interacciones del modelo ejecutado, más dos proposiciones analíticas. La descripción cubre un agente representativo por rol. \\
+OE3 & \ref{cap:odd} & parcial & Se implementan el agente de ruido, el de tendencia (con una venta de pánico única), el arbitrajista y un proveedor con un disparador fijo de retiro único. Las poblaciones de varios agentes por tipo y la regla adaptativa del proveedor no están implementadas. \\
+OE4 & \ref{cap:diseno}, \ref{cap:resultados} & parcial & El choque (E1) y el retiro (E2) se ejecutan mediante las condiciones de barrido de capacidad. No se ejecutan la línea base sin choque (E0) ni la cascada de ventas (E3). \\
+OE5 & \ref{cap:diseno}, \ref{cap:resultados} & parcial & Monte Carlo pareado con 300 semillas por configuración y sensibilidad factorial sobre varios factores, con intervalos bootstrap. No se incluyen la comparación con hechos estilizados, la sensibilidad a comisiones y a la composición de la población, ni los tamaños de efecto estandarizados. \\
+OE6 & \ref{cap:diseno}, anexo~\ref{cap:anexos} & parcial & Existen notebooks y un entorno web de exploración, y la reproducción está documentada. No se incluyen guías organizadas en torno a E0--E3 ni una evaluación del uso pedagógico. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las extensiones que cambian los supuestos de agente representativo y de ODD del modelo ejecutado, como las poblaciones de agentes heterogéneos, son limitaciones del estudio y se plantean como trabajo futuro en el capítulo~\ref{cap:conclusiones}.
+
+\section{Estructura del documento}
+
+El documento consta de ocho capítulos. Este capítulo formula el problema. El capítulo~\ref{cap:marco} presenta los sistemas complejos, los micromundos y la economía computacional basada en agentes. El capítulo~\ref{cap:estado} revisa los mercados artificiales, los mercados de criptoactivos y los AMM, y sitúa la contribución. El capítulo~\ref{cap:odd} especifica el micromundo con el protocolo ODD y enuncia las proposiciones analíticas. El capítulo~\ref{cap:diseno} presenta el diseño experimental, la verificación y la validación. El capítulo~\ref{cap:resultados} informa los resultados por escenario. El capítulo~\ref{cap:discusion} discute emergencia, estabilidad y fragilidad, y el capítulo~\ref{cap:conclusiones} da las conclusiones, limitaciones y trabajo futuro. Los anexos reúnen el contrato de ejecución, los diagnósticos suplementarios, la tabla de verificación y el protocolo de literatura.

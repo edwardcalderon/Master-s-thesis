@@ -6,15 +6,15 @@ English is the primary language of the project, site, and documentation; every m
 
 ## The thesis in brief
 
-**Scope.** The thesis studies how closely a decentralized exchange (DEX) pool tracks a reference price from a centralized exchange (CEX) when arbitrage is bounded. The CEX is an exogenous reference price; the DEX is a two-asset constant-product automated market maker. *Tracking error* is the log difference between pool price and reference, and the study asks what happens to it after a negative shock to the reference.
+**Scope.** The thesis designs, implements and analyzes an agent-based simulation microworld of a simplified hybrid CEX/DEX crypto market. The CEX is an exogenous reference price; the DEX is a two-asset constant-product automated market maker; agents with simple decision rules trade, arbitrage and provide liquidity. The approved framework (title, question, general objective and six specific objectives from the proposal presented on 22 July 2026) is documented in [docs/approved-research-framework.md](docs/approved-research-framework.md) and cannot be changed by a repository edit. The executed experiments analyze *tracking error*, the log difference between pool price and reference, after a negative shock to the reference.
 
 **Everything is simulated.** The evidence comes from a fee-free synthetic agent-based model, not from market data. The main experiment has 13,500 paired paths of 20 ticks (300 paired seeds across five model conditions, three pool depths and three negative shocks). A separate fresh-seed design adds 576 cells and 172,800 confirmation paths. These are paired simulation paths, not independent market observations.
 
-**Three questions** (the approved wording is locked in both editions; this is a paraphrase):
+**Research question** (the approved wording is locked in both editions; the Spanish text controls):
 
-1. *Main question* — after a negative shock, how do arbitrage-capacity limits and a prescribed one-time liquidity withdrawal affect tracking error, and what condition lets the next arbitrage correction keep the error inside the tolerance band?
-2. *Question A (withdrawal)* — within the tested capacity and depth levels, how does the withdrawal rule affect tracking and persistence, and how does that change when order sizes scale with reserves or panic behaviour is disabled?
-3. *Question B (prediction)* — how well do reduced two-state maps predict held-out tracking-error paths compared with persistence and a scalar AR(1)?
+> What emergent patterns of liquidity, arbitrage, volatility and risk can be generated in a computational microworld of a hybrid CEX/DEX crypto market when heterogeneous agents interact through simple decision rules?
+
+The general objective and OE1–OE6 are listed in the [approved research framework](docs/approved-research-framework.md). The analytical propositions and the withdrawal and reduced-map analyses below are supporting results inside that framework.
 
 **Findings so far, with their limits.**
 
@@ -33,15 +33,15 @@ English is the primary language of the project, site, and documentation; every m
 | Chapter | Content |
 | --- | --- |
 | Abstract and notation | Bilingual abstract, keywords and the symbol/notation summary. |
-| 1 Introduction | Motivation, first-use definitions and the contribution at a glance. |
-| 2 Problem and state of the art | Blockchain price synchronization, aggregate representation, related work. |
-| 3 Justification and contribution | The focused comparison of mechanism, data, unit of analysis, frictions, intervention and validation. |
-| 4 Propositions and evaluation questions | The two analytical propositions and the locked questions. |
-| 5 Objectives | The general objective and OE1–OE4. |
-| 6 Methodology | Simulator, event order, seeds, factorial designs and protocols. |
-| 7 Results | Experiment outcomes with denominators, intervals and coverage. |
-| 8 Discussion and conclusions | Interpretation, limits and conclusions. |
-| 9 Future work · Annexes | Open extensions (for example the nonlinear-stability plan in section 7 of [issue #44](https://github.com/edwardcalderon/Master-s-thesis/issues/44)) and technical annexes. |
+| 1 Introduction and problem formulation | Context, the approved question, general objective and OE1–OE6, scope and exclusions. |
+| 2 Complex systems, microworlds and agent-based computational economics | Emergence, microworlds as a method, artificial markets, stylized facts, how to describe and judge an agent-based model. |
+| 3 State of the art | Artificial crypto markets, AMMs, arbitrage and liquidity provision, forced sales, and the minimal mechanisms of a hybrid market. |
+| 4 ODD specification | The microworld described with the ODD protocol, including the two analytical propositions. |
+| 5 Experimental design, verification and validation | Scenarios E0–E3, factors and seeds, metrics, Monte Carlo and sensitivity analysis, pattern validation. |
+| 6 Results | Experiment outcomes with denominators, intervals and coverage. |
+| 7 Discussion | Interpretation against the objectives, and limits. |
+| 8 Conclusions, limitations and future work | Conclusions, what the executed experiments do not cover, and directions for future work. |
+| Annexes | Execution contract, verification checks, literature protocol and sensitivity details. |
 
 The full per-chapter status lives in [thesis/README.md](thesis/README.md); every revision is archived under [thesis/versions/](thesis/versions/) with its sources and bilingual PDFs ([PDF archive](thesis/versions/PDF_ARCHIVE.md)).
 
@@ -84,26 +84,26 @@ The experiment folder `experiments/cex_dex_preliminary/` and the `thesis/preprin
 - **Governance.** As of 2026-12-17 the GitHub API reports `main` as unprotected with no rulesets. An administrator must require the release-verification check before relying on it as a merge gate. Release PRs are reviewed from a temporary branch; `main` is never tagged before merge.
 
 <!-- versioning:release:start -->
-**Workspace/editorial UI version:** `v0.1.24`
+**Workspace/editorial UI version:** `v0.1.25`
 **Published releases:** [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases) · publish a tag only after the release flow passes
 <!-- versioning:release:end -->
 
 <!-- versioning:manuscript:start -->
-## 📄 Manuscript Changes (v0.8.19)
+## 📄 Manuscript Changes (v0.8.20)
 
 ### Summary
 
-- Restore the approved proposal title and prepare current objective and question wording for directors' review
+- Rewrites the manuscript around the approved proposal: the approved title, research question, general objective and OE1-OE6 are the controlling wording, the ODD specification, experimental design, results, discussion and conclusions are reorganized into eight chapters, and earlier results are kept as supporting analyses.
 
 For the full manuscript history, see [thesis/CHANGELOG.md](./thesis/CHANGELOG.md) and the [bilingual PDF archive](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
 
-## 📋 Latest Changes (v0.1.24)
+## 📋 Latest Changes (v0.1.25)
 
 ### Summary
 
-- Restore the approved proposal title and prepare current objective and question wording for directors' review
-- Synchronize bilingual site and citation metadata with the approved thesis title
+- Rewrites the manuscript around the approved proposal: the approved title, research question, general objective and OE1-OE6 are the controlling wording, the ODD specification, experimental design, results, discussion and conclusions are reorganized into eight chapters, and earlier results are kept as supporting analyses.
+- Shows the approved research question and title, and relabels the two earlier evaluation questions as supporting analyses in the evidence ledger and reproducibility list.
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/edwardcalderon/Master-s-thesis/releases).
 

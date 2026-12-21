@@ -1,5 +1,7 @@
 # Plan del MVP: experimentos reproducibles para la hipótesis CEX/DEX
 
+La pregunta de investigación y los objetivos son los del [marco de investigación aprobado](approved-research-framework.md). Las etiquetas H1a, H1b y H1c y la numeración E0–E3 de abajo son etiquetas de ingeniería de los experimentos ejecutables; el manuscrito asigna los experimentos ejecutados a los escenarios aprobados E0–E3 y a los objetivos OE1–OE6.
+
 ## Objetivo
 
 Construir el modelo ejecutable más pequeño que permita probar H1a y H1b en condiciones controladas y, después, evaluar H1c con configuraciones reservadas. Los primeros resultados deben ser mecanísticos y sintéticos. El uso de datos de mercados públicos será una etapa posterior para estudiar la validez externa.

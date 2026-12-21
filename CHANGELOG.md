@@ -1,3 +1,10 @@
+## [0.1.25](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.24...v0.1.25) (2026-12-21)
+
+### Summary
+
+- Rewrites the manuscript around the approved proposal: the approved title, research question, general objective and OE1-OE6 are the controlling wording, the ODD specification, experimental design, results, discussion and conclusions are reorganized into eight chapters, and earlier results are kept as supporting analyses.
+- Shows the approved research question and title, and relabels the two earlier evaluation questions as supporting analyses in the evidence ledger and reproducibility list.
+
 ## [0.1.24](https://github.com/edwardcalderon/Master-s-thesis/compare/v0.1.23...v0.1.24) (2026-12-18)
 
 ### Summary

@@ -1,5 +1,7 @@
 # MVP plan: reproducible CEX/DEX hypothesis experiments
 
+The research question and objectives are those of the [approved research framework](approved-research-framework.md). The H1a, H1b and H1c labels and the E0–E3 numbering below are engineering labels for the executable experiments; the manuscript maps the executed experiments onto the approved scenarios E0–E3 and objectives OE1–OE6.
+
 ## Goal
 
 Build the smallest executable model that can test H1a and H1b under controlled

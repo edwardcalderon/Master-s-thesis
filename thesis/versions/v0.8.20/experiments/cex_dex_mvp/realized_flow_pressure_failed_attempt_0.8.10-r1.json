@@ -1,0 +1,50 @@
+{
+  "protocol": "0.8.10-r1",
+  "status": "excluded; not used in estimates or manuscript",
+  "reason": "The analysis computed and wrote provisional score exports, then failed when its final provenance manifest looked for analyze_pressure_ratio_prediction.R instead of the frozen analyze_realized_flow_pressure_prediction.R filename. No model-score exports were inspected or interpreted. The runner console exposed only assigned-path, eligibility, and unconditional-departure counts; the entire attempt is excluded.",
+  "output_directory": "experiments/cex_dex_mvp/output/realized-flow-pressure-primary/cex-dex-pressure-r-prediction-7c59412cd2ac-20261130T002521999036Z",
+  "seed_ranges": {
+    "model_fitting": [
+      70400,
+      70499
+    ],
+    "confirmation": [
+      70500,
+      70799
+    ]
+  },
+  "assigned_paths": {
+    "model_fitting": 42500,
+    "confirmation": 45300
+  },
+  "sources_sha256": {
+    "experiments/cex_dex_mvp/run_realized_flow_pressure_prediction.py": "afbc2b1aa44ff137cff6c67ca6171578b22dcf40098e09e56f2b45b3a1d100e9",
+    "experiments/cex_dex_mvp/analyze_realized_flow_pressure_prediction.R": "b2d91bfb04589db313d859f4c48c794ac6ee11bf8fa101041ccd0dfd32bf4bfd",
+    "experiments/cex_dex_mvp/abm.py": "0fd90ab21a7bc6cfce7d7ed371fd3a9b93bf2b88ff1467036175b0e981bbac89",
+    "experiments/cex_dex_mvp/confirm.py": "9b2c7df09f49bd2fb247ad97b25253ebc06423010050e76890df701132df9a0e",
+    "experiments/cex_dex_mvp/analyze_thesis006_factorial.py": "9a8e8fd71ac10cc47519e9c4c0c4fa5b8219bd7f7fff75529a454ca7f3249287",
+    "experiments/cex_dex_mvp/run.py": "1530471be964587e226d3a995d2bef90f84deef6ace8207b52e65bfca90186a2"
+  },
+  "inputs_sha256": {
+    "experiments/cex_dex_mvp/REALIZED_FLOW_PRESSURE_PROTOCOL_0.8.10-r1.md": "c43ca2bb4783d243efd7ef459e65799b7f5d10f25a288e0c473fec654b8f5be3",
+    "experiments/cex_dex_mvp/realized_flow_pressure_config_0.8.10-r1.json": "801efb74f49185f43ddaecb359c1762fb93d54c038daaa77dd6ed0d51a2e38a6",
+    "experiments/cex_dex_mvp/thesis006_factorial_config.json": "6cabca86e93661d1b7b2443e0dd0ee2871a421bb7e4e77a1df9c558a79fccc72",
+    "experiments/cex_dex_mvp/abm_config.json": "9c221ada2b8a2150d238c11d320e34fd3697a6a67d193ab4951b48547b09623f"
+  },
+  "runner_path_counts": {
+    "model_fitting": 42500,
+    "confirmation": 45300
+  },
+  "eligible_counts": {
+    "model_fitting": 35848,
+    "confirmation": 38805
+  },
+  "outputs_not_accepted": [
+    "confirmation_predictions.csv",
+    "model_coefficients.csv",
+    "prediction_by_cell.csv",
+    "prediction_by_seed.csv",
+    "prediction_summary.csv"
+  ],
+  "record_sha256_scope": "This record preserves the exclusion rationale and frozen identities; no excluded score is incorporated into accepted analyses."
+}

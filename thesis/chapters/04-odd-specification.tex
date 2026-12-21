@@ -1,0 +1,203 @@
+\chapter{ODD specification of the microworld}
+\label{cap:odd}
+
+This chapter formalizes the microworld through its states, parameters, decision rules and interaction mechanisms (OE2) and specifies the four agent types that implement it (OE3). The description follows the ODD protocol \cite{grimm2020odd} in its three parts: overview, design concepts and details. It closes with two analytical propositions that follow from the swap rule and are used as benchmarks for the simulations. Every number given here is the value used in the executed experiments; the sections that follow describe how they were run.
+
+\section{Overview}
+\label{sec:odd}
+
+\subsection{Purpose and patterns}
+
+The microworld exists to generate and explain emergent patterns of liquidity, arbitrage, volatility and risk in a simplified hybrid CEX/DEX crypto market, which is the content of the research question. It is not built to predict prices or to evaluate trading profit. The patterns that the specification is expected to produce, and against which it is judged (chapter~\ref{cap:diseno}), are:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{coupling}: arbitrage returns the DEX price to a band around the CEX reference, at a speed that depends on arbitrage capacity;
+  \item \emph{impact}: the price impact of a given order grows as pool reserves fall, so slippage rises when liquidity is withdrawn;
+  \item \emph{volatility}: the DEX price shows larger and more persistent fluctuations when the population is trend-following and arbitrage is constrained;
+  \item \emph{risk}: price drawdown and the persistence of tracking error increase with shock size, shallower reserves and forced or panic sales.
+\end{itemize}
+
+\subsection{Entities and state variables}
+
+The model has one automated market maker, one exogenous reference price and four agents. The AMM is a constant-product pool with reserves $x_t$ of asset $X$ and $y_t$ of asset $Y$. The CEX reference $\pC_t$ is an exogenous price series in units of $Y$ per unit of $X$. The four agents are a noise trader, a trend follower, a CEX/DEX arbitrageur and a liquidity provider. In the executed model each type is instantiated once, as a representative agent with a wallet of holdings of $X$ and $Y$. The derived variables are the tracking error $e_t$, its excess $d_t$ outside the band, and the normalized net buying pressure $z_t$ (section~\ref{sec:tracking-band} and section~\ref{sec:reduced-map}).
+
+\subsection{Scales}
+
+A tick is a discrete model update with no calendar equivalence. A run has 20 ticks. The initial reserves are $10\,000$ units of each asset and the initial price is one unit of $Y$ per unit of $X$.
+
+\subsection{Process overview and scheduling}
+
+At each tick the model executes six stages in a fixed order (section~\ref{sec:tick-schedule}): reference shock (at tick 1 only); the noise trader's order; the trend or panic decision; the liquidity provider's withdrawal rule; the arbitrageur's bounded order; and recording with consistency checks. State is updated immediately after each stage, so each agent acts on the pool as the previous agent left it.
+
+\section{Design concepts}
+\label{sec:odd-conceptos}
+
+\textbf{Basic principles.} The pool follows the constant-product rule \cite{adams2020uniswap,xu2023sok}; agents follow transparent heuristic rules in the tradition of zero-intelligence and chartist agents \cite{gode1993allocative,farmer2005predictive,brock1998heterogeneous}. \textbf{Emergence.} The trajectory of the tracking error, the depth of the pool and the size of price swings are not prescribed by any agent rule. They result from the interaction of bounded arbitrage with the noise, trend and withdrawal flows through the shared price and reserves. \textbf{Adaptation.} The trend follower adapts its order direction to the pool's last price change; the panic rule and the provider's threshold rule are state-dependent responses that each fire once per run. \textbf{Objectives.} None of the agents optimizes an objective; the rules are heuristic. \textbf{Learning and prediction.} No agent learns, and none forecasts. \textbf{Sensing.} All agents observe the pool price; the arbitrageur also observes the reference price. \textbf{Interaction.} Interaction is indirect, through the price and the reserves of the pool. \textbf{Stochasticity.} Only the noise flow is random (activity and side), and it is generated from the seed before the run so that paired designs share the same order schedule; the pool mechanics and the other rules are deterministic. \textbf{Collectives.} There are none. \textbf{Observation.} At each tick the model records reserves, prices, tracking error, executed orders, slippage and the consistency checks of section~\ref{sec:tick-schedule}.
+
+\section{Details}
+\label{sec:odd-detalles}
+
+\subsection{Initialization and input}
+
+Reserves start at $10\,000/10\,000$ and the reference price at 1. The noise and trend wallets hold twice the initial reserves of each asset, the arbitrageur five times, and the liquidity provider none. The inputs are the reference shock and the noise schedule, pre-generated from the seed. Depth is varied with a factor $\kappa\in\{0.5,1,2\}$ that multiplies the reserves and divides the order fractions, so that the absolute size of noise orders stays at 40 units of the input asset. The impact of a noise sale is then $0.016\,\ln$, $0.008\,\ln$ and $0.004\,\ln$ for $\kappa=0.5,1,2$. Table~\ref{tab:parametros} gives all parameters.
+
+\subsection{Submodel: constant-product AMM}
+\label{sec:amm}
+
+The AMM has reserves $(x_t,y_t)$ of assets $X$ and $Y$, with marginal price
+\begin{equation}
+  \pD_t = \frac{y_t}{x_t},
+  \label{eq:precio}
+\end{equation}
+and product $k_t=x_ty_t$. In a swap without fee, the sale of an amount $q>0$ of $X$ to the AMM conserves the product and leaves the reserves
+\begin{equation}
+  x' = x+q,\qquad y' = \frac{xy}{x+q}.
+  \label{eq:reservas}
+\end{equation}
+The subsequent marginal price and the logarithmic impact are
+\begin{equation}
+  p' = p\left(1+\frac{q}{x}\right)^{-2},\qquad I(q,x)=\left|\log\frac{p'}{p}\right| = 2\log\left(1+\frac{q}{x}\right).
+  \label{eq:impacto}
+\end{equation}
+Slippage, defined as the relative difference between the average execution price and the initial marginal price, is $q/(x+q)$. With a proportional fee $f$ retained by the pool, the effective amount entering the invariant is $(1-f)q$, so that
+\begin{equation}
+  x'=x+q,\qquad y'=\frac{xy}{x+(1-f)q},\qquad k'\ge k.
+  \label{eq:comision}
+\end{equation}
+Equation~\eqref{eq:comision} states the fee case precisely. \textbf{The executed simulator implements only zero-fee swaps} ($f=0$); fee levels are not part of the executed experiments (table~\ref{tab:factores}). The no-arbitrage band is retained as a tolerance parameter and not as a consequence of a fee.
+
+A proportional withdrawal of liquidity, which multiplies both reserves by the same fraction, keeps the marginal price and reduces $k$ by the square of that fraction. This makes the pool more sensitive to a subsequent order of a given size; the identity
+\begin{equation}
+  \frac{\partial I}{\partial x} = -\frac{2q}{x(x+q)} <0
+  \label{eq:dI}
+\end{equation}
+shows that the impact decreases with the reserve. It is a mechanical property and not a hypothesis.
+
+\subsection{Submodel: centralized reference price}
+
+The CEX price is exogenous and follows
+\begin{equation}
+  \log \pC_{t+1} = \log \pC_t + \mu + \sigma\,\varepsilon_{t+1} + s_{t+1},
+  \label{eq:cex}
+\end{equation}
+with drift $\mu$, volatility $\sigma$, Gaussian noise $\varepsilon$ and a deterministic shock $s$ applied only once at tick 1. The shock is a log-price change: a value $s$ multiplies the reference by $e^s$, so $s=-0.05\,\ln$ is about a $-4.9\,\%$ price change and $s=-0.20\,\ln$ about $-18.1\,\%$. In all executed scenarios $\mu=\sigma=0$, so that the only perturbation of the reference is the shock. This isolates the response of the pool to a known perturbation and avoids confounding it with reference noise; external volatility is a factor of the design space that the executed experiments do not vary (table~\ref{tab:factores}).
+
+\subsection{Submodel: tracking error, band and arbitrage}
+\label{sec:tracking-band}
+
+The tracking error is $e_t=\log(\pD_t/\pC_t)$. The operating band is $[-\gamma,\gamma]$ in error space, or $[\pC_t e^{-\gamma},\pC_t e^{\gamma}]$ in price space, with half-width $\gamma=0.003\,\ln$ (about $0.30\,\%$ in price terms); it is a tolerance parameter and not a fee-derived no-arbitrage threshold. The signed excess error is
+\begin{equation}
+  d_t = \sgn(e_t)\,\bigl(|e_t|-\gamma\bigr)_+ ,\qquad D_t=|d_t|,
+  \label{eq:exceso}
+\end{equation}
+where $\sgn$ supplies the error's sign and $(a)_+=\max(a,0)$ removes the in-band part. Thus $e_t=0.005$ and $\gamma=0.003$ give $d_t=0.002$ and $D_t=0.002$, whereas $e_t=-0.005$ gives $d_t=-0.002$ and the same magnitude $D_t=0.002$. The notation $0.003\,\ln$ denotes a dimensionless log-price difference.
+
+If $e_t>\gamma$, the arbitrageur sells $X$ to the AMM until the price reaches the edge of the band. The size that achieves this is
+\begin{equation}
+  q^{\ast} = x\left(\sqrt{\frac{\pD}{\pC e^{\gamma}}}-1\right),
+  \label{eq:qstar}
+\end{equation}
+and the executed order is $\min\{q^{\ast},\,c\,x\}$, further limited by the arbitrageur's inventory, where $c$ is the arbitrage capacity, expressed as the maximum fraction of the tradable reserve per tick. The case $e_t<-\gamma$ is symmetric, with a purchase of $X$ paid in $Y$. With $c=0$ no order is executed. Capacity is the only parameter that grades arbitrage in the design: $c=0.005$ is low capacity, $0.03$ high and $0.10$ maximum.
+
+\subsection{Submodel: agents}
+\label{sec:agentes}
+
+The compact accounting state recorded at tick $t$ is
+\begin{equation}
+  S_t = \bigl(x_t,\,y_t,\,\pC_t,\,W_t\bigr),
+  \label{eq:estado}
+\end{equation}
+where $W_t$ gathers the agents' inventories. This vector is a compact accounting state; it is not claimed to be Markov-complete. The trend rule depends on the AMM's previous-tick price change, so a transition state must retain that price or equivalent agent memory, and any one-time rule flags not inferable from inventories must also be carried forward. In a stochastic formulation, the next random order can be represented as an explicit input; deterministic re-execution additionally needs the random-stream state or the index of the pre-generated order. Each agent operates with a finite inventory. In the archived Monte Carlo runs no order was limited by capital (0 of 13\,500).
+
+\paragraph{Noise trader.} With probability $0.7$ per tick, it issues an order of random side for $0.4\,\%$ of the initial reserve of the input asset. The order schedule is generated before the simulation from the seed, so that paired designs share the same flow.
+
+\paragraph{Trend follower.} After the noise order, it computes the AMM log-price return relative to the end of the previous tick. If the return is less than or equal to $-0.015\,\ln$ (about $-1.49\,\%$ as a simple price return), it sells once per run $2\,\%$ of the initial reserve of $X$ (panic sale). Otherwise, if its magnitude reaches $0.001\,\ln$ (about $0.10\,\%$), it follows the trend with an order of $0.6\,\%$ of the initial reserve of the input asset.
+
+\paragraph{CEX/DEX arbitrageur.} It executes the rule of the previous subsection with capacity $c$.
+
+\paragraph{Liquidity provider.} Under the threshold-withdrawal rule, the provider withdraws once, proportionally, $45\,\%$ of the reserves (keeping $55\,\%$) if $|e_t|>0.02\,\ln$ (about a $2\,\%$ price difference). In the static condition it does not withdraw. The rule responds to the tracking error and removes liquidity only; it does not add liquidity back. It is a modeling decision of this work: it does not reproduce the optimal-stopping policy of the literature \cite{bergault2025exit} and was not calibrated with data.
+
+\subsection{Schedule of a tick}
+\label{sec:tick-schedule}
+
+At each tick: (1) the reference shock is applied (only at tick 1); (2) the pre-generated noise order is executed; (3) the trend or panic agent evaluates the AMM return; (4) the provider applies the one-time withdrawal threshold; (5) the arbitrageur executes its bounded order; (6) the state and the metrics are recorded, and the asset-conservation identities (tolerance $10^{-8}$ times the largest total of the system) and the positivity and finiteness of the reserves are checked. The horizon is 20 ticks.
+
+\subsection{Parameters}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the executed model.}
+\label{tab:parametros}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Initial reserves $x_0$ (asset $X$), $y_0$ (asset $Y$) & 10\,000 each \\
+Depth factor $\kappa$ & 0.5; 1; 2 \\
+Initial reference price & 1 unit $Y/X$ \\
+Horizon & 20 ticks \\
+Shock tick & 1 \\
+Band half-width $\gamma$ & $0.003\,\ln$ \\
+Ticks inside the band for the sustained return & 2 \\
+Arbitrage capacities $c$ & 0; 0.005; 0.03; 0.10 \\
+Noise and trend inventory (multiple of the reserves) & 2 \\
+Arbitrageur inventory (multiple) & 5 \\
+Noise activity probability & 0.7 \\
+Noise order size (fraction of the initial reserve) & 0.004 \\
+Trend threshold (logarithmic return) & $0.001\,\ln$ ($\approx0.10\,\%$ simple return) \\
+Trend order size (fraction of initial input reserve) & 0.006 \\
+Panic threshold (logarithmic return) & $-0.015\,\ln$ \\
+Panic sale size & 0.02 \\
+Maximum panic sales per run & 1 \\
+Threshold-withdrawal trigger (logarithmic error) & $0.02\,\ln$ \\
+Fraction of reserves kept & 0.55 \\
+Swap fee $f$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope of the specification}
+
+The specification is deliberately minimal. It has one representative agent per type, a zero-fee pool, an exogenous reference with no noise, and a threshold rule for the provider. It has no order book, no gas or latency, no competition among arbitrageurs, no concentrated liquidity and no feedback from the pool to the reference. The ODD description is written so that each agent type can be replaced by a population of agents with individual wallets and parameters without changing the entities, the schedule or the pool mechanics; the executed experiments do not instantiate such populations, and chapter~\ref{cap:conclusiones} treats this as a limitation of the study.
+
+\section{Proposition 1: ideal correction under bounded arbitrage}
+\label{sec:prop1-correction}
+% RESEARCH_LOCK:prop1:BEGIN
+Here $t$ counts ideal corrective swaps, $x_{\mathrm{in}}$ is the reserve of the asset paid into the pool (either $X$ or $Y$), and $c$ is the maximum input divided by that active reserve. The positive-part operator $(a)_+=\max(a,0)$ measures only error outside the band. The subscript $\gamma_f$ on $N_{\gamma_f}$ identifies the target fee band (and $D_t^{(f)}$ its excess magnitude): $N$ counts whole ticks until first entry, not a probability or a fitted coefficient. The ceiling $\lceil\cdot\rceil$ rounds up because a partial required correction still consumes an update. The fee band and the independently chosen simulation tolerance must be distinguished.
+
+Let $e_t=\log(\pD_t/\pC_t)$ and $D_t^{(f)}=(|e_t|-\gamma_f)_+$, where $f\in[0,1)$ is a proportional input fee retained by the pool and $\gamma_f=-\log(1-f)$ is the fee-induced no-arbitrage half-width. In an isolated pool with a fixed reference, no other orders and no binding inventory limit, a maximum input $q=cx_{\mathrm{in}}$ changes the log price by
+\[
+  \delta_{c,f}=\log\!\bigl[(1+c)(1+(1-f)c)\bigr].
+\]
+When arbitrage stops at the edge of this fee band, the out-of-band error evolves as
+\[
+  D_{t+1}^{(f)}=\max(0,D_t^{(f)}-\delta_{c,f}),\qquad
+  N_{\gamma_f}=\left\lceil\frac{D_0^{(f)}}{\delta_{c,f}}\right\rceil \quad(c>0).
+\]
+If $D_0^{(f)}=0$, $N_{\gamma_f}=0$ because the initial error is already in-band. If $c=0$ and $D_0^{(f)}>0$, no finite correction occurs. At $f=0$, this reduces to $\delta_c=2\log(1+c)$ and the zero-fee result. The executed simulations use $f=0$ and a separate tolerance parameter $\gamma=0.003$; the fee-aware expression is an analytical extension, not a simulated or market-validated result. For the illustrative Uniswap v2 fee $f=0.003$, $\gamma_f\approx0.0030045\,\ln$ and $\delta_{0.03,0.003}\approx0.05903\,\ln/\mathrm{tick}$, using the pool fee convention documented in the v2 whitepaper \cite{adams2020uniswap}.
+% RESEARCH_LOCK:prop1:END
+
+\section{Proposition 2: sufficient condition for persistent in-band tracking}
+\label{sec:prop2-persistence}
+% RESEARCH_LOCK:prop2:BEGIN
+The superscript $c$ labels available arbitrage capacity; it is not an exponent. The subscript $f$ indicates fee dependence. A superscript $-$ identifies the state immediately before arbitrage, whereas $e_t$ is recorded afterward. Thus $\Delta_t$ measures the net displacement caused by all earlier actions, not the sum of their absolute impacts. A proportional withdrawal leaves the instantaneous price unchanged but changes the reserves used in the next swap.
+
+Let $e_t$ denote the tracking error recorded after arbitrage at the end of tick $t$. Let $f\in[0,1)$ be the proportional input fee retained by the pool, $\gamma_f=-\log(1-f)$ the fee-induced no-arbitrage half-width, and $\gamma\ge\gamma_f$ the tolerance half-width at whose band edge arbitrage stops. Suppose that after tick $t_c$ the CEX reference remains fixed; all non-arbitrage actions in each later tick occur before arbitrage; arbitrage acts last, targets the nearest edge of the band when the error is outside it, and has no delay or binding inventory limit; and the model records the state after that action. Let $\Delta_t$ be the absolute change in log tracking error caused by the combined non-arbitrage actions in tick $t$, measured from the previous post-arbitrage state to the state immediately before arbitrage. Let $q_t^c$ be the maximum corrective input actually available to the arbitrageur, and $x_{t,\mathrm{in}}^-$ the active reserve of the input asset immediately before that corrective trade. The maximum log-price movement from that input is
+\[
+  \delta_{t,f}^c=\log\!\left[\left(1+\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)
+  \left(1+(1-f)\frac{q_t^c}{x_{t,\mathrm{in}}^-}\right)\right].
+\]
+If $|e_{t_c}|\le\gamma$ and $\Delta_t\le\delta_{t,f}^c$ for every tick $t>t_c$, then $|e_t|\le\gamma$ for every later recorded tick.
+
+\textit{Proof.} Assume the end-of-tick error at $t-1$ is in the band. Before arbitrage in tick $t$, the combined non-arbitrage actions can move the error by at most $\Delta_t$, so the excess outside the band is no larger than $\Delta_t$. The fee-adjusted capacity-limited trade can move the log price toward the reference by at most $\delta_{t,f}^c$; under the stated condition it can therefore remove that excess. Because arbitrage acts last and stops at the band edge, the recorded end-of-tick error is again in the band. Induction proves the claim. If the inequality fails, this proposition gives no guarantee; failure of the sufficient condition alone does not imply a departure.
+
+\textit{Forced-exit corollary.} If $|e_{t-1}|\le\gamma$ and the realized non-arbitrage displacement in tick $t$ satisfies
+\[
+  \Delta_t>\delta_{t,f}^c+2\gamma,
+\]
+then the recorded error after arbitrage is outside the band, regardless of the prior in-band location or the direction of the net displacement.
+
+\textit{Proof.} Write the pre-arbitrage error as $e_t^-=e_{t-1}+v_t$, where $|v_t|=\Delta_t$. The reverse triangle inequality gives $|e_t^-|\ge\Delta_t-|e_{t-1}|\ge\Delta_t-\gamma$. Therefore $|e_t^-|-\gamma>\delta_{t,f}^c$. The arbitrageur can reduce the error magnitude by at most $\delta_{t,f}^c$, leaving $|e_t|>\gamma$.
+
+The persistence condition is a path-wise criterion, not a stochastic estimate. It requires the realized net displacement and active reserves in each tick; a ratio computed from configured order sizes and nominal reserves is only a diagnostic. For $\delta_{t,f}^c>0$, define $R_{t,f}=\Delta_t/\delta_{t,f}^c$. If no correction is available, use the unnormalized inequalities above: division by zero is undefined. Then $R_{t,f}\le1$ is sufficient for persistence. A forced exit requires the stronger path-wise condition $R_{t,f}>1+2\gamma/\delta_{t,f}^c$, together with an in-band state at the end of the preceding tick. Thus $R_{t,f}>1$ alone removes the guarantee but does not force a departure.
+% RESEARCH_LOCK:prop2:END

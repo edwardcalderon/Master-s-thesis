@@ -1149,3 +1149,111 @@
   verified = {crossref, 2026-11-23},
   audit_tier = {reserve}
 }
+
+% PART 7: approved-proposal references added 2026-12-21 (complex adaptive systems and inductive-reasoning foundations; order-book and minimal agent-based market models; Ethereum and DeFi background; DEX liquidity-provider games). audit_tier is set to recommended for the whole group as a default and should be revisited when the chapters cite them.
+
+@book{millerpage2007complex,
+  author    = {Miller, John H. and Page, Scott E.},
+  title     = {Complex Adaptive Systems: An Introduction to Computational Models of Social Life},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ},
+  year      = {2007},
+  isbn      = {0691127026},
+  note      = {Book (not a journal or proceedings item). No DOI for the 2007 print edition: the DOI 10.1515/9781400835522 belongs to the 2009 De Gruyter e-book edition of the same title.},
+  verified  = {openlibrary.org/isbn/0691127026.json (title 'Complex Adaptive Systems', subtitle 'An Introduction to Computational Models of Social Life', publisher Princeton University Press, publish_date 'March 5, 2007', isbn_10 0691127026, isbn_13 9780691127026; the two author records resolve to John H. Miller and Scott E. Page) + openlibrary api/books record (publish_date 2007, Princeton, New Jersey); Crossref lists the 2009 De Gruyter e-book with the same title and authors, abstract read via OpenAlex; 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@article{arthur1994inductive,
+  author  = {Arthur, W. Brian},
+  title   = {Inductive Reasoning and Bounded Rationality},
+  journal = {American Economic Review},
+  volume  = {84},
+  number  = {2},
+  pages   = {406--411},
+  year    = {1994},
+  note    = {Published in the Papers and Proceedings issue of the AER (May 1994, session 'Complexity in Economic Theory'). No doi field: a Crossref bibliographic search did not return the article and RePEc/EconPapers list only a JSTOR link. RePEc gives no abstract.},
+  verified = {RePEc/IDEAS ideas.repec.org/a/aea/aecrev/v84y1994i2p406-11.html (title, author 'Arthur, W Brian', American Economic Review vol 84(2), pages 406-411, 1994, handle RePEc:aea:aecrev:v:84:y:1994:i:2:p:406-11) + EconPapers record (same data); cover page and pages 406-408 of a Wayback Machine copy of the author's PDF read directly ('The American Economic Review, Vol. 84, No. 2, Papers and Proceedings of the Hundred and Sixth Annual Meeting of the American Economic Association (May, 1994), 406-411'; author printed as W. Brian Arthur); JSTOR page itself blocks bots; 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@article{alfi2009minimal,
+  author  = {Alfi, V. and Cristelli, M. and Pietronero, L. and Zaccaria, A.},
+  title   = {Minimal agent based model for financial markets {I}: Origin and self-organization of stylized facts},
+  journal = {The European Physical Journal B},
+  volume  = {67},
+  number  = {3},
+  pages   = {385--397},
+  year    = {2009},
+  doi     = {10.1140/epjb/e2009-00028-4},
+  note    = {Title = Crossref title plus Crossref subtitle. Given names are initials as in Crossref and arXiv (OpenAlex expands them, not confirmed by Crossref). The arXiv version is 0808.3562 (v1); the companion Part II is a separate paper (arXiv 0808.3565) and is not included here. Neither Crossref nor OpenAlex returns an abstract for the journal record; the abstract was read from the arXiv version.},
+  verified = {crossref (title, subtitle, 4 authors, EPJ B vol 67, issue 3, pages 385-397, online 2009-01-27, print 2009-02) + openalex (same volume/issue/pages) + arxiv export API (arXiv:0808.3562v1, same title and authors; abstract), 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@article{preis2006multiagent,
+  author  = {Preis, T. and Golke, S. and Paul, W. and Schneider, J. J.},
+  title   = {Multi-agent-based Order Book Model of financial markets},
+  journal = {Europhysics Letters},
+  volume  = {75},
+  number  = {3},
+  pages   = {510--516},
+  year    = {2006},
+  doi     = {10.1209/epl/i2006-10139-0},
+  note    = {Title capitalisation as returned by Crossref. Given names are initials as in Crossref (OpenAlex gives Tobias Preis, Sebastian Golke, Wolfgang Paul, Johannes Schneider).},
+  verified = {crossref (title, 4 authors, Europhysics Letters vol 75, issue 3, pages 510-516, online 2006-07-05, print 2006-08-01, abstract) + openalex (same authors, volume, issue, pages), 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@inproceedings{paddrik2012agent,
+  author    = {Paddrik, Mark and Hayes, Roy and Todd, Andrew and Yang, Steve and Beling, Peter and Scherer, William},
+  title     = {An agent based model of the {E-Mini} {S\&P} 500 applied to flash crash analysis},
+  booktitle = {2012 IEEE Conference on Computational Intelligence for Financial Engineering \& Economics (CIFEr)},
+  pages     = {1--8},
+  publisher = {IEEE},
+  year      = {2012},
+  doi       = {10.1109/CIFEr.2012.6327800},
+  note      = {Crossref title and container-title carry a doubly escaped ampersand (&amp;amp;); decoded here to an ampersand. Crossref returns no volume, issue or ISBN. OpenAlex gives middle names (Mark Endel Paddrik, Roy Lee Hayes, Peter A. Beling, William T. Scherer); Crossref forms used.},
+  verified  = {crossref (proceedings-article, 6 authors, pages 1-8, IEEE, issued 2012-03; event 2012 IEEE CIFEr, New York City, 2012-03-29 to 2012-03-30) + openalex (same pages; abstract), 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@misc{buterin2014ethereum,
+  author = {Buterin, Vitalik},
+  title  = {Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform},
+  year   = {2014},
+  howpublished = {Whitepaper},
+  url    = {https://ethereum.org/whitepaper/},
+  note   = {Not peer reviewed. https://ethereum.org/en/whitepaper/ redirects to the cited URL. The PDF is at https://ethereum.org/content/whitepaper/whitepaper-pdf/Ethereum_Whitepaper_-_Buterin_2014.pdf. The page meta description says 'published in 2013' whereas the page banner and the PDF say 2014; 2014 is used. The ethereum.org banner warns that the 2014 paper no longer reflects current Ethereum (for example the move to proof-of-stake). Month not confirmed, so omitted.},
+  verified = {ethereum.org/whitepaper/ fetched (HTTP 200 after redirect; page title 'Ethereum Whitepaper | ethereum.org'; heading 'A Next-Generation Smart Contract and Decentralized Application Platform'; author Vitalik Buterin) + direct download of the PDF (HTTP 200, application/pdf; first page reads 'Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform. By Vitalik Buterin (2014).'), 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@inproceedings{werner2022sok,
+  author    = {Werner, Sam M. and Perez, Daniel and Gudgeon, Lewis and Klages-Mundt, Ariah and Harz, Dominik and Knottenbelt, William J.},
+  title     = {{SoK}: Decentralized Finance ({DeFi})},
+  booktitle = {Proceedings of the 4th ACM Conference on Advances in Financial Technologies (AFT '22)},
+  pages     = {30--46},
+  publisher = {ACM},
+  year      = {2022},
+  doi       = {10.1145/3558535.3559780},
+  note      = {Middle initials (Sam M., William J.) are taken from the arXiv version and OpenAlex; Crossref gives Sam Werner and William Knottenbelt. The arXiv version is 2101.08778 (v6).},
+  verified  = {crossref (proceedings-article, ACM, 6 authors, pages 30-46, issued 2022-09-19, event AFT '22 Cambridge MA USA) + openalex (same pages, abstract) + arxiv export API (arXiv:2101.08778v6, same title and abstract, authors Sam M. Werner, Daniel Perez, Lewis Gudgeon, Ariah Klages-Mundt, Dominik Harz, William J. Knottenbelt), 2026-12-21},
+  audit_tier = {recommended}
+}
+
+@article{bayraktar2024,
+  author  = {Bayraktar, Erhan and Cohen, Asaf and Nellis, April},
+  title   = {{DEX} Specs: A Mean Field Approach to {DeFi} Currency Exchanges},
+  journal = {SIAM Journal on Financial Mathematics},
+  volume  = {17},
+  number  = {4},
+  pages   = {1703--1740},
+  year    = {2026},
+  doi     = {10.1137/25M1732854},
+  eprint  = {2404.09090},
+  archiveprefix = {arXiv},
+  note    = {Refereed journal version of arXiv:2404.09090 (v1 posted 2024-04-13); the key keeps the arXiv year while the cited version is the 2026 journal article. Crossref: published online 2026-12-01, print issue date 2026-12-31. The journal abstract differs slightly from the arXiv v1 abstract.},
+  verified = {arxiv export API and arxiv.org/abs/2404.09090 (title, 3 authors, q-fin.TR, v1 2024-04-13) + crossref 10.1137/25m1732854 (journal-article, same title and authors, SIAM Journal on Financial Mathematics vol 17, issue 4, pages 1703-1740) + openalex (links arXiv, SSRN 10.2139/ssrn.4796297 and the SIAM published version); Semantic Scholar lists only the SSRN version; SIAM landing page returns 403 (bot challenge) so volume, issue and pages are not confirmed on the publisher page, 2026-12-21},
+  audit_tier = {recommended}
+}

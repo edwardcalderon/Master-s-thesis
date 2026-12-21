@@ -6,15 +6,15 @@ El inglés es el idioma principal del proyecto, el sitio y la documentación; ca
 
 ## La tesis en breve
 
-**Alcance.** La tesis estudia con qué fidelidad una piscina de un intercambio descentralizado (DEX) sigue el precio de referencia de un intercambio centralizado (CEX) cuando el arbitraje está acotado. El CEX aporta un precio de referencia exógeno; el DEX es un creador automático de mercado de producto constante con dos activos. El *error de seguimiento* es la diferencia logarítmica entre el precio de la piscina y la referencia, y el estudio analiza qué ocurre con él después de un choque negativo de la referencia.
+**Alcance.** La tesis diseña, implementa y analiza un micromundo de simulación multi-agente de un mercado cripto híbrido CEX/DEX simplificado. El CEX aporta un precio de referencia exógeno; el DEX es un creador automático de mercado de producto constante con dos activos; agentes con reglas simples de decisión operan, hacen arbitraje y proveen liquidez. El marco aprobado (título, pregunta, objetivo general y seis objetivos específicos de la propuesta presentada el 22 de julio de 2026) está documentado en [docs/es/approved-research-framework.md](docs/es/approved-research-framework.md) y no puede modificarse con una edición del repositorio. Los experimentos ejecutados analizan el *error de seguimiento*, la diferencia logarítmica entre el precio de la piscina y la referencia, después de un choque negativo de la referencia.
 
 **Todo es simulado.** La evidencia proviene de un modelo sintético sin comisiones basado en agentes, no de datos de mercado. El experimento principal reúne 13.500 trayectorias pareadas de 20 ticks (300 semillas pareadas en cinco condiciones del modelo, tres profundidades de piscina y tres choques negativos). Un diseño separado, con semillas nuevas, añade 576 celdas y 172.800 trayectorias de confirmación. Son trayectorias simuladas pareadas, no observaciones independientes de mercado.
 
-**Tres preguntas** (la redacción aprobada está bloqueada en ambas ediciones; esto es una paráfrasis):
+**Pregunta de investigación** (la redacción aprobada está bloqueada en ambas ediciones; rige el texto en español):
 
-1. *Pregunta principal* — tras un choque negativo, ¿cómo afectan los límites de capacidad de arbitraje y un retiro único de liquidez prescrito al error de seguimiento, y qué condición permite que la siguiente corrección de arbitraje mantenga el error dentro de la banda de tolerancia?
-2. *Pregunta A (retiro)* — dentro de los niveles de capacidad y profundidad ensayados, ¿cómo afecta la regla de retiro al seguimiento y la persistencia, y cómo cambia cuando el tamaño de las órdenes escala con las reservas o se desactiva el pánico?
-3. *Pregunta B (predicción)* — ¿con qué precisión predicen los mapas reducidos de dos estados las trayectorias reservadas del error de seguimiento frente a la persistencia y un AR(1) escalar?
+> ¿Qué patrones emergentes de liquidez, arbitraje, volatilidad y riesgo pueden generarse en un micromundo computacional de mercado cripto híbrido CEX/DEX cuando agentes heterogéneos interactúan mediante reglas simples de decisión?
+
+El objetivo general y OE1–OE6 están en el [marco de investigación aprobado](docs/es/approved-research-framework.md). Las proposiciones analíticas y los análisis de retiro y de mapas reducidos que siguen son resultados de apoyo dentro de ese marco.
 
 **Hallazgos hasta ahora, con sus límites.**
 
@@ -33,15 +33,15 @@ El inglés es el idioma principal del proyecto, el sitio y la documentación; ca
 | Capítulo | Contenido |
 | --- | --- |
 | Resumen y notación | Resumen bilingüe, palabras clave y el resumen de símbolos y notación. |
-| 1 Introducción | Motivación, definiciones de primer uso y la contribución de un vistazo. |
-| 2 Planteamiento del problema y estado del arte | Sincronización de precios en cadena, representación agregada y trabajo relacionado. |
-| 3 Justificación y contribución | La comparación focalizada de mecanismo, datos, unidad de análisis, fricciones, intervención y validación. |
-| 4 Proposiciones y preguntas de evaluación | Las dos proposiciones analíticas y las preguntas bloqueadas. |
-| 5 Objetivos | El objetivo general y OE1–OE4. |
-| 6 Metodología | Simulador, orden de eventos, semillas, diseños factoriales y protocolos. |
-| 7 Resultados | Resultados de los experimentos con denominadores, intervalos y cobertura. |
-| 8 Discusión y conclusiones | Interpretación, límites y conclusiones. |
-| 9 Trabajo futuro · Anexos | Extensiones abiertas (por ejemplo el plan de estabilidad no lineal en la sección 7 del [issue #44](https://github.com/edwardcalderon/Master-s-thesis/issues/44)) y anexos técnicos. |
+| 1 Introducción y formulación del problema | Contexto, la pregunta aprobada, el objetivo general y OE1–OE6, alcance y exclusiones. |
+| 2 Sistemas complejos, micromundos y economía computacional basada en agentes | Emergencia, micromundos como método, mercados artificiales, hechos estilizados, cómo describir y juzgar un modelo basado en agentes. |
+| 3 Estado del arte | Mercados cripto artificiales, AMM, arbitraje y provisión de liquidez, ventas forzadas y los mecanismos mínimos de un mercado híbrido. |
+| 4 Especificación ODD | El micromundo descrito con el protocolo ODD, incluidas las dos proposiciones analíticas. |
+| 5 Diseño experimental, verificación y validación | Escenarios E0–E3, factores y semillas, métricas, análisis Monte Carlo y de sensibilidad, validación de patrones. |
+| 6 Resultados | Resultados de los experimentos con denominadores, intervalos y cobertura. |
+| 7 Discusión | Interpretación frente a los objetivos y límites. |
+| 8 Conclusiones, limitaciones y trabajo futuro | Conclusiones, lo que los experimentos ejecutados no cubren y líneas de trabajo futuro. |
+| Anexos | Contrato de ejecución, comprobaciones de verificación, protocolo de literatura y detalles de sensibilidad. |
 
 El estado detallado por capítulo está en [thesis/README.es.md](thesis/README.es.md); cada revisión se archiva en [thesis/versions/](thesis/versions/) con sus fuentes y PDF bilingües ([archivo de PDF](thesis/versions/PDF_ARCHIVE.md)).
 
@@ -84,26 +84,26 @@ La carpeta `experiments/cex_dex_preliminary/` y el borrador `thesis/preprint/` d
 - **Gobernanza.** A 2026-12-17 la API de GitHub informa `main` sin protección y sin conjuntos de reglas. Una persona administradora debe exigir la comprobación de verificación de liberación antes de usarla como barrera de fusión. Los PR de liberación se revisan desde una rama temporal; `main` nunca se etiqueta antes de la fusión.
 
 <!-- versioning:release:start -->
-**Versión del espacio de trabajo e interfaz editorial:** `v0.1.24`
+**Versión del espacio de trabajo e interfaz editorial:** `v0.1.25`
 **Versiones publicadas:** [Versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases) · la etiqueta se publica después de verificar el flujo de liberación
 <!-- versioning:release:end -->
 
 <!-- versioning:manuscript:start -->
-## 📄 Cambios del manuscrito (v0.8.19)
+## 📄 Cambios del manuscrito (v0.8.20)
 
 ### Resumen
 
-- Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores
+- Reescribe el manuscrito en torno a la propuesta aprobada: el título, la pregunta de investigación, el objetivo general y OE1-OE6 aprobados son la redacción rectora, y la especificación ODD, el diseño experimental, los resultados, la discusión y las conclusiones se reorganizan en ocho capítulos; los resultados previos se conservan como análisis de apoyo.
 
 Consulta el [historial completo del manuscrito](./thesis/CHANGELOG.es.md) y el [archivo de PDF bilingües](thesis/versions/PDF_ARCHIVE.md).
 <!-- versioning:manuscript:end -->
 
-## 📋 Últimos cambios (v0.1.24)
+## 📋 Últimos cambios (v0.1.25)
 
 ### Resumen
 
-- Restituye el título de la propuesta aprobada y prepara la redacción actual de objetivos y pregunta para revisión de los directores
-- Sincroniza el sitio bilingüe y los metadatos de citación con el título aprobado de la tesis
+- Reescribe el manuscrito en torno a la propuesta aprobada: el título, la pregunta de investigación, el objetivo general y OE1-OE6 aprobados son la redacción rectora, y la especificación ODD, el diseño experimental, los resultados, la discusión y las conclusiones se reorganizan en ocho capítulos; los resultados previos se conservan como análisis de apoyo.
+- Muestra la pregunta de investigación y el título aprobados, y rotula las dos preguntas de evaluación anteriores como análisis de apoyo en el registro de evidencia y la lista de reproducibilidad.
 
 Consulta el [historial completo](./CHANGELOG.es.md) y las [versiones de GitHub](https://github.com/edwardcalderon/Master-s-thesis/releases). [English version](./README.md).
 

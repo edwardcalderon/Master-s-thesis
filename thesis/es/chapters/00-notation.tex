@@ -33,12 +33,13 @@ $\delta_{t,f}^c$ & Corrección logarítmica máxima con comisión disponible par
 $R_{t,f}=\Delta_t/\delta_{t,f}^c$ & Razón adimensional por trayectoria entre desplazamiento no arbitral y corrección disponible; $R_{t,f}\le1$ basta para mantener el seguimiento dentro de banda, mientras que $R_{t,f}>1+2\gamma/\delta_{t,f}^c$ basta para salir de una banda en la que se estaba al inicio del tick. \\
 $A_{\mathrm{ex}} = \sum_{t=1}^{H} D_t$ & Área de exceso de error ($\ln\cdot\mathrm{tick}$); resultado simulado, no hallazgo empírico. \\
 $t_c$ & Tick de la segunda observación consecutiva dentro de banda que confirma el retorno sostenido; los resultados posrecuperación usan $t>t_c$. \\
-$A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$ & Área de exceso posrecuperación ($\ln\cdot\mathrm{tick}$); métrica exploratoria principal de la \hyperref[sec:question-a]{pregunta A}. \\
-$P_{\mathrm{post}}=\max_{t>t_c}(|e_t|-\gamma)_+$ & Pico de exceso posrecuperación; métrica exploratoria secundaria de la \hyperref[sec:question-a]{pregunta A}. \\
+$A_{\mathrm{post}}=\sum_{t>t_c}(|e_t|-\gamma)_+$ & Área de exceso posrecuperación ($\ln\cdot\mathrm{tick}$); métrica principal de riesgo posrecuperación (sección~\ref{sec:metricas}). \\
+$P_{\mathrm{post}}=\max_{t>t_c}(|e_t|-\gamma)_+$ & Pico de exceso posrecuperación; métrica secundaria de riesgo posrecuperación (sección~\ref{sec:metricas}). \\
 $R_{\mathrm{1tick}},R_{\mathrm{flow}},R_{\mathrm{panic}}$ & Razones configuradas de impacto/capacidad para la orden adversa máxima de un tick, una orden alineada de ruido más tendencia y la orden única de pánico; exploratorias, no son umbrales medidos. $R_{\mathrm{flow}}$ no mide flujo continuo ni realizado. \\
-$\mathrm{MAE}$ & Error absoluto medio de predicción a un tick (métrica de comparación de modelos de la \hyperref[sec:question-b]{pregunta B}). \\
-E0--E3 & Escenarios experimentales (tabla~\ref{tab:escenarios}). \\
-OE1--OE4 & Objetivos específicos. \\
+$\mathrm{MAE}$ & Error absoluto medio de predicción a un tick (métrica de comparación de los mapas reducidos, sección~\ref{sec:map-evaluation}). \\
+E0--E3 & Escenarios experimentales del micromundo: línea base, choque CEX, retiro de liquidez y cascada simple (tabla~\ref{tab:escenarios}). \\
+CS0, CS-baja, CS-alta, CS-ret, CS-máx & Condiciones del barrido de capacidad de la grilla principal, mediante las cuales se ejecutan E1 y E2 (tabla~\ref{tab:condiciones}). \\
+OE1--OE6 & Objetivos específicos (sección~\ref{sec:objetivos}). \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -88,6 +89,9 @@ simulador especificado, salvo que expresen explícitamente una propiedad matemá
 \begin{description}[style=unboxed,leftmargin=0pt,labelwidth=0pt,labelsep=0.5em,itemsep=0.1em]
   \item[Estado:] Magnitudes que resumen un sistema en un tick dado. El estado completo del simulador incluye reservas, precios e inventarios de agentes; el mapa reducido conserva solo el exceso de error y la presión neta de compra.
   \item[Micromundo:] Entorno computacional deliberadamente acotado, con agentes, reglas y mecanismos de interacción explícitos. Sus hallazgos corresponden a las configuraciones especificadas del modelo, no a una representación completa de un mercado real.
+  \item[Emergencia:] Patrón a nivel del sistema completo, como el tiempo de retorno del precio de la piscina o la persistencia del seguimiento después de un primer retorno, que no está establecido como regla de ningún agente individual y surge de la interacción de las reglas de los agentes con el mecanismo de la piscina.
+  \item[Protocolo ODD:] Protocolo Overview, Design concepts and Details para describir modelos basados en agentes, usado en el capítulo~\ref{cap:odd} para especificar el micromundo.
+  \item[Hecho estilizado:] Regularidad estadística de los retornos financieros observada en muchos mercados y períodos, como la ausencia de autocorrelación lineal, el agrupamiento de volatilidad y las colas pesadas. La tabla~\ref{tab:patrones} enumera los seleccionados para la comparación.
   \item[Mapa afín:] Regla de la forma $x_{t+1}=Ax_t+b$, con una transformación lineal y un término constante. El mapa reducido ajustado tiene esta forma para cada condición especificada.
   \item[Mapa reducido:] Regla afín estimada de tiempo discreto y dos estados que describe el exceso de error y la presión de compra del tick siguiente. Es una descripción reducida del simulador, no un reemplazo exacto de su dinámica completa, no lineal y basada en reglas.
   \item[Modelo local / linealización:] Descripción dinámica simplificada que busca aplicarse cerca de una condición de operación declarada o dentro de un régimen especificado. Sus resultados no establecen el comportamiento fuera de ese dominio.
@@ -98,9 +102,9 @@ simulador especificado, salvo que expresen explícitamente una propiedad matemá
   \item[Diseño pareado:] Comparación en la que dos condiciones comparten la misma semilla y las mismas entradas exógenas, de modo que la diferencia dentro de cada semilla aísla la regla modificada bajo condiciones simuladas comunes.
   \item[Exploración y evaluación reservada:] Conjuntos separados de simulaciones. La exploración estima los mapas reducidos; las semillas y celdas reservadas comparan su desempeño con referencias especificadas.
   \item[Configuración reservada:] Combinación de parámetros que se excluye del ajuste y se usa para evaluar si el mapa reducido describe resultados más allá de las configuraciones empleadas para estimarlo.
-  \item[Proposiciones y preguntas:] La Proposición 1 establece el resultado de capacidad para la piscina aislada; la Proposición 2 da una condición suficiente para la persistencia del seguimiento y un corolario da una condición suficiente distinta para la salida forzada. La pregunta A evalúa el retiro y la persistencia posretorno; la pregunta B compara la predicción de mapas reducidos.
-  \item[Etiquetas de escenarios:] E0, E1 y E3 identifican las condiciones ejecutadas de referencia, arbitraje y retiro por umbral; E1-máx es una extrapolación. No son categorías generales de mercado.
-  \item[OE1--OE4:] Etiquetas de los cuatro objetivos específicos expuestos en el capítulo de objetivos.
+  \item[Proposiciones:] La Proposición 1 establece el resultado de capacidad para la piscina aislada; la Proposición 2 da una condición suficiente para la persistencia del seguimiento y un corolario da una condición suficiente distinta para la salida forzada.
+  \item[Etiquetas de escenarios y condiciones:] E0 a E3 nombran los cuatro escenarios controlados del micromundo. CS0, CS-baja, CS-alta, CS-ret y CS-máx nombran las cinco condiciones ejecutadas del barrido de capacidad: sin arbitraje, capacidad baja, capacidad alta, capacidad alta con retiro por umbral y capacidad máxima (una extrapolación). No son categorías generales de mercado.
+  \item[OE1--OE6:] Etiquetas de los seis objetivos específicos expuestos en la introducción.
 \end{description}
 
 \subsection*{Inferencia y alcance}
