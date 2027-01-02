@@ -1,0 +1,12 @@
+{
+  "model_version": "infra-001-placeholder-0.1",
+  "tick": 5750,
+  "seed": 1234,
+  "reserve_x": 1087441.0899576775,
+  "reserve_y": 919590.0442192433,
+  "cex_price": 0.8446156014444263,
+  "no_arbitrage_band_log": 0.003,
+  "capacity_fraction": 0.5,
+  "shock_scale": 0.002,
+  "last_event": "arbitrage-none"
+}
